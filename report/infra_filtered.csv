@@ -1,0 +1,5 @@
+﻿date,project,vuln_type,chain,address,source,reason,poc_url,notion_url
+20261104,TENDRIL,access_control,bsc,0x238a358808379702088667322f80ac48bad5e6c4,readme,"contract ha tang (Vault), khong phai contract loi",https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-11/TENDRIL_exp.sol,
+20260915,BonfireSwap,access_control,bsc,0xD3F478F0d5E98b01f757bc6cB54Db4C00b9838f2,readme,"contract ha tang (PancakePair), khong phai contract loi",https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-09/BonfireSwap_exp.sol,
+20260414,MONA LisaVault,access_control,bsc,0x4Dfb65E12f331c58380C55d7f288FE8fB22D3EA7,notion+readme,"contract ha tang (PancakePair), khong phai contract loi",https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-04/MONA_LisaVault_exp.sol,https://web3sec.notion.site/38372927411381c6a690fcad638e7398
+20231106,TheStandard.io,front_running,arb,0x29046f8f9e7623a6a21cc8c3cc2a2121ae855b8d,notion+readme,"contract ha tang (UniswapV3Pool), khong phai contract loi",https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-11/TheStandard_io_exp.sol,https://web3sec.notion.site/38c72927411381e78b08e5e61b32afe4

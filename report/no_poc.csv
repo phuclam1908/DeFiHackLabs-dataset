@@ -1,0 +1,29 @@
+﻿date,project,vuln_type,chain,address,source,reason,poc_url,notion_url
+20260607,Flooring Protocol,arithmetic,,,notion,khong co PoC tren GitHub,,https://web3sec.notion.site/38c729274113814f8578ef58bec3f7c1
+20260429,Aftermath Finance,arithmetic,,,notion,khong co PoC tren GitHub,,https://web3sec.notion.site/38c7292741138136a37dcd760dfec4ce
+20260428,Ycdeal3,access_control,,,notion,khong co PoC tren GitHub,,https://web3sec.notion.site/38c729274113814192dae178750ded53
+20260427,QNT,access_control,,,notion,khong co PoC tren GitHub,,https://web3sec.notion.site/38c729274113810e8bade4c3ffc6ae81
+20260426,ZetaChain,access_control,,,notion,khong co PoC tren GitHub,,https://web3sec.notion.site/38c7292741138170bc3ac85efe6876ad
+20260130,Gyro.finance,unchecked_low_level_calls,,,notion,khong co PoC tren GitHub,,https://web3sec.notion.site/38c72927411381de9876f2bcae0078f4
+20260125,SwapNet,unchecked_low_level_calls,,,notion,khong co PoC tren GitHub,,https://web3sec.notion.site/38c7292741138159abbbde12c092b184
+20260125,Aperture Finance,unchecked_low_level_calls,,,notion,khong co PoC tren GitHub,,https://web3sec.notion.site/38c72927411381fc8deacfad72ce709f
+20251212,Ribbon Finance,access_control,,,notion,khong co PoC tren GitHub,,https://web3sec.notion.site/38c729274113811e85b0e4f1ac75a08e
+20251015,Typus Finance,access_control,,,notion,khong co PoC tren GitHub,,https://web3sec.notion.site/38c7292741138128bfadc0c05b9a5181
+20250922,UXLINK,unchecked_low_level_calls,,,notion,khong co PoC tren GitHub,,https://web3sec.notion.site/38c729274113814fba88d7c34becfec3
+20250828,Panoptic,arithmetic,,,notion,khong co PoC tren GitHub,,https://web3sec.notion.site/38c7292741138119a96fe4d1ae89bd0a
+20250826,BetterBank,access_control,,,notion,khong co PoC tren GitHub,,https://web3sec.notion.site/38c72927411381269f39e8a3c9e96941
+20250729,CerdiX,access_control,,,notion,khong co PoC tren GitHub,,https://web3sec.notion.site/38c7292741138199b31dcf00f27b18d1
+20250625,MEV Bot 0xB5CB05,front_running;access_control,,,notion,khong co PoC tren GitHub,,https://web3sec.notion.site/38c72927411381ec86ddcb5e087cc7b5
+20250530,Malda,unchecked_low_level_calls,,,notion,khong co PoC tren GitHub,,https://web3sec.notion.site/38c72927411381bda471f20885eee95c
+20250522,Cetus,arithmetic,,,notion,khong co PoC tren GitHub,,https://web3sec.notion.site/38c729274113819a854dcb30091a692f
+20250414,KiloEx_perp,access_control,,,notion,khong co PoC tren GitHub,,https://web3sec.notion.site/38c729274113810697e2c742499545b1
+20250301,ZeUSD,front_running,,,notion,khong co PoC tren GitHub,,https://web3sec.notion.site/38c729274113815185bdd1d216f298cb
+20250211,Zklend,arithmetic,,,notion,khong co PoC tren GitHub,,https://web3sec.notion.site/38c729274113814abf8cfd886320a723
+20250207,ADACash,front_running,,,notion,khong co PoC tren GitHub,,https://web3sec.notion.site/38c729274113812f94bcd0660b9fafcd
+20241229,FEG (Feed Every Gorilla),access_control,,,notion,khong co PoC tren GitHub,,https://web3sec.notion.site/38c72927411381a1b21fe4fabd5ea17f
+20241217,GemPad,reentrancy,,,notion,khong co PoC tren GitHub,,https://web3sec.notion.site/38c7292741138131b652cb6a6be4d1af
+20241124,DCF token,front_running,,,notion,khong co PoC tren GitHub,,https://web3sec.notion.site/38c7292741138120acbcd25efc6925ad
+20241005,EGA Token,front_running,,,notion,khong co PoC tren GitHub,,https://web3sec.notion.site/38c72927411381de8fbbe341b4cb054b
+20240911,Inferno,front_running,,,notion,khong co PoC tren GitHub,,https://web3sec.notion.site/38c729274113819aab1ade9d9e66a194
+20240427,Ember Sword,access_control,,,notion,khong co PoC tren GitHub,,https://web3sec.notion.site/38c72927411381d08949c4a747367328
+20240131,CheckDot Protocol,access_control,,,notion,khong co PoC tren GitHub,,https://web3sec.notion.site/38c7292741138171a8fdc73b2be9c04f
