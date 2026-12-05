@@ -25,6 +25,22 @@ def source_roots(root):
     return [root / "contracts", root / "snapshots/body_only/contracts", root / "snapshots/with_declarations/contracts"]
 
 
+def sample_id(entry):
+    """Identify a sample by its chain/address directory, never by its filename."""
+    path = Path(entry["path"])
+    if path.is_absolute() or ".." in path.parts:
+        raise ValueError("path must be a relative source file")
+    for prefix in [("contracts",), ("snapshots", "body_only", "contracts"), ("snapshots", "with_declarations", "contracts")]:
+        if path.parts[:len(prefix)] != prefix:
+            continue
+        rest = path.parts[len(prefix):]
+        if (len(rest) < 4 or rest[0] not in CATEGORIES or rest[1] not in DOMAINS
+                or re.fullmatch(r"0x[0-9a-f]{40}", rest[2]) is None):
+            raise ValueError("Expected category/chain/address/original_filename.sol below contracts/")
+        return rest[1] + "_" + rest[2] + ".sol"
+    raise ValueError("Source path is outside the package contract trees")
+
+
 def load(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
@@ -63,19 +79,18 @@ def header_lines(text):
 def validate_entry(root, entry, metadata=None):
     if set(entry) != {"name", "path", "pragma", "source", "vulnerabilities"}:
         raise ValueError("Ground truth must use exactly the five SmartBugs fields")
-    identity = re.fullmatch(r"([a-z]+)_(0x[0-9a-f]{40})\.sol", entry["name"])
-    if identity is None or identity[1] not in DOMAINS:
-        raise ValueError("Invalid chain/address sample name: " + entry["name"])
+    identity = sample_id(entry)
+    chain = identity.split("_", 1)[0]
     rel = Path(entry["path"])
     if rel.is_absolute() or ".." in rel.parts or not rel.parts:
         raise ValueError("path must be a relative source file")
     path = (root / rel).resolve()
     if not any(path.is_relative_to(base.resolve()) for base in source_roots(root)) or not path.is_file() or path.suffix != ".sol":
         raise ValueError("path must resolve to an actual Solidity source file")
-    if path.name != entry["name"]:
+    if path.name != entry["name"] or Path(entry["name"]).name != entry["name"]:
         raise ValueError("name and source filename differ")
     url = urlsplit(entry["source"])
-    if (url.scheme != "https" or url.netloc != DOMAINS[identity[1]] or url.query
+    if (url.scheme != "https" or url.netloc != DOMAINS[chain] or url.query
             or not re.fullmatch(r"/address/0x[0-9a-fA-F]{40}", url.path) or url.fragment != "code"):
         raise ValueError("source must identify source code on the correct explorer, not a PoC URL")
     if re.fullmatch(r"\d+\.\d+\.\d+", entry["pragma"]) is None:
@@ -95,6 +110,8 @@ def validate_entry(root, entry, metadata=None):
                 or positions != sorted(set(positions))):
             raise ValueError("lines must contain unique sorted 1-based positions inside the exact source")
     if metadata:
+        if entry["name"] != metadata["original_source_filename"]:
+            raise ValueError("Source filename differs from the original verified source filename")
         if entry["source"] != metadata["expected_source"]:
             raise ValueError("source differs from the bound implementation/target")
         if sha(path.read_bytes()) != metadata["source_sha256"]:
@@ -125,16 +142,17 @@ def validate(root, gt=None):
             raise ValueError("Snapshot ground truth changed: " + spec["path"])
         names = set()
         for entry in entries:
-            if entry["name"] in names:
-                raise ValueError("Duplicate contract entry")
-            names.add(entry["name"])
-            metadata = manifest["cases"][entry["name"]]
+            identity = sample_id(entry)
+            if identity in names:
+                raise ValueError("Duplicate chain/address contract entry")
+            names.add(identity)
+            metadata = manifest["cases"][identity]
             path = validate_entry(root, entry, metadata)
             if spec.get("body_only"):
                 positions = {n for v in entry["vulnerabilities"] for n in v["lines"]}
                 if positions & header_lines(path.read_text(encoding="utf-8")):
                     raise ValueError("Body-only ground truth contains a function-header label")
-            all_entries[(entry["name"], entry["path"])] = entry
+            all_entries[(identity, entry["path"])] = entry
         if spec["path"] == "final.json":
             if any(Path(e["path"]).parts[0] != "contracts" for e in entries):
                 raise ValueError("final.json must use its own contracts/ tree")
@@ -142,8 +160,9 @@ def validate(root, gt=None):
             if set(reviews) != names:
                 raise ValueError("final.json differs from its review ledger")
             for entry in entries:
-                rec = reviews[entry["name"]]
-                if rec["label_sha256"] != label_hash(entry) or rec["source_sha256"] != manifest["cases"][entry["name"]]["source_sha256"]:
+                identity = sample_id(entry)
+                rec = reviews[identity]
+                if rec["label_sha256"] != label_hash(entry) or rec["source_sha256"] != manifest["cases"][identity]["source_sha256"]:
                     raise ValueError("Final entry has no matching label/source review record")
         counts[spec["path"]] = len(entries)
     return manifest, list(all_entries.values()), counts
@@ -171,7 +190,7 @@ def compiler_args(settings):
 
 def compile_entry(root, entry, metadata, artifacts=None):
     binary = solc_path(entry["pragma"], artifacts)
-    result = {"name": entry["name"], "path": entry["path"], "version": entry["pragma"],
+    result = {"sample_id": sample_id(entry), "name": entry["name"], "path": entry["path"], "version": entry["pragma"],
               "source_sha256": sha((root / entry["path"]).read_bytes()), "solc_ok": 0,
               "solc_binary_sha256": "", "compiler_flags": " ".join(compiler_args(metadata["compiler"])), "error": ""}
     if binary is None:
@@ -202,9 +221,9 @@ def main():
                       "inventory_cases": len(manifest["cases"]), "label_scope": manifest["role"]}, ensure_ascii=False))
     if args.compile:
         # Snapshot views have separate source trees, with equal recorded bytes.
-        entries = list({e["name"]: e for e in entries}.values())
+        entries = list({sample_id(e): e for e in entries}.values())
         with ThreadPoolExecutor(max_workers=args.j) as pool:
-            results = list(pool.map(lambda e: compile_entry(root, e, manifest["cases"][e["name"]], args.artifacts), entries))
+            results = list(pool.map(lambda e: compile_entry(root, e, manifest["cases"][sample_id(e)], args.artifacts), entries))
         if results:
             with (root / "compile_report.csv").open("w", encoding="utf-8", newline="") as stream:
                 writer = csv.DictWriter(stream, fieldnames=list(results[0]))

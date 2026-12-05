@@ -3,6 +3,7 @@ Annotation đã đối chiếu; không có cờ category cần review trong lầ
 
 ID mẫu: 63. Ground truth: ground_truth_with_declarations.json (63 contract), ground_truth_body_only.json (40 contract), final.json (40 contract).
 Mỗi path trong JSON tính từ thư mục chứa JSON và trỏ đúng file .sol. Source là explorer của địa chỉ source; PoC nằm trong provenance/Excel.
+Cấu trúc source: contracts/<category>/<chain>/<address>/<tên_file_gốc>.sol. name trong GT giữ nguyên tên file; khóa nội bộ trong manifest dùng chain+address để tránh nhầm các file trùng tên.
 Source được copy nguyên bytes; không đổi dòng hoặc tự đánh lại nhãn. Một nhóm category có thể được gộp các dòng nhưng giữ nguyên mọi cặp (category, line).
 Python 3.10+: python3 verify.py
 Compile (chỉ dùng compiler đã cài): python3 verify.py --compile
@@ -16,5 +17,3 @@ Source riêng: final.json dùng contracts/ (40 file); bản body-only dùng snap
 Chạy: python3 verify.py --compile --gt final.json
 Mẫu receipt: review_receipt.example.json. Ghi source hash, source address, compiler, reviewer và bằng chứng; chỉ bật checks sau review thật.
 Bổ sung sau review: python3 promote_final.py --review review_receipt.json --dry-run; sau đó bỏ --dry-run để cập nhật final và ledger, giữ bản backup.
-
-Kết quả compile snapshot theo source hash: {'passed': 63}. Đây là kết quả lần verify trước; xem prior_compile_report.csv.

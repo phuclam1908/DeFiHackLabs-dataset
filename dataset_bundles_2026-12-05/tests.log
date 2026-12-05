@@ -4,6 +4,7 @@ test_invalid_line_positions_and_source_changes_are_rejected (test_bundle_exports
 test_missing_compiler_cannot_publish_a_reviewed_candidate (test_bundle_exports.PortableBundleTests.test_missing_compiler_cannot_publish_a_reviewed_candidate) ... ok
 test_missing_review_checks_cannot_change_final (test_bundle_exports.PortableBundleTests.test_missing_review_checks_cannot_change_final) ... ok
 test_poc_url_and_wrong_implementation_source_are_rejected (test_bundle_exports.PortableBundleTests.test_poc_url_and_wrong_implementation_source_are_rejected) ... ok
+test_renaming_both_file_and_name_cannot_discard_original_filename (test_bundle_exports.PortableBundleTests.test_renaming_both_file_and_name_cannot_discard_original_filename) ... ok
 test_successful_promotion_preserves_old_entries_and_both_snapshots (test_bundle_exports.PortableBundleTests.test_successful_promotion_preserves_old_entries_and_both_snapshots) ... ok
 test_valid_package_and_header_classification (test_bundle_exports.PortableBundleTests.test_valid_package_and_header_classification) ... ok
 test_annotation_inside_a_string_is_ignored (test_notion_marked.AnnotationMappingTests.test_annotation_inside_a_string_is_ignored) ... ok
@@ -74,6 +75,6 @@ ok
 test_negative_or_mismatched_evidence_returns_unresolved (test_verify_excluded_external.VerifierFailureHandlingTests.test_negative_or_mismatched_evidence_returns_unresolved) ... ok
 
 ----------------------------------------------------------------------
-Ran 53 tests in 35.826s
+Ran 54 tests in 36.077s
 
 OK

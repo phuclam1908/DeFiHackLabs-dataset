@@ -1,5 +1,6 @@
 {
-  "created_at_utc": "2026-12-05T03:24:56.685890+00:00",
+  "created_at_utc": "2026-12-05T04:20:53.749457+00:00",
+  "source_layout": "category/chain/address/original-source-filename; GT name is original filename",
   "source_workbook": "report/thong_ke_tung_addr_2026-12-05.xlsx",
   "source_workbook_sha256": "a07f092bee3bcfb291bb875cdd327964e7dbffab93e6a81e922293966e755b8e",
   "selection_policy": "keep both 40 body-only and 63 declaration-inclusive snapshots; final begins with 40; exclude all six open category flags",

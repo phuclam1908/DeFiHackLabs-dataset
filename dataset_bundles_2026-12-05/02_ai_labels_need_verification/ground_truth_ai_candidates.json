@@ -1,7 +1,7 @@
 [
   {
-    "name": "arb_0x09f77e8a13de9a35a7231028187e9fd5db8a2acb.sol",
-    "path": "contracts/reentrancy/arb_0x09f77e8a13de9a35a7231028187e9fd5db8a2acb.sol",
+    "name": "OrderBook.sol",
+    "path": "contracts/reentrancy/arb/0x09f77e8a13de9a35a7231028187e9fd5db8a2acb/OrderBook.sol",
     "pragma": "0.6.12",
     "source": "https://arbiscan.io/address/0x09f77e8a13de9a35a7231028187e9fd5db8a2acb#code",
     "vulnerabilities": [
@@ -14,8 +14,8 @@
     ]
   },
   {
-    "name": "arb_0x45df5ea836a15b561937ae8373ab9ee984aea531.sol",
-    "path": "contracts/access_control/arb_0x45df5ea836a15b561937ae8373ab9ee984aea531.sol",
+    "name": "UnderwriterVault.sol",
+    "path": "contracts/access_control/arb/0x45df5ea836a15b561937ae8373ab9ee984aea531/UnderwriterVault.sol",
     "pragma": "0.8.19",
     "source": "https://arbiscan.io/address/0x81d9a95e607718d2420cf1ee1a5a9dc47ac48b2a#code",
     "vulnerabilities": [
@@ -28,8 +28,8 @@
     ]
   },
   {
-    "name": "arb_0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6.sol",
-    "path": "contracts/access_control/arb_0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6.sol",
+    "name": "JamSettlement.sol",
+    "path": "contracts/access_control/arb/0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6/JamSettlement.sol",
     "pragma": "0.8.27",
     "source": "https://arbiscan.io/address/0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6#code",
     "vulnerabilities": [
@@ -48,8 +48,8 @@
     ]
   },
   {
-    "name": "arb_0xf49f7bb6f4f50d272a0914a671895c4384696e5a.sol",
-    "path": "contracts/unchecked_low_level_calls/arb_0xf49f7bb6f4f50d272a0914a671895c4384696e5a.sol",
+    "name": "BeefyZapRouter.sol",
+    "path": "contracts/unchecked_low_level_calls/arb/0xf49f7bb6f4f50d272a0914a671895c4384696e5a/BeefyZapRouter.sol",
     "pragma": "0.8.19",
     "source": "https://arbiscan.io/address/0xf49f7bb6f4f50d272a0914a671895c4384696e5a#code",
     "vulnerabilities": [
@@ -63,8 +63,8 @@
     ]
   },
   {
-    "name": "base_0x6a0b87d6b74f7d5c92722f6a11714dbeda9f3895.sol",
-    "path": "contracts/reentrancy/base_0x6a0b87d6b74f7d5c92722f6a11714dbeda9f3895.sol",
+    "name": "Rebalancer.sol",
+    "path": "contracts/reentrancy/base/0x6a0b87d6b74f7d5c92722f6a11714dbeda9f3895/Rebalancer.sol",
     "pragma": "0.8.25",
     "source": "https://basescan.org/address/0x6a0b87d6b74f7d5c92722f6a11714dbeda9f3895#code",
     "vulnerabilities": [
@@ -77,8 +77,8 @@
     ]
   },
   {
-    "name": "base_0xb6333e994fd02a9255e794c177efbdeb1fe779c7.sol",
-    "path": "contracts/unchecked_low_level_calls/base_0xb6333e994fd02a9255e794c177efbdeb1fe779c7.sol",
+    "name": "OdosLimitOrderRouter.sol",
+    "path": "contracts/unchecked_low_level_calls/base/0xb6333e994fd02a9255e794c177efbdeb1fe779c7/OdosLimitOrderRouter.sol",
     "pragma": "0.8.19",
     "source": "https://basescan.org/address/0xb6333e994fd02a9255e794c177efbdeb1fe779c7#code",
     "vulnerabilities": [
@@ -91,8 +91,8 @@
     ]
   },
   {
-    "name": "base_0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6.sol",
-    "path": "contracts/unchecked_low_level_calls/base_0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6.sol",
+    "name": "JamSettlement.sol",
+    "path": "contracts/unchecked_low_level_calls/base/0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6/JamSettlement.sol",
     "pragma": "0.8.27",
     "source": "https://basescan.org/address/0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6#code",
     "vulnerabilities": [
@@ -105,8 +105,8 @@
     ]
   },
   {
-    "name": "base_0xd6a7cfa86a41b8f40b8dfeb987582a479eb10693.sol",
-    "path": "contracts/reentrancy/base_0xd6a7cfa86a41b8f40b8dfeb987582a479eb10693.sol",
+    "name": "Locker.sol",
+    "path": "contracts/reentrancy/base/0xd6a7cfa86a41b8f40b8dfeb987582a479eb10693/Locker.sol",
     "pragma": "0.8.26",
     "source": "https://basescan.org/address/0xd6a7cfa86a41b8f40b8dfeb987582a479eb10693#code",
     "vulnerabilities": [
@@ -119,8 +119,8 @@
     ]
   },
   {
-    "name": "base_0xeab948ec7ce3f403b63787ba3884aaf43d07ca9c.sol",
-    "path": "contracts/access_control/base_0xeab948ec7ce3f403b63787ba3884aaf43d07ca9c.sol",
+    "name": "AccountLiquidator.sol",
+    "path": "contracts/access_control/base/0xeab948ec7ce3f403b63787ba3884aaf43d07ca9c/AccountLiquidator.sol",
     "pragma": "0.8.17",
     "source": "https://basescan.org/address/0xeab948ec7ce3f403b63787ba3884aaf43d07ca9c#code",
     "vulnerabilities": [
@@ -133,8 +133,8 @@
     ]
   },
   {
-    "name": "bsc_0x0025b42bfc22cbba6c02d23d4ec2abfcf6e014d4.sol",
-    "path": "contracts/arithmetic/bsc_0x0025b42bfc22cbba6c02d23d4ec2abfcf6e014d4.sol",
+    "name": "CoinToken.sol",
+    "path": "contracts/arithmetic/bsc/0x0025b42bfc22cbba6c02d23d4ec2abfcf6e014d4/CoinToken.sol",
     "pragma": "0.8.2",
     "source": "https://bscscan.com/address/0x0025b42bfc22cbba6c02d23d4ec2abfcf6e014d4#code",
     "vulnerabilities": [
@@ -148,8 +148,8 @@
     ]
   },
   {
-    "name": "bsc_0x061944c0f3c2d7dabafb50813efb05c4e0c952e1.sol",
-    "path": "contracts/access_control/bsc_0x061944c0f3c2d7dabafb50813efb05c4e0c952e1.sol",
+    "name": "Pledge.sol",
+    "path": "contracts/access_control/bsc/0x061944c0f3c2d7dabafb50813efb05c4e0c952e1/Pledge.sol",
     "pragma": "0.8.26",
     "source": "https://bscscan.com/address/0x061944c0f3c2d7dabafb50813efb05c4e0c952e1#code",
     "vulnerabilities": [
@@ -162,8 +162,8 @@
     ]
   },
   {
-    "name": "bsc_0x0dabdc92af35615443412a336344c591faed3f90.sol",
-    "path": "contracts/arithmetic/bsc_0x0dabdc92af35615443412a336344c591faed3f90.sol",
+    "name": "TokenERC20.sol",
+    "path": "contracts/arithmetic/bsc/0x0dabdc92af35615443412a336344c591faed3f90/TokenERC20.sol",
     "pragma": "0.8.12",
     "source": "https://bscscan.com/address/0x0dabdc92af35615443412a336344c591faed3f90#code",
     "vulnerabilities": [
@@ -177,8 +177,8 @@
     ]
   },
   {
-    "name": "bsc_0x0fc91b6fea2e7a827a8c99c91101ed36c638521b.sol",
-    "path": "contracts/access_control/bsc_0x0fc91b6fea2e7a827a8c99c91101ed36c638521b.sol",
+    "name": "BTNFT.sol",
+    "path": "contracts/access_control/bsc/0x0fc91b6fea2e7a827a8c99c91101ed36c638521b/BTNFT.sol",
     "pragma": "0.8.20",
     "source": "https://bscscan.com/address/0x0fc91b6fea2e7a827a8c99c91101ed36c638521b#code",
     "vulnerabilities": [
@@ -191,8 +191,8 @@
     ]
   },
   {
-    "name": "bsc_0x0fdfcfc398ccc90124a0a41d920d6e2d0bd8ccf5.sol",
-    "path": "contracts/access_control/bsc_0x0fdfcfc398ccc90124a0a41d920d6e2d0bd8ccf5.sol",
+    "name": "CoinToken.sol",
+    "path": "contracts/access_control/bsc/0x0fdfcfc398ccc90124a0a41d920d6e2d0bd8ccf5/CoinToken.sol",
     "pragma": "0.8.3",
     "source": "https://bscscan.com/address/0x0fdfcfc398ccc90124a0a41d920d6e2d0bd8ccf5#code",
     "vulnerabilities": [
@@ -206,8 +206,8 @@
     ]
   },
   {
-    "name": "bsc_0x16d0a151297a0393915239373897bcc955882110.sol",
-    "path": "contracts/arithmetic/bsc_0x16d0a151297a0393915239373897bcc955882110.sol",
+    "name": "BankrollNetworkStack.sol",
+    "path": "contracts/arithmetic/bsc/0x16d0a151297a0393915239373897bcc955882110/BankrollNetworkStack.sol",
     "pragma": "0.6.8",
     "source": "https://bscscan.com/address/0x16d0a151297a0393915239373897bcc955882110#code",
     "vulnerabilities": [
@@ -220,8 +220,8 @@
     ]
   },
   {
-    "name": "bsc_0x17bd2e09fa4585c15749f40bb32a6e3db58522ba.sol",
-    "path": "contracts/access_control/bsc_0x17bd2e09fa4585c15749f40bb32a6e3db58522ba.sol",
+    "name": "EthernalFinanceII.sol",
+    "path": "contracts/access_control/bsc/0x17bd2e09fa4585c15749f40bb32a6e3db58522ba/EthernalFinanceII.sol",
     "pragma": "0.8.6",
     "source": "https://bscscan.com/address/0x17bd2e09fa4585c15749f40bb32a6e3db58522ba#code",
     "vulnerabilities": [
@@ -234,8 +234,8 @@
     ]
   },
   {
-    "name": "bsc_0x1954b6bd198c29c3ecf2d6f6bc70a4d41ea1cc07.sol",
-    "path": "contracts/arithmetic/bsc_0x1954b6bd198c29c3ecf2d6f6bc70a4d41ea1cc07.sol",
+    "name": "FIREDRAKE.sol",
+    "path": "contracts/arithmetic/bsc/0x1954b6bd198c29c3ecf2d6f6bc70a4d41ea1cc07/FIREDRAKE.sol",
     "pragma": "0.6.12",
     "source": "https://bscscan.com/address/0x1954b6bd198c29c3ecf2d6f6bc70a4d41ea1cc07#code",
     "vulnerabilities": [
@@ -248,8 +248,8 @@
     ]
   },
   {
-    "name": "bsc_0x1f8336aef584795e282fece8de356babd7734c59.sol",
-    "path": "contracts/bad_randomness/bsc_0x1f8336aef584795e282fece8de356babd7734c59.sol",
+    "name": "BlindBoxV2.sol",
+    "path": "contracts/bad_randomness/bsc/0x1f8336aef584795e282fece8de356babd7734c59/BlindBoxV2.sol",
     "pragma": "0.8.19",
     "source": "https://bscscan.com/address/0x1f8336aef584795e282fece8de356babd7734c59#code",
     "vulnerabilities": [
@@ -262,8 +262,8 @@
     ]
   },
   {
-    "name": "bsc_0x326fb70ef9e70f8f4c38cfbfaf39f960a5c252fa.sol",
-    "path": "contracts/arithmetic/bsc_0x326fb70ef9e70f8f4c38cfbfaf39f960a5c252fa.sol",
+    "name": "MatezStakingProgram.sol",
+    "path": "contracts/arithmetic/bsc/0x326fb70ef9e70f8f4c38cfbfaf39f960a5c252fa/MatezStakingProgram.sol",
     "pragma": "0.7.6",
     "source": "https://bscscan.com/address/0x326fb70ef9e70f8f4c38cfbfaf39f960a5c252fa#code",
     "vulnerabilities": [
@@ -276,8 +276,8 @@
     ]
   },
   {
-    "name": "bsc_0x3612e4cb34617bcac849add27366d8d85c102efd.sol",
-    "path": "contracts/access_control/bsc_0x3612e4cb34617bcac849add27366d8d85c102efd.sol",
+    "name": "YDTMainContract.sol",
+    "path": "contracts/access_control/bsc/0x3612e4cb34617bcac849add27366d8d85c102efd/YDTMainContract.sol",
     "pragma": "0.8.28",
     "source": "https://bscscan.com/address/0x3612e4cb34617bcac849add27366d8d85c102efd#code",
     "vulnerabilities": [
@@ -290,8 +290,8 @@
     ]
   },
   {
-    "name": "bsc_0x3da0f00d5c4e544924bc7282e18497c4a4c92046.sol",
-    "path": "contracts/access_control/bsc_0x3da0f00d5c4e544924bc7282e18497c4a4c92046.sol",
+    "name": "MulticallWithETH.sol",
+    "path": "contracts/access_control/bsc/0x3da0f00d5c4e544924bc7282e18497c4a4c92046/MulticallWithETH.sol",
     "pragma": "0.8.20",
     "source": "https://bscscan.com/address/0x3da0f00d5c4e544924bc7282e18497c4a4c92046#code",
     "vulnerabilities": [
@@ -310,8 +310,8 @@
     ]
   },
   {
-    "name": "bsc_0x4bbb53252b0cee84e6824e85989ea2eddeec25f1.sol",
-    "path": "contracts/access_control/bsc_0x4bbb53252b0cee84e6824e85989ea2eddeec25f1.sol",
+    "name": "BITDOG.sol",
+    "path": "contracts/access_control/bsc/0x4bbb53252b0cee84e6824e85989ea2eddeec25f1/BITDOG.sol",
     "pragma": "0.8.7",
     "source": "https://bscscan.com/address/0x4bbb53252b0cee84e6824e85989ea2eddeec25f1#code",
     "vulnerabilities": [
@@ -324,8 +324,8 @@
     ]
   },
   {
-    "name": "bsc_0x5b68efe78d9951a8c347a5dc807998c40934cd14.sol",
-    "path": "contracts/arithmetic/bsc_0x5b68efe78d9951a8c347a5dc807998c40934cd14.sol",
+    "name": "TokenVault.sol",
+    "path": "contracts/arithmetic/bsc/0x5b68efe78d9951a8c347a5dc807998c40934cd14/TokenVault.sol",
     "pragma": "0.5.17",
     "source": "https://bscscan.com/address/0x5b68efe78d9951a8c347a5dc807998c40934cd14#code",
     "vulnerabilities": [
@@ -338,8 +338,8 @@
     ]
   },
   {
-    "name": "bsc_0x5c9f1a9ced41ccc5dcecda5afc317b72f1e49636.sol",
-    "path": "contracts/access_control/bsc_0x5c9f1a9ced41ccc5dcecda5afc317b72f1e49636.sol",
+    "name": "SwapMining.sol",
+    "path": "contracts/access_control/bsc/0x5c9f1a9ced41ccc5dcecda5afc317b72f1e49636/SwapMining.sol",
     "pragma": "0.7.4",
     "source": "https://bscscan.com/address/0x5c9f1a9ced41ccc5dcecda5afc317b72f1e49636#code",
     "vulnerabilities": [
@@ -352,8 +352,8 @@
     ]
   },
   {
-    "name": "bsc_0x65f11b2de17c4af7a8f70858d6ccb63aac215697.sol",
-    "path": "contracts/arithmetic/bsc_0x65f11b2de17c4af7a8f70858d6ccb63aac215697.sol",
+    "name": "Token.sol",
+    "path": "contracts/arithmetic/bsc/0x65f11b2de17c4af7a8f70858d6ccb63aac215697/Token.sol",
     "pragma": "0.4.25",
     "source": "https://bscscan.com/address/0x65f11b2de17c4af7a8f70858d6ccb63aac215697#code",
     "vulnerabilities": [
@@ -366,8 +366,8 @@
     ]
   },
   {
-    "name": "bsc_0x72e901f1bb2bfa2339326dfb90c5cec911e2ba3c.sol",
-    "path": "contracts/reentrancy/bsc_0x72e901f1bb2bfa2339326dfb90c5cec911e2ba3c.sol",
+    "name": "THB_Roulette.sol",
+    "path": "contracts/reentrancy/bsc/0x72e901f1bb2bfa2339326dfb90c5cec911e2ba3c/THB_Roulette.sol",
     "pragma": "0.8.7",
     "source": "https://bscscan.com/address/0x72e901f1bb2bfa2339326dfb90c5cec911e2ba3c#code",
     "vulnerabilities": [
@@ -380,8 +380,8 @@
     ]
   },
   {
-    "name": "bsc_0x7314729d691fd074dbba03ca3c6ef3be61b31d34.sol",
-    "path": "contracts/arithmetic/bsc_0x7314729d691fd074dbba03ca3c6ef3be61b31d34.sol",
+    "name": "SinstakeNetworkZombie.sol",
+    "path": "contracts/arithmetic/bsc/0x7314729d691fd074dbba03ca3c6ef3be61b31d34/SinstakeNetworkZombie.sol",
     "pragma": "0.6.12",
     "source": "https://bscscan.com/address/0x7314729d691fd074dbba03ca3c6ef3be61b31d34#code",
     "vulnerabilities": [
@@ -395,8 +395,8 @@
     ]
   },
   {
-    "name": "bsc_0x7ac55ac530f2c29659573bde0700c6758d69e677.sol",
-    "path": "contracts/arithmetic/bsc_0x7ac55ac530f2c29659573bde0700c6758d69e677.sol",
+    "name": "DemaxPair.sol",
+    "path": "contracts/arithmetic/bsc/0x7ac55ac530f2c29659573bde0700c6758d69e677/DemaxPair.sol",
     "pragma": "0.6.6",
     "source": "https://bscscan.com/address/0x7ac55ac530f2c29659573bde0700c6758d69e677#code",
     "vulnerabilities": [
@@ -409,8 +409,8 @@
     ]
   },
   {
-    "name": "bsc_0x80a0d7a6fd2a22982ce282933b384568e5c852bf.sol",
-    "path": "contracts/unchecked_low_level_calls/bsc_0x80a0d7a6fd2a22982ce282933b384568e5c852bf.sol",
+    "name": "MinterProxyV2.sol",
+    "path": "contracts/unchecked_low_level_calls/bsc/0x80a0d7a6fd2a22982ce282933b384568e5c852bf/MinterProxyV2.sol",
     "pragma": "0.8.17",
     "source": "https://bscscan.com/address/0x80a0d7a6fd2a22982ce282933b384568e5c852bf#code",
     "vulnerabilities": [
@@ -423,8 +423,8 @@
     ]
   },
   {
-    "name": "bsc_0xa386f30853a7eb7e6a25ec8389337a5c6973421d.sol",
-    "path": "contracts/reentrancy/bsc_0xa386f30853a7eb7e6a25ec8389337a5c6973421d.sol",
+    "name": "MasterChef.sol",
+    "path": "contracts/reentrancy/bsc/0xa386f30853a7eb7e6a25ec8389337a5c6973421d/MasterChef.sol",
     "pragma": "0.6.12",
     "source": "https://bscscan.com/address/0xa386f30853a7eb7e6a25ec8389337a5c6973421d#code",
     "vulnerabilities": [
@@ -438,8 +438,8 @@
     ]
   },
   {
-    "name": "bsc_0xa5957e0e2565dc93880da7be32abcbdf55788888.sol",
-    "path": "contracts/front_running/bsc_0xa5957e0e2565dc93880da7be32abcbdf55788888.sol",
+    "name": "Token.sol",
+    "path": "contracts/front_running/bsc/0xa5957e0e2565dc93880da7be32abcbdf55788888/Token.sol",
     "pragma": "0.8.17",
     "source": "https://bscscan.com/address/0xa5957e0e2565dc93880da7be32abcbdf55788888#code",
     "vulnerabilities": [
@@ -452,8 +452,8 @@
     ]
   },
   {
-    "name": "bsc_0xa7e92345ddf541aa5cf60fee2a0e721c50ca1adb.sol",
-    "path": "contracts/access_control/bsc_0xa7e92345ddf541aa5cf60fee2a0e721c50ca1adb.sol",
+    "name": "DCF.sol",
+    "path": "contracts/access_control/bsc/0xa7e92345ddf541aa5cf60fee2a0e721c50ca1adb/DCF.sol",
     "pragma": "0.8.27",
     "source": "https://bscscan.com/address/0xa7e92345ddf541aa5cf60fee2a0e721c50ca1adb#code",
     "vulnerabilities": [
@@ -474,8 +474,8 @@
     ]
   },
   {
-    "name": "bsc_0xabc6e5a63689b8542dbdc4b4f39a7e00d4ac30c8.sol",
-    "path": "contracts/arithmetic/bsc_0xabc6e5a63689b8542dbdc4b4f39a7e00d4ac30c8.sol",
+    "name": "LW.sol",
+    "path": "contracts/arithmetic/bsc/0xabc6e5a63689b8542dbdc4b4f39a7e00d4ac30c8/LW.sol",
     "pragma": "0.7.6",
     "source": "https://bscscan.com/address/0xabc6e5a63689b8542dbdc4b4f39a7e00d4ac30c8#code",
     "vulnerabilities": [
@@ -488,8 +488,8 @@
     ]
   },
   {
-    "name": "bsc_0xad6cea45f98444a922a2b4fe96b8c90f0862d2f4.sol",
-    "path": "contracts/unchecked_low_level_calls/bsc_0xad6cea45f98444a922a2b4fe96b8c90f0862d2f4.sol",
+    "name": "SquidMulticall.sol",
+    "path": "contracts/unchecked_low_level_calls/bsc/0xad6cea45f98444a922a2b4fe96b8c90f0862d2f4/SquidMulticall.sol",
     "pragma": "0.8.23",
     "source": "https://bscscan.com/address/0xad6cea45f98444a922a2b4fe96b8c90f0862d2f4#code",
     "vulnerabilities": [
@@ -502,8 +502,8 @@
     ]
   },
   {
-    "name": "bsc_0xadefb902cab716b8043c5231ae9a50b8b4ee7c4e.sol",
-    "path": "contracts/arithmetic/bsc_0xadefb902cab716b8043c5231ae9a50b8b4ee7c4e.sol",
+    "name": "BankrollNetworkStack.sol",
+    "path": "contracts/arithmetic/bsc/0xadefb902cab716b8043c5231ae9a50b8b4ee7c4e/BankrollNetworkStack.sol",
     "pragma": "0.6.8",
     "source": "https://bscscan.com/address/0xadefb902cab716b8043c5231ae9a50b8b4ee7c4e#code",
     "vulnerabilities": [
@@ -516,8 +516,8 @@
     ]
   },
   {
-    "name": "bsc_0xb3a636ac4c271e6cd962cad98eae9cf71f5a49c8.sol",
-    "path": "contracts/access_control/bsc_0xb3a636ac4c271e6cd962cad98eae9cf71f5a49c8.sol",
+    "name": "Marketplace.sol",
+    "path": "contracts/access_control/bsc/0xb3a636ac4c271e6cd962cad98eae9cf71f5a49c8/Marketplace.sol",
     "pragma": "0.8.19",
     "source": "https://bscscan.com/address/0xb3a636ac4c271e6cd962cad98eae9cf71f5a49c8#code",
     "vulnerabilities": [
@@ -530,8 +530,8 @@
     ]
   },
   {
-    "name": "bsc_0xb8dc09eec82cab2e86c7edc8dd5882dd92d22411.sol",
-    "path": "contracts/front_running/bsc_0xb8dc09eec82cab2e86c7edc8dd5882dd92d22411.sol",
+    "name": "StakedV3.sol",
+    "path": "contracts/front_running/bsc/0xb8dc09eec82cab2e86c7edc8dd5882dd92d22411/StakedV3.sol",
     "pragma": "0.8.10",
     "source": "https://bscscan.com/address/0xb8dc09eec82cab2e86c7edc8dd5882dd92d22411#code",
     "vulnerabilities": [
@@ -544,8 +544,8 @@
     ]
   },
   {
-    "name": "bsc_0xbf6527834dbb89cdc97a79fcd62e6c08b19f8ec0.sol",
-    "path": "contracts/reentrancy/bsc_0xbf6527834dbb89cdc97a79fcd62e6c08b19f8ec0.sol",
+    "name": "DemaxPlatform.sol",
+    "path": "contracts/reentrancy/bsc/0xbf6527834dbb89cdc97a79fcd62e6c08b19f8ec0/DemaxPlatform.sol",
     "pragma": "0.6.6",
     "source": "https://bscscan.com/address/0xbf6527834dbb89cdc97a79fcd62e6c08b19f8ec0#code",
     "vulnerabilities": [
@@ -559,8 +559,8 @@
     ]
   },
   {
-    "name": "bsc_0xc3b1b45e5784a8efececfc0be2e28247d3f49963.sol",
-    "path": "contracts/access_control/bsc_0xc3b1b45e5784a8efececfc0be2e28247d3f49963.sol",
+    "name": "AkashaOFT.sol",
+    "path": "contracts/access_control/bsc/0xc3b1b45e5784a8efececfc0be2e28247d3f49963/AkashaOFT.sol",
     "pragma": "0.8.12",
     "source": "https://bscscan.com/address/0xc3b1b45e5784a8efececfc0be2e28247d3f49963#code",
     "vulnerabilities": [
@@ -573,8 +573,8 @@
     ]
   },
   {
-    "name": "bsc_0xd4524be41cd452576ab9ff7b68a0b89af8498a91.sol",
-    "path": "contracts/arithmetic/bsc_0xd4524be41cd452576ab9ff7b68a0b89af8498a91.sol",
+    "name": "ESTToken.sol",
+    "path": "contracts/arithmetic/bsc/0xd4524be41cd452576ab9ff7b68a0b89af8498a91/ESTToken.sol",
     "pragma": "0.8.31",
     "source": "https://bscscan.com/address/0xd4524be41cd452576ab9ff7b68a0b89af8498a91#code",
     "vulnerabilities": [
@@ -587,8 +587,8 @@
     ]
   },
   {
-    "name": "bsc_0xe1747a23c44f445062078e3c528c9f4c28c50a51.sol",
-    "path": "contracts/front_running/bsc_0xe1747a23c44f445062078e3c528c9f4c28c50a51.sol",
+    "name": "Token.sol",
+    "path": "contracts/front_running/bsc/0xe1747a23c44f445062078e3c528c9f4c28c50a51/Token.sol",
     "pragma": "0.8.7",
     "source": "https://bscscan.com/address/0xe1747a23c44f445062078e3c528c9f4c28c50a51#code",
     "vulnerabilities": [
@@ -601,8 +601,8 @@
     ]
   },
   {
-    "name": "bsc_0xe48b75dc1b131fd3a8364b0580f76efd04cf6e9c.sol",
-    "path": "contracts/access_control/bsc_0xe48b75dc1b131fd3a8364b0580f76efd04cf6e9c.sol",
+    "name": "ROIToken.sol",
+    "path": "contracts/access_control/bsc/0xe48b75dc1b131fd3a8364b0580f76efd04cf6e9c/ROIToken.sol",
     "pragma": "0.8.4",
     "source": "https://bscscan.com/address/0xe48b75dc1b131fd3a8364b0580f76efd04cf6e9c#code",
     "vulnerabilities": [
@@ -615,8 +615,8 @@
     ]
   },
   {
-    "name": "bsc_0xe8a290c6fc6fa6c0b79c9cfae1878d195aeb59af.sol",
-    "path": "contracts/unchecked_low_level_calls/bsc_0xe8a290c6fc6fa6c0b79c9cfae1878d195aeb59af.sol",
+    "name": "ERC314.sol",
+    "path": "contracts/unchecked_low_level_calls/bsc/0xe8a290c6fc6fa6c0b79c9cfae1878d195aeb59af/ERC314.sol",
     "pragma": "0.8.19",
     "source": "https://bscscan.com/address/0xe8a290c6fc6fa6c0b79c9cfae1878d195aeb59af#code",
     "vulnerabilities": [
@@ -629,8 +629,8 @@
     ]
   },
   {
-    "name": "bsc_0xf8527dc5611b589cbb365acacaac0d1dc70b25cb.sol",
-    "path": "contracts/arithmetic/bsc_0xf8527dc5611b589cbb365acacaac0d1dc70b25cb.sol",
+    "name": "CErc20PluginRewardsDelegate.sol",
+    "path": "contracts/arithmetic/bsc/0xf8527dc5611b589cbb365acacaac0d1dc70b25cb/CErc20PluginRewardsDelegate.sol",
     "pragma": "0.8.10",
     "source": "https://bscscan.com/address/0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7#code",
     "vulnerabilities": [
@@ -643,8 +643,8 @@
     ]
   },
   {
-    "name": "eth_0x00000000fdac7708d0d360bddc1bc7d097f47439.sol",
-    "path": "contracts/access_control/eth_0x00000000fdac7708d0d360bddc1bc7d097f47439.sol",
+    "name": "AugustusV6.sol",
+    "path": "contracts/access_control/eth/0x00000000fdac7708d0d360bddc1bc7d097f47439/AugustusV6.sol",
     "pragma": "0.8.22",
     "source": "https://etherscan.io/address/0x00000000fdac7708d0d360bddc1bc7d097f47439#code",
     "vulnerabilities": [
@@ -657,8 +657,8 @@
     ]
   },
   {
-    "name": "eth_0x04c80bb477890f3021f03b068238836ee20aa0b8.sol",
-    "path": "contracts/reentrancy/eth_0x04c80bb477890f3021f03b068238836ee20aa0b8.sol",
+    "name": "WeightedIndex.sol",
+    "path": "contracts/reentrancy/eth/0x04c80bb477890f3021f03b068238836ee20aa0b8/WeightedIndex.sol",
     "pragma": "0.7.6",
     "source": "https://etherscan.io/address/0x04c80bb477890f3021f03b068238836ee20aa0b8#code",
     "vulnerabilities": [
@@ -671,8 +671,8 @@
     ]
   },
   {
-    "name": "eth_0x0d0e364aa7852291883c162b22d6d81f6355428f.sol",
-    "path": "contracts/unchecked_low_level_calls/eth_0x0d0e364aa7852291883c162b22d6d81f6355428f.sol",
+    "name": "MainnetTakerSubmittedFlat.sol",
+    "path": "contracts/unchecked_low_level_calls/eth/0x0d0e364aa7852291883c162b22d6d81f6355428f/MainnetTakerSubmittedFlat.sol",
     "pragma": "0.8.25",
     "source": "https://etherscan.io/address/0x0d0e364aa7852291883c162b22d6d81f6355428f#code",
     "vulnerabilities": [
@@ -685,8 +685,8 @@
     ]
   },
   {
-    "name": "eth_0x1ee09a2caa0813a5183f90f5a6d0e4871f4c6002.sol",
-    "path": "contracts/access_control/eth_0x1ee09a2caa0813a5183f90f5a6d0e4871f4c6002.sol",
+    "name": "Arbitrator.sol",
+    "path": "contracts/access_control/eth/0x1ee09a2caa0813a5183f90f5a6d0e4871f4c6002/Arbitrator.sol",
     "pragma": "0.8.25",
     "source": "https://etherscan.io/address/0x7a0bb4805ecb7fd3c8dabbe4afa0e91cb1761e34#code",
     "vulnerabilities": [
@@ -699,8 +699,8 @@
     ]
   },
   {
-    "name": "eth_0x2320a28f52334d62622cc2eafa15de55f9987ed9.sol",
-    "path": "contracts/reentrancy/eth_0x2320a28f52334d62622cc2eafa15de55f9987ed9.sol",
+    "name": "Revest.sol",
+    "path": "contracts/reentrancy/eth/0x2320a28f52334d62622cc2eafa15de55f9987ed9/Revest.sol",
     "pragma": "0.8.4",
     "source": "https://etherscan.io/address/0x2320a28f52334d62622cc2eafa15de55f9987ed9#code",
     "vulnerabilities": [
@@ -714,8 +714,8 @@
     ]
   },
   {
-    "name": "eth_0x245a551ee0f55005e510b239c917fa34b41b3461.sol",
-    "path": "contracts/arithmetic/eth_0x245a551ee0f55005e510b239c917fa34b41b3461.sol",
+    "name": "Staking.sol",
+    "path": "contracts/arithmetic/eth/0x245a551ee0f55005e510b239c917fa34b41b3461/Staking.sol",
     "pragma": "0.7.6",
     "source": "https://etherscan.io/address/0x245a551ee0f55005e510b239c917fa34b41b3461#code",
     "vulnerabilities": [
@@ -728,8 +728,8 @@
     ]
   },
   {
-    "name": "eth_0x2a2b195558cf89aa617979ce28880bbf7e17bc45.sol",
-    "path": "contracts/access_control/eth_0x2a2b195558cf89aa617979ce28880bbf7e17bc45.sol",
+    "name": "LevErc20.sol",
+    "path": "contracts/access_control/eth/0x2a2b195558cf89aa617979ce28880bbf7e17bc45/LevErc20.sol",
     "pragma": "0.8.15",
     "source": "https://etherscan.io/address/0x27c55a6bd85e79c70c9b2caa003d55a2ece01565#code",
     "vulnerabilities": [
@@ -742,8 +742,8 @@
     ]
   },
   {
-    "name": "eth_0x2c7112245fc4af701ebf90399264a7e89205dad4.sol",
-    "path": "contracts/access_control/eth_0x2c7112245fc4af701ebf90399264a7e89205dad4.sol",
+    "name": "LinearVesting.sol",
+    "path": "contracts/access_control/eth/0x2c7112245fc4af701ebf90399264a7e89205dad4/LinearVesting.sol",
     "pragma": "0.8.19",
     "source": "https://etherscan.io/address/0xe58acb560fc33e283ab70c700a0f2eed0e333e0a#code",
     "vulnerabilities": [
@@ -756,8 +756,8 @@
     ]
   },
   {
-    "name": "eth_0x3335a88bb18fd3b6824b59af62b50ce494143333.sol",
-    "path": "contracts/unchecked_low_level_calls/eth_0x3335a88bb18fd3b6824b59af62b50ce494143333.sol",
+    "name": "RubicProxy.sol",
+    "path": "contracts/unchecked_low_level_calls/eth/0x3335a88bb18fd3b6824b59af62b50ce494143333/RubicProxy.sol",
     "pragma": "0.8.16",
     "source": "https://etherscan.io/address/0x3335a88bb18fd3b6824b59af62b50ce494143333#code",
     "vulnerabilities": [
@@ -770,8 +770,8 @@
     ]
   },
   {
-    "name": "eth_0x33388cf69e032c6f60a420b37e44b1f5443d3333.sol",
-    "path": "contracts/unchecked_low_level_calls/eth_0x33388cf69e032c6f60a420b37e44b1f5443d3333.sol",
+    "name": "RubicProxy.sol",
+    "path": "contracts/unchecked_low_level_calls/eth/0x33388cf69e032c6f60a420b37e44b1f5443d3333/RubicProxy.sol",
     "pragma": "0.8.16",
     "source": "https://etherscan.io/address/0x33388cf69e032c6f60a420b37e44b1f5443d3333#code",
     "vulnerabilities": [
@@ -784,8 +784,8 @@
     ]
   },
   {
-    "name": "eth_0x3561081260186e69369e6c32f280836554292e08.sol",
-    "path": "contracts/reentrancy/eth_0x3561081260186e69369e6c32f280836554292e08.sol",
+    "name": "SushiBar.sol",
+    "path": "contracts/reentrancy/eth/0x3561081260186e69369e6c32f280836554292e08/SushiBar.sol",
     "pragma": "0.6.12",
     "source": "https://etherscan.io/address/0x3561081260186e69369e6c32f280836554292e08#code",
     "vulnerabilities": [
@@ -798,8 +798,8 @@
     ]
   },
   {
-    "name": "eth_0x364f17a23ae4350319b7491224d10df5796190bc.sol",
-    "path": "contracts/access_control/eth_0x364f17a23ae4350319b7491224d10df5796190bc.sol",
+    "name": "LiquidXv2Zap.sol",
+    "path": "contracts/access_control/eth/0x364f17a23ae4350319b7491224d10df5796190bc/LiquidXv2Zap.sol",
     "pragma": "0.8.19",
     "source": "https://etherscan.io/address/0x364f17a23ae4350319b7491224d10df5796190bc#code",
     "vulnerabilities": [
@@ -812,8 +812,8 @@
     ]
   },
   {
-    "name": "eth_0x4c7f92d77b331ea74092e2e347c9fd026faa1c3f.sol",
-    "path": "contracts/unchecked_low_level_calls/eth_0x4c7f92d77b331ea74092e2e347c9fd026faa1c3f.sol",
+    "name": "Rnspay.sol",
+    "path": "contracts/unchecked_low_level_calls/eth/0x4c7f92d77b331ea74092e2e347c9fd026faa1c3f/Rnspay.sol",
     "pragma": "0.8.18",
     "source": "https://etherscan.io/address/0x4c7f92d77b331ea74092e2e347c9fd026faa1c3f#code",
     "vulnerabilities": [
@@ -826,8 +826,8 @@
     ]
   },
   {
-    "name": "eth_0x50bd66d59911f5e086ec87ae43c811e0d059dd11.sol",
-    "path": "contracts/access_control/eth_0x50bd66d59911f5e086ec87ae43c811e0d059dd11.sol",
+    "name": "sBold.sol",
+    "path": "contracts/access_control/eth/0x50bd66d59911f5e086ec87ae43c811e0d059dd11/sBold.sol",
     "pragma": "0.8.24",
     "source": "https://etherscan.io/address/0x50bd66d59911f5e086ec87ae43c811e0d059dd11#code",
     "vulnerabilities": [
@@ -841,8 +841,8 @@
     ]
   },
   {
-    "name": "eth_0x531110418d8591c92e9cbbfc722db8ffb604fafd.sol",
-    "path": "contracts/unchecked_low_level_calls/eth_0x531110418d8591c92e9cbbfc722db8ffb604fafd.sol",
+    "name": "V3Utils.sol",
+    "path": "contracts/unchecked_low_level_calls/eth/0x531110418d8591c92e9cbbfc722db8ffb604fafd/V3Utils.sol",
     "pragma": "0.8.15",
     "source": "https://etherscan.io/address/0x531110418d8591c92e9cbbfc722db8ffb604fafd#code",
     "vulnerabilities": [
@@ -856,8 +856,8 @@
     ]
   },
   {
-    "name": "eth_0x53fbcada1201a465740f2d64ecdf6fac425f9030.sol",
-    "path": "contracts/arithmetic/eth_0x53fbcada1201a465740f2d64ecdf6fac425f9030.sol",
+    "name": "Pool.sol",
+    "path": "contracts/arithmetic/eth/0x53fbcada1201a465740f2d64ecdf6fac425f9030/Pool.sol",
     "pragma": "0.8.17",
     "source": "https://etherscan.io/address/0x3a6d9bf8286a4ada77c15ecf82d4c0c0af95be74#code",
     "vulnerabilities": [
@@ -870,8 +870,8 @@
     ]
   },
   {
-    "name": "eth_0x55f93985431fc9304077687a35a1ba103dc1e081.sol",
-    "path": "contracts/arithmetic/eth_0x55f93985431fc9304077687a35a1ba103dc1e081.sol",
+    "name": "SMT.sol",
+    "path": "contracts/arithmetic/eth/0x55f93985431fc9304077687a35a1ba103dc1e081/SMT.sol",
     "pragma": "0.4.18",
     "source": "https://etherscan.io/address/0x55f93985431fc9304077687a35a1ba103dc1e081#code",
     "vulnerabilities": [
@@ -884,8 +884,8 @@
     ]
   },
   {
-    "name": "eth_0x5d16b8ba2a9a4eca6126635a6ffbf05b52727d50.sol",
-    "path": "contracts/arithmetic/eth_0x5d16b8ba2a9a4eca6126635a6ffbf05b52727d50.sol",
+    "name": "sorraStaking.sol",
+    "path": "contracts/arithmetic/eth/0x5d16b8ba2a9a4eca6126635a6ffbf05b52727d50/sorraStaking.sol",
     "pragma": "0.8.20",
     "source": "https://etherscan.io/address/0x5d16b8ba2a9a4eca6126635a6ffbf05b52727d50#code",
     "vulnerabilities": [
@@ -898,8 +898,8 @@
     ]
   },
   {
-    "name": "eth_0x70bf6634ee8cb27d04478f184b9b8bb13e5f4710.sol",
-    "path": "contracts/access_control/eth_0x70bf6634ee8cb27d04478f184b9b8bb13e5f4710.sol",
+    "name": "MainnetFlat.sol",
+    "path": "contracts/access_control/eth/0x70bf6634ee8cb27d04478f184b9b8bb13e5f4710/MainnetFlat.sol",
     "pragma": "0.8.25",
     "source": "https://etherscan.io/address/0x70bf6634ee8cb27d04478f184b9b8bb13e5f4710#code",
     "vulnerabilities": [
@@ -912,8 +912,8 @@
     ]
   },
   {
-    "name": "eth_0x7259e152103756e1616a77ae982353c3751a6a90.sol",
-    "path": "contracts/arithmetic/eth_0x7259e152103756e1616a77ae982353c3751a6a90.sol",
+    "name": "CauldronV4.sol",
+    "path": "contracts/arithmetic/eth/0x7259e152103756e1616a77ae982353c3751a6a90/CauldronV4.sol",
     "pragma": "0.8.16",
     "source": "https://etherscan.io/address/0x7259e152103756e1616a77ae982353c3751a6a90#code",
     "vulnerabilities": [
@@ -927,8 +927,8 @@
     ]
   },
   {
-    "name": "eth_0x7b190a928aa76eece5cb3e0f6b3bdb24fcdd9b4f.sol",
-    "path": "contracts/access_control/eth_0x7b190a928aa76eece5cb3e0f6b3bdb24fcdd9b4f.sol",
+    "name": "DepErc20.sol",
+    "path": "contracts/access_control/eth/0x7b190a928aa76eece5cb3e0f6b3bdb24fcdd9b4f/DepErc20.sol",
     "pragma": "0.8.15",
     "source": "https://etherscan.io/address/0x94290106d2a32bc89be9f1c3a3f3394f64578aa6#code",
     "vulnerabilities": [
@@ -941,8 +941,8 @@
     ]
   },
   {
-    "name": "eth_0x7b3611b0affc27d212a68293831d3b55354b802f.sol",
-    "path": "contracts/arithmetic/eth_0x7b3611b0affc27d212a68293831d3b55354b802f.sol",
+    "name": "BankrollNetworkStackPlus.sol",
+    "path": "contracts/arithmetic/eth/0x7b3611b0affc27d212a68293831d3b55354b802f/BankrollNetworkStackPlus.sol",
     "pragma": "0.4.26",
     "source": "https://etherscan.io/address/0x7b3611b0affc27d212a68293831d3b55354b802f#code",
     "vulnerabilities": [
@@ -955,8 +955,8 @@
     ]
   },
   {
-    "name": "eth_0x7f3fe9d492a9a60aebb06d82cba23c6f32cad10b.sol",
-    "path": "contracts/arithmetic/eth_0x7f3fe9d492a9a60aebb06d82cba23c6f32cad10b.sol",
+    "name": "LoanTokenLogicStandard.sol",
+    "path": "contracts/arithmetic/eth/0x7f3fe9d492a9a60aebb06d82cba23c6f32cad10b/LoanTokenLogicStandard.sol",
     "pragma": "0.5.17",
     "source": "https://etherscan.io/address/0xfb772316a54dcd439964b561fc2c173697aeeb5b#code",
     "vulnerabilities": [
@@ -970,8 +970,8 @@
     ]
   },
   {
-    "name": "eth_0x808c3ba97268dbf9695b1ec10729e09c7e67a9e3.sol",
-    "path": "contracts/access_control/eth_0x808c3ba97268dbf9695b1ec10729e09c7e67a9e3.sol",
+    "name": "TokenHandler.sol",
+    "path": "contracts/access_control/eth/0x808c3ba97268dbf9695b1ec10729e09c7e67a9e3/TokenHandler.sol",
     "pragma": "0.6.12",
     "source": "https://etherscan.io/address/0x47be3d1def039bd85e7570864bb5148e7491a65f#code",
     "vulnerabilities": [
@@ -984,8 +984,8 @@
     ]
   },
   {
-    "name": "eth_0x80cb73074a6965f60df59bf8fa3ce398ffa2702c.sol",
-    "path": "contracts/arithmetic/eth_0x80cb73074a6965f60df59bf8fa3ce398ffa2702c.sol",
+    "name": "Vault.sol",
+    "path": "contracts/arithmetic/eth/0x80cb73074a6965f60df59bf8fa3ce398ffa2702c/Vault.sol",
     "pragma": "0.8.3",
     "source": "https://etherscan.io/address/0x80cb73074a6965f60df59bf8fa3ce398ffa2702c#code",
     "vulnerabilities": [
@@ -999,8 +999,8 @@
     ]
   },
   {
-    "name": "eth_0x84524baa1951247b3a2617a843e6ece915bb9674.sol",
-    "path": "contracts/arithmetic/eth_0x84524baa1951247b3a2617a843e6ece915bb9674.sol",
+    "name": "WiseLending.sol",
+    "path": "contracts/arithmetic/eth/0x84524baa1951247b3a2617a843e6ece915bb9674/WiseLending.sol",
     "pragma": "0.8.21",
     "source": "https://etherscan.io/address/0x84524baa1951247b3a2617a843e6ece915bb9674#code",
     "vulnerabilities": [
@@ -1013,8 +1013,8 @@
     ]
   },
   {
-    "name": "eth_0x863e572b215fd67c855d973f870266cf827aea5e.sol",
-    "path": "contracts/reentrancy/eth_0x863e572b215fd67c855d973f870266cf827aea5e.sol",
+    "name": "Vault.sol",
+    "path": "contracts/reentrancy/eth/0x863e572b215fd67c855d973f870266cf827aea5e/Vault.sol",
     "pragma": "0.8.3",
     "source": "https://etherscan.io/address/0x863e572b215fd67c855d973f870266cf827aea5e#code",
     "vulnerabilities": [
@@ -1027,8 +1027,8 @@
     ]
   },
   {
-    "name": "eth_0x9210f1204b5a24742eba12f710636d76240df3d0.sol",
-    "path": "contracts/arithmetic/eth_0x9210f1204b5a24742eba12f710636d76240df3d0.sol",
+    "name": "AaveLinearPool.sol",
+    "path": "contracts/arithmetic/eth/0x9210f1204b5a24742eba12f710636d76240df3d0/AaveLinearPool.sol",
     "pragma": "0.7.1",
     "source": "https://etherscan.io/address/0x9210f1204b5a24742eba12f710636d76240df3d0#code",
     "vulnerabilities": [
@@ -1041,8 +1041,8 @@
     ]
   },
   {
-    "name": "eth_0x930f9fa91e1e46d8e44abc3517e2965c6f9c4763.sol",
-    "path": "contracts/access_control/eth_0x930f9fa91e1e46d8e44abc3517e2965c6f9c4763.sol",
+    "name": "factory.sol",
+    "path": "contracts/access_control/eth/0x930f9fa91e1e46d8e44abc3517e2965c6f9c4763/factory.sol",
     "pragma": "0.8.24",
     "source": "https://etherscan.io/address/0x930f9fa91e1e46d8e44abc3517e2965c6f9c4763#code",
     "vulnerabilities": [
@@ -1055,8 +1055,8 @@
     ]
   },
   {
-    "name": "eth_0x96cc0f947b6c8f4675159ea03144f8c17d5a2fc8.sol",
-    "path": "contracts/reentrancy/eth_0x96cc0f947b6c8f4675159ea03144f8c17d5a2fc8.sol",
+    "name": "CCollateralCapErc20CheckRepayDelegate.sol",
+    "path": "contracts/reentrancy/eth/0x96cc0f947b6c8f4675159ea03144f8c17d5a2fc8/CCollateralCapErc20CheckRepayDelegate.sol",
     "pragma": "0.5.17",
     "source": "https://etherscan.io/address/0x96cc0f947b6c8f4675159ea03144f8c17d5a2fc8#code",
     "vulnerabilities": [
@@ -1069,8 +1069,8 @@
     ]
   },
   {
-    "name": "eth_0x9ab6b21cdf116f611110b048987e58894786c244.sol",
-    "path": "contracts/arithmetic/eth_0x9ab6b21cdf116f611110b048987e58894786c244.sol",
+    "name": "InterestRatePositionManager.f.sol",
+    "path": "contracts/arithmetic/eth/0x9ab6b21cdf116f611110b048987e58894786c244/InterestRatePositionManager.f.sol",
     "pragma": "0.8.19",
     "source": "https://etherscan.io/address/0x9ab6b21cdf116f611110b048987e58894786c244#code",
     "vulnerabilities": [
@@ -1083,8 +1083,8 @@
     ]
   },
   {
-    "name": "eth_0xa5564a2d1190a141cac438c9fde686ac48a18a79.sol",
-    "path": "contracts/access_control/eth_0xa5564a2d1190a141cac438c9fde686ac48a18a79.sol",
+    "name": "ZeroXStargateLPSwapper.sol",
+    "path": "contracts/access_control/eth/0xa5564a2d1190a141cac438c9fde686ac48a18a79/ZeroXStargateLPSwapper.sol",
     "pragma": "0.8.16",
     "source": "https://etherscan.io/address/0xa5564a2d1190a141cac438c9fde686ac48a18a79#code",
     "vulnerabilities": [
@@ -1103,8 +1103,8 @@
     ]
   },
   {
-    "name": "eth_0xa88800cd213da5ae406ce248380802bd53b47647.sol",
-    "path": "contracts/unchecked_low_level_calls/eth_0xa88800cd213da5ae406ce248380802bd53b47647.sol",
+    "name": "Settlement.sol",
+    "path": "contracts/unchecked_low_level_calls/eth/0xa88800cd213da5ae406ce248380802bd53b47647/Settlement.sol",
     "pragma": "0.8.17",
     "source": "https://etherscan.io/address/0xa88800cd213da5ae406ce248380802bd53b47647#code",
     "vulnerabilities": [
@@ -1117,8 +1117,8 @@
     ]
   },
   {
-    "name": "eth_0xacd43e627e64355f1861cec6d3a6688b31a6f952.sol",
-    "path": "contracts/front_running/eth_0xacd43e627e64355f1861cec6d3a6688b31a6f952.sol",
+    "name": "yVault.sol",
+    "path": "contracts/front_running/eth/0xacd43e627e64355f1861cec6d3a6688b31a6f952/yVault.sol",
     "pragma": "0.5.17",
     "source": "https://etherscan.io/address/0xacd43e627e64355f1861cec6d3a6688b31a6f952#code",
     "vulnerabilities": [
@@ -1131,8 +1131,8 @@
     ]
   },
   {
-    "name": "eth_0xb0f8fe96b4880adbdede0ddf446bd1e7ef122c4e.sol",
-    "path": "contracts/arithmetic/eth_0xb0f8fe96b4880adbdede0ddf446bd1e7ef122c4e.sol",
+    "name": "CErc20Delegator.sol",
+    "path": "contracts/arithmetic/eth/0xb0f8fe96b4880adbdede0ddf446bd1e7ef122c4e/CErc20Delegator.sol",
     "pragma": "0.5.16",
     "source": "https://etherscan.io/address/0xb0f8fe96b4880adbdede0ddf446bd1e7ef122c4e#code",
     "vulnerabilities": [
@@ -1145,8 +1145,8 @@
     ]
   },
   {
-    "name": "eth_0xbec591de75b8699a3ba52f073428822d0bfc0d7e.sol",
-    "path": "contracts/access_control/eth_0xbec591de75b8699a3ba52f073428822d0bfc0d7e.sol",
+    "name": "Wallet.sol",
+    "path": "contracts/access_control/eth/0xbec591de75b8699a3ba52f073428822d0bfc0d7e/Wallet.sol",
     "pragma": "0.4.9",
     "source": "https://etherscan.io/address/0xbec591de75b8699a3ba52f073428822d0bfc0d7e#code",
     "vulnerabilities": [
@@ -1159,8 +1159,8 @@
     ]
   },
   {
-    "name": "eth_0xcbee4617abf667830fe3ee7dc8d6f46380829df9.sol",
-    "path": "contracts/unchecked_low_level_calls/eth_0xcbee4617abf667830fe3ee7dc8d6f46380829df9.sol",
+    "name": "LeverageUsingSiloFlashloanWithGeneralSwap.sol",
+    "path": "contracts/unchecked_low_level_calls/eth/0xcbee4617abf667830fe3ee7dc8d6f46380829df9/LeverageUsingSiloFlashloanWithGeneralSwap.sol",
     "pragma": "0.8.28",
     "source": "https://etherscan.io/address/0xcbee4617abf667830fe3ee7dc8d6f46380829df9#code",
     "vulnerabilities": [
@@ -1174,8 +1174,8 @@
     ]
   },
   {
-    "name": "eth_0xd3c41c85be295607e8ea5c58487ec5894300ee67.sol",
-    "path": "contracts/reentrancy/eth_0xd3c41c85be295607e8ea5c58487ec5894300ee67.sol",
+    "name": "PointFarm.sol",
+    "path": "contracts/reentrancy/eth/0xd3c41c85be295607e8ea5c58487ec5894300ee67/PointFarm.sol",
     "pragma": "0.6.12",
     "source": "https://etherscan.io/address/0xd3c41c85be295607e8ea5c58487ec5894300ee67#code",
     "vulnerabilities": [
@@ -1188,8 +1188,8 @@
     ]
   },
   {
-    "name": "eth_0xddadf1bf44363d07e750c20219c2347ed7d826b9.sol",
-    "path": "contracts/arithmetic/eth_0xddadf1bf44363d07e750c20219c2347ed7d826b9.sol",
+    "name": "pandorasblock404.sol",
+    "path": "contracts/arithmetic/eth/0xddadf1bf44363d07e750c20219c2347ed7d826b9/pandorasblock404.sol",
     "pragma": "0.7.6",
     "source": "https://etherscan.io/address/0xddadf1bf44363d07e750c20219c2347ed7d826b9#code",
     "vulnerabilities": [
@@ -1202,8 +1202,8 @@
     ]
   },
   {
-    "name": "eth_0xe0c218e1633a5c76d57ff4f11149f07bfff16aea.sol",
-    "path": "contracts/access_control/eth_0xe0c218e1633a5c76d57ff4f11149f07bfff16aea.sol",
+    "name": "PLNTOKEN.sol",
+    "path": "contracts/access_control/eth/0xe0c218e1633a5c76d57ff4f11149f07bfff16aea/PLNTOKEN.sol",
     "pragma": "0.8.19",
     "source": "https://etherscan.io/address/0xe0c218e1633a5c76d57ff4f11149f07bfff16aea#code",
     "vulnerabilities": [
@@ -1217,8 +1217,8 @@
     ]
   },
   {
-    "name": "eth_0xe11fc0b43ab98eb91e9836129d1ee7c3bc95df50.sol",
-    "path": "contracts/front_running/eth_0xe11fc0b43ab98eb91e9836129d1ee7c3bc95df50.sol",
+    "name": "SushiMaker.sol",
+    "path": "contracts/front_running/eth/0xe11fc0b43ab98eb91e9836129d1ee7c3bc95df50/SushiMaker.sol",
     "pragma": "0.6.12",
     "source": "https://etherscan.io/address/0xe11fc0b43ab98eb91e9836129d1ee7c3bc95df50#code",
     "vulnerabilities": [
@@ -1231,8 +1231,8 @@
     ]
   },
   {
-    "name": "eth_0xf5140fc35c6f94d02d7466f793feb0216082d7e5.sol",
-    "path": "contracts/arithmetic/eth_0xf5140fc35c6f94d02d7466f793feb0216082d7e5.sol",
+    "name": "CErc20Immutable.sol",
+    "path": "contracts/arithmetic/eth/0xf5140fc35c6f94d02d7466f793feb0216082d7e5/CErc20Immutable.sol",
     "pragma": "0.5.12",
     "source": "https://etherscan.io/address/0xf5140fc35c6f94d02d7466f793feb0216082d7e5#code",
     "vulnerabilities": [
@@ -1245,8 +1245,8 @@
     ]
   },
   {
-    "name": "eth_0xf91546835f756da0c10cfa0cda95b15577b84aa7.sol",
-    "path": "contracts/reentrancy/eth_0xf91546835f756da0c10cfa0cda95b15577b84aa7.sol",
+    "name": "LedgerChannel.sol",
+    "path": "contracts/reentrancy/eth/0xf91546835f756da0c10cfa0cda95b15577b84aa7/LedgerChannel.sol",
     "pragma": "0.4.24",
     "source": "https://etherscan.io/address/0xf91546835f756da0c10cfa0cda95b15577b84aa7#code",
     "vulnerabilities": [
@@ -1259,8 +1259,8 @@
     ]
   },
   {
-    "name": "eth_0xfd11aba71c06061f446ade4eec057179f19c23c4.sol",
-    "path": "contracts/arithmetic/eth_0xfd11aba71c06061f446ade4eec057179f19c23c4.sol",
+    "name": "Pool.sol",
+    "path": "contracts/arithmetic/eth/0xfd11aba71c06061f446ade4eec057179f19c23c4/Pool.sol",
     "pragma": "0.8.10",
     "source": "https://etherscan.io/address/0xfd11aba71c06061f446ade4eec057179f19c23c4#code",
     "vulnerabilities": [
@@ -1273,8 +1273,8 @@
     ]
   },
   {
-    "name": "eth_0xfdd05552f1377aa488afed744c8024358af02041.sol",
-    "path": "contracts/access_control/eth_0xfdd05552f1377aa488afed744c8024358af02041.sol",
+    "name": "EtherVistaPair.sol",
+    "path": "contracts/access_control/eth/0xfdd05552f1377aa488afed744c8024358af02041/EtherVistaPair.sol",
     "pragma": "0.5.16",
     "source": "https://etherscan.io/address/0xfdd05552f1377aa488afed744c8024358af02041#code",
     "vulnerabilities": [
@@ -1287,8 +1287,8 @@
     ]
   },
   {
-    "name": "poly_0x17684f4d5385fac79e75ceafc93f22d90066ed5c.sol",
-    "path": "contracts/arithmetic/poly_0x17684f4d5385fac79e75ceafc93f22d90066ed5c.sol",
+    "name": "SdoRewardPool.sol",
+    "path": "contracts/arithmetic/poly/0x17684f4d5385fac79e75ceafc93f22d90066ed5c/SdoRewardPool.sol",
     "pragma": "0.6.12",
     "source": "https://polygonscan.com/address/0x17684f4d5385fac79e75ceafc93f22d90066ed5c#code",
     "vulnerabilities": [
@@ -1301,8 +1301,8 @@
     ]
   },
   {
-    "name": "poly_0x193f1ce9108644cd4d09c769d8dcd100f2b901d6.sol",
-    "path": "contracts/arithmetic/poly_0x193f1ce9108644cd4d09c769d8dcd100f2b901d6.sol",
+    "name": "BPool.sol",
+    "path": "contracts/arithmetic/poly/0x193f1ce9108644cd4d09c769d8dcd100f2b901d6/BPool.sol",
     "pragma": "0.8.12",
     "source": "https://polygonscan.com/address/0x193f1ce9108644cd4d09c769d8dcd100f2b901d6#code",
     "vulnerabilities": [
@@ -1316,8 +1316,8 @@
     ]
   },
   {
-    "name": "poly_0x1f5927cb77ea8449f0281ed14847a70d7a4f7053.sol",
-    "path": "contracts/arithmetic/poly_0x1f5927cb77ea8449f0281ed14847a70d7a4f7053.sol",
+    "name": "BPool.sol",
+    "path": "contracts/arithmetic/poly/0x1f5927cb77ea8449f0281ed14847a70d7a4f7053/BPool.sol",
     "pragma": "0.8.12",
     "source": "https://polygonscan.com/address/0x1f5927cb77ea8449f0281ed14847a70d7a4f7053#code",
     "vulnerabilities": [
@@ -1331,8 +1331,8 @@
     ]
   },
   {
-    "name": "poly_0x25faf893edcef3b1c94029f01a088448669fcb9a.sol",
-    "path": "contracts/arithmetic/poly_0x25faf893edcef3b1c94029f01a088448669fcb9a.sol",
+    "name": "BPool.sol",
+    "path": "contracts/arithmetic/poly/0x25faf893edcef3b1c94029f01a088448669fcb9a/BPool.sol",
     "pragma": "0.8.12",
     "source": "https://polygonscan.com/address/0x25faf893edcef3b1c94029f01a088448669fcb9a#code",
     "vulnerabilities": [
@@ -1346,8 +1346,8 @@
     ]
   },
   {
-    "name": "poly_0x2dd64ba8d9b9b1bb402aa70214e1fb1d7af314a1.sol",
-    "path": "contracts/arithmetic/poly_0x2dd64ba8d9b9b1bb402aa70214e1fb1d7af314a1.sol",
+    "name": "BPool.sol",
+    "path": "contracts/arithmetic/poly/0x2dd64ba8d9b9b1bb402aa70214e1fb1d7af314a1/BPool.sol",
     "pragma": "0.8.12",
     "source": "https://polygonscan.com/address/0x2dd64ba8d9b9b1bb402aa70214e1fb1d7af314a1#code",
     "vulnerabilities": [
@@ -1361,8 +1361,8 @@
     ]
   },
   {
-    "name": "poly_0x569c692125cf32baf19e4ce713f9cf43e4c18c2c.sol",
-    "path": "contracts/arithmetic/poly_0x569c692125cf32baf19e4ce713f9cf43e4c18c2c.sol",
+    "name": "BPool.sol",
+    "path": "contracts/arithmetic/poly/0x569c692125cf32baf19e4ce713f9cf43e4c18c2c/BPool.sol",
     "pragma": "0.8.12",
     "source": "https://polygonscan.com/address/0x569c692125cf32baf19e4ce713f9cf43e4c18c2c#code",
     "vulnerabilities": [
@@ -1376,8 +1376,8 @@
     ]
   },
   {
-    "name": "poly_0x56a5cf2fb3f5b12e6c4bc4c0f100800d3735e522.sol",
-    "path": "contracts/arithmetic/poly_0x56a5cf2fb3f5b12e6c4bc4c0f100800d3735e522.sol",
+    "name": "BPool.sol",
+    "path": "contracts/arithmetic/poly/0x56a5cf2fb3f5b12e6c4bc4c0f100800d3735e522/BPool.sol",
     "pragma": "0.8.12",
     "source": "https://polygonscan.com/address/0x56a5cf2fb3f5b12e6c4bc4c0f100800d3735e522#code",
     "vulnerabilities": [
@@ -1391,8 +1391,8 @@
     ]
   },
   {
-    "name": "poly_0x5d53c9f5017198333c625840306d7544516618e4.sol",
-    "path": "contracts/front_running/poly_0x5d53c9f5017198333c625840306d7544516618e4.sol",
+    "name": "FirebirdReserveFund.sol",
+    "path": "contracts/front_running/poly/0x5d53c9f5017198333c625840306d7544516618e4/FirebirdReserveFund.sol",
     "pragma": "0.6.12",
     "source": "https://polygonscan.com/address/0xd01224268a0f2ff5659a14af96051701070a1211#code",
     "vulnerabilities": [
@@ -1406,8 +1406,8 @@
     ]
   },
   {
-    "name": "poly_0x95f57249e6dd394318025068a8bfc841ac6ec0dd.sol",
-    "path": "contracts/arithmetic/poly_0x95f57249e6dd394318025068a8bfc841ac6ec0dd.sol",
+    "name": "BPool.sol",
+    "path": "contracts/arithmetic/poly/0x95f57249e6dd394318025068a8bfc841ac6ec0dd/BPool.sol",
     "pragma": "0.8.12",
     "source": "https://polygonscan.com/address/0x95f57249e6dd394318025068a8bfc841ac6ec0dd#code",
     "vulnerabilities": [
@@ -1421,8 +1421,8 @@
     ]
   },
   {
-    "name": "poly_0x9c80a455ecaca7025a45f5fa3b85fd6a462a447b.sol",
-    "path": "contracts/reentrancy/poly_0x9c80a455ecaca7025a45f5fa3b85fd6a462a447b.sol",
+    "name": "LibertiVault.sol",
+    "path": "contracts/reentrancy/poly/0x9c80a455ecaca7025a45f5fa3b85fd6a462a447b/LibertiVault.sol",
     "pragma": "0.8.17",
     "source": "https://polygonscan.com/address/0x9c80a455ecaca7025a45f5fa3b85fd6a462a447b#code",
     "vulnerabilities": [
@@ -1435,8 +1435,8 @@
     ]
   },
   {
-    "name": "poly_0xbb3051df2d3e408dae6e6daa2296bc6215f0dcfd.sol",
-    "path": "contracts/arithmetic/poly_0xbb3051df2d3e408dae6e6daa2296bc6215f0dcfd.sol",
+    "name": "BPool.sol",
+    "path": "contracts/arithmetic/poly/0xbb3051df2d3e408dae6e6daa2296bc6215f0dcfd/BPool.sol",
     "pragma": "0.8.12",
     "source": "https://polygonscan.com/address/0xbb3051df2d3e408dae6e6daa2296bc6215f0dcfd#code",
     "vulnerabilities": [
@@ -1450,8 +1450,8 @@
     ]
   },
   {
-    "name": "poly_0xe7832a036da14dc3bbcec5f73a8193221e9f0da5.sol",
-    "path": "contracts/arithmetic/poly_0xe7832a036da14dc3bbcec5f73a8193221e9f0da5.sol",
+    "name": "BPool.sol",
+    "path": "contracts/arithmetic/poly/0xe7832a036da14dc3bbcec5f73a8193221e9f0da5/BPool.sol",
     "pragma": "0.8.12",
     "source": "https://polygonscan.com/address/0xe7832a036da14dc3bbcec5f73a8193221e9f0da5#code",
     "vulnerabilities": [

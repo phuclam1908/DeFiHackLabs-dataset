@@ -1,32 +1,32 @@
 [
   {
     "path": "report/smartbugs_packages_2026-12-05/01_verified.zip",
-    "bytes": 1842753,
-    "sha256": "3896d8c1c97a28ffb66e2d0dda112130bba31b80ed9bfcb85ac92ba0fea6518c"
+    "bytes": 1855268,
+    "sha256": "fdbf42871507b63831fa9f2c86f9a7e27cea8618e98e948c8b05a2ef899f7fad"
   },
   {
     "path": "report/smartbugs_packages_2026-12-05/02_ai_labels_need_verification.zip",
-    "bytes": 1700882,
-    "sha256": "c205b6383175f2ecbd8369bc9b1275ce304983f89b37cf18c93973f3090eaa8c"
+    "bytes": 1713520,
+    "sha256": "d5182cf34959ca29bf5d6a8b162724198771238deb717ff3370ad97a0f9b6ec4"
   },
   {
     "path": "report/smartbugs_packages_2026-12-05/03_missing_evidence_manual_review.zip",
-    "bytes": 2157035,
-    "sha256": "137fc2eed6a329941570c55d9adabd377e8a823398c824729902f8b956ac6d8c"
+    "bytes": 2170025,
+    "sha256": "4c290dae9abc150e2dfc1e9c290a586878b221d7658a50ee03b79e96bfb6b66a"
   },
   {
     "path": "report/smartbugs_packages_2026-12-05/04_no_ground_truth.zip",
-    "bytes": 2241862,
-    "sha256": "f84967eff18f80c08d167a208602b13148ba0ed4271b6ad196860fd0faeabcb4"
+    "bytes": 2262476,
+    "sha256": "e8279b0df56847adbe5a056f3ca5985484f812f7377cd22d35585fd6f37a398e"
   },
   {
     "path": "report/smartbugs_packages_2026-12-05/05_excluded_reference.zip",
-    "bytes": 193682,
-    "sha256": "c51d44738f968602f3414256bb088a71e04441bcad05f9a8dd1ed861157e83b9"
+    "bytes": 196748,
+    "sha256": "9ead367fa775d14a607efa1be73b22f406d4c2f0a696623ebbd90aeca580bb7b"
   },
   {
     "path": "report/smartbugs_bundles_2026-12-05.zip",
-    "bytes": 8306120,
-    "sha256": "7b4ce0fd1ee6fb9b95c5066032db1e91fb5533b77553c0ba78458af1052a3e4a"
+    "bytes": 8398808,
+    "sha256": "ab3da8b4cc3ed84c08328a6215dd27909173f0c1477b079808d7b212ddb53352"
   }
 ]

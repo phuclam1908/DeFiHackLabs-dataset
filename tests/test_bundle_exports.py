@@ -16,26 +16,27 @@ class PortableBundleTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="defi-bundle-tests-")
         self.root = Path(self.temp.name)
-        self.name = "eth_0x" + "2" * 40 + ".sol"
-        self.new_name = "eth_0x" + "3" * 40 + ".sol"
+        self.name = "Example.sol"
+        self.sample = "eth_0x" + "2" * 40 + ".sol"
+        self.new_sample = "eth_0x" + "3" * 40 + ".sol"
         self.source = "pragma solidity ^0.8.20;\ncontract Example {\nfunction run() public pure returns (uint) {\nreturn 42;\n}\n}\n"
         self.settings = {"version": "0.8.20", "optimize": False, "runs": 200, "via_ir": False, "evm": None}
-        self.entry = {"name": self.name, "path": "contracts/access_control/" + self.name,
+        self.entry = {"name": self.name, "path": "contracts/access_control/eth/0x" + "2" * 40 + "/" + self.name,
                       "pragma": "0.8.20", "source": "https://etherscan.io/address/0x" + "2" * 40 + "#code",
                       "vulnerabilities": [{"lines": [4], "category": "access_control"}]}
         path = self.root / self.entry["path"]
         path.parent.mkdir(parents=True)
         path.write_text(self.source)
         self.metadata = {"source_sha256": runtime.sha(path.read_bytes()), "expected_source": self.entry["source"],
-                         "compiler": self.settings}
+                         "compiler": self.settings, "original_source_filename": self.name}
         specs = []
         for filename in ["ground_truth_body_only.json", "ground_truth_with_declarations.json", "final.json"]:
             self.dump(filename, [self.entry])
             specs.append({"path": filename, "count": 1, "sha256": runtime.sha((self.root / filename).read_bytes()),
                           "mutable": filename == "final.json", "body_only": filename != "ground_truth_with_declarations.json"})
         self.dump("manifest.json", {"role": "test fixture", "ground_truth_files": specs,
-                                  "cases": {self.name: self.metadata}, "source_files": {self.entry["path"]: self.metadata["source_sha256"]}})
-        self.dump("final_reviews.json", {"contracts": {self.name: {"source_sha256": self.metadata["source_sha256"],
+                                  "cases": {self.sample: self.metadata}, "source_files": {self.entry["path"]: self.metadata["source_sha256"]}})
+        self.dump("final_reviews.json", {"contracts": {self.sample: {"source_sha256": self.metadata["source_sha256"],
                                                                   "label_sha256": runtime.label_hash(self.entry)}}})
         self.dump("excluded_ids.json", [])
 
@@ -46,11 +47,13 @@ class PortableBundleTests(unittest.TestCase):
         (self.root / filename).write_text(json.dumps(value, indent=2) + "\n")
 
     def receipt(self):
-        source = self.root / "reviewed.sol"
+        source = self.root / "reviewed" / self.name
+        source.parent.mkdir(exist_ok=True)
         source.write_text(self.source)
-        entry = {**copy.deepcopy(self.entry), "name": self.new_name,
+        entry = {**copy.deepcopy(self.entry),
                  "source": "https://etherscan.io/address/0x" + "3" * 40 + "#code"}
-        return {"entry": entry, "source_file": str(source), "source_sha256": runtime.sha(source.read_bytes()),
+        return {"entry": entry, "chain": "eth", "address": "0x" + "3" * 40,
+                "source_file": str(source), "source_sha256": runtime.sha(source.read_bytes()),
                 "source_address": "0x" + "3" * 40, "compiler": self.settings,
                 "reviewer": "automated synthetic fixture", "evidence": ["synthetic test only"],
                 "checks": {"source_verified": True, "target_binding_verified": True,
@@ -84,6 +87,12 @@ class PortableBundleTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             runtime.validate(self.root)
 
+    def test_renaming_both_file_and_name_cannot_discard_original_filename(self):
+        entry = {**self.entry, "name": "WrongName.sol", "path": self.entry["path"].replace(self.name, "WrongName.sol")}
+        (self.root / entry["path"]).write_text(self.source)
+        with self.assertRaisesRegex(ValueError, "original verified source filename"):
+            runtime.validate_entry(self.root, entry, self.metadata)
+
     def test_missing_review_checks_cannot_change_final(self):
         receipt = self.receipt()
         receipt["checks"]["category_verified"] = False
@@ -100,7 +109,7 @@ class PortableBundleTests(unittest.TestCase):
         self.dump("review.json", receipt)
         with self.assertRaisesRegex(ValueError, "header"):
             promote_final.promote(self.root, self.root / "review.json")
-        self.dump("excluded_ids.json", [self.new_name])
+        self.dump("excluded_ids.json", [self.new_sample])
         with self.assertRaisesRegex(ValueError, "excluded"):
             promote_final.promote(self.root, self.root / "review.json")
 
@@ -123,7 +132,10 @@ class PortableBundleTests(unittest.TestCase):
         self.assertEqual((self.root / "final.json").read_bytes(), snapshots["final.json"])
         result = promote_final.promote(self.root, self.root / "review.json")
         self.assertEqual(result["final_count"], 2)
-        self.assertEqual(next(e for e in runtime.load(self.root / "final.json") if e["name"] == self.name), self.entry)
+        final = runtime.load(self.root / "final.json")
+        self.assertEqual(next(e for e in final if runtime.sample_id(e) == self.sample), self.entry)
+        self.assertEqual([e["name"] for e in final], [self.name, self.name])
+        self.assertEqual(len({runtime.sample_id(e) for e in final}), 2)
         for filename in ["ground_truth_body_only.json", "ground_truth_with_declarations.json"]:
             self.assertEqual((self.root / filename).read_bytes(), snapshots[filename])
         self.assertTrue((Path(result["backup"]) / "final.json").is_file())

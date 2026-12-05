@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-05T03:28:17.302108+00:00",
+  "checked_at_utc": "2026-12-05T04:26:08.265731+00:00",
   "packages": {
     "01_verified": {
       "snapshot_cases": 63,
@@ -50,10 +50,11 @@
   },
   "label_pair_sets_preserved_in_frozen_exports": true,
   "copied_source_bytes_preserved": true,
+  "original_source_filenames_preserved": true,
   "final_source_tree_isolated": true,
   "source_workbook_sha256": "a07f092bee3bcfb291bb875cdd327964e7dbffab93e6a81e922293966e755b8e",
   "unit_tests": {
-    "passed": 53,
+    "passed": 54,
     "failed": 0
   }
 }

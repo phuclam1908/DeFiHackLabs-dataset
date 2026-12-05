@@ -6,6 +6,7 @@ from pathlib import Path
 import argparse
 import csv
 import json
+import re
 import subprocess
 import sys
 import zipfile
@@ -48,13 +49,16 @@ def main():
                 # final may later contain deliberately reviewed new labels; frozen exports must not.
                 if spec.get("mutable"):
                     continue
-                original = current.get(entry["name"]) or legacy[entry["name"]]
-                assert pair_set(entry) == pair_set(original), entry["name"]
+                identity = runtime.sample_id(entry)
+                original = current.get(identity) or legacy[identity]
+                assert pair_set(entry) == pair_set(original), identity
                 assert (folder / entry["path"]).read_bytes() == (sb / original["path"]).read_bytes()
-                if role in {"02_ai_labels_need_verification", "03_missing_evidence_manual_review"} and entry["name"] not in current:
-                    assert entry["source"] != legacy[entry["name"]]["source"]
+                assert entry["name"] == manifest["cases"][identity]["original_source_filename"]
+                assert not re.fullmatch(r"(?:[a-z]+_)?0x[0-9a-f]{40}\.sol", entry["name"])
+                if role in {"02_ai_labels_need_verification", "03_missing_evidence_manual_review"} and identity not in current:
+                    assert entry["source"] != legacy[identity]["source"]
                     corrected += 1
-                    implementation_links += bool(manifest["cases"][entry["name"]].get("uses_implementation"))
+                    implementation_links += bool(manifest["cases"][identity].get("uses_implementation"))
         workbook = folder / info["excel"]
         with zipfile.ZipFile(workbook) as archive:
             assert archive.testzip() is None
@@ -96,11 +100,11 @@ def main():
               "source_urls_corrected_from_poc": corrected, "implementation_sources_bound": implementation_links,
               "fresh_ready_compilation": {"total": len(compiled), "passed": len(compiled), "final_subset_compiled": len(final)},
               "label_pair_sets_preserved_in_frozen_exports": True, "copied_source_bytes_preserved": True,
+              "original_source_filenames_preserved": True,
               "final_source_tree_isolated": True,
               "source_workbook_sha256": index["source_workbook_sha256"]}
     log = out / "tests.log"
     if log.exists():
-        import re
         text = log.read_text()
         match = re.search(r"Ran (\d+) tests", text)
         assert match and text.rstrip().endswith("OK")

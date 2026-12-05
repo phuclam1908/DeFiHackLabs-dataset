@@ -27,7 +27,10 @@
       "config_path": "reentrancy/arb@0x7b8b944ab2f24c829504a7a6d70fce5298f2147c/config.json",
       "historical_block": 211107441,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "snapshots/with_declarations/contracts/reentrancy/arb_0x7b8b944ab2f24c829504a7a6d70fce5298f2147c.sol",
+      "original_source_filename": "PredyPool.sol",
+      "original_source_path": "src/PredyPool.sol",
+      "source_contract_name": "PredyPool",
+      "contract_path": "snapshots/with_declarations/contracts/reentrancy/arb/0x7b8b944ab2f24c829504a7a6d70fce5298f2147c/PredyPool.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/reentrancy/arb_0x7b8b944ab2f24c829504a7a6d70fce5298f2147c.sol",
       "input_label_pairs": [
         [
@@ -44,7 +47,7 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/reentrancy/arb_0x7b8b944ab2f24c829504a7a6d70fce5298f2147c.sol"
+        "snapshots/with_declarations/contracts/reentrancy/arb/0x7b8b944ab2f24c829504a7a6d70fce5298f2147c/PredyPool.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-05/PredyFinance_exp.sol",
       "notion": "https://web3sec.notion.site/3ce17881b4e645e7a750d24ea58afb89"
@@ -75,7 +78,10 @@
       "config_path": "arithmetic/avax@0xc007f27b757a782c833c568f5851ae1dfe0e6ec7/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/arithmetic/avax_0xc007f27b757a782c833c568f5851ae1dfe0e6ec7.sol",
+      "original_source_filename": "MasterPlatypusV4.sol",
+      "original_source_path": "contracts/MasterPlatypusV4.sol",
+      "source_contract_name": "MasterPlatypusV4",
+      "contract_path": "contracts/arithmetic/avax/0xc007f27b757a782c833c568f5851ae1dfe0e6ec7/MasterPlatypusV4.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/avax_0xc007f27b757a782c833c568f5851ae1dfe0e6ec7.sol",
       "input_label_pairs": [
         [
@@ -84,9 +90,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/arithmetic/avax_0xc007f27b757a782c833c568f5851ae1dfe0e6ec7.sol",
-        "snapshots/body_only/contracts/arithmetic/avax_0xc007f27b757a782c833c568f5851ae1dfe0e6ec7.sol",
-        "contracts/arithmetic/avax_0xc007f27b757a782c833c568f5851ae1dfe0e6ec7.sol"
+        "snapshots/with_declarations/contracts/arithmetic/avax/0xc007f27b757a782c833c568f5851ae1dfe0e6ec7/MasterPlatypusV4.sol",
+        "snapshots/body_only/contracts/arithmetic/avax/0xc007f27b757a782c833c568f5851ae1dfe0e6ec7/MasterPlatypusV4.sol",
+        "contracts/arithmetic/avax/0xc007f27b757a782c833c568f5851ae1dfe0e6ec7/MasterPlatypusV4.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-02/Platypus_exp.sol",
       "notion": "https://web3sec.notion.site/74fc1a377a6e49b1b9ef4236c6e09594"
@@ -117,7 +123,10 @@
       "config_path": "reentrancy/base@0x26fe408bbd7a490feb056da8e2d1e007938e5685/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/reentrancy/base_0x26fe408bbd7a490feb056da8e2d1e007938e5685.sol",
+      "original_source_filename": "CAROLProtocol.sol",
+      "original_source_path": "CAROLProtocol.sol",
+      "source_contract_name": "CAROLProtocol",
+      "contract_path": "contracts/reentrancy/base/0x26fe408bbd7a490feb056da8e2d1e007938e5685/CAROLProtocol.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/reentrancy/base_0x26fe408bbd7a490feb056da8e2d1e007938e5685.sol",
       "input_label_pairs": [
         [
@@ -126,9 +135,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/reentrancy/base_0x26fe408bbd7a490feb056da8e2d1e007938e5685.sol",
-        "snapshots/body_only/contracts/reentrancy/base_0x26fe408bbd7a490feb056da8e2d1e007938e5685.sol",
-        "contracts/reentrancy/base_0x26fe408bbd7a490feb056da8e2d1e007938e5685.sol"
+        "snapshots/with_declarations/contracts/reentrancy/base/0x26fe408bbd7a490feb056da8e2d1e007938e5685/CAROLProtocol.sol",
+        "snapshots/body_only/contracts/reentrancy/base/0x26fe408bbd7a490feb056da8e2d1e007938e5685/CAROLProtocol.sol",
+        "contracts/reentrancy/base/0x26fe408bbd7a490feb056da8e2d1e007938e5685/CAROLProtocol.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-11/CAROLProtocol_exp.sol",
       "notion": "https://web3sec.notion.site/3f513ef8d6394b7287c42d8d1997c61b"
@@ -159,7 +168,10 @@
       "config_path": "access_control/base@0x75Ac62EA5D058A7F88f0C3a5F8f73195277c93dA/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "snapshots/with_declarations/contracts/access_control/base_0x75ac62ea5d058a7f88f0c3a5f8f73195277c93da.sol",
+      "original_source_filename": "TSURUWrapper.sol",
+      "original_source_path": "TSURUWrapper.sol",
+      "source_contract_name": "TSURUWrapper",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/base/0x75ac62ea5d058a7f88f0c3a5f8f73195277c93da/TSURUWrapper.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/access_control/base_0x75ac62ea5d058a7f88f0c3a5f8f73195277c93da.sol",
       "input_label_pairs": [
         [
@@ -168,7 +180,7 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/access_control/base_0x75ac62ea5d058a7f88f0c3a5f8f73195277c93da.sol"
+        "snapshots/with_declarations/contracts/access_control/base/0x75ac62ea5d058a7f88f0c3a5f8f73195277c93da/TSURUWrapper.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-05/TSURU_exp.sol",
       "notion": "https://web3sec.notion.site/c62ed2fc87ed44ff8d564655f328dc00"
@@ -199,7 +211,10 @@
       "config_path": "access_control/bsc@0x0288fba0bf19072d30490a0f3c81cd9b0634258a/config.json",
       "historical_block": 18501049,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "snapshots/with_declarations/contracts/access_control/bsc_0x0288fba0bf19072d30490a0f3c81cd9b0634258a.sol",
+      "original_source_filename": "GymSinglePool.sol",
+      "original_source_path": "contracts/GymSinglePool.sol",
+      "source_contract_name": "GymSinglePool",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/bsc/0x0288fba0bf19072d30490a0f3c81cd9b0634258a/GymSinglePool.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/access_control/bsc_0x0288fba0bf19072d30490a0f3c81cd9b0634258a.sol",
       "input_label_pairs": [
         [
@@ -208,7 +223,7 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/access_control/bsc_0x0288fba0bf19072d30490a0f3c81cd9b0634258a.sol"
+        "snapshots/with_declarations/contracts/access_control/bsc/0x0288fba0bf19072d30490a0f3c81cd9b0634258a/GymSinglePool.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-06/Gym_2_exp.sol",
       "notion": "https://web3sec.notion.site/a1adc840b441461a8fabe4c6ecd53cd8"
@@ -239,7 +254,10 @@
       "config_path": "arithmetic/bsc@0x109Ea28dbDea5E6ec126FbC8c33845DFe812a300/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/arithmetic/bsc_0x109ea28dbdea5e6ec126fbc8c33845dfe812a300.sol",
+      "original_source_filename": "HunnyMinter.sol",
+      "original_source_path": "HunnyMinter.sol",
+      "source_contract_name": "HunnyMinter",
+      "contract_path": "contracts/arithmetic/bsc/0x109ea28dbdea5e6ec126fbc8c33845dfe812a300/HunnyMinter.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/bsc_0x109ea28dbdea5e6ec126fbc8c33845dfe812a300.sol",
       "input_label_pairs": [
         [
@@ -248,9 +266,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/arithmetic/bsc_0x109ea28dbdea5e6ec126fbc8c33845dfe812a300.sol",
-        "snapshots/body_only/contracts/arithmetic/bsc_0x109ea28dbdea5e6ec126fbc8c33845dfe812a300.sol",
-        "contracts/arithmetic/bsc_0x109ea28dbdea5e6ec126fbc8c33845dfe812a300.sol"
+        "snapshots/with_declarations/contracts/arithmetic/bsc/0x109ea28dbdea5e6ec126fbc8c33845dfe812a300/HunnyMinter.sol",
+        "snapshots/body_only/contracts/arithmetic/bsc/0x109ea28dbdea5e6ec126fbc8c33845dfe812a300/HunnyMinter.sol",
+        "contracts/arithmetic/bsc/0x109ea28dbdea5e6ec126fbc8c33845dfe812a300/HunnyMinter.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-06/PancakeHunny_exp.sol",
       "notion": "https://web3sec.notion.site/13bc12c60a24491086b5334242eb47dd"
@@ -281,7 +299,10 @@
       "config_path": "reentrancy/bsc@0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/reentrancy/bsc_0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7.sol",
+      "original_source_filename": "CErc20PluginRewardsDelegate.sol",
+      "original_source_path": "contracts/compound/CErc20PluginRewardsDelegate.sol",
+      "source_contract_name": "CErc20PluginRewardsDelegate",
+      "contract_path": "contracts/reentrancy/bsc/0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7/CErc20PluginRewardsDelegate.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/reentrancy/bsc_0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7.sol",
       "input_label_pairs": [
         [
@@ -290,9 +311,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/reentrancy/bsc_0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7.sol",
-        "snapshots/body_only/contracts/reentrancy/bsc_0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7.sol",
-        "contracts/reentrancy/bsc_0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7.sol"
+        "snapshots/with_declarations/contracts/reentrancy/bsc/0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7/CErc20PluginRewardsDelegate.sol",
+        "snapshots/body_only/contracts/reentrancy/bsc/0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7/CErc20PluginRewardsDelegate.sol",
+        "contracts/reentrancy/bsc/0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7/CErc20PluginRewardsDelegate.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-01/Midas_exp.sol",
       "notion": "https://web3sec.notion.site/8fb249fd24d74980aa71f6cff8525d6a"
@@ -323,7 +344,10 @@
       "config_path": "access_control/bsc@0x2287c04a15bb11ad1358ba5702c1c95e2d13a5e0/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "snapshots/with_declarations/contracts/access_control/bsc_0x2287c04a15bb11ad1358ba5702c1c95e2d13a5e0.sol",
+      "original_source_filename": "SpaceGodzilla.sol",
+      "original_source_path": "SpaceGodzilla.sol",
+      "source_contract_name": "SpaceGodzilla",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/bsc/0x2287c04a15bb11ad1358ba5702c1c95e2d13a5e0/SpaceGodzilla.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/access_control/bsc_0x2287c04a15bb11ad1358ba5702c1c95e2d13a5e0.sol",
       "input_label_pairs": [
         [
@@ -332,7 +356,7 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/access_control/bsc_0x2287c04a15bb11ad1358ba5702c1c95e2d13a5e0.sol"
+        "snapshots/with_declarations/contracts/access_control/bsc/0x2287c04a15bb11ad1358ba5702c1c95e2d13a5e0/SpaceGodzilla.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-07/SpaceGodzilla_exp.sol",
       "notion": "https://web3sec.notion.site/25b8a47d86024ad6819c9a959cdc91bb"
@@ -363,7 +387,10 @@
       "config_path": "bad_randomness/bsc@0x26f1457f067bF26881F311833391b52cA871a4b5/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/bad_randomness/bsc_0x26f1457f067bf26881f311833391b52ca871a4b5.sol",
+      "original_source_filename": "RFB.sol",
+      "original_source_path": "RFB.sol",
+      "source_contract_name": "RFB",
+      "contract_path": "contracts/bad_randomness/bsc/0x26f1457f067bf26881f311833391b52ca871a4b5/RFB.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/bad_randomness/bsc_0x26f1457f067bf26881f311833391b52ca871a4b5.sol",
       "input_label_pairs": [
         [
@@ -372,9 +399,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/bad_randomness/bsc_0x26f1457f067bf26881f311833391b52ca871a4b5.sol",
-        "snapshots/body_only/contracts/bad_randomness/bsc_0x26f1457f067bf26881f311833391b52ca871a4b5.sol",
-        "contracts/bad_randomness/bsc_0x26f1457f067bf26881f311833391b52ca871a4b5.sol"
+        "snapshots/with_declarations/contracts/bad_randomness/bsc/0x26f1457f067bf26881f311833391b52ca871a4b5/RFB.sol",
+        "snapshots/body_only/contracts/bad_randomness/bsc/0x26f1457f067bf26881f311833391b52ca871a4b5/RFB.sol",
+        "contracts/bad_randomness/bsc/0x26f1457f067bf26881f311833391b52ca871a4b5/RFB.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-12/RFB_exp.sol",
       "notion": "https://web3sec.notion.site/b85eef0524454becb2a807b71afed2e0"
@@ -405,7 +432,10 @@
       "config_path": "access_control/bsc@0x274b3e185c9c8f4ddef79cb9a8dc0d94f73a7675/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "snapshots/with_declarations/contracts/access_control/bsc_0x274b3e185c9c8f4ddef79cb9a8dc0d94f73a7675.sol",
+      "original_source_filename": "StakingRewards.sol",
+      "original_source_path": "StakingRewards.sol",
+      "source_contract_name": "StakingRewards",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/bsc/0x274b3e185c9c8f4ddef79cb9a8dc0d94f73a7675/StakingRewards.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/access_control/bsc_0x274b3e185c9c8f4ddef79cb9a8dc0d94f73a7675.sol",
       "input_label_pairs": [
         [
@@ -418,7 +448,7 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/access_control/bsc_0x274b3e185c9c8f4ddef79cb9a8dc0d94f73a7675.sol"
+        "snapshots/with_declarations/contracts/access_control/bsc/0x274b3e185c9c8f4ddef79cb9a8dc0d94f73a7675/StakingRewards.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-05/SELLC_exp.sol",
       "notion": "https://web3sec.notion.site/c30d3fce9e13476ea116137aefcf3a10"
@@ -449,7 +479,10 @@
       "config_path": "arithmetic/bsc@0x32B166e082993Af6598a89397E82e123ca44e74E/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/arithmetic/bsc_0x32b166e082993af6598a89397e82e123ca44e74e.sol",
+      "original_source_filename": "token.sol",
+      "original_source_path": "token.sol",
+      "source_contract_name": "token",
+      "contract_path": "contracts/arithmetic/bsc/0x32b166e082993af6598a89397e82e123ca44e74e/token.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/bsc_0x32b166e082993af6598a89397e82e123ca44e74e.sol",
       "input_label_pairs": [
         [
@@ -466,9 +499,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/arithmetic/bsc_0x32b166e082993af6598a89397e82e123ca44e74e.sol",
-        "snapshots/body_only/contracts/arithmetic/bsc_0x32b166e082993af6598a89397e82e123ca44e74e.sol",
-        "contracts/arithmetic/bsc_0x32b166e082993af6598a89397e82e123ca44e74e.sol"
+        "snapshots/with_declarations/contracts/arithmetic/bsc/0x32b166e082993af6598a89397e82e123ca44e74e/token.sol",
+        "snapshots/body_only/contracts/arithmetic/bsc/0x32b166e082993af6598a89397e82e123ca44e74e/token.sol",
+        "contracts/arithmetic/bsc/0x32b166e082993af6598a89397e82e123ca44e74e/token.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-10/HEALTH_exp.sol",
       "notion": "https://web3sec.notion.site/707caeef323b4e7091b58ba5b7e69e29"
@@ -499,7 +532,10 @@
       "config_path": null,
       "historical_block": 21794289,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/arithmetic/bsc_0x335ddce3f07b0bdafc03f56c1b30d3b269366666.sol",
+      "original_source_filename": "RLLpIncentive.sol",
+      "original_source_path": "contracts/demo/RLLpIncentive.sol",
+      "source_contract_name": "RLLpIncentive",
+      "contract_path": "contracts/arithmetic/bsc/0x335ddce3f07b0bdafc03f56c1b30d3b269366666/RLLpIncentive.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/bsc_0x335ddce3f07b0bdafc03f56c1b30d3b269366666.sol",
       "input_label_pairs": [
         [
@@ -512,9 +548,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/arithmetic/bsc_0x335ddce3f07b0bdafc03f56c1b30d3b269366666.sol",
-        "snapshots/body_only/contracts/arithmetic/bsc_0x335ddce3f07b0bdafc03f56c1b30d3b269366666.sol",
-        "contracts/arithmetic/bsc_0x335ddce3f07b0bdafc03f56c1b30d3b269366666.sol"
+        "snapshots/with_declarations/contracts/arithmetic/bsc/0x335ddce3f07b0bdafc03f56c1b30d3b269366666/RLLpIncentive.sol",
+        "snapshots/body_only/contracts/arithmetic/bsc/0x335ddce3f07b0bdafc03f56c1b30d3b269366666/RLLpIncentive.sol",
+        "contracts/arithmetic/bsc/0x335ddce3f07b0bdafc03f56c1b30d3b269366666/RLLpIncentive.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-10/RL_exp.sol",
       "notion": "https://web3sec.notion.site/123fea6439714bc48bbc42c585f2cb2b"
@@ -545,7 +581,10 @@
       "config_path": "access_control/bsc@0x4e87880a72f6896e7e0a635a5838ffc89b13bd17/config.json",
       "historical_block": 23474460,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "snapshots/with_declarations/contracts/access_control/bsc_0x4e87880a72f6896e7e0a635a5838ffc89b13bd17.sol",
+      "original_source_filename": "MBC.sol",
+      "original_source_path": "MBC.sol",
+      "source_contract_name": "MBC",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/bsc/0x4e87880a72f6896e7e0a635a5838ffc89b13bd17/MBC.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/access_control/bsc_0x4e87880a72f6896e7e0a635a5838ffc89b13bd17.sol",
       "input_label_pairs": [
         [
@@ -554,7 +593,7 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/access_control/bsc_0x4e87880a72f6896e7e0a635a5838ffc89b13bd17.sol"
+        "snapshots/with_declarations/contracts/access_control/bsc/0x4e87880a72f6896e7e0a635a5838ffc89b13bd17/MBC.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-11/MBC_ZZSH_exp.sol",
       "notion": "https://web3sec.notion.site/f6db9bb68bb94381bc1063e9a9c3f88c"
@@ -585,7 +624,10 @@
       "config_path": "front_running/bsc@0x5ABDe8B434133C98c36F4B21476791D95D888bF5/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/front_running/bsc_0x5abde8b434133c98c36f4b21476791d95d888bf5.sol",
+      "original_source_filename": "NeverFallToken.sol",
+      "original_source_path": "NeverFallToken.sol",
+      "source_contract_name": "NeverFallToken",
+      "contract_path": "contracts/front_running/bsc/0x5abde8b434133c98c36f4b21476791d95d888bf5/NeverFallToken.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/front_running/bsc_0x5abde8b434133c98c36f4b21476791d95d888bf5.sol",
       "input_label_pairs": [
         [
@@ -594,9 +636,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/front_running/bsc_0x5abde8b434133c98c36f4b21476791d95d888bf5.sol",
-        "snapshots/body_only/contracts/front_running/bsc_0x5abde8b434133c98c36f4b21476791d95d888bf5.sol",
-        "contracts/front_running/bsc_0x5abde8b434133c98c36f4b21476791d95d888bf5.sol"
+        "snapshots/with_declarations/contracts/front_running/bsc/0x5abde8b434133c98c36f4b21476791d95d888bf5/NeverFallToken.sol",
+        "snapshots/body_only/contracts/front_running/bsc/0x5abde8b434133c98c36f4b21476791d95d888bf5/NeverFallToken.sol",
+        "contracts/front_running/bsc/0x5abde8b434133c98c36f4b21476791d95d888bf5/NeverFallToken.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-05/NeverFall_exp.sol",
       "notion": "https://web3sec.notion.site/db4319144ade4696a03e2402eb6bddce"
@@ -627,7 +669,10 @@
       "config_path": "access_control/bsc@0x70678291bDDfd95498d1214BE368e19e882f7614/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "snapshots/with_declarations/contracts/access_control/bsc_0x70678291bddfd95498d1214be368e19e882f7614.sol",
+      "original_source_filename": "AurumNodePool.sol",
+      "original_source_path": "AurumNodePool.sol",
+      "source_contract_name": "AurumNodePool",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/bsc/0x70678291bddfd95498d1214be368e19e882f7614/AurumNodePool.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/access_control/bsc_0x70678291bddfd95498d1214be368e19e882f7614.sol",
       "input_label_pairs": [
         [
@@ -636,7 +681,7 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/access_control/bsc_0x70678291bddfd95498d1214be368e19e882f7614.sol"
+        "snapshots/with_declarations/contracts/access_control/bsc/0x70678291bddfd95498d1214be368e19e882f7614/AurumNodePool.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-11/AUR_exp.sol",
       "notion": "https://web3sec.notion.site/d11884eb7b164178b6bd70801fd639f9"
@@ -667,7 +712,10 @@
       "config_path": "arithmetic/bsc@0x71e3056aa4985de9f5441f079e6c74454a3c95f0/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "snapshots/with_declarations/contracts/arithmetic/bsc_0x71e3056aa4985de9f5441f079e6c74454a3c95f0.sol",
+      "original_source_filename": "RedKeysGame.sol",
+      "original_source_path": "RedKeysGame.sol",
+      "source_contract_name": "RedKeysGame",
+      "contract_path": "snapshots/with_declarations/contracts/arithmetic/bsc/0x71e3056aa4985de9f5441f079e6c74454a3c95f0/RedKeysGame.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/bsc_0x71e3056aa4985de9f5441f079e6c74454a3c95f0.sol",
       "input_label_pairs": [
         [
@@ -680,7 +728,7 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/arithmetic/bsc_0x71e3056aa4985de9f5441f079e6c74454a3c95f0.sol"
+        "snapshots/with_declarations/contracts/arithmetic/bsc/0x71e3056aa4985de9f5441f079e6c74454a3c95f0/RedKeysGame.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-05/RedKeysCoin_exp.sol",
       "notion": "https://web3sec.notion.site/96c38c420cce46b4a64bea8f98eae797"
@@ -711,7 +759,10 @@
       "config_path": null,
       "historical_block": 7556330,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/arithmetic/bsc_0x81ef2bc1e02fee5414e46accc6ae14d833eebba0.sol",
+      "original_source_filename": "PriceCalculatorBSCV1.sol",
+      "original_source_path": "contracts/dashboard/calculator/PriceCalculatorBSCV1.sol",
+      "source_contract_name": "PriceCalculatorBSCV1",
+      "contract_path": "contracts/arithmetic/bsc/0x81ef2bc1e02fee5414e46accc6ae14d833eebba0/PriceCalculatorBSCV1.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/bsc_0x81ef2bc1e02fee5414e46accc6ae14d833eebba0.sol",
       "input_label_pairs": [
         [
@@ -720,9 +771,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/arithmetic/bsc_0x81ef2bc1e02fee5414e46accc6ae14d833eebba0.sol",
-        "snapshots/body_only/contracts/arithmetic/bsc_0x81ef2bc1e02fee5414e46accc6ae14d833eebba0.sol",
-        "contracts/arithmetic/bsc_0x81ef2bc1e02fee5414e46accc6ae14d833eebba0.sol"
+        "snapshots/with_declarations/contracts/arithmetic/bsc/0x81ef2bc1e02fee5414e46accc6ae14d833eebba0/PriceCalculatorBSCV1.sol",
+        "snapshots/body_only/contracts/arithmetic/bsc/0x81ef2bc1e02fee5414e46accc6ae14d833eebba0/PriceCalculatorBSCV1.sol",
+        "contracts/arithmetic/bsc/0x81ef2bc1e02fee5414e46accc6ae14d833eebba0/PriceCalculatorBSCV1.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-05/PancakeBunny_exp.sol",
       "notion": "https://web3sec.notion.site/b83b7861e5e0468298b5e3396c70547f"
@@ -753,7 +804,10 @@
       "config_path": "arithmetic/bsc@0x8BC6Ce23E5e2c4f0A96429E3C9d482d74171215e/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/arithmetic/bsc_0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e.sol",
+      "original_source_filename": "CS.sol",
+      "original_source_path": "CS.sol",
+      "source_contract_name": "CS",
+      "contract_path": "contracts/arithmetic/bsc/0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e/CS.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/bsc_0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e.sol",
       "input_label_pairs": [
         [
@@ -766,9 +820,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/arithmetic/bsc_0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e.sol",
-        "snapshots/body_only/contracts/arithmetic/bsc_0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e.sol",
-        "contracts/arithmetic/bsc_0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e.sol"
+        "snapshots/with_declarations/contracts/arithmetic/bsc/0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e/CS.sol",
+        "snapshots/body_only/contracts/arithmetic/bsc/0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e/CS.sol",
+        "contracts/arithmetic/bsc/0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e/CS.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-05/CS_exp.sol",
       "notion": "https://web3sec.notion.site/367e398d4fb144fb9c89228216eb3176"
@@ -799,7 +853,10 @@
       "config_path": "arithmetic/bsc@0x8BfAA473a899439d8E07BF86a8C6cE5De42fE54B/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/arithmetic/bsc_0x8bfaa473a899439d8e07bf86a8c6ce5de42fe54b.sol",
+      "original_source_filename": "LockedDeal.sol",
+      "original_source_path": "LockedDeal.sol",
+      "source_contract_name": "LockedDeal",
+      "contract_path": "contracts/arithmetic/bsc/0x8bfaa473a899439d8e07bf86a8c6ce5de42fe54b/LockedDeal.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/bsc_0x8bfaa473a899439d8e07bf86a8c6ce5de42fe54b.sol",
       "input_label_pairs": [
         [
@@ -808,9 +865,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/arithmetic/bsc_0x8bfaa473a899439d8e07bf86a8c6ce5de42fe54b.sol",
-        "snapshots/body_only/contracts/arithmetic/bsc_0x8bfaa473a899439d8e07bf86a8c6ce5de42fe54b.sol",
-        "contracts/arithmetic/bsc_0x8bfaa473a899439d8e07bf86a8c6ce5de42fe54b.sol"
+        "snapshots/with_declarations/contracts/arithmetic/bsc/0x8bfaa473a899439d8e07bf86a8c6ce5de42fe54b/LockedDeal.sol",
+        "snapshots/body_only/contracts/arithmetic/bsc/0x8bfaa473a899439d8e07bf86a8c6ce5de42fe54b/LockedDeal.sol",
+        "contracts/arithmetic/bsc/0x8bfaa473a899439d8e07bf86a8c6ce5de42fe54b/LockedDeal.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-03/poolz_exp.sol",
       "notion": "https://web3sec.notion.site/748f37f2cab04769a883235b8c123d23"
@@ -841,7 +898,10 @@
       "config_path": "access_control/bsc@0x92D60629FF5d53a0098B51E9b1D59546D1D8e5B6/config.json",
       "historical_block": 100937038,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/access_control/bsc_0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6.sol",
+      "original_source_filename": "LegendaryMoneyMonNft.sol",
+      "original_source_path": "LegendaryMoneyMonNft.sol",
+      "source_contract_name": "LegendaryMoneyMonNft",
+      "contract_path": "contracts/access_control/bsc/0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6/LegendaryMoneyMonNft.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/access_control/bsc_0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6.sol",
       "input_label_pairs": [
         [
@@ -850,9 +910,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/access_control/bsc_0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6.sol",
-        "snapshots/body_only/contracts/access_control/bsc_0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6.sol",
-        "contracts/access_control/bsc_0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6.sol"
+        "snapshots/with_declarations/contracts/access_control/bsc/0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6/LegendaryMoneyMonNft.sol",
+        "snapshots/body_only/contracts/access_control/bsc/0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6/LegendaryMoneyMonNft.sol",
+        "contracts/access_control/bsc/0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6/LegendaryMoneyMonNft.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-05/LegendaryMoneyMonNft_exp.sol",
       "notion": "https://web3sec.notion.site/38372927411381e6bcfee7788b2ee464"
@@ -883,7 +943,10 @@
       "config_path": null,
       "historical_block": 6920000,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/arithmetic/bsc_0x9b9bad4c6513e0ff3fb77c739359d59601c7caff.sol",
+      "original_source_filename": "UraniumPair.sol",
+      "original_source_path": "home/camille/Project/swap/uranium/swap-core/contracts/UraniumPair.sol",
+      "source_contract_name": "UraniumPair",
+      "contract_path": "contracts/arithmetic/bsc/0x9b9bad4c6513e0ff3fb77c739359d59601c7caff/UraniumPair.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/bsc_0x9b9bad4c6513e0ff3fb77c739359d59601c7caff.sol",
       "input_label_pairs": [
         [
@@ -900,9 +963,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/arithmetic/bsc_0x9b9bad4c6513e0ff3fb77c739359d59601c7caff.sol",
-        "snapshots/body_only/contracts/arithmetic/bsc_0x9b9bad4c6513e0ff3fb77c739359d59601c7caff.sol",
-        "contracts/arithmetic/bsc_0x9b9bad4c6513e0ff3fb77c739359d59601c7caff.sol"
+        "snapshots/with_declarations/contracts/arithmetic/bsc/0x9b9bad4c6513e0ff3fb77c739359d59601c7caff/UraniumPair.sol",
+        "snapshots/body_only/contracts/arithmetic/bsc/0x9b9bad4c6513e0ff3fb77c739359d59601c7caff/UraniumPair.sol",
+        "contracts/arithmetic/bsc/0x9b9bad4c6513e0ff3fb77c739359d59601c7caff/UraniumPair.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-04/Uranium_exp.sol",
       "notion": "https://web3sec.notion.site/5382319195184d1d85ab70b193b7d444"
@@ -933,7 +996,10 @@
       "config_path": "access_control/bsc@0xa608985f5b40cdf6862bec775207f84280a91e3a/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "snapshots/with_declarations/contracts/access_control/bsc_0xa608985f5b40cdf6862bec775207f84280a91e3a.sol",
+      "original_source_filename": "NGFSToken.sol",
+      "original_source_path": "NGFSToken.sol",
+      "source_contract_name": "NGFSToken",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/bsc/0xa608985f5b40cdf6862bec775207f84280a91e3a/NGFSToken.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/access_control/bsc_0xa608985f5b40cdf6862bec775207f84280a91e3a.sol",
       "input_label_pairs": [
         [
@@ -942,7 +1008,7 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/access_control/bsc_0xa608985f5b40cdf6862bec775207f84280a91e3a.sol"
+        "snapshots/with_declarations/contracts/access_control/bsc/0xa608985f5b40cdf6862bec775207f84280a91e3a/NGFSToken.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-04/NGFS_exp.sol",
       "notion": "https://web3sec.notion.site/747796b0721e42a1be35729deeeadae9"
@@ -973,7 +1039,10 @@
       "config_path": "arithmetic/bsc@0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9/config.json",
       "historical_block": 25879486,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/arithmetic/bsc_0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9.sol",
+      "original_source_filename": "StakingDYNA.sol",
+      "original_source_path": "contracts/staking/StakingDYNA.sol",
+      "source_contract_name": "StakingDYNA",
+      "contract_path": "contracts/arithmetic/bsc/0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9/StakingDYNA.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/bsc_0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9.sol",
       "input_label_pairs": [
         [
@@ -982,9 +1051,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/arithmetic/bsc_0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9.sol",
-        "snapshots/body_only/contracts/arithmetic/bsc_0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9.sol",
-        "contracts/arithmetic/bsc_0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9.sol"
+        "snapshots/with_declarations/contracts/arithmetic/bsc/0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9/StakingDYNA.sol",
+        "snapshots/body_only/contracts/arithmetic/bsc/0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9/StakingDYNA.sol",
+        "contracts/arithmetic/bsc/0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9/StakingDYNA.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-02/DYNA_exp.sol",
       "notion": "https://web3sec.notion.site/4d62b532b92b44c5a2903152424e6581"
@@ -1015,7 +1084,10 @@
       "config_path": "reentrancy/bsc@0xae191Ca19F0f8E21d754c6CAb99107eD62B6fe53/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/reentrancy/bsc_0xae191ca19f0f8e21d754c6cab99107ed62b6fe53.sol",
+      "original_source_filename": "House_Wallet.sol",
+      "original_source_path": "House_Wallet.sol",
+      "source_contract_name": "House_Wallet",
+      "contract_path": "contracts/reentrancy/bsc/0xae191ca19f0f8e21d754c6cab99107ed62b6fe53/House_Wallet.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/reentrancy/bsc_0xae191ca19f0f8e21d754c6cab99107ed62b6fe53.sol",
       "input_label_pairs": [
         [
@@ -1024,9 +1096,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/reentrancy/bsc_0xae191ca19f0f8e21d754c6cab99107ed62b6fe53.sol",
-        "snapshots/body_only/contracts/reentrancy/bsc_0xae191ca19f0f8e21d754c6cab99107ed62b6fe53.sol",
-        "contracts/reentrancy/bsc_0xae191ca19f0f8e21d754c6cab99107ed62b6fe53.sol"
+        "snapshots/with_declarations/contracts/reentrancy/bsc/0xae191ca19f0f8e21d754c6cab99107ed62b6fe53/House_Wallet.sol",
+        "snapshots/body_only/contracts/reentrancy/bsc/0xae191ca19f0f8e21d754c6cab99107ed62b6fe53/House_Wallet.sol",
+        "contracts/reentrancy/bsc/0xae191ca19f0f8e21d754c6cab99107ed62b6fe53/House_Wallet.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-09/THB_exp.sol",
       "notion": "https://web3sec.notion.site/2e3de6dc99254ec4a52bbcdf9abc27cf"
@@ -1057,7 +1129,10 @@
       "config_path": "arithmetic/bsc@0xB75cA3C3e99747d0e2F6e75A9fBD17F5Ac03cebE/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/arithmetic/bsc_0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe.sol",
+      "original_source_filename": "DPC.sol",
+      "original_source_path": "DPC.sol",
+      "source_contract_name": "DPC",
+      "contract_path": "contracts/arithmetic/bsc/0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe/DPC.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/bsc_0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe.sol",
       "input_label_pairs": [
         [
@@ -1070,9 +1145,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/arithmetic/bsc_0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe.sol",
-        "snapshots/body_only/contracts/arithmetic/bsc_0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe.sol",
-        "contracts/arithmetic/bsc_0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe.sol"
+        "snapshots/with_declarations/contracts/arithmetic/bsc/0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe/DPC.sol",
+        "snapshots/body_only/contracts/arithmetic/bsc/0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe/DPC.sol",
+        "contracts/arithmetic/bsc/0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe/DPC.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-09/DPC_exp.sol",
       "notion": "https://web3sec.notion.site/5720b84241194f93acc075beba4db647"
@@ -1103,7 +1178,10 @@
       "config_path": "access_control/bsc@0xd3d4B46Db01C006Fb165879f343fc13174a1cEeB/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "snapshots/with_declarations/contracts/access_control/bsc_0xd3d4b46db01c006fb165879f343fc13174a1ceeb.sol",
+      "original_source_filename": "DxBurnToken.sol",
+      "original_source_path": "DxBurnToken.sol",
+      "source_contract_name": "DxBurnToken",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/bsc/0xd3d4b46db01c006fb165879f343fc13174a1ceeb/DxBurnToken.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/access_control/bsc_0xd3d4b46db01c006fb165879f343fc13174a1ceeb.sol",
       "input_label_pairs": [
         [
@@ -1112,7 +1190,7 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/access_control/bsc_0xd3d4b46db01c006fb165879f343fc13174a1ceeb.sol"
+        "snapshots/with_declarations/contracts/access_control/bsc/0xd3d4b46db01c006fb165879f343fc13174a1ceeb/DxBurnToken.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-03/BIGFI_exp.sol",
       "notion": "https://web3sec.notion.site/f91fe4168c59469fb5f5deefc9e00af0"
@@ -1143,7 +1221,10 @@
       "config_path": "access_control/bsc@0xd55f01b4b51b7f48912cd8ca3cdd8070a1a9dba5/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "snapshots/with_declarations/contracts/access_control/bsc_0xd55f01b4b51b7f48912cd8ca3cdd8070a1a9dba5.sol",
+      "original_source_filename": "SimplePriceOracle.sol",
+      "original_source_path": "contracts/SimplePriceOracle.sol",
+      "source_contract_name": "SimplePriceOracle",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/bsc/0xd55f01b4b51b7f48912cd8ca3cdd8070a1a9dba5/SimplePriceOracle.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/access_control/bsc_0xd55f01b4b51b7f48912cd8ca3cdd8070a1a9dba5.sol",
       "input_label_pairs": [
         [
@@ -1152,7 +1233,7 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/access_control/bsc_0xd55f01b4b51b7f48912cd8ca3cdd8070a1a9dba5.sol"
+        "snapshots/with_declarations/contracts/access_control/bsc/0xd55f01b4b51b7f48912cd8ca3cdd8070a1a9dba5/SimplePriceOracle.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-04/Rikkei_exp.sol",
       "notion": "https://web3sec.notion.site/a46226e2ada841299d2c661cef49f496"
@@ -1183,7 +1264,10 @@
       "config_path": "reentrancy/bsc@0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/reentrancy/bsc_0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21.sol",
+      "original_source_filename": "SurgeToken.sol",
+      "original_source_path": "SurgeToken.sol",
+      "source_contract_name": "SurgeToken",
+      "contract_path": "contracts/reentrancy/bsc/0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21/SurgeToken.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/reentrancy/bsc_0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21.sol",
       "input_label_pairs": [
         [
@@ -1196,9 +1280,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/reentrancy/bsc_0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21.sol",
-        "snapshots/body_only/contracts/reentrancy/bsc_0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21.sol",
-        "contracts/reentrancy/bsc_0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21.sol"
+        "snapshots/with_declarations/contracts/reentrancy/bsc/0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21/SurgeToken.sol",
+        "snapshots/body_only/contracts/reentrancy/bsc/0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21/SurgeToken.sol",
+        "contracts/reentrancy/bsc/0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21/SurgeToken.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-08/XSURGE_exp.sol",
       "notion": "https://web3sec.notion.site/ccb19a3d51fa48e29525ae74e4105abc"
@@ -1229,7 +1313,10 @@
       "config_path": "arithmetic/bsc@0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/arithmetic/bsc_0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea.sol",
+      "original_source_filename": "YEED.sol",
+      "original_source_path": "YEED.sol",
+      "source_contract_name": "YEED",
+      "contract_path": "contracts/arithmetic/bsc/0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea/YEED.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/bsc_0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea.sol",
       "input_label_pairs": [
         [
@@ -1246,9 +1333,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/arithmetic/bsc_0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea.sol",
-        "snapshots/body_only/contracts/arithmetic/bsc_0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea.sol",
-        "contracts/arithmetic/bsc_0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea.sol"
+        "snapshots/with_declarations/contracts/arithmetic/bsc/0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea/YEED.sol",
+        "snapshots/body_only/contracts/arithmetic/bsc/0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea/YEED.sol",
+        "contracts/arithmetic/bsc/0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea/YEED.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-04/Zeed_exp.sol",
       "notion": "https://web3sec.notion.site/e5a71b06cbb24ca38a6adf24a015483d"
@@ -1279,7 +1366,10 @@
       "config_path": "access_control/bsc@0xe9bc03ef08e991a99f1bd095a8590499931dcc30/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "snapshots/with_declarations/contracts/access_control/bsc_0xe9bc03ef08e991a99f1bd095a8590499931dcc30.sol",
+      "original_source_filename": "MintableAutoCompundRelockBonus.sol",
+      "original_source_path": "contracts/presets/MintableAutoCompundRelockBonus.sol",
+      "source_contract_name": "MintableAutoCompundRelockBonus",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/bsc/0xe9bc03ef08e991a99f1bd095a8590499931dcc30/MintableAutoCompundRelockBonus.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/access_control/bsc_0xe9bc03ef08e991a99f1bd095a8590499931dcc30.sol",
       "input_label_pairs": [
         [
@@ -1288,7 +1378,7 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/access_control/bsc_0xe9bc03ef08e991a99f1bd095a8590499931dcc30.sol"
+        "snapshots/with_declarations/contracts/access_control/bsc/0xe9bc03ef08e991a99f1bd095a8590499931dcc30/MintableAutoCompundRelockBonus.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-10/HPAY_exp.sol",
       "notion": "https://web3sec.notion.site/f821d5a061f34404bb2e262a87cda4d9"
@@ -1319,7 +1409,10 @@
       "config_path": null,
       "historical_block": 26864889,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "snapshots/with_declarations/contracts/access_control/bsc_0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a.sol",
+      "original_source_filename": "Safemoon.sol",
+      "original_source_path": "Safemoon.sol",
+      "source_contract_name": "Safemoon",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/bsc/0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a/Safemoon.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/access_control/bsc_0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a.sol",
       "input_label_pairs": [
         [
@@ -1328,7 +1421,7 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/access_control/bsc_0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a.sol"
+        "snapshots/with_declarations/contracts/access_control/bsc/0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a/Safemoon.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-03/safeMoon_exp.sol",
       "notion": "https://web3sec.notion.site/fa3c3cffd3254c0181ae3f9cd640890b"
@@ -1359,7 +1452,10 @@
       "config_path": "access_control/bsc@0xEF1f39d8391cdDcaee62b8b383cB992F46a6ce4f/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/access_control/bsc_0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f.sol",
+      "original_source_filename": "token.sol",
+      "original_source_path": "token.sol",
+      "source_contract_name": "P404Token",
+      "contract_path": "contracts/access_control/bsc/0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f/token.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/access_control/bsc_0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f.sol",
       "input_label_pairs": [
         [
@@ -1368,9 +1464,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/access_control/bsc_0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f.sol",
-        "snapshots/body_only/contracts/access_control/bsc_0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f.sol",
-        "contracts/access_control/bsc_0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f.sol"
+        "snapshots/with_declarations/contracts/access_control/bsc/0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f/token.sol",
+        "snapshots/body_only/contracts/access_control/bsc/0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f/token.sol",
+        "contracts/access_control/bsc/0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f/token.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-05/MetaDragon_exp.sol",
       "notion": "https://web3sec.notion.site/f2fa869fa2ad454a8bbe3efca8fa8f8a"
@@ -1401,7 +1497,10 @@
       "config_path": "access_control/bsc@0xFd80a436dA2F4f4C42a5dBFA397064CfEB7D9508/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/access_control/bsc_0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508.sol",
+      "original_source_filename": "SATX.sol",
+      "original_source_path": "SATX.sol",
+      "source_contract_name": "SATX",
+      "contract_path": "contracts/access_control/bsc/0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508/SATX.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/access_control/bsc_0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508.sol",
       "input_label_pairs": [
         [
@@ -1410,9 +1509,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/access_control/bsc_0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508.sol",
-        "snapshots/body_only/contracts/access_control/bsc_0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508.sol",
-        "contracts/access_control/bsc_0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508.sol"
+        "snapshots/with_declarations/contracts/access_control/bsc/0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508/SATX.sol",
+        "snapshots/body_only/contracts/access_control/bsc/0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508/SATX.sol",
+        "contracts/access_control/bsc/0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508/SATX.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-04/SATX_exp.sol",
       "notion": "https://web3sec.notion.site/24a3bf61b0ef4eeaa72d72e3d3c98e94"
@@ -1443,7 +1542,10 @@
       "config_path": "access_control/eth@0x044b75f554b886A065b9567891e45c79542d7357/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "snapshots/with_declarations/contracts/access_control/eth_0x044b75f554b886a065b9567891e45c79542d7357.sol",
+      "original_source_filename": "RouteProcessor2.sol",
+      "original_source_path": "contracts/RouteProcessor2.sol",
+      "source_contract_name": "RouteProcessor2",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/eth/0x044b75f554b886a065b9567891e45c79542d7357/RouteProcessor2.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/access_control/eth_0x044b75f554b886a065b9567891e45c79542d7357.sol",
       "input_label_pairs": [
         [
@@ -1452,7 +1554,7 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/access_control/eth_0x044b75f554b886a065b9567891e45c79542d7357.sol"
+        "snapshots/with_declarations/contracts/access_control/eth/0x044b75f554b886a065b9567891e45c79542d7357/RouteProcessor2.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-04/Sushi_Router_exp.sol",
       "notion": "https://web3sec.notion.site/f2829a332a7c420eb625c70022ac5613"
@@ -1483,7 +1585,10 @@
       "config_path": "access_control/eth@0x051ebd717311350f1684f89335bed4abd083a2b6/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "snapshots/with_declarations/contracts/access_control/eth_0x051ebd717311350f1684f89335bed4abd083a2b6.sol",
+      "original_source_filename": "DVM.sol",
+      "original_source_path": "DVM.sol",
+      "source_contract_name": "DVM",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/eth/0x051ebd717311350f1684f89335bed4abd083a2b6/DVM.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/access_control/eth_0x051ebd717311350f1684f89335bed4abd083a2b6.sol",
       "input_label_pairs": [
         [
@@ -1492,7 +1597,7 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/access_control/eth_0x051ebd717311350f1684f89335bed4abd083a2b6.sol"
+        "snapshots/with_declarations/contracts/access_control/eth/0x051ebd717311350f1684f89335bed4abd083a2b6/DVM.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-03/dodo_flashloan_exp.sol",
       "notion": "https://web3sec.notion.site/41a4545d548f4b7a8e75471c1295afee"
@@ -1523,7 +1628,10 @@
       "config_path": "access_control/eth@0x354cca2f55dde182d36fe34d673430e226a3cb8c/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "snapshots/with_declarations/contracts/access_control/eth_0x354cca2f55dde182d36fe34d673430e226a3cb8c.sol",
+      "original_source_filename": "XBridge4.sol",
+      "original_source_path": "contracts/XBridge4.sol",
+      "source_contract_name": "XBridge",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/eth/0x354cca2f55dde182d36fe34d673430e226a3cb8c/XBridge4.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/access_control/eth_0x354cca2f55dde182d36fe34d673430e226a3cb8c.sol",
       "input_label_pairs": [
         [
@@ -1532,7 +1640,7 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/access_control/eth_0x354cca2f55dde182d36fe34d673430e226a3cb8c.sol"
+        "snapshots/with_declarations/contracts/access_control/eth/0x354cca2f55dde182d36fe34d673430e226a3cb8c/XBridge4.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-04/XBridge_exp.sol",
       "notion": "https://web3sec.notion.site/85c42ed99ac64a75acd64c13def54b84"
@@ -1563,7 +1671,10 @@
       "config_path": "front_running/eth@0x35a254223960c18B69C0526c46B013D022E93902/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/front_running/eth_0x35a254223960c18b69c0526c46b013d022e93902.sol",
+      "original_source_filename": "UpSwing.sol",
+      "original_source_path": "UpSwing.sol",
+      "source_contract_name": "UpSwing",
+      "contract_path": "contracts/front_running/eth/0x35a254223960c18b69c0526c46b013d022e93902/UpSwing.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/front_running/eth_0x35a254223960c18b69c0526c46b013d022e93902.sol",
       "input_label_pairs": [
         [
@@ -1572,9 +1683,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/front_running/eth_0x35a254223960c18b69c0526c46b013d022e93902.sol",
-        "snapshots/body_only/contracts/front_running/eth_0x35a254223960c18b69c0526c46b013d022e93902.sol",
-        "contracts/front_running/eth_0x35a254223960c18b69c0526c46b013d022e93902.sol"
+        "snapshots/with_declarations/contracts/front_running/eth/0x35a254223960c18b69c0526c46b013d022e93902/UpSwing.sol",
+        "snapshots/body_only/contracts/front_running/eth/0x35a254223960c18b69c0526c46b013d022e93902/UpSwing.sol",
+        "contracts/front_running/eth/0x35a254223960c18b69c0526c46b013d022e93902/UpSwing.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-01/Upswing_exp.sol",
       "notion": "https://web3sec.notion.site/0dc0e611e6874f4ca54c219a7c70a3b8"
@@ -1605,7 +1716,10 @@
       "config_path": "access_control/eth@0x418c24191ae947a78c99fdc0e45a1f96afb254be/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "snapshots/with_declarations/contracts/access_control/eth_0x418c24191ae947a78c99fdc0e45a1f96afb254be.sol",
+      "original_source_filename": "Token.sol",
+      "original_source_path": "Token.sol",
+      "source_contract_name": "Token",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/eth/0x418c24191ae947a78c99fdc0e45a1f96afb254be/Token.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/access_control/eth_0x418c24191ae947a78c99fdc0e45a1f96afb254be.sol",
       "input_label_pairs": [
         [
@@ -1614,7 +1728,7 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/access_control/eth_0x418c24191ae947a78c99fdc0e45a1f96afb254be.sol"
+        "snapshots/with_declarations/contracts/access_control/eth/0x418c24191ae947a78c99fdc0e45a1f96afb254be/Token.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-10/Uerii_exp.sol",
       "notion": "https://web3sec.notion.site/b96a3407da09492f92033c7e5b1286eb"
@@ -1645,7 +1759,10 @@
       "config_path": "reentrancy/eth@0x420a50a62b17c18b36c64478784536ba980feac8/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/reentrancy/eth_0x420a50a62b17c18b36c64478784536ba980feac8.sol",
+      "original_source_filename": "PoolFunctionality.sol",
+      "original_source_path": "contracts/libs/PoolFunctionality.sol",
+      "source_contract_name": "PoolFunctionality",
+      "contract_path": "contracts/reentrancy/eth/0x420a50a62b17c18b36c64478784536ba980feac8/PoolFunctionality.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/reentrancy/eth_0x420a50a62b17c18b36c64478784536ba980feac8.sol",
       "input_label_pairs": [
         [
@@ -1654,9 +1771,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/reentrancy/eth_0x420a50a62b17c18b36c64478784536ba980feac8.sol",
-        "snapshots/body_only/contracts/reentrancy/eth_0x420a50a62b17c18b36c64478784536ba980feac8.sol",
-        "contracts/reentrancy/eth_0x420a50a62b17c18b36c64478784536ba980feac8.sol"
+        "snapshots/with_declarations/contracts/reentrancy/eth/0x420a50a62b17c18b36c64478784536ba980feac8/PoolFunctionality.sol",
+        "snapshots/body_only/contracts/reentrancy/eth/0x420a50a62b17c18b36c64478784536ba980feac8/PoolFunctionality.sol",
+        "contracts/reentrancy/eth/0x420a50a62b17c18b36c64478784536ba980feac8/PoolFunctionality.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-02/Orion_exp.sol",
       "notion": "https://web3sec.notion.site/0102b3104d52439a93de79ea722d55c0"
@@ -1687,7 +1804,10 @@
       "config_path": null,
       "historical_block": 18802014,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "snapshots/with_declarations/contracts/reentrancy/eth_0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929.sol",
+      "original_source_filename": "GoodFundManager.sol",
+      "original_source_path": "project:/contracts/staking/GoodFundManager.sol",
+      "source_contract_name": "GoodFundManager",
+      "contract_path": "snapshots/with_declarations/contracts/reentrancy/eth/0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929/GoodFundManager.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/reentrancy/eth_0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929.sol",
       "input_label_pairs": [
         [
@@ -1696,7 +1816,7 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/reentrancy/eth_0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929.sol"
+        "snapshots/with_declarations/contracts/reentrancy/eth/0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929/GoodFundManager.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-12/GoodDollar_exp.sol",
       "notion": "https://web3sec.notion.site/e6a56f740c554977af4f9b3a67ba8619"
@@ -1727,7 +1847,10 @@
       "config_path": "front_running/eth@0x4d4d05e1205e3A412ae1469C99e0d954113aa76F/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/front_running/eth_0x4d4d05e1205e3a412ae1469c99e0d954113aa76f.sol",
+      "original_source_filename": "Burner.sol",
+      "original_source_path": "Burner.sol",
+      "source_contract_name": "Burner",
+      "contract_path": "contracts/front_running/eth/0x4d4d05e1205e3a412ae1469c99e0d954113aa76f/Burner.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/front_running/eth_0x4d4d05e1205e3a412ae1469c99e0d954113aa76f.sol",
       "input_label_pairs": [
         [
@@ -1736,9 +1859,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/front_running/eth_0x4d4d05e1205e3a412ae1469c99e0d954113aa76f.sol",
-        "snapshots/body_only/contracts/front_running/eth_0x4d4d05e1205e3a412ae1469c99e0d954113aa76f.sol",
-        "contracts/front_running/eth_0x4d4d05e1205e3a412ae1469c99e0d954113aa76f.sol"
+        "snapshots/with_declarations/contracts/front_running/eth/0x4d4d05e1205e3a412ae1469c99e0d954113aa76f/Burner.sol",
+        "snapshots/body_only/contracts/front_running/eth/0x4d4d05e1205e3a412ae1469c99e0d954113aa76f/Burner.sol",
+        "contracts/front_running/eth/0x4d4d05e1205e3a412ae1469c99e0d954113aa76f/Burner.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-05/Burner_exp.sol",
       "notion": "https://web3sec.notion.site/31d05ff69a4c4b6ebeac403ca099bd5e"
@@ -1769,7 +1892,10 @@
       "config_path": "reentrancy/eth@0x4e21f48add00e579b774cdad1656c6625c280381/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/reentrancy/eth_0x4e21f48add00e579b774cdad1656c6625c280381.sol",
+      "original_source_filename": "NToken.sol",
+      "original_source_path": "contracts/protocol/tokenization/NToken.sol",
+      "source_contract_name": "NToken",
+      "contract_path": "contracts/reentrancy/eth/0x4e21f48add00e579b774cdad1656c6625c280381/NToken.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/reentrancy/eth_0x4e21f48add00e579b774cdad1656c6625c280381.sol",
       "input_label_pairs": [
         [
@@ -1778,9 +1904,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/reentrancy/eth_0x4e21f48add00e579b774cdad1656c6625c280381.sol",
-        "snapshots/body_only/contracts/reentrancy/eth_0x4e21f48add00e579b774cdad1656c6625c280381.sol",
-        "contracts/reentrancy/eth_0x4e21f48add00e579b774cdad1656c6625c280381.sol"
+        "snapshots/with_declarations/contracts/reentrancy/eth/0x4e21f48add00e579b774cdad1656c6625c280381/NToken.sol",
+        "snapshots/body_only/contracts/reentrancy/eth/0x4e21f48add00e579b774cdad1656c6625c280381/NToken.sol",
+        "contracts/reentrancy/eth/0x4e21f48add00e579b774cdad1656c6625c280381/NToken.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-07/Omni_exp.sol",
       "notion": "https://web3sec.notion.site/95af0f471c024dbd9700775d9a5598ee"
@@ -1811,7 +1937,10 @@
       "config_path": "access_control/eth@0x50f5474724e0ee42d9a4e711ccfb275809fd6d4a/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "snapshots/with_declarations/contracts/access_control/eth_0x50f5474724e0ee42d9a4e711ccfb275809fd6d4a.sol",
+      "original_source_filename": "Land.sol",
+      "original_source_path": "src/Land.sol",
+      "source_contract_name": "Land",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/eth/0x50f5474724e0ee42d9a4e711ccfb275809fd6d4a/Land.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/access_control/eth_0x50f5474724e0ee42d9a4e711ccfb275809fd6d4a.sol",
       "input_label_pairs": [
         [
@@ -1820,7 +1949,7 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/access_control/eth_0x50f5474724e0ee42d9a4e711ccfb275809fd6d4a.sol"
+        "snapshots/with_declarations/contracts/access_control/eth/0x50f5474724e0ee42d9a4e711ccfb275809fd6d4a/Land.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-02/Sandbox_exp.sol",
       "notion": "https://web3sec.notion.site/9dfaffe3934f449ab0c2eec8a6c785d1"
@@ -1851,7 +1980,10 @@
       "config_path": "access_control/eth@0x5f58058c0ec971492166763c8c22632b583f667f/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "snapshots/with_declarations/contracts/access_control/eth_0x5f58058c0ec971492166763c8c22632b583f667f.sol",
+      "original_source_filename": "BancorNetwork.sol",
+      "original_source_path": "BancorNetwork.sol",
+      "source_contract_name": "BancorNetwork",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/eth/0x5f58058c0ec971492166763c8c22632b583f667f/BancorNetwork.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/access_control/eth_0x5f58058c0ec971492166763c8c22632b583f667f.sol",
       "input_label_pairs": [
         [
@@ -1860,7 +1992,7 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/access_control/eth_0x5f58058c0ec971492166763c8c22632b583f667f.sol"
+        "snapshots/with_declarations/contracts/access_control/eth/0x5f58058c0ec971492166763c8c22632b583f667f/BancorNetwork.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2020-06/Bancor_exp.sol",
       "notion": "https://web3sec.notion.site/924d19d0a5c643cbb777f0c4cf100a2e"
@@ -1891,7 +2023,10 @@
       "config_path": "access_control/eth@0x863df6bfa4469f3ead0be8f9f2aae51c91a907b4/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "snapshots/with_declarations/contracts/access_control/eth_0x863df6bfa4469f3ead0be8f9f2aae51c91a907b4.sol",
+      "original_source_filename": "WalletLibrary.sol",
+      "original_source_path": "WalletLibrary.sol",
+      "source_contract_name": "WalletLibrary",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/eth/0x863df6bfa4469f3ead0be8f9f2aae51c91a907b4/WalletLibrary.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/access_control/eth_0x863df6bfa4469f3ead0be8f9f2aae51c91a907b4.sol",
       "input_label_pairs": [
         [
@@ -1900,7 +2035,7 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/access_control/eth_0x863df6bfa4469f3ead0be8f9f2aae51c91a907b4.sol"
+        "snapshots/with_declarations/contracts/access_control/eth/0x863df6bfa4469f3ead0be8f9f2aae51c91a907b4/WalletLibrary.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2017-11/Parity_kill_exp.sol",
       "notion": "https://web3sec.notion.site/92c833cc1c87420c86172374e99da428"
@@ -1931,7 +2066,10 @@
       "config_path": "arithmetic/eth@0x8ce2F9286F50FbE2464BFd881FAb8eFFc8Dc584f/config.json",
       "historical_block": 17057419,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/arithmetic/eth_0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f.sol",
+      "original_source_filename": "SwaposV2Pair.sol",
+      "original_source_path": "contracts/SwaposV2Pair.sol",
+      "source_contract_name": "SwaposV2Pair",
+      "contract_path": "contracts/arithmetic/eth/0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f/SwaposV2Pair.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/eth_0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f.sol",
       "input_label_pairs": [
         [
@@ -1940,9 +2078,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/arithmetic/eth_0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f.sol",
-        "snapshots/body_only/contracts/arithmetic/eth_0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f.sol",
-        "contracts/arithmetic/eth_0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f.sol"
+        "snapshots/with_declarations/contracts/arithmetic/eth/0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f/SwaposV2Pair.sol",
+        "snapshots/body_only/contracts/arithmetic/eth/0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f/SwaposV2Pair.sol",
+        "contracts/arithmetic/eth/0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f/SwaposV2Pair.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-04/Swapos_exp.sol",
       "notion": "https://web3sec.notion.site/84008aa2e24840be92b1ecf156c24d0a"
@@ -1973,7 +2111,10 @@
       "config_path": "bad_randomness/eth@0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/bad_randomness/eth_0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967.sol",
+      "original_source_filename": "luckytiger.sol",
+      "original_source_path": "luckytiger.sol",
+      "source_contract_name": "luckytiger",
+      "contract_path": "contracts/bad_randomness/eth/0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967/luckytiger.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/bad_randomness/eth_0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967.sol",
       "input_label_pairs": [
         [
@@ -1982,9 +2123,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/bad_randomness/eth_0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967.sol",
-        "snapshots/body_only/contracts/bad_randomness/eth_0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967.sol",
-        "contracts/bad_randomness/eth_0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967.sol"
+        "snapshots/with_declarations/contracts/bad_randomness/eth/0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967/luckytiger.sol",
+        "snapshots/body_only/contracts/bad_randomness/eth/0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967/luckytiger.sol",
+        "contracts/bad_randomness/eth/0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967/luckytiger.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-08/LuckyTiger_exp.sol",
       "notion": "https://web3sec.notion.site/065b877af6224f8297104480318c72c6"
@@ -2015,7 +2156,10 @@
       "config_path": "arithmetic/eth@0xb3fb1d01b07a706736ca175f827e4f56021b85de/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/arithmetic/eth_0xb3fb1d01b07a706736ca175f827e4f56021b85de.sol",
+      "original_source_filename": "StakingRewards.sol",
+      "original_source_path": "contracts/staking/StakingRewards.sol",
+      "source_contract_name": "StakingRewards",
+      "contract_path": "contracts/arithmetic/eth/0xb3fb1d01b07a706736ca175f827e4f56021b85de/StakingRewards.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/eth_0xb3fb1d01b07a706736ca175f827e4f56021b85de.sol",
       "input_label_pairs": [
         [
@@ -2024,9 +2168,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/arithmetic/eth_0xb3fb1d01b07a706736ca175f827e4f56021b85de.sol",
-        "snapshots/body_only/contracts/arithmetic/eth_0xb3fb1d01b07a706736ca175f827e4f56021b85de.sol",
-        "contracts/arithmetic/eth_0xb3fb1d01b07a706736ca175f827e4f56021b85de.sol"
+        "snapshots/with_declarations/contracts/arithmetic/eth/0xb3fb1d01b07a706736ca175f827e4f56021b85de/StakingRewards.sol",
+        "snapshots/body_only/contracts/arithmetic/eth/0xb3fb1d01b07a706736ca175f827e4f56021b85de/StakingRewards.sol",
+        "contracts/arithmetic/eth/0xb3fb1d01b07a706736ca175f827e4f56021b85de/StakingRewards.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-03/Umbrella_exp.sol",
       "notion": "https://web3sec.notion.site/162bf49e15db4bc4abedd10af9aace47"
@@ -2057,7 +2201,10 @@
       "config_path": "access_control/eth@0xb92336759618f55bd0f8313bd843604592e27bd8/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/access_control/eth_0xb92336759618f55bd0f8313bd843604592e27bd8.sol",
+      "original_source_filename": "Replica.sol",
+      "original_source_path": "packages/contracts-core/contracts/Replica.sol",
+      "source_contract_name": "Replica",
+      "contract_path": "contracts/access_control/eth/0xb92336759618f55bd0f8313bd843604592e27bd8/Replica.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/access_control/eth_0xb92336759618f55bd0f8313bd843604592e27bd8.sol",
       "input_label_pairs": [
         [
@@ -2066,9 +2213,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/access_control/eth_0xb92336759618f55bd0f8313bd843604592e27bd8.sol",
-        "snapshots/body_only/contracts/access_control/eth_0xb92336759618f55bd0f8313bd843604592e27bd8.sol",
-        "contracts/access_control/eth_0xb92336759618f55bd0f8313bd843604592e27bd8.sol"
+        "snapshots/with_declarations/contracts/access_control/eth/0xb92336759618f55bd0f8313bd843604592e27bd8/Replica.sol",
+        "snapshots/body_only/contracts/access_control/eth/0xb92336759618f55bd0f8313bd843604592e27bd8/Replica.sol",
+        "contracts/access_control/eth/0xb92336759618f55bd0f8313bd843604592e27bd8/Replica.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-08/NomadBridge_exp.sol",
       "notion": "https://web3sec.notion.site/97de72fb1a80471bb09f0b141883b883"
@@ -2099,7 +2246,10 @@
       "config_path": "arithmetic/eth@0xc0A6B8c534FaD86dF8FA1AbB17084A70F86EDDc1/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/arithmetic/eth_0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1.sol",
+      "original_source_filename": "NimbusPair.sol",
+      "original_source_path": "NimbusPair.sol",
+      "source_contract_name": "NimbusPair",
+      "contract_path": "contracts/arithmetic/eth/0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1/NimbusPair.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/eth_0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1.sol",
       "input_label_pairs": [
         [
@@ -2116,9 +2266,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/arithmetic/eth_0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1.sol",
-        "snapshots/body_only/contracts/arithmetic/eth_0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1.sol",
-        "contracts/arithmetic/eth_0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1.sol"
+        "snapshots/with_declarations/contracts/arithmetic/eth/0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1/NimbusPair.sol",
+        "snapshots/body_only/contracts/arithmetic/eth/0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1/NimbusPair.sol",
+        "contracts/arithmetic/eth/0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1/NimbusPair.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-09/Nimbus_exp.sol",
       "notion": "https://web3sec.notion.site/103a1804eea8429d8507eeb5c7d30892"
@@ -2149,7 +2299,10 @@
       "config_path": "arithmetic/eth@0xc5d105e63711398af9bbff092d4b6769c82f793d/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/arithmetic/eth_0xc5d105e63711398af9bbff092d4b6769c82f793d.sol",
+      "original_source_filename": "BecToken.sol",
+      "original_source_path": "BecToken.sol",
+      "source_contract_name": "BecToken",
+      "contract_path": "contracts/arithmetic/eth/0xc5d105e63711398af9bbff092d4b6769c82f793d/BecToken.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/eth_0xc5d105e63711398af9bbff092d4b6769c82f793d.sol",
       "input_label_pairs": [
         [
@@ -2158,9 +2311,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/arithmetic/eth_0xc5d105e63711398af9bbff092d4b6769c82f793d.sol",
-        "snapshots/body_only/contracts/arithmetic/eth_0xc5d105e63711398af9bbff092d4b6769c82f793d.sol",
-        "contracts/arithmetic/eth_0xc5d105e63711398af9bbff092d4b6769c82f793d.sol"
+        "snapshots/with_declarations/contracts/arithmetic/eth/0xc5d105e63711398af9bbff092d4b6769c82f793d/BecToken.sol",
+        "snapshots/body_only/contracts/arithmetic/eth/0xc5d105e63711398af9bbff092d4b6769c82f793d/BecToken.sol",
+        "contracts/arithmetic/eth/0xc5d105e63711398af9bbff092d4b6769c82f793d/BecToken.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2018-04/BEC_exp.sol",
       "notion": "https://web3sec.notion.site/a56a0e841e48483e9a008491af17f150"
@@ -2191,7 +2344,10 @@
       "config_path": "reentrancy/eth@0xc9f27a50f82571c1c8423a42970613b8dbda14ef/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/reentrancy/eth_0xc9f27a50f82571c1c8423a42970613b8dbda14ef.sol",
+      "original_source_filename": "RewardsHypervisor.sol",
+      "original_source_path": "contracts/RewardsHypervisor.sol",
+      "source_contract_name": "RewardsHypervisor",
+      "contract_path": "contracts/reentrancy/eth/0xc9f27a50f82571c1c8423a42970613b8dbda14ef/RewardsHypervisor.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/reentrancy/eth_0xc9f27a50f82571c1c8423a42970613b8dbda14ef.sol",
       "input_label_pairs": [
         [
@@ -2200,9 +2356,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/reentrancy/eth_0xc9f27a50f82571c1c8423a42970613b8dbda14ef.sol",
-        "snapshots/body_only/contracts/reentrancy/eth_0xc9f27a50f82571c1c8423a42970613b8dbda14ef.sol",
-        "contracts/reentrancy/eth_0xc9f27a50f82571c1c8423a42970613b8dbda14ef.sol"
+        "snapshots/with_declarations/contracts/reentrancy/eth/0xc9f27a50f82571c1c8423a42970613b8dbda14ef/RewardsHypervisor.sol",
+        "snapshots/body_only/contracts/reentrancy/eth/0xc9f27a50f82571c1c8423a42970613b8dbda14ef/RewardsHypervisor.sol",
+        "contracts/reentrancy/eth/0xc9f27a50f82571c1c8423a42970613b8dbda14ef/RewardsHypervisor.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-12/Visor_exp.sol",
       "notion": "https://web3sec.notion.site/78b71faa9b69449db3e64b1e26c9611d"
@@ -2233,7 +2389,10 @@
       "config_path": "access_control/eth@0xd2869042e12a3506100af1d192b5b04d65137941/config.json",
       "historical_block": 15725066,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "snapshots/with_declarations/contracts/access_control/eth_0xd2869042e12a3506100af1d192b5b04d65137941.sol",
+      "original_source_filename": "StaxLPStaking.sol",
+      "original_source_path": "contracts/StaxLPStaking.sol",
+      "source_contract_name": "StaxLPStaking",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/eth/0xd2869042e12a3506100af1d192b5b04d65137941/StaxLPStaking.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/access_control/eth_0xd2869042e12a3506100af1d192b5b04d65137941.sol",
       "input_label_pairs": [
         [
@@ -2242,7 +2401,7 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/access_control/eth_0xd2869042e12a3506100af1d192b5b04d65137941.sol"
+        "snapshots/with_declarations/contracts/access_control/eth/0xd2869042e12a3506100af1d192b5b04d65137941/StaxLPStaking.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-10/Templedao_exp.sol",
       "notion": "https://web3sec.notion.site/f5e0efb872754102b82731745b102ba3"
@@ -2273,7 +2432,10 @@
       "config_path": null,
       "historical_block": 14684813,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/reentrancy/eth_0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf.sol",
+      "original_source_filename": "CEtherDelegate.sol",
+      "original_source_path": "CEtherDelegate.sol",
+      "source_contract_name": "CEtherDelegate",
+      "contract_path": "contracts/reentrancy/eth/0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf/CEtherDelegate.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/reentrancy/eth_0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf.sol",
       "input_label_pairs": [
         [
@@ -2282,9 +2444,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/reentrancy/eth_0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf.sol",
-        "snapshots/body_only/contracts/reentrancy/eth_0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf.sol",
-        "contracts/reentrancy/eth_0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf.sol"
+        "snapshots/with_declarations/contracts/reentrancy/eth/0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf/CEtherDelegate.sol",
+        "snapshots/body_only/contracts/reentrancy/eth/0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf/CEtherDelegate.sol",
+        "contracts/reentrancy/eth/0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf/CEtherDelegate.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-04/Rari_exp.sol",
       "notion": "https://web3sec.notion.site/9f8f506388c54105abec2af9e6018628"
@@ -2315,7 +2477,10 @@
       "config_path": "arithmetic/eth@0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/arithmetic/eth_0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5.sol",
+      "original_source_filename": "Blacksmith.sol",
+      "original_source_path": "contracts/Blacksmith.sol",
+      "source_contract_name": "Blacksmith",
+      "contract_path": "contracts/arithmetic/eth/0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5/Blacksmith.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/eth_0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5.sol",
       "input_label_pairs": [
         [
@@ -2344,9 +2509,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/arithmetic/eth_0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5.sol",
-        "snapshots/body_only/contracts/arithmetic/eth_0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5.sol",
-        "contracts/arithmetic/eth_0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5.sol"
+        "snapshots/with_declarations/contracts/arithmetic/eth/0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5/Blacksmith.sol",
+        "snapshots/body_only/contracts/arithmetic/eth/0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5/Blacksmith.sol",
+        "contracts/arithmetic/eth/0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5/Blacksmith.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2020-12/Cover_exp.sol",
       "notion": "https://web3sec.notion.site/2baf16c4a2cf43139c32e52bee714ce6"
@@ -2377,7 +2542,10 @@
       "config_path": "arithmetic/eth@0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/arithmetic/eth_0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf.sol",
+      "original_source_filename": "SchnoodleV9.sol",
+      "original_source_path": "/contracts/SchnoodleV9.sol",
+      "source_contract_name": "SchnoodleV9",
+      "contract_path": "contracts/arithmetic/eth/0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf/SchnoodleV9.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/eth_0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf.sol",
       "input_label_pairs": [
         [
@@ -2386,9 +2554,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/arithmetic/eth_0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf.sol",
-        "snapshots/body_only/contracts/arithmetic/eth_0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf.sol",
-        "contracts/arithmetic/eth_0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf.sol"
+        "snapshots/with_declarations/contracts/arithmetic/eth/0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf/SchnoodleV9.sol",
+        "snapshots/body_only/contracts/arithmetic/eth/0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf/SchnoodleV9.sol",
+        "contracts/arithmetic/eth/0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf/SchnoodleV9.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-06/Snood_exp.sol",
       "notion": "https://web3sec.notion.site/a5ba632d10da4b41abcabd22354772df"
@@ -2419,7 +2587,10 @@
       "config_path": "access_control/eth@0xF0b7DE03134857391d8D43Ed48e20EDF21461097/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "snapshots/with_declarations/contracts/access_control/eth_0xf0b7de03134857391d8d43ed48e20edf21461097.sol",
+      "original_source_filename": "NFT.sol",
+      "original_source_path": "contracts/NFT.sol",
+      "source_contract_name": "NFT",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/eth/0xf0b7de03134857391d8d43ed48e20edf21461097/NFT.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/access_control/eth_0xf0b7de03134857391d8d43ed48e20edf21461097.sol",
       "input_label_pairs": [
         [
@@ -2428,7 +2599,7 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/access_control/eth_0xf0b7de03134857391d8d43ed48e20edf21461097.sol"
+        "snapshots/with_declarations/contracts/access_control/eth/0xf0b7de03134857391d8d43ed48e20edf21461097/NFT.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-06/88mph_exp.sol",
       "notion": "https://web3sec.notion.site/36e81a49ab014865a7e4455d0e422a05"
@@ -2459,7 +2630,10 @@
       "config_path": "denial_of_service/eth@0xf42c318dbfbaab0eee040279c6a2588fa01a961d/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/denial_of_service/eth_0xf42c318dbfbaab0eee040279c6a2588fa01a961d.sol",
+      "original_source_filename": "AkuAuction.sol",
+      "original_source_path": "AkuAuction.sol",
+      "source_contract_name": "AkuAuction",
+      "contract_path": "contracts/denial_of_service/eth/0xf42c318dbfbaab0eee040279c6a2588fa01a961d/AkuAuction.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/denial_of_service/eth_0xf42c318dbfbaab0eee040279c6a2588fa01a961d.sol",
       "input_label_pairs": [
         [
@@ -2468,9 +2642,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/denial_of_service/eth_0xf42c318dbfbaab0eee040279c6a2588fa01a961d.sol",
-        "snapshots/body_only/contracts/denial_of_service/eth_0xf42c318dbfbaab0eee040279c6a2588fa01a961d.sol",
-        "contracts/denial_of_service/eth_0xf42c318dbfbaab0eee040279c6a2588fa01a961d.sol"
+        "snapshots/with_declarations/contracts/denial_of_service/eth/0xf42c318dbfbaab0eee040279c6a2588fa01a961d/AkuAuction.sol",
+        "snapshots/body_only/contracts/denial_of_service/eth/0xf42c318dbfbaab0eee040279c6a2588fa01a961d/AkuAuction.sol",
+        "contracts/denial_of_service/eth/0xf42c318dbfbaab0eee040279c6a2588fa01a961d/AkuAuction.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-04/AkutarNFT_exp.sol",
       "notion": "https://web3sec.notion.site/eb82257d44d94a7aac1e67af45aae88f"
@@ -2501,7 +2675,10 @@
       "config_path": "reentrancy/eth@0xfF20817765cB7f73d4bde2e66e067E58D11095C2/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/reentrancy/eth_0xff20817765cb7f73d4bde2e66e067e58d11095c2.sol",
+      "original_source_filename": "Amp.sol",
+      "original_source_path": "Amp.sol",
+      "source_contract_name": "Amp",
+      "contract_path": "contracts/reentrancy/eth/0xff20817765cb7f73d4bde2e66e067e58d11095c2/Amp.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/reentrancy/eth_0xff20817765cb7f73d4bde2e66e067e58d11095c2.sol",
       "input_label_pairs": [
         [
@@ -2510,9 +2687,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/reentrancy/eth_0xff20817765cb7f73d4bde2e66e067e58d11095c2.sol",
-        "snapshots/body_only/contracts/reentrancy/eth_0xff20817765cb7f73d4bde2e66e067e58d11095c2.sol",
-        "contracts/reentrancy/eth_0xff20817765cb7f73d4bde2e66e067e58d11095c2.sol"
+        "snapshots/with_declarations/contracts/reentrancy/eth/0xff20817765cb7f73d4bde2e66e067e58d11095c2/Amp.sol",
+        "snapshots/body_only/contracts/reentrancy/eth/0xff20817765cb7f73d4bde2e66e067e58d11095c2/Amp.sol",
+        "contracts/reentrancy/eth/0xff20817765cb7f73d4bde2e66e067e58d11095c2/Amp.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-08/Cream_exp.sol",
       "notion": "https://web3sec.notion.site/ec6ef483727a4b90b7935f8e81fee64d"
@@ -2543,7 +2720,10 @@
       "config_path": "reentrancy/gnosis@0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/reentrancy/gnosis_0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9.sol",
+      "original_source_filename": "PermittableToken.sol",
+      "original_source_path": "PermittableToken.sol",
+      "source_contract_name": "PermittableToken",
+      "contract_path": "contracts/reentrancy/gnosis/0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9/PermittableToken.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/reentrancy/gnosis_0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9.sol",
       "input_label_pairs": [
         [
@@ -2556,9 +2736,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/reentrancy/gnosis_0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9.sol",
-        "snapshots/body_only/contracts/reentrancy/gnosis_0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9.sol",
-        "contracts/reentrancy/gnosis_0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9.sol"
+        "snapshots/with_declarations/contracts/reentrancy/gnosis/0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9/PermittableToken.sol",
+        "snapshots/body_only/contracts/reentrancy/gnosis/0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9/PermittableToken.sol",
+        "contracts/reentrancy/gnosis/0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9/PermittableToken.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-03/HundredFinance_exp.sol",
       "notion": "https://web3sec.notion.site/3428cd9941fc49b4988bcb0c1fbcfb37"
@@ -2589,7 +2769,10 @@
       "config_path": "arithmetic/opt@0x7100cbca885905f922a19006cf7fd5d0e1bbb26c/config.json",
       "historical_block": 90760765,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/arithmetic/opt_0x7100cbca885905f922a19006cf7fd5d0e1bbb26c.sol",
+      "original_source_filename": "CErc20Delegate.sol",
+      "original_source_path": "contracts/protocol/token/CErc20Delegate.sol",
+      "source_contract_name": "CErc20Delegate",
+      "contract_path": "contracts/arithmetic/opt/0x7100cbca885905f922a19006cf7fd5d0e1bbb26c/CErc20Delegate.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/opt_0x7100cbca885905f922a19006cf7fd5d0e1bbb26c.sol",
       "input_label_pairs": [
         [
@@ -2598,9 +2781,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/arithmetic/opt_0x7100cbca885905f922a19006cf7fd5d0e1bbb26c.sol",
-        "snapshots/body_only/contracts/arithmetic/opt_0x7100cbca885905f922a19006cf7fd5d0e1bbb26c.sol",
-        "contracts/arithmetic/opt_0x7100cbca885905f922a19006cf7fd5d0e1bbb26c.sol"
+        "snapshots/with_declarations/contracts/arithmetic/opt/0x7100cbca885905f922a19006cf7fd5d0e1bbb26c/CErc20Delegate.sol",
+        "snapshots/body_only/contracts/arithmetic/opt/0x7100cbca885905f922a19006cf7fd5d0e1bbb26c/CErc20Delegate.sol",
+        "contracts/arithmetic/opt/0x7100cbca885905f922a19006cf7fd5d0e1bbb26c/CErc20Delegate.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-04/HundredFinance_2_exp.sol",
       "notion": "https://web3sec.notion.site/e7c51d4fa49f45d59222e8822d2d4f13"
@@ -2631,7 +2814,10 @@
       "config_path": "arithmetic/opt@0xe3b81318b1b6776f0877c3770afddff97b9f5fe5/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/arithmetic/opt_0xe3b81318b1b6776f0877c3770afddff97b9f5fe5.sol",
+      "original_source_filename": "CErc20Immutable.sol",
+      "original_source_path": "contracts/CErc20Immutable.sol",
+      "source_contract_name": "CErc20Immutable",
+      "contract_path": "contracts/arithmetic/opt/0xe3b81318b1b6776f0877c3770afddff97b9f5fe5/CErc20Immutable.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/opt_0xe3b81318b1b6776f0877c3770afddff97b9f5fe5.sol",
       "input_label_pairs": [
         [
@@ -2640,9 +2826,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/arithmetic/opt_0xe3b81318b1b6776f0877c3770afddff97b9f5fe5.sol",
-        "snapshots/body_only/contracts/arithmetic/opt_0xe3b81318b1b6776f0877c3770afddff97b9f5fe5.sol",
-        "contracts/arithmetic/opt_0xe3b81318b1b6776f0877c3770afddff97b9f5fe5.sol"
+        "snapshots/with_declarations/contracts/arithmetic/opt/0xe3b81318b1b6776f0877c3770afddff97b9f5fe5/CErc20Immutable.sol",
+        "snapshots/body_only/contracts/arithmetic/opt/0xe3b81318b1b6776f0877c3770afddff97b9f5fe5/CErc20Immutable.sol",
+        "contracts/arithmetic/opt/0xe3b81318b1b6776f0877c3770afddff97b9f5fe5/CErc20Immutable.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-05/Sonne_exp.sol",
       "notion": "https://web3sec.notion.site/0e2e6e70f2c3433d9c8674bb8667c0a9"
@@ -2673,7 +2859,10 @@
       "config_path": "arithmetic/poly@0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95/config.json",
       "historical_block": null,
       "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
-      "contract_path": "contracts/arithmetic/poly_0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95.sol",
+      "original_source_filename": "MTokenERC777.sol",
+      "original_source_path": "MTokenERC777.sol",
+      "source_contract_name": "MTokenERC777",
+      "contract_path": "contracts/arithmetic/poly/0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95/MTokenERC777.sol",
       "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/poly_0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95.sol",
       "input_label_pairs": [
         [
@@ -2682,9 +2871,9 @@
         ]
       ],
       "source_files": [
-        "snapshots/with_declarations/contracts/arithmetic/poly_0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95.sol",
-        "snapshots/body_only/contracts/arithmetic/poly_0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95.sol",
-        "contracts/arithmetic/poly_0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95.sol"
+        "snapshots/with_declarations/contracts/arithmetic/poly/0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95/MTokenERC777.sol",
+        "snapshots/body_only/contracts/arithmetic/poly/0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95/MTokenERC777.sol",
+        "contracts/arithmetic/poly/0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95/MTokenERC777.sol"
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-06/SafeDollar_exp.sol",
       "notion": "https://web3sec.notion.site/98eef9de488640e29eed6e77d6eee240"

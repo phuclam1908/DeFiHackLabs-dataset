@@ -2,7 +2,9 @@
   "instructions": "Copy this template; replace example values after manual review. Checks remain false until actually verified.",
   "project": "Reviewed project",
   "reviewer": "Reviewer name",
-  "source_file": "../02_ai_labels_need_verification/contracts/access_control/eth_0x1111111111111111111111111111111111111111.sol",
+  "chain": "eth",
+  "address": "0x1111111111111111111111111111111111111111",
+  "source_file": "../02_ai_labels_need_verification/contracts/access_control/eth/0x1111111111111111111111111111111111111111/OriginalName.sol",
   "source_sha256": "REPLACE_WITH_ACTUAL_SOURCE_SHA256",
   "source_address": "0x1111111111111111111111111111111111111111",
   "compiler": {
@@ -13,7 +15,7 @@
     "evm": null
   },
   "entry": {
-    "name": "eth_0x1111111111111111111111111111111111111111.sol",
+    "name": "OriginalName.sol",
     "pragma": "0.8.20",
     "source": "https://etherscan.io/address/0x1111111111111111111111111111111111111111#code",
     "vulnerabilities": [

@@ -3,11 +3,10 @@ Nhãn tay do AI gán, cần xác minh; không dùng như ground truth đã xác 
 
 ID mẫu: 101. Ground truth: ground_truth_ai_candidates.json (101 contract).
 Mỗi path trong JSON tính từ thư mục chứa JSON và trỏ đúng file .sol. Source là explorer của địa chỉ source; PoC nằm trong provenance/Excel.
+Cấu trúc source: contracts/<category>/<chain>/<address>/<tên_file_gốc>.sol. name trong GT giữ nguyên tên file; khóa nội bộ trong manifest dùng chain+address để tránh nhầm các file trùng tên.
 Source được copy nguyên bytes; không đổi dòng hoặc tự đánh lại nhãn. Một nhóm category có thể được gộp các dòng nhưng giữ nguyên mọi cặp (category, line).
 Python 3.10+: python3 verify.py
 Compile (chỉ dùng compiler đã cài): python3 verify.py --compile
 Các file JSON chỉ có đúng schema SmartBugs; metadata, compiler settings và trạng thái bằng chứng nằm ngoài GT trong manifest/provenance.
 Ground truth = [] là chưa có nhãn; không diễn giải thành contract an toàn. Các bộ AI/review không phải nhãn đã verified.
 Giới hạn: xác minh snapshot tĩnh, chưa replay exploit, chưa xác minh toàn bộ taxonomy. Bản thân việc compile không chứng minh có lỗ hổng.
-
-Kết quả compile snapshot theo source hash: {'passed': 80, 'failed': 1, 'missing_compiler': 20}. Đây là kết quả lần verify trước; xem prior_compile_report.csv.

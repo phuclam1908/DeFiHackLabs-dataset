@@ -3,6 +3,7 @@ Chưa có nhãn ground truth; không phải mẫu âm tính/contract an toàn
 
 ID mẫu: 41. Ground truth: ground_truth.json (0 contract).
 Mỗi path trong JSON tính từ thư mục chứa JSON và trỏ đúng file .sol. Source là explorer của địa chỉ source; PoC nằm trong provenance/Excel.
+Cấu trúc source: contracts/<category>/<chain>/<address>/<tên_file_gốc>.sol. name trong GT giữ nguyên tên file; khóa nội bộ trong manifest dùng chain+address để tránh nhầm các file trùng tên.
 Source được copy nguyên bytes; không đổi dòng hoặc tự đánh lại nhãn. Một nhóm category có thể được gộp các dòng nhưng giữ nguyên mọi cặp (category, line).
 Python 3.10+: python3 verify.py
 Compile (chỉ dùng compiler đã cài): python3 verify.py --compile

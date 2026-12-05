@@ -52,12 +52,59 @@ def pairs(entry):
     return {(v["category"], n) for v in entry["vulnerabilities"] for n in v["lines"]}
 
 
-def canonical(entry, source):
+def original_source_identity(files, target, config):
+    """Resolve the original filename declaring the verified compilation target."""
+    candidates = [path for path, text in files.items()
+                  if re.search(r"(?m)^\s*(?:abstract\s+)?(?:contract|library)\s+" + re.escape(target) + r"\b", text)]
+    preferred = [config[k] for k in ["ContractFileName", "FileName"] if config.get(k)]
+    chosen = None
+    for preferred_path in preferred:
+        hits = [path for path in candidates if path.replace("\\", "/") == preferred_path.replace("\\", "/")]
+        if len(hits) == 1:
+            chosen = hits[0]
+            break
+    if chosen is None and len(candidates) == 1:
+        chosen = candidates[0]
+    if chosen is None:
+        raise ValueError(f"Original target source filename is ambiguous: {target}: {candidates}")
+    filename = Path(chosen.replace("\\", "/")).name
+    if not filename.endswith(".sol"):
+        raise ValueError("Expected original Solidity filename: " + chosen)
+    return {"original_source_filename": filename, "original_source_path": chosen, "source_contract_name": target}
+
+
+def original_source_names(root, reports, bindings):
+    result = {}
+    for name, binding in bindings.items():
+        config = runtime.load(root / binding["config_path"])
+        result[name] = original_source_identity(crawl.split_sources(config), config["ContractName"], config)
+    import restore_notion_marked as restoration
+    evidence = root / "smartbugs_format/notion_marked_evidence"
+    external, cache, extras = restoration.load_evidence(root)
+    external = {r["name"]: r for r in external["records"]}
+    strict = {r["name"]: r for r in runtime.load(evidence / "excluded_initial_20.json")}
+    inputs = runtime.load(evidence / "inputs.json")
+    for record in reports:
+        if record["status"] not in {"accepted", "poc_supported"}:
+            continue
+        if record.get("config_path"):
+            config = runtime.load(root / record["config_path"])
+            files, target = crawl.split_sources(config), config["ContractName"]
+        else:
+            name = record["original_name"]
+            files, _, _, spec, _, _ = restoration.replacement_bundle(root, external[name], strict[name], inputs, cache, extras)
+            config, target = {}, spec["name"]
+        result[record["name"]] = original_source_identity(files, target, config)
+    return result
+
+
+def canonical(entry, source, original_filename):
     grouped = defaultdict(set)
     for category, line in pairs(entry):
         grouped[category].add(line)
     vulns = [{"lines": sorted(lines), "category": cat} for cat, lines in sorted(grouped.items())]
-    result = {"name": entry["name"], "path": f"contracts/{vulns[0]['category']}/{entry['name']}",
+    chain, address = entry["name"].removesuffix(".sol").split("_", 1)
+    result = {"name": original_filename, "path": f"contracts/{vulns[0]['category']}/{chain}/{address}/{original_filename}",
               "pragma": entry["pragma"], "source": source, "vulnerabilities": vulns}
     if pairs(result) != pairs(entry):
         raise ValueError("Export changed label positions/categories")
@@ -73,7 +120,7 @@ def workbook_rows(path):
     return {r["ID mẫu"]: r for r in rows}
 
 
-def legacy_bindings(root, entries, summary_rows, manual_rows):
+def legacy_bindings(root, entries, summary_rows, manual_rows, extra_ids=()):
     """Reproduce flattened text, bind actual implementation source to cached metadata."""
     rows = copy.deepcopy(summary_rows)
     labels = {(r["vuln_type"], r["chain"], r["address"].lower()): r for r in manual_rows if r["status"] == "labeled"}
@@ -87,7 +134,7 @@ def legacy_bindings(root, entries, summary_rows, manual_rows):
             groups[(row["chain"], row["address"].lower())].append(row)
     result = {}
     for entry in entries:
-        if entry["line_source"] not in {"manual", "root_cause_text", "poc_description"}:
+        if entry["line_source"] not in {"manual", "root_cause_text", "poc_description"} and entry["name"] not in extra_ids:
             continue
         row = groups[entry["chain"], entry["address"].lower()][0]
         folder = root / row["folder"]
@@ -134,6 +181,7 @@ def write_excel(path, title, rows, skipped=None):
     warn = book.add_format({"bg_color": "#FFF2CC", "font_color": "#7F6000"})
     columns = [
         ("chain", "Chain", 9), ("address", "Địa chỉ mẫu", 45), ("project", "Dự án", 25),
+        ("source_filename", "Tên file source gốc", 34), ("contract_name", "Tên contract trong source", 35),
         ("bundle", "Bộ dữ liệu", 39), ("status", "Trạng thái", 49),
         ("reason", "Lý do / việc cần làm", 105), ("categories", "Category hiện tại", 31),
         ("source_address", "Địa chỉ source / implementation", 45),
@@ -187,6 +235,7 @@ def write_excel(path, title, rows, skipped=None):
         ("Nhãn ứng viên", "AI/mô tả/PoC bổ sung/category chưa chốt là dữ liệu cần review, không dùng để kết luận nhãn đã verified."),
         ("Chưa có GT", "ground_truth.json = [] có nghĩa chưa có mẫu được gán nhãn, không có nghĩa các contract là benign/an toàn."),
         ("Nhật ký", "Các ghi chú 41 mẫu chưa GT được kế thừa từ hồ sơ cũ; chưa xác minh mới từng vụ."),
+        ("Tên file và địa chỉ", "Tên .sol/name trong GT là tên file gốc. Thư mục category/chain/address phân biệt các mẫu trùng tên. ID mẫu là khóa nội bộ, không phải tên file source."),
         ("Final", "final.json khởi tạo với 40 mẫu chỉ có vị trí trong thân hàm, không có 6 cờ category đã ghi nhận. Chỉ bổ sung sau review và compile; không tự gộp nhãn AI."),
         ("Giới hạn", "Category các bộ cũ kế thừa; không tuyên bố đã kiểm chứng toàn bộ taxonomy hoặc replay exploit. Hai snapshot 40/63 giữ nguyên khi cập nhật final."),
     ]
@@ -228,7 +277,9 @@ def main():
     raw = defaultdict(list)
     for r in summary_rows:
         raw[r["chain"] + "_" + r["address"].lower() + ".sol"].append(r)
-    bindings = legacy_bindings(root, legacy_entries, summary_rows, manual_rows)
+    excluded = {name for name, row in workbook.items() if row["Trạng thái địa chỉ"] in {"Target cũ đã được thay thế", "Loại: phiên bản đã vá"}}
+    bindings = legacy_bindings(root, legacy_entries, summary_rows, manual_rows, excluded)
+    source_names = original_source_names(root, reports, bindings)
     print(f"Reproduced {len(bindings)} legacy source bindings; {sum(b['uses_implementation'] for b in bindings.values())} implementations", flush=True)
     locations = read_csv(audit / "notion_locations.csv")
     headers = {r["name"] for r in locations if r["kind"] == "function_header"}
@@ -251,6 +302,7 @@ def main():
         raise ValueError("Unaccounted sample IDs")
     out.mkdir(parents=True)
     index = {"created_at_utc": datetime.now(timezone.utc).isoformat(),
+             "source_layout": "category/chain/address/original-source-filename; GT name is original filename",
              "source_workbook": source_book.relative_to(root).as_posix(),
              "source_workbook_sha256": runtime.sha(source_book.read_bytes()),
              "selection_policy": "keep both 40 body-only and 63 declaration-inclusive snapshots; final begins with 40; exclude all six open category flags",
@@ -260,7 +312,7 @@ def main():
     for role, names in buckets.items():
         destination = out / role
         destination.mkdir()
-        manifest = {"schema_version": 1, "role": ROLES[role], "scope": "offline static evidence; no exploit replay",
+        manifest = {"schema_version": 2, "role": ROLES[role], "scope": "offline static evidence; no exploit replay",
                     "ground_truth_files": [], "cases": {}, "source_files": {}}
         gt, spreadsheet_rows, original_provenance = [], [], []
         for name in sorted(names):
@@ -289,7 +341,8 @@ def main():
                                      "source_address": address, "source_sha256": runtime.sha((sb / entry["path"]).read_bytes()),
                                      "compiler": {"version": entry["pragma"], **entry["compiler"]},
                                      "source_binding_scope": "excluded source retained as reference only"})
-                normalized = canonical(entry, metadata["expected_source"])
+                metadata.update(source_names[name])
+                normalized = canonical(entry, metadata["expected_source"], metadata["original_source_filename"])
                 src = sb / entry["path"]
                 paths = [normalized["path"]]
                 if role == "01_verified":
@@ -317,7 +370,7 @@ def main():
                 for src in sorted(source_folder.rglob("*")):
                     if not src.is_file() or (src.suffix not in {".sol", ".vy"} and src.name != "config.json"):
                         continue
-                    relative = Path("contracts") / name.removesuffix(".sol") / src.relative_to(source_folder)
+                    relative = Path("contracts") / Path(folders[0]).parts[0] / chain / address / src.relative_to(source_folder)
                     target = destination / relative
                     target.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(src, target)
@@ -342,6 +395,8 @@ def main():
                 reason += "\nGiữ trong bản 63 có khai báo/tham số; chưa đưa vào final/body-only vì có vị trí ở header."
             row = {
                 "id": name, "chain": chain, "address": address, "project": metadata["project"], "bundle": role,
+                "source_filename": metadata.get("original_source_filename", "Nhiều file gốc; xem danh sách"),
+                "contract_name": metadata.get("source_contract_name", ""),
                 "status": bookrow["Trạng thái địa chỉ"], "reason": reason,
                 "categories": bookrow["Category hiện tại"] or "", "source_address": metadata.get("source_address", ""),
                 "source_verified": "Có; theo snapshot" if name in current or name in bindings else "Chưa xác nhận đúng target lỗi",
@@ -363,26 +418,27 @@ def main():
             spreadsheet_rows.append(row)
             all_rows.append(row)
             index["assignment"][name] = role
-        gt.sort(key=lambda e: e["name"])
+        gt.sort(key=runtime.sample_id)
         if role == "01_verified":
             files = [("ground_truth_with_declarations.json", [{**e, "path": "snapshots/with_declarations/" + e["path"]} for e in gt], False),
-                     ("ground_truth_body_only.json", [{**e, "path": "snapshots/body_only/" + e["path"]} for e in gt if e["name"] in body_only], True),
-                     ("final.json", [e for e in gt if e["name"] in body_only], True)]
-            ledger = {e["name"]: {"source_sha256": manifest["cases"][e["name"]]["source_sha256"],
+                     ("ground_truth_body_only.json", [{**e, "path": "snapshots/body_only/" + e["path"]} for e in gt if runtime.sample_id(e) in body_only], True),
+                     ("final.json", [e for e in gt if runtime.sample_id(e) in body_only], True)]
+            ledger = {runtime.sample_id(e): {"source_sha256": manifest["cases"][runtime.sample_id(e)]["source_sha256"],
                                   "label_sha256": runtime.label_hash(e), "reviewer": "saved_annotation_review_and_current_filter",
                                   "scope": "static annotation/compile evidence; no open category flag in saved review; exploit not replayed",
-                                  "evidence": [manifest["cases"][e["name"]]["notion"], manifest["cases"][e["name"]]["poc"]]}
+                                  "evidence": [manifest["cases"][runtime.sample_id(e)]["notion"], manifest["cases"][runtime.sample_id(e)]["poc"]]}
                       for e in files[-1][1]}
             dump(destination / "final_reviews.json", {"schema_version": 1, "contracts": ledger})
             dump(destination / "excluded_ids.json", sorted(excluded))
             dump(destination / "review_receipt.example.json", {
                 "instructions": "Copy this template; replace example values after manual review. Checks remain false until actually verified.",
-                "project": "Reviewed project", "reviewer": "Reviewer name",
-                "source_file": "../02_ai_labels_need_verification/contracts/access_control/eth_0x1111111111111111111111111111111111111111.sol",
+                "project": "Reviewed project", "reviewer": "Reviewer name", "chain": "eth",
+                "address": "0x1111111111111111111111111111111111111111",
+                "source_file": "../02_ai_labels_need_verification/contracts/access_control/eth/0x1111111111111111111111111111111111111111/OriginalName.sol",
                 "source_sha256": "REPLACE_WITH_ACTUAL_SOURCE_SHA256",
                 "source_address": "0x1111111111111111111111111111111111111111",
                 "compiler": {"version": "0.8.20", "optimize": False, "runs": 200, "via_ir": False, "evm": None},
-                "entry": {"name": "eth_0x1111111111111111111111111111111111111111.sol", "pragma": "0.8.20",
+                "entry": {"name": "OriginalName.sol", "pragma": "0.8.20",
                           "source": "https://etherscan.io/address/0x1111111111111111111111111111111111111111#code",
                           "vulnerabilities": [{"lines": [1], "category": "access_control"}]},
                 "checks": {"source_verified": False, "target_binding_verified": False,
@@ -410,6 +466,7 @@ def main():
         text = (f"{role}\n{ROLES[role]}\n\n"
                 f"ID mẫu: {len(names)}. Ground truth: " + ", ".join(f"{filename} ({len(es)} contract)" for filename, es, _ in files) + ".\n"
                 "Mỗi path trong JSON tính từ thư mục chứa JSON và trỏ đúng file .sol. Source là explorer của địa chỉ source; PoC nằm trong provenance/Excel.\n"
+                "Cấu trúc source: contracts/<category>/<chain>/<address>/<tên_file_gốc>.sol. name trong GT giữ nguyên tên file; khóa nội bộ trong manifest dùng chain+address để tránh nhầm các file trùng tên.\n"
                 "Source được copy nguyên bytes; không đổi dòng hoặc tự đánh lại nhãn. Một nhóm category có thể được gộp các dòng nhưng giữ nguyên mọi cặp (category, line).\n"
                 "Python 3.10+: python3 verify.py\nCompile (chỉ dùng compiler đã cài): python3 verify.py --compile\n"
                 "Các file JSON chỉ có đúng schema SmartBugs; metadata, compiler settings và trạng thái bằng chứng nằm ngoài GT trong manifest/provenance.\n"

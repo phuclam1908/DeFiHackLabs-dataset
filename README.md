@@ -9,7 +9,7 @@ Source smart contract đã verify từ Etherscan, phân tích Notion DeFi Hacks 
 | Hạng mục | Kết quả verify gần nhất |
 |---|---|
 | Mapping, đường dẫn, dòng nhãn và hash | Đạt; bộ Notion 69 contract / 91 vị trí, bộ gộp 71 contract / 93 vị trí |
-| Unit test | 45/45 đạt |
+| Unit test | 54/54 đạt, gồm kiểm thử đóng gói và giữ tên file gốc |
 | Compile bộ gộp | 71/71 đạt bằng compiler và flags đã ghi trong bằng chứng |
 | Hồ sơ xác minh lịch sử | Replay offline 20/20 hồ sơ; runtime UraniumPair khớp nguyên vẹn với bytecode lịch sử đã lưu |
 | Cache nguồn | 71 trang Notion, 71 PoC và 77 cặp config/response Etherscan khớp snapshot |
@@ -37,6 +37,8 @@ Các bộ mới nằm trong [dataset_bundles_2026-12-05](dataset_bundles_2026-12
 | `05_excluded_reference/` | 7 | 6 target cũ đã thay và 1 bản GYM đã vá; GT là `[]` |
 
 Mỗi GT dùng đúng schema SmartBugs; `path` tính từ JSON và trỏ file `.sol`, `source` trỏ explorer của đúng source/implementation. Source copy nguyên bytes; PoC và metadata compiler nằm riêng trong provenance/Excel/manifest. Các bộ AI/review là nhãn ứng viên; `[]` không được hiểu là mẫu an toàn. Các số 40/63/final là các góc nhìn có phần giao nhau, không cộng thành các contract mới.
+
+Tên file giữ đúng tên nguồn gốc từ metadata/source verified, còn địa chỉ nằm ở thư mục: `contracts/<category>/<chain>/<address>/<tên_file_gốc>.sol`. Ví dụ `name` là `UraniumPair.sol`, `path` là `contracts/arithmetic/bsc/0x9b9bad4c6513e0ff3fb77c739359d59601c7caff/UraniumPair.sol`. Tên như `Token.sol` có thể trùng giữa các địa chỉ; công cụ phân biệt bằng chain/địa chỉ trong path. Nội dung flatten và số dòng nhãn giữ nguyên.
 
 Trong `01_verified`, chạy `python3 verify.py --compile --gt final.json`. Bổ sung sau review bằng `promote_final.py` và mẫu `review_receipt.example.json`; công cụ kiểm tra source hash, dòng trong thân hàm, category được reviewer xác nhận và compile, đồng thời lưu backup của final. Hai snapshot không bị ghi đè. Mức xác minh hiện tại vẫn là snapshot tĩnh; exploit chưa replay và category chưa phân loại lại toàn bộ.
 
