@@ -1,0 +1,3302 @@
+{
+  "schema_version": 1,
+  "human_approved": false,
+  "count": 19,
+  "cases": [
+    {
+      "project": "PancakeHunny",
+      "status": "hold_taxonomy",
+      "proposed_lines": [],
+      "root_lines": [
+        2970
+      ],
+      "sink_lines": [
+        2977
+      ],
+      "root_cause": "Tính reward từ toàn bộ balance minter, bao gồm token donation.",
+      "static_call_path": "donate CAKE → cakeVault.getReward → mintFor → balanceOf-based contribution",
+      "poc_markers": [
+        "cake.transfer(hunnyMinter",
+        "cakeVault.getReward()"
+      ],
+      "counterevidence": "mintFor có onlyMinter; PoC đi qua Vault.",
+      "proof_gap": "Chưa duyệt donation accounting vào arithmetic của profile này.",
+      "sample_id": "bsc_0x109ea28dbdea5e6ec126fbc8c33845dfe812a300.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Review category and proposed root/sink locations against the stated export policy.",
+      "current_category": "arithmetic",
+      "proposed_category": null,
+      "original_label_lines": [
+        2970
+      ],
+      "baseline_final_lines": [
+        2970
+      ],
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/arithmetic/bsc/0x109ea28dbdea5e6ec126fbc8c33845dfe812a300/HunnyMinter.sol",
+      "source_sha256": "69dc153dbfb5f0f9aa93f222c9b7c992a94b02aafe585286fe1653c19bb67763",
+      "original_source_filename": "HunnyMinter.sol",
+      "source_url": "https://bscscan.com/address/0x109ea28dbdea5e6ec126fbc8c33845dfe812a300#code",
+      "source_evidence": [
+        {
+          "line": 2970,
+          "text": "        uint hunnyBNBAmount = tokenToHunnyBNB(flip, IBEP20(flip).balanceOf(address(this)));",
+          "roles": [
+            "root"
+          ]
+        },
+        {
+          "line": 2977,
+          "text": "        mint(mintHunny, to);",
+          "roles": [
+            "sink"
+          ]
+        }
+      ],
+      "original_annotation_evidence": [
+        {
+          "block_id": "4db49459-4723-4a72-b426-ee14f29cf162",
+          "snippet_line": 22,
+          "target_snippet_line": 22,
+          "annotation": "        uint hunnyBNBAmount = tokenToHunnyBNB(flip, IBEP20(flip).balanceOf(address(this))); //vulnerable point",
+          "snippet_code": "uint hunnyBNBAmount = tokenToHunnyBNB(flip, IBEP20(flip).balanceOf(address(this)));",
+          "function": "mintFor",
+          "marker_kind": "inline",
+          "function_snippet_line": 18,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "HunnyMinter.sol",
+              "source_line": 2969,
+              "source_end_line": 2969,
+              "function": "mintFor",
+              "function_line": 2965,
+              "owner": "HunnyMinter",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 2970,
+          "source_code": "        uint hunnyBNBAmount = tokenToHunnyBNB(flip, IBEP20(flip).balanceOf(address(this)));",
+          "flatten_code": "        uint hunnyBNBAmount = tokenToHunnyBNB(flip, IBEP20(flip).balanceOf(address(this)));",
+          "source_sha256": "f2c80b7be3df3f2d78aa3dc93b8c2a73544bc42b99dc7d7a66c37e2c8fb9fac5",
+          "raw_source_path": "arithmetic/bsc@0x109Ea28dbDea5E6ec126FbC8c33845DFe812a300/HunnyMinter.sol"
+        }
+      ],
+      "notion_url": "https://web3sec.notion.site/13bc12c60a24491086b5334242eb47dd",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-06/PancakeHunny_exp.sol",
+      "poc_snapshot_key": "src/test/2021-06/PancakeHunny_exp.sol",
+      "poc_sha256": "df166a897e20c3ca4ef213dadd1d1e36b554a981faab65a7b6c340a0454e972a",
+      "poc_git_blob_sha": "d5d917b37a1721a0daff81d150e8f5e037552db2",
+      "poc_evidence": [
+        {
+          "marker": "cake.transfer(hunnyMinter",
+          "matches": [
+            {
+              "line": 60,
+              "text": "cake.transfer(hunnyMinter, 59_880_957_483_227_401_400);"
+            }
+          ]
+        },
+        {
+          "marker": "cakeVault.getReward()",
+          "matches": [
+            {
+              "line": 65,
+              "text": "cakeVault.getReward();"
+            }
+          ]
+        }
+      ],
+      "poc_fork_anchors": [
+        {
+          "line": 41,
+          "text": "cheat.createSelectFork(\"bsc\", 7_962_338); //fork bsc at block 7962338"
+        }
+      ],
+      "source_binding": {
+        "source_address": "0x109ea28dbdea5e6ec126fbc8c33845dfe812a300",
+        "source_address_literal_in_saved_poc": true,
+        "source_selection_uses_implementation": false,
+        "manifest_historical_block": null,
+        "status": "direct_address_and_static_call_path; no new historical runtime equality check"
+      },
+      "compiler": {
+        "version": "0.6.12",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "saved_compile": {
+        "sample_id": "bsc_0x109ea28dbdea5e6ec126fbc8c33845dfe812a300.sol",
+        "name": "HunnyMinter.sol",
+        "path": "contracts/arithmetic/bsc/0x109ea28dbdea5e6ec126fbc8c33845dfe812a300/HunnyMinter.sol",
+        "version": "0.6.12",
+        "source_sha256": "69dc153dbfb5f0f9aa93f222c9b7c992a94b02aafe585286fe1653c19bb67763",
+        "solc_ok": "1",
+        "solc_binary_sha256": "f6cb519b01dabc61cab4c184a3db11aa591d18151e362fcae850e42cffdfb09a",
+        "compiler_flags": "--optimize --optimize-runs 200",
+        "error": ""
+      },
+      "checks": {
+        "source_hashes_match": true,
+        "saved_compile_matches_source_and_flags": true,
+        "poc_hash_and_git_blob_match": true,
+        "review_lines_in_exact_body": true
+      },
+      "label_origin": "not_exported_pending_review",
+      "human_approved": false,
+      "compile_rerun": false,
+      "exploit_replayed": false,
+      "promoted": false
+    },
+    {
+      "project": "SpaceGodzilla",
+      "status": "hold_taxonomy",
+      "proposed_lines": [],
+      "root_lines": [
+        1233
+      ],
+      "sink_lines": [
+        1220,
+        1248
+      ],
+      "root_cause": "Caller kích hoạt treasury liquidity ở giá bị thao túng; giao thoa visibility và economics.",
+      "static_call_path": "swapTokensForOther → đẩy giá → swapAndLiquifyStepv1 → swap ngược",
+      "poc_markers": [
+        "ISpaceGodzilla(SpaceGodzilla).swapTokensForOther(",
+        "ISpaceGodzilla(SpaceGodzilla).swapAndLiquifyStepv1()"
+      ],
+      "counterevidence": "Stepv1 truyền đúng thứ tự token/USDT; LP về tokenOwner, không về attacker.",
+      "proof_gap": "Giữ hold category cùng template MBC/Burner.",
+      "sample_id": "bsc_0x2287c04a15bb11ad1358ba5702c1c95e2d13a5e0.sol",
+      "cohort": "difference_22",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Review category and proposed root/sink locations against the stated export policy.",
+      "current_category": "access_control",
+      "proposed_category": null,
+      "original_label_lines": [
+        1230
+      ],
+      "baseline_final_lines": null,
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/access_control/bsc/0x2287c04a15bb11ad1358ba5702c1c95e2d13a5e0/SpaceGodzilla.sol",
+      "source_sha256": "a6901a06eb9882e7b607b58ddc92d7dcded2e268386ba16140815f97cdaffcd7",
+      "original_source_filename": "SpaceGodzilla.sol",
+      "source_url": "https://bscscan.com/address/0x2287c04a15bb11ad1358ba5702c1c95e2d13a5e0#code",
+      "source_evidence": [
+        {
+          "line": 1220,
+          "text": "        uniswapV2Router.swapExactTokensForTokensSupportingFeeOnTransferTokens(",
+          "roles": [
+            "sink"
+          ]
+        },
+        {
+          "line": 1233,
+          "text": "        addLiquidityUsdt(tokenBalance, ethBalance);",
+          "roles": [
+            "root"
+          ]
+        },
+        {
+          "line": 1248,
+          "text": "        uniswapV2Router.addLiquidity(",
+          "roles": [
+            "sink"
+          ]
+        }
+      ],
+      "original_annotation_evidence": [
+        {
+          "block_id": "90af145d-59e5-4ff3-a74e-638fafaaf1d1",
+          "snippet_line": 1,
+          "target_snippet_line": 1,
+          "annotation": "function swapAndLiquifyStepv1() public {   //vulnerable point",
+          "snippet_code": "function swapAndLiquifyStepv1() public {",
+          "function": "swapAndLiquifyStepv1",
+          "marker_kind": "inline",
+          "function_snippet_line": 1,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "SpaceGodzilla.sol",
+              "source_line": 1229,
+              "source_end_line": 1229,
+              "function": "swapAndLiquifyStepv1",
+              "function_line": 1229,
+              "owner": "SpaceGodzilla",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 1230,
+          "source_code": "    function swapAndLiquifyStepv1() public {",
+          "flatten_code": "    function swapAndLiquifyStepv1() public {",
+          "source_sha256": "8362c48e4fd391281d4c3526a80ee404d8b04b6cce8f5ddfa5ef5c589a667cc0",
+          "raw_source_path": "access_control/bsc@0x2287c04a15bb11ad1358ba5702c1c95e2d13a5e0/SpaceGodzilla.sol"
+        }
+      ],
+      "notion_url": "https://web3sec.notion.site/25b8a47d86024ad6819c9a959cdc91bb",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-07/SpaceGodzilla_exp.sol",
+      "poc_snapshot_key": "src/test/2022-07/SpaceGodzilla_exp.sol",
+      "poc_sha256": "ea602edc5bf4b7cd0df75c64f9d9945482c87e3354fbcf78b99f0d30cd088849",
+      "poc_git_blob_sha": "02a17419acc4dfd6967b9aa8b769b2c2353ca3a6",
+      "poc_evidence": [
+        {
+          "marker": "ISpaceGodzilla(SpaceGodzilla).swapTokensForOther(",
+          "matches": [
+            {
+              "line": 81,
+              "text": "ISpaceGodzilla(SpaceGodzilla).swapTokensForOther(69_127_461_036_369_179_405_415_017_714);"
+            }
+          ]
+        },
+        {
+          "marker": "ISpaceGodzilla(SpaceGodzilla).swapAndLiquifyStepv1()",
+          "matches": [
+            {
+              "line": 95,
+              "text": "ISpaceGodzilla(SpaceGodzilla).swapAndLiquifyStepv1();"
+            }
+          ]
+        }
+      ],
+      "poc_fork_anchors": [
+        {
+          "line": 57,
+          "text": "cheat.createSelectFork(\"bsc\", 19_523_980); // Fork BSC mainnet at block 19523981"
+        }
+      ],
+      "source_binding": {
+        "source_address": "0x2287c04a15bb11ad1358ba5702c1c95e2d13a5e0",
+        "source_address_literal_in_saved_poc": true,
+        "source_selection_uses_implementation": false,
+        "manifest_historical_block": null,
+        "status": "direct_address_and_static_call_path; no new historical runtime equality check"
+      },
+      "compiler": {
+        "version": "0.8.7",
+        "optimize": false,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "saved_compile": {
+        "sample_id": "bsc_0x2287c04a15bb11ad1358ba5702c1c95e2d13a5e0.sol",
+        "name": "SpaceGodzilla.sol",
+        "path": "snapshots/with_declarations/contracts/access_control/bsc/0x2287c04a15bb11ad1358ba5702c1c95e2d13a5e0/SpaceGodzilla.sol",
+        "version": "0.8.7",
+        "source_sha256": "a6901a06eb9882e7b607b58ddc92d7dcded2e268386ba16140815f97cdaffcd7",
+        "solc_ok": "1",
+        "solc_binary_sha256": "003d75383e45212f9812d0b6add90329fd3b239e6c378d2882f61f9345896d99",
+        "compiler_flags": "",
+        "error": ""
+      },
+      "checks": {
+        "source_hashes_match": true,
+        "saved_compile_matches_source_and_flags": true,
+        "poc_hash_and_git_blob_match": true,
+        "review_lines_in_exact_body": true
+      },
+      "label_origin": "not_exported_pending_review",
+      "human_approved": false,
+      "compile_rerun": false,
+      "exploit_replayed": false,
+      "promoted": false
+    },
+    {
+      "project": "HEALTH",
+      "status": "hold_lines_and_taxonomy",
+      "proposed_lines": [],
+      "root_lines": [
+        794,
+        800
+      ],
+      "sink_lines": [
+        797,
+        803
+      ],
+      "root_cause": "Cập nhật mốc thời gian theo một chu kỳ cho phép lặp đốt pair qua transfer 0.",
+      "static_call_path": "buy → lặp transfer(self,0) → burn pair/sync → sell",
+      "poc_markers": [
+        "HEALTH_TOKEN.transfer(address(this), 0)"
+      ],
+      "counterevidence": "Transfer 0 tự nó hợp lệ; 796–798 là sink, không phải toàn bộ root.",
+      "proof_gap": "Cần duyệt taxonomy và nhãn root [794,800]; giữ 803 như sink.",
+      "sample_id": "bsc_0x32b166e082993af6598a89397e82e123ca44e74e.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Review category and proposed root/sink locations against the stated export policy.",
+      "current_category": "arithmetic",
+      "proposed_category": null,
+      "original_label_lines": [
+        796,
+        797,
+        798
+      ],
+      "baseline_final_lines": [
+        796,
+        797,
+        798
+      ],
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/arithmetic/bsc/0x32b166e082993af6598a89397e82e123ca44e74e/token.sol",
+      "source_sha256": "364781625b1a7d385e61b9548f1d513babe0d14ae0ec00894ba65b2f9be95f1c",
+      "original_source_filename": "token.sol",
+      "source_url": "https://bscscan.com/address/0x32b166e082993af6598a89397e82e123ca44e74e#code",
+      "source_evidence": [
+        {
+          "line": 794,
+          "text": "        if (block.timestamp >= pairStartTime.add(jgTime) && pairStartTime != 0) {",
+          "roles": [
+            "root"
+          ]
+        },
+        {
+          "line": 797,
+          "text": "                _balances[uniswapV2Pair] = _balances[uniswapV2Pair].sub(burnValue);",
+          "roles": [
+            "sink"
+          ]
+        },
+        {
+          "line": 800,
+          "text": "                    pairStartTime += jgTime;",
+          "roles": [
+            "root"
+          ]
+        },
+        {
+          "line": 803,
+          "text": "                IPancakePair(uniswapV2Pair).sync();",
+          "roles": [
+            "sink"
+          ]
+        }
+      ],
+      "original_annotation_evidence": [
+        {
+          "block_id": "6674a523-a8b5-4d1d-be67-f58bbda7757b",
+          "snippet_line": 20,
+          "target_snippet_line": 20,
+          "annotation": "                uint256 burnValue = _balances[uniswapV2Pair].mul(burnFee).div(1000);  //vulnerable point",
+          "snippet_code": "uint256 burnValue = _balances[uniswapV2Pair].mul(burnFee).div(1000);",
+          "function": "_transfer",
+          "marker_kind": "inline",
+          "function_snippet_line": 1,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "token.sol",
+              "source_line": 795,
+              "source_end_line": 795,
+              "function": "_transfer",
+              "function_line": 776,
+              "owner": "token",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 796,
+          "source_code": "                uint256 burnValue = _balances[uniswapV2Pair].mul(burnFee).div(1000);",
+          "flatten_code": "                uint256 burnValue = _balances[uniswapV2Pair].mul(burnFee).div(1000);",
+          "source_sha256": "9c220faeed8d5ea0bd186ef1a4e107b1ff44e8e8390f912aaace2b558767cc97",
+          "raw_source_path": "arithmetic/bsc@0x32B166e082993Af6598a89397E82e123ca44e74E/token.sol"
+        },
+        {
+          "block_id": "6674a523-a8b5-4d1d-be67-f58bbda7757b",
+          "snippet_line": 21,
+          "target_snippet_line": 21,
+          "annotation": "                _balances[uniswapV2Pair] = _balances[uniswapV2Pair].sub(burnValue);  //vulnerable point",
+          "snippet_code": "_balances[uniswapV2Pair] = _balances[uniswapV2Pair].sub(burnValue);",
+          "function": "_transfer",
+          "marker_kind": "inline",
+          "function_snippet_line": 1,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "token.sol",
+              "source_line": 796,
+              "source_end_line": 796,
+              "function": "_transfer",
+              "function_line": 776,
+              "owner": "token",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 797,
+          "source_code": "                _balances[uniswapV2Pair] = _balances[uniswapV2Pair].sub(burnValue);",
+          "flatten_code": "                _balances[uniswapV2Pair] = _balances[uniswapV2Pair].sub(burnValue);",
+          "source_sha256": "9c220faeed8d5ea0bd186ef1a4e107b1ff44e8e8390f912aaace2b558767cc97",
+          "raw_source_path": "arithmetic/bsc@0x32B166e082993Af6598a89397E82e123ca44e74E/token.sol"
+        },
+        {
+          "block_id": "6674a523-a8b5-4d1d-be67-f58bbda7757b",
+          "snippet_line": 22,
+          "target_snippet_line": 22,
+          "annotation": "                _balances[_burnAddress] = _balances[_burnAddress].add(burnValue);  //vulnerable point",
+          "snippet_code": "_balances[_burnAddress] = _balances[_burnAddress].add(burnValue);",
+          "function": "_transfer",
+          "marker_kind": "inline",
+          "function_snippet_line": 1,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "token.sol",
+              "source_line": 797,
+              "source_end_line": 797,
+              "function": "_transfer",
+              "function_line": 776,
+              "owner": "token",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 798,
+          "source_code": "                _balances[_burnAddress] = _balances[_burnAddress].add(burnValue);",
+          "flatten_code": "                _balances[_burnAddress] = _balances[_burnAddress].add(burnValue);",
+          "source_sha256": "9c220faeed8d5ea0bd186ef1a4e107b1ff44e8e8390f912aaace2b558767cc97",
+          "raw_source_path": "arithmetic/bsc@0x32B166e082993Af6598a89397E82e123ca44e74E/token.sol"
+        }
+      ],
+      "notion_url": "https://web3sec.notion.site/707caeef323b4e7091b58ba5b7e69e29",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-10/HEALTH_exp.sol",
+      "poc_snapshot_key": "src/test/2022-10/HEALTH_exp.sol",
+      "poc_sha256": "ffb3077db642dcd872df1a19f503b5116ab4f1356863fd25ef70f7d14067e885",
+      "poc_git_blob_sha": "dccf7e985acbfa07baa56d26e059b30a2f324c14",
+      "poc_evidence": [
+        {
+          "marker": "HEALTH_TOKEN.transfer(address(this), 0)",
+          "matches": [
+            {
+              "line": 71,
+              "text": "HEALTH_TOKEN.transfer(address(this), 0);"
+            }
+          ]
+        }
+      ],
+      "poc_fork_anchors": [
+        {
+          "line": 27,
+          "text": "vm.createSelectFork(\"bsc\", 22_337_425);"
+        }
+      ],
+      "source_binding": {
+        "source_address": "0x32b166e082993af6598a89397e82e123ca44e74e",
+        "source_address_literal_in_saved_poc": true,
+        "source_selection_uses_implementation": false,
+        "manifest_historical_block": null,
+        "status": "direct_address_and_static_call_path; no new historical runtime equality check"
+      },
+      "compiler": {
+        "version": "0.6.12",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "saved_compile": {
+        "sample_id": "bsc_0x32b166e082993af6598a89397e82e123ca44e74e.sol",
+        "name": "token.sol",
+        "path": "contracts/arithmetic/bsc/0x32b166e082993af6598a89397e82e123ca44e74e/token.sol",
+        "version": "0.6.12",
+        "source_sha256": "364781625b1a7d385e61b9548f1d513babe0d14ae0ec00894ba65b2f9be95f1c",
+        "solc_ok": "1",
+        "solc_binary_sha256": "f6cb519b01dabc61cab4c184a3db11aa591d18151e362fcae850e42cffdfb09a",
+        "compiler_flags": "--optimize --optimize-runs 200",
+        "error": ""
+      },
+      "checks": {
+        "source_hashes_match": true,
+        "saved_compile_matches_source_and_flags": true,
+        "poc_hash_and_git_blob_match": true,
+        "review_lines_in_exact_body": true
+      },
+      "label_origin": "not_exported_pending_review",
+      "human_approved": false,
+      "compile_rerun": false,
+      "exploit_replayed": false,
+      "promoted": false
+    },
+    {
+      "project": "RL Token",
+      "status": "hold_taxonomy",
+      "proposed_lines": [],
+      "root_lines": [
+        263
+      ],
+      "sink_lines": [
+        248
+      ],
+      "root_cause": "Reward dựa vào balance LP tức thời của người dùng thay vì lịch sử nắm giữ.",
+      "static_call_path": "flashLoan LP → luân chuyển LP qua contract con → distributeAirdrop",
+      "poc_markers": [
+        "RLL.distributeAirdrop(address(this))",
+        "Pair.transfer(contractAddress[i]"
+      ],
+      "counterevidence": "PoC có giai đoạn tạo account và warp thời gian trước flashloan.",
+      "proof_gap": "Reward accounting chưa được đưa vào profile arithmetic xuất lần này.",
+      "sample_id": "bsc_0x335ddce3f07b0bdafc03f56c1b30d3b269366666.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Review category and proposed root/sink locations against the stated export policy.",
+      "current_category": "arithmetic",
+      "proposed_category": null,
+      "original_label_lines": [
+        243,
+        263
+      ],
+      "baseline_final_lines": [
+        243,
+        263
+      ],
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/arithmetic/bsc/0x335ddce3f07b0bdafc03f56c1b30d3b269366666/RLLpIncentive.sol",
+      "source_sha256": "f9143c44186cc0964d70826fd3328b227a07676fb021a1da84542000f147672f",
+      "original_source_filename": "RLLpIncentive.sol",
+      "source_url": "https://bscscan.com/address/0x335ddce3f07b0bdafc03f56c1b30d3b269366666#code",
+      "source_evidence": [
+        {
+          "line": 248,
+          "text": "                rewardToken.transfer(user, rewards);",
+          "roles": [
+            "sink"
+          ]
+        },
+        {
+          "line": 263,
+          "text": "            return userUnclaimedRewards[user] + (newIndex - userIndex) * lpToken.balanceOf(user) / PRECISION;",
+          "roles": [
+            "root"
+          ]
+        }
+      ],
+      "original_annotation_evidence": [
+        {
+          "block_id": "6fe0deda-7441-41c7-accd-0960a3ff3959",
+          "snippet_line": 6,
+          "target_snippet_line": 6,
+          "annotation": "        uint256 rewards = getUserUnclaimedRewards(user); //vulnerable point",
+          "snippet_code": "uint256 rewards = getUserUnclaimedRewards(user);",
+          "function": "distributeAirdrop",
+          "marker_kind": "inline",
+          "function_snippet_line": 1,
+          "match_status": "reviewed_external_correction",
+          "matches": [
+            {
+              "source_file": "contracts/demo/RLLpIncentive.sol",
+              "source_line": 54,
+              "source_end_line": 54,
+              "function": "distributeAirdrop",
+              "function_line": 49,
+              "owner": "RLLpIncentive",
+              "owner_kind": "contract"
+            }
+          ],
+          "mapping_reason": "Correct historical target/source; Địa chỉ dataset `0x4bbf…` là `RLToken`, nhưng tại block `21794289` PoC và Sourcify v2 (`exact_match`) xác nhận 2 dòng lỗi nằm ở `LpIncentive` (`0x335ddc…`, trùng dòng 1112 và 1132 file flatten).",
+          "flatten_line": 243,
+          "source_code": "        uint256 rewards = getUserUnclaimedRewards(user);",
+          "flatten_code": "        uint256 rewards = getUserUnclaimedRewards(user);",
+          "source_sha256": "8ba66f3f9e286d4a0ef191e30751ee0f8fd5beec66cede48e488f8455a98dc55",
+          "raw_source_path": "smartbugs_format/notion_marked_evidence/restored_sources/bsc_0x335ddce3f07b0bdafc03f56c1b30d3b269366666/003.sol"
+        },
+        {
+          "block_id": "6fe0deda-7441-41c7-accd-0960a3ff3959",
+          "snippet_line": 25,
+          "target_snippet_line": 26,
+          "annotation": "\t\t\t\t//vulnerable point, Incorrect Reward calculation. only check balanceof of user without any requirement.",
+          "snippet_code": "return userUnclaimedRewards[user] + (newIndex - userIndex) * lpToken.balanceOf(user) / PRECISION;",
+          "function": "getUserUnclaimedRewards",
+          "marker_kind": "following_statement",
+          "function_snippet_line": 16,
+          "match_status": "reviewed_external_correction",
+          "matches": [
+            {
+              "source_file": "contracts/demo/RLLpIncentive.sol",
+              "source_line": 74,
+              "source_end_line": 74,
+              "function": "getUserUnclaimedRewards",
+              "function_line": 65,
+              "owner": "RLLpIncentive",
+              "owner_kind": "contract"
+            }
+          ],
+          "mapping_reason": "Correct historical target/source; Địa chỉ dataset `0x4bbf…` là `RLToken`, nhưng tại block `21794289` PoC và Sourcify v2 (`exact_match`) xác nhận 2 dòng lỗi nằm ở `LpIncentive` (`0x335ddc…`, trùng dòng 1112 và 1132 file flatten).",
+          "flatten_line": 263,
+          "source_code": "            return userUnclaimedRewards[user] + (newIndex - userIndex) * lpToken.balanceOf(user) / PRECISION;",
+          "flatten_code": "            return userUnclaimedRewards[user] + (newIndex - userIndex) * lpToken.balanceOf(user) / PRECISION;",
+          "source_sha256": "8ba66f3f9e286d4a0ef191e30751ee0f8fd5beec66cede48e488f8455a98dc55",
+          "raw_source_path": "smartbugs_format/notion_marked_evidence/restored_sources/bsc_0x335ddce3f07b0bdafc03f56c1b30d3b269366666/003.sol"
+        }
+      ],
+      "notion_url": "https://web3sec.notion.site/123fea6439714bc48bbc42c585f2cb2b",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-10/RL_exp.sol",
+      "poc_snapshot_key": "src/test/2022-10/RL_exp.sol",
+      "poc_sha256": "12e7f7e95046e55a04492ff10b0aa4c3939fba311a27a686995138e5dc7aaa4d",
+      "poc_git_blob_sha": "3459fdfa3b0f0724ced2f0c413d2749153de15be",
+      "poc_evidence": [
+        {
+          "marker": "RLL.distributeAirdrop(address(this))",
+          "matches": [
+            {
+              "line": 36,
+              "text": "RLL.distributeAirdrop(address(this));"
+            }
+          ]
+        },
+        {
+          "marker": "Pair.transfer(contractAddress[i]",
+          "matches": [
+            {
+              "line": 75,
+              "text": "Pair.transfer(contractAddress[i], Pair.balanceOf(address(this)));"
+            }
+          ]
+        }
+      ],
+      "poc_fork_anchors": [
+        {
+          "line": 54,
+          "text": "cheats.createSelectFork(\"bsc\", 21_794_289);"
+        }
+      ],
+      "source_binding": {
+        "source_address": "0x335ddce3f07b0bdafc03f56c1b30d3b269366666",
+        "source_address_literal_in_saved_poc": true,
+        "source_selection_uses_implementation": false,
+        "manifest_historical_block": 21794289,
+        "status": "direct_address_and_static_call_path; no new historical runtime equality check"
+      },
+      "compiler": {
+        "version": "0.8.4",
+        "optimize": false,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "saved_compile": {
+        "sample_id": "bsc_0x335ddce3f07b0bdafc03f56c1b30d3b269366666.sol",
+        "name": "RLLpIncentive.sol",
+        "path": "contracts/arithmetic/bsc/0x335ddce3f07b0bdafc03f56c1b30d3b269366666/RLLpIncentive.sol",
+        "version": "0.8.4",
+        "source_sha256": "f9143c44186cc0964d70826fd3328b227a07676fb021a1da84542000f147672f",
+        "solc_ok": "1",
+        "solc_binary_sha256": "f7115ccaf11899dcf3aaa888949f8614421f2d10af65a74870bcfd67010da7f8",
+        "compiler_flags": "",
+        "error": ""
+      },
+      "checks": {
+        "source_hashes_match": true,
+        "saved_compile_matches_source_and_flags": true,
+        "poc_hash_and_git_blob_match": true,
+        "review_lines_in_exact_body": true
+      },
+      "label_origin": "not_exported_pending_review",
+      "human_approved": false,
+      "compile_rerun": false,
+      "exploit_replayed": false,
+      "promoted": false
+    },
+    {
+      "project": "MBC",
+      "status": "hold_taxonomy",
+      "proposed_lines": [],
+      "root_lines": [
+        1263
+      ],
+      "sink_lines": [
+        1267
+      ],
+      "root_cause": "Public helper chi treasury để thêm liquidity ở giá bị attacker dịch chuyển.",
+      "static_call_path": "swap → swapAndLiquifyStepv1 → addLiquidity → swap ngược",
+      "poc_markers": [
+        "MBC.swapAndLiquifyStepv1()"
+      ],
+      "counterevidence": "Stepv1 truyền đúng thứ tự hai token; _isAddLiquidityV1 còn giúp tránh automatic swap khi thoát.",
+      "proof_gap": "Chưa chốt một category cho permissionless liquidity + slippage/business logic.",
+      "sample_id": "bsc_0x4e87880a72f6896e7e0a635a5838ffc89b13bd17.sol",
+      "cohort": "difference_22",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Review category and proposed root/sink locations against the stated export policy.",
+      "current_category": "access_control",
+      "proposed_category": null,
+      "original_label_lines": [
+        1260
+      ],
+      "baseline_final_lines": null,
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/access_control/bsc/0x4e87880a72f6896e7e0a635a5838ffc89b13bd17/MBC.sol",
+      "source_sha256": "005907ac7bc3d175376b59e92cd46adffe5ffcbbbf3d740a631401ff0dc66f1c",
+      "original_source_filename": "MBC.sol",
+      "source_url": "https://bscscan.com/address/0x4e87880a72f6896e7e0a635a5838ffc89b13bd17#code",
+      "source_evidence": [
+        {
+          "line": 1263,
+          "text": "        addLiquidityUsdt(tokenBalance, ethBalance);",
+          "roles": [
+            "root"
+          ]
+        },
+        {
+          "line": 1267,
+          "text": "        uniswapV2Router.addLiquidity(",
+          "roles": [
+            "sink"
+          ]
+        }
+      ],
+      "original_annotation_evidence": [
+        {
+          "block_id": "2e0574a6-3bd3-4f7a-b498-465bc4e6b436",
+          "snippet_line": 1,
+          "target_snippet_line": 1,
+          "annotation": "function swapAndLiquifyStepv1() public {. //vulnerable point",
+          "snippet_code": "function swapAndLiquifyStepv1() public {.",
+          "function": "swapAndLiquifyStepv1",
+          "marker_kind": "inline",
+          "function_snippet_line": 1,
+          "match_status": "reviewed_external_correction",
+          "matches": [
+            {
+              "source_file": "MBC.sol",
+              "source_line": 1259,
+              "source_end_line": 1259,
+              "function": "swapAndLiquifyStepv1",
+              "function_line": 1259,
+              "owner": "MBC",
+              "owner_kind": "contract"
+            }
+          ],
+          "mapping_reason": "Notion adds a period after the opening brace.",
+          "flatten_line": 1260,
+          "source_code": "    function swapAndLiquifyStepv1() public {",
+          "flatten_code": "    function swapAndLiquifyStepv1() public {",
+          "source_sha256": "81fd7ad403b490a0995696b7a04b6557c1141ef1b17bba5b3a21ec70b87ea4b5",
+          "raw_source_path": "access_control/bsc@0x4e87880a72f6896e7e0a635a5838ffc89b13bd17/MBC.sol"
+        }
+      ],
+      "notion_url": "https://web3sec.notion.site/f6db9bb68bb94381bc1063e9a9c3f88c",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-11/MBC_ZZSH_exp.sol",
+      "poc_snapshot_key": "src/test/2022-11/MBC_ZZSH_exp.sol",
+      "poc_sha256": "6080b5b6c578786848e7694c8582f67420c817394c611fd1f3785c311660f1d8",
+      "poc_git_blob_sha": "2aca31b0aca7002d416cdc2d32cfa14801560147",
+      "poc_evidence": [
+        {
+          "marker": "MBC.swapAndLiquifyStepv1()",
+          "matches": [
+            {
+              "line": 62,
+              "text": "MBC.swapAndLiquifyStepv1();"
+            }
+          ]
+        }
+      ],
+      "poc_fork_anchors": [
+        {
+          "line": 37,
+          "text": "cheats.createSelectFork(\"bsc\", 23_474_460);"
+        }
+      ],
+      "source_binding": {
+        "source_address": "0x4e87880a72f6896e7e0a635a5838ffc89b13bd17",
+        "source_address_literal_in_saved_poc": true,
+        "source_selection_uses_implementation": false,
+        "manifest_historical_block": 23474460,
+        "status": "direct_address_and_static_call_path; no new historical runtime equality check"
+      },
+      "compiler": {
+        "version": "0.8.15",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "saved_compile": {
+        "sample_id": "bsc_0x4e87880a72f6896e7e0a635a5838ffc89b13bd17.sol",
+        "name": "MBC.sol",
+        "path": "snapshots/with_declarations/contracts/access_control/bsc/0x4e87880a72f6896e7e0a635a5838ffc89b13bd17/MBC.sol",
+        "version": "0.8.15",
+        "source_sha256": "005907ac7bc3d175376b59e92cd46adffe5ffcbbbf3d740a631401ff0dc66f1c",
+        "solc_ok": "1",
+        "solc_binary_sha256": "5189155ce322d57fb75e8518d9b39139627edea4fb25b5f0ebed0391c52e74cc",
+        "compiler_flags": "--optimize --optimize-runs 200",
+        "error": ""
+      },
+      "checks": {
+        "source_hashes_match": true,
+        "saved_compile_matches_source_and_flags": true,
+        "poc_hash_and_git_blob_match": true,
+        "review_lines_in_exact_body": true
+      },
+      "label_origin": "not_exported_pending_review",
+      "human_approved": false,
+      "compile_rerun": false,
+      "exploit_replayed": false,
+      "promoted": false
+    },
+    {
+      "project": "NeverFall",
+      "status": "hold_taxonomy",
+      "proposed_lines": [],
+      "root_lines": [
+        1144
+      ],
+      "sink_lines": [
+        1147,
+        1151
+      ],
+      "root_cause": "Tính lượng LP được rút từ balance NF trong pair bị attacker thao túng.",
+      "static_call_path": "buy → swap USDT/NF tới creator → sell → removeLiquidity",
+      "poc_markers": [
+        "INeverFall(neverFall).buy(",
+        "INeverFall(neverFall).sell("
+      ],
+      "counterevidence": "Một transaction không tự loại trừ mọi nghĩa của sandwich/slippage; pipeline cũ gộp các nghĩa này.",
+      "proof_gap": "Chưa chốt front_running theo profile; không suy từ số transaction.",
+      "sample_id": "bsc_0x5abde8b434133c98c36f4b21476791d95d888bf5.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Review category and proposed root/sink locations against the stated export policy.",
+      "current_category": "front_running",
+      "proposed_category": null,
+      "original_label_lines": [
+        1144
+      ],
+      "baseline_final_lines": [
+        1144
+      ],
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/front_running/bsc/0x5abde8b434133c98c36f4b21476791d95d888bf5/NeverFallToken.sol",
+      "source_sha256": "38fde7957044f77d81ca02a098de44b692c4f1574d46e500689a84fd4baeff7e",
+      "original_source_filename": "NeverFallToken.sol",
+      "source_url": "https://bscscan.com/address/0x5abde8b434133c98c36f4b21476791d95d888bf5#code",
+      "source_evidence": [
+        {
+          "line": 1144,
+          "text": "        uint256 needLiquidity = amount * pairTotalSupply / balanceNF;",
+          "roles": [
+            "root"
+          ]
+        },
+        {
+          "line": 1147,
+          "text": "        removeLiquidity(needLiquidity,amount * 90 / 100,0);",
+          "roles": [
+            "sink"
+          ]
+        },
+        {
+          "line": 1151,
+          "text": "        IERC20(usdtAddress).safeTransfer(msg.sender, outU * sellFee / 100);",
+          "roles": [
+            "sink"
+          ]
+        }
+      ],
+      "original_annotation_evidence": [
+        {
+          "block_id": "763cde48-4f02-4b66-85e0-19be0478bbe5",
+          "snippet_line": 26,
+          "target_snippet_line": 26,
+          "annotation": "        uint256 needLiquidity = amount * pairTotalSupply / balanceNF; //vulnerable point",
+          "snippet_code": "uint256 needLiquidity = amount * pairTotalSupply / balanceNF;",
+          "function": "sell",
+          "marker_kind": "inline",
+          "function_snippet_line": 21,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "NeverFallToken.sol",
+              "source_line": 1143,
+              "source_end_line": 1143,
+              "function": "sell",
+              "function_line": 1138,
+              "owner": "NeverFallToken",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 1144,
+          "source_code": "        uint256 needLiquidity = amount * pairTotalSupply / balanceNF;",
+          "flatten_code": "        uint256 needLiquidity = amount * pairTotalSupply / balanceNF;",
+          "source_sha256": "993e466a20e7fc4a463c983fdc723be35bd0d77225f207ba7d57b64b4e83dd19",
+          "raw_source_path": "front_running/bsc@0x5ABDe8B434133C98c36F4B21476791D95D888bF5/NeverFallToken.sol"
+        }
+      ],
+      "notion_url": "https://web3sec.notion.site/db4319144ade4696a03e2402eb6bddce",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-05/NeverFall_exp.sol",
+      "poc_snapshot_key": "src/test/2023-05/NeverFall_exp.sol",
+      "poc_sha256": "333661ea0e2825e24d702cc582f099f988f1e62eba0fa18bb3bf7490bf8849c9",
+      "poc_git_blob_sha": "9923df28fb273bd43aeb8a4283bf0f6db82d1bb7",
+      "poc_evidence": [
+        {
+          "marker": "INeverFall(neverFall).buy(",
+          "matches": [
+            {
+              "line": 44,
+              "text": "INeverFall(neverFall).buy(200_000 * 1e18);"
+            }
+          ]
+        },
+        {
+          "marker": "INeverFall(neverFall).sell(",
+          "matches": [
+            {
+              "line": 47,
+              "text": "INeverFall(neverFall).sell(75_500_000 * 1e18);"
+            }
+          ]
+        }
+      ],
+      "poc_fork_anchors": [
+        {
+          "line": 31,
+          "text": "vm.createSelectFork(\"bsc\", 27_863_178 - 1);"
+        }
+      ],
+      "source_binding": {
+        "source_address": "0x5abde8b434133c98c36f4b21476791d95d888bf5",
+        "source_address_literal_in_saved_poc": true,
+        "source_selection_uses_implementation": false,
+        "manifest_historical_block": null,
+        "status": "direct_address_and_static_call_path; no new historical runtime equality check"
+      },
+      "compiler": {
+        "version": "0.8.18",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "saved_compile": {
+        "sample_id": "bsc_0x5abde8b434133c98c36f4b21476791d95d888bf5.sol",
+        "name": "NeverFallToken.sol",
+        "path": "contracts/front_running/bsc/0x5abde8b434133c98c36f4b21476791d95d888bf5/NeverFallToken.sol",
+        "version": "0.8.18",
+        "source_sha256": "38fde7957044f77d81ca02a098de44b692c4f1574d46e500689a84fd4baeff7e",
+        "solc_ok": "1",
+        "solc_binary_sha256": "95e6ed4949a63ad89afb443ecba1fb8302dd2860ee5e9baace3e674a0f48aa77",
+        "compiler_flags": "--optimize --optimize-runs 200",
+        "error": ""
+      },
+      "checks": {
+        "source_hashes_match": true,
+        "saved_compile_matches_source_and_flags": true,
+        "poc_hash_and_git_blob_match": true,
+        "review_lines_in_exact_body": true
+      },
+      "label_origin": "not_exported_pending_review",
+      "human_approved": false,
+      "compile_rerun": false,
+      "exploit_replayed": false,
+      "promoted": false
+    },
+    {
+      "project": "PancakeBunny",
+      "status": "hold_taxonomy",
+      "proposed_lines": [],
+      "root_lines": [
+        888
+      ],
+      "sink_lines": [
+        888
+      ],
+      "root_cause": "Định giá LP bằng spot reserve có thể bị flashloan thao túng.",
+      "static_call_path": "Vault.getReward → minter → PriceCalculatorBSCV1.valueOfAsset",
+      "poc_markers": [
+        "flip.getReward()",
+        "WBNBUSDTv1.swap("
+      ],
+      "counterevidence": "Đã có historical caller/proxy binding trong ext20; 891 là nhánh đối xứng của source.",
+      "proof_gap": "Spot-price oracle chưa được đưa vào profile arithmetic xuất lần này.",
+      "sample_id": "bsc_0x81ef2bc1e02fee5414e46accc6ae14d833eebba0.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Review category and proposed root/sink locations against the stated export policy.",
+      "current_category": "arithmetic",
+      "proposed_category": null,
+      "original_label_lines": [
+        888
+      ],
+      "baseline_final_lines": [
+        888
+      ],
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/arithmetic/bsc/0x81ef2bc1e02fee5414e46accc6ae14d833eebba0/PriceCalculatorBSCV1.sol",
+      "source_sha256": "5a368f0d0dec3534844c7405bdcaeb57bc1da8e46acc84a3edeeb356b7715b86",
+      "original_source_filename": "PriceCalculatorBSCV1.sol",
+      "source_url": "https://bscscan.com/address/0x81ef2bc1e02fee5414e46accc6ae14d833eebba0#code",
+      "source_evidence": [
+        {
+          "line": 888,
+          "text": "                valueInBNB = amount.mul(reserve0).mul(2).div(IPancakePair(asset).totalSupply());",
+          "roles": [
+            "root",
+            "sink"
+          ]
+        }
+      ],
+      "original_annotation_evidence": [
+        {
+          "block_id": "288fe497-10df-48fa-bf2f-fbf11da70f3d",
+          "snippet_line": 28,
+          "target_snippet_line": 28,
+          "annotation": "                valueInBNB = amount.mul(IBEP20(WBNB).balanceOf(address(asset))).mul(2).div(IPancakePair(asset).totalSupply()); //vulnerable point, incorrect calculation",
+          "snippet_code": "valueInBNB = amount.mul(IBEP20(WBNB).balanceOf(address(asset))).mul(2).div(IPancakePair(asset).totalSupply());",
+          "function": "valueOfAsset",
+          "marker_kind": "inline",
+          "function_snippet_line": 19,
+          "match_status": "reviewed_external_correction",
+          "matches": [
+            {
+              "source_file": "contracts/dashboard/calculator/PriceCalculatorBSCV1.sol",
+              "source_line": 111,
+              "source_end_line": 111,
+              "function": "valueOfAsset",
+              "function_line": 101,
+              "owner": "PriceCalculatorBSCV1",
+              "owner_kind": "contract"
+            }
+          ],
+          "mapping_reason": "Correct historical target/source; Archive RPC tại block `7556330` xác nhận `0x819e…` là implementation của `BunnyMinterV2` nhưng proxy oracle `0x542c06…` thực tế lúc đó trỏ tới `PriceCalculatorBSCV1` (`0x81ef2bc1e02fee5414e46accc6ae14d833eebba0`, dùng `reserve0`/`reserve1` trên Sourcify), còn dòng 1614 trong file `.sol` đang lưu chỉ là file cũ `PriceCalculatorBSC.sol` được import trong bundle. Notion annotates the older balanceOf formula; map its LP valuation to historical PriceCalculatorBSCV1.valueOfAsset reserve0 formula. This is a reviewed semantic mapping, not an exact-token match.",
+          "flatten_line": 888,
+          "source_code": "                valueInBNB = amount.mul(reserve0).mul(2).div(IPancakePair(asset).totalSupply());",
+          "flatten_code": "                valueInBNB = amount.mul(reserve0).mul(2).div(IPancakePair(asset).totalSupply());",
+          "source_sha256": "727adc81de257915c5fe1b25bd89096b43b88e3b426937faf952c463c44c2b19",
+          "raw_source_path": "smartbugs_format/notion_marked_evidence/restored_sources/bsc_0x81ef2bc1e02fee5414e46accc6ae14d833eebba0/006.sol"
+        }
+      ],
+      "notion_url": "https://web3sec.notion.site/b83b7861e5e0468298b5e3396c70547f",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-05/PancakeBunny_exp.sol",
+      "poc_snapshot_key": "src/test/2021-05/PancakeBunny_exp.sol",
+      "poc_sha256": "17527a36b6a4efc3128073faf89fc83d4b6bf377e23fd6be58df837559d4f51e",
+      "poc_git_blob_sha": "9fd67b8a4758b5bab9896c69188083c304a1107d",
+      "poc_evidence": [
+        {
+          "marker": "flip.getReward()",
+          "matches": [
+            {
+              "line": 205,
+              "text": "flip.getReward();"
+            }
+          ]
+        },
+        {
+          "marker": "WBNBUSDTv1.swap(",
+          "matches": [
+            {
+              "line": 191,
+              "text": "WBNBUSDTv1.swap(amountOut, 0, address(this), hex\"\");"
+            }
+          ]
+        }
+      ],
+      "poc_fork_anchors": [
+        {
+          "line": 53,
+          "text": "cheat.createSelectFork(\"bsc\", 7_556_330);"
+        }
+      ],
+      "source_binding": {
+        "source_address": "0x81ef2bc1e02fee5414e46accc6ae14d833eebba0",
+        "source_address_literal_in_saved_poc": false,
+        "source_selection_uses_implementation": false,
+        "manifest_historical_block": 7556330,
+        "status": "historical_relation_in_saved_ext20_report",
+        "evidence_scope": {
+          "historical_block": 7556330,
+          "proven_onchain_at_block": "Tại block `7556330`, `VaultFlipToFlip.minter()` trỏ proxy `0x8cb887…` -> impl `BunnyMinterV2` (`0x819e…`); còn proxy `PriceCalculatorBSC` (`0x542c06…`) đã trỏ impl `0x81ef2bc1e02fee5414e46accc6ae14d833eebba0` (`PriceCalculatorBSCV1`).",
+          "proven_from_static_or_notion": "Sourcify xác nhận `0x81ef2bc1…` dùng `reserve0`/`reserve1` (`PriceCalculatorBSCV1.sol:111`), trong khi `BunnyMinterV2` bundle chỉ import file cũ `PriceCalculatorBSC.sol` (dòng `1614` dùng `WBNB.balanceOf(asset)`)."
+        },
+        "saved_verification_checks": {
+          "all_external_queries_succeeded": true,
+          "all_local_flatten_checks_matched": true,
+          "vault_minter_at_fork_matches_proxy": true,
+          "minter_proxy_impl_at_fork_matches_saved_bunny_minter": true,
+          "price_calc_impl_at_fork_matches_v1": true,
+          "sourcify_vault_and_calc_v1_verified": true
+        },
+        "saved_onchain_observations": {
+          "fork_block": 7556330,
+          "saved_addr_contract": "BunnyMinterV2",
+          "poc_vault": "0x633e538EcF0bee1a18c2EDFE10C4Da0d6E71e77B",
+          "vault_minter_at_fork": "0x8cb88701790f650f273c8bb2cc4c5f439cd65219",
+          "minter_proxy_impl_at_fork": "0x819eea71d3f93bb604816f1797d4828c90219b5d",
+          "price_calc_proxy_from_source": "0x542c06a5dc3f27e0fbDc9FB7BC6748f26d54dDb0",
+          "price_calc_proxy_impl_at_fork": "0x81ef2bc1e02fee5414e46accc6ae14d833eebba0"
+        },
+        "evidence_file": "smartbugs_format/notion_marked_evidence/external_verification_20.json",
+        "record_name": "bsc_0x819eea71d3f93bb604816f1797d4828c90219b5d.sol"
+      },
+      "compiler": {
+        "version": "0.6.12",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": "istanbul"
+      },
+      "saved_compile": {
+        "sample_id": "bsc_0x81ef2bc1e02fee5414e46accc6ae14d833eebba0.sol",
+        "name": "PriceCalculatorBSCV1.sol",
+        "path": "contracts/arithmetic/bsc/0x81ef2bc1e02fee5414e46accc6ae14d833eebba0/PriceCalculatorBSCV1.sol",
+        "version": "0.6.12",
+        "source_sha256": "5a368f0d0dec3534844c7405bdcaeb57bc1da8e46acc84a3edeeb356b7715b86",
+        "solc_ok": "1",
+        "solc_binary_sha256": "f6cb519b01dabc61cab4c184a3db11aa591d18151e362fcae850e42cffdfb09a",
+        "compiler_flags": "--optimize --optimize-runs 200 --evm-version istanbul",
+        "error": ""
+      },
+      "checks": {
+        "source_hashes_match": true,
+        "saved_compile_matches_source_and_flags": true,
+        "poc_hash_and_git_blob_match": true,
+        "review_lines_in_exact_body": true
+      },
+      "label_origin": "not_exported_pending_review",
+      "human_approved": false,
+      "compile_rerun": false,
+      "exploit_replayed": false,
+      "promoted": false
+    },
+    {
+      "project": "CS Token",
+      "status": "hold_taxonomy",
+      "proposed_lines": [],
+      "root_lines": [
+        708,
+        740
+      ],
+      "sink_lines": [
+        747,
+        751
+      ],
+      "root_cause": "sellAmount của giao dịch trước được dùng để đốt balance pair ở lần transfer sau.",
+      "static_call_path": "sell 3000 → transfer(self,2) → sync → repeat",
+      "poc_markers": [
+        "CS.transfer(address(this), 2)"
+      ],
+      "counterevidence": "Source có reset sellAmount tại 741; lỗi là thời điểm sử dụng state, không phải hoàn toàn thiếu reset.",
+      "proof_gap": "Chưa duyệt state accounting vào arithmetic.",
+      "sample_id": "bsc_0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Review category and proposed root/sink locations against the stated export policy.",
+      "current_category": "arithmetic",
+      "proposed_category": null,
+      "original_label_lines": [
+        708,
+        740
+      ],
+      "baseline_final_lines": [
+        708,
+        740
+      ],
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/arithmetic/bsc/0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e/CS.sol",
+      "source_sha256": "d3fe834541a28f83b917ed10506562b5fd7301f9c97c028b75843d9bde3a5850",
+      "original_source_filename": "CS.sol",
+      "source_url": "https://bscscan.com/address/0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e#code",
+      "source_evidence": [
+        {
+          "line": 708,
+          "text": "            sellAmount = amount;",
+          "roles": [
+            "root"
+          ]
+        },
+        {
+          "line": 740,
+          "text": "        uint256 burnAmount = sellAmount.mul(800).div(1000);",
+          "roles": [
+            "root"
+          ]
+        },
+        {
+          "line": 747,
+          "text": "            _tOwned[uniswapV2Pair] -= burnAmount;",
+          "roles": [
+            "sink"
+          ]
+        },
+        {
+          "line": 751,
+          "text": "            IUniswapV2Pair(uniswapV2Pair).sync();",
+          "roles": [
+            "sink"
+          ]
+        }
+      ],
+      "original_annotation_evidence": [
+        {
+          "block_id": "676b5407-054d-4ed3-a628-9eb06e6abc4c",
+          "snippet_line": 47,
+          "target_snippet_line": 47,
+          "annotation": "            sellAmount = amount;  //vulnerable point",
+          "snippet_code": "sellAmount = amount;",
+          "function": "_transfer",
+          "marker_kind": "inline",
+          "function_snippet_line": 1,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "CS.sol",
+              "source_line": 707,
+              "source_end_line": 707,
+              "function": "_transfer",
+              "function_line": 661,
+              "owner": "CS",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 708,
+          "source_code": "            sellAmount = amount;",
+          "flatten_code": "            sellAmount = amount;",
+          "source_sha256": "3283a5ceb3972d4a07dcf8db3e0bfd3537e647845896cceea009d0094d09cde3",
+          "raw_source_path": "arithmetic/bsc@0x8BC6Ce23E5e2c4f0A96429E3C9d482d74171215e/CS.sol"
+        },
+        {
+          "block_id": "676b5407-054d-4ed3-a628-9eb06e6abc4c",
+          "snippet_line": 76,
+          "target_snippet_line": 76,
+          "annotation": "        uint256 burnAmount = sellAmount.mul(800).div(1000); //vulnerable point",
+          "snippet_code": "uint256 burnAmount = sellAmount.mul(800).div(1000);",
+          "function": "sync",
+          "marker_kind": "inline",
+          "function_snippet_line": 72,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "CS.sol",
+              "source_line": 739,
+              "source_end_line": 739,
+              "function": "sync",
+              "function_line": 735,
+              "owner": "CS",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 740,
+          "source_code": "        uint256 burnAmount = sellAmount.mul(800).div(1000);",
+          "flatten_code": "        uint256 burnAmount = sellAmount.mul(800).div(1000);",
+          "source_sha256": "3283a5ceb3972d4a07dcf8db3e0bfd3537e647845896cceea009d0094d09cde3",
+          "raw_source_path": "arithmetic/bsc@0x8BC6Ce23E5e2c4f0A96429E3C9d482d74171215e/CS.sol"
+        }
+      ],
+      "notion_url": "https://web3sec.notion.site/367e398d4fb144fb9c89228216eb3176",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-05/CS_exp.sol",
+      "poc_snapshot_key": "src/test/2023-05/CS_exp.sol",
+      "poc_sha256": "d8a40ab393db2af88911d5a8fcf0a223b69ed9ef426b9e22f6d3557d24a83857",
+      "poc_git_blob_sha": "d547d44c3940680b32bbb36ddb8c219b82531858",
+      "poc_evidence": [
+        {
+          "marker": "CS.transfer(address(this), 2)",
+          "matches": [
+            {
+              "line": 53,
+              "text": "CS.transfer(address(this), 2);"
+            }
+          ]
+        }
+      ],
+      "poc_fork_anchors": [
+        {
+          "line": 23,
+          "text": "cheats.createSelectFork(\"bsc\", 28_466_976);"
+        }
+      ],
+      "source_binding": {
+        "source_address": "0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e",
+        "source_address_literal_in_saved_poc": true,
+        "source_selection_uses_implementation": false,
+        "manifest_historical_block": null,
+        "status": "direct_address_and_static_call_path; no new historical runtime equality check"
+      },
+      "compiler": {
+        "version": "0.8.18",
+        "optimize": true,
+        "runs": 500,
+        "via_ir": false,
+        "evm": null
+      },
+      "saved_compile": {
+        "sample_id": "bsc_0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e.sol",
+        "name": "CS.sol",
+        "path": "contracts/arithmetic/bsc/0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e/CS.sol",
+        "version": "0.8.18",
+        "source_sha256": "d3fe834541a28f83b917ed10506562b5fd7301f9c97c028b75843d9bde3a5850",
+        "solc_ok": "1",
+        "solc_binary_sha256": "95e6ed4949a63ad89afb443ecba1fb8302dd2860ee5e9baace3e674a0f48aa77",
+        "compiler_flags": "--optimize --optimize-runs 500",
+        "error": ""
+      },
+      "checks": {
+        "source_hashes_match": true,
+        "saved_compile_matches_source_and_flags": true,
+        "poc_hash_and_git_blob_match": true,
+        "review_lines_in_exact_body": true
+      },
+      "label_origin": "not_exported_pending_review",
+      "human_approved": false,
+      "compile_rerun": false,
+      "exploit_replayed": false,
+      "promoted": false
+    },
+    {
+      "project": "DYNA",
+      "status": "hold_taxonomy",
+      "proposed_lines": [],
+      "root_lines": [
+        519
+      ],
+      "sink_lines": [
+        546
+      ],
+      "root_cause": "Deposit thêm principal không chốt reward/time trước khi tăng vốn.",
+      "static_call_path": "deposit nhỏ → warp 7 ngày → flashloan/deposit thêm → redeem",
+      "poc_markers": [
+        "StakingRewardList[i].deposit(amount)",
+        "StakingRewardList[i].withdraw(amount)"
+      ],
+      "counterevidence": "PoC chuẩn bị 200 staking accounts trước thời điểm vay.",
+      "proof_gap": "Staking time accounting chưa được đưa vào arithmetic của profile.",
+      "sample_id": "bsc_0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Review category and proposed root/sink locations against the stated export policy.",
+      "current_category": "arithmetic",
+      "proposed_category": null,
+      "original_label_lines": [
+        519
+      ],
+      "baseline_final_lines": [
+        519
+      ],
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/arithmetic/bsc/0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9/StakingDYNA.sol",
+      "source_sha256": "ab6246f86524fec5434505f7d4bc6a69a481645bce761ac5d77ccb0b5e4163cb",
+      "original_source_filename": "StakingDYNA.sol",
+      "source_url": "https://bscscan.com/address/0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9#code",
+      "source_evidence": [
+        {
+          "line": 519,
+          "text": "            stakeDetail.principal = stakeDetail.principal.add(_stakeAmount);",
+          "roles": [
+            "root"
+          ]
+        },
+        {
+          "line": 546,
+          "text": "            token.transfer(msg.sender, _redeemAmount.add(claimAmount)),",
+          "roles": [
+            "sink"
+          ]
+        }
+      ],
+      "original_annotation_evidence": [
+        {
+          "block_id": "c607911c-873b-4234-92c3-34ad7e301aff",
+          "snippet_line": 16,
+          "target_snippet_line": 16,
+          "annotation": "\t\tStakeDetail.principal = stakeDetail.principal.add(_stakeAmount); // Vulnerable Point: Does not update lastProcessAt.",
+          "snippet_code": "StakeDetail.principal = stakeDetail.principal.add(_stakeAmount);",
+          "function": "deposit",
+          "marker_kind": "inline",
+          "function_snippet_line": 1,
+          "match_status": "reviewed_external_correction",
+          "matches": [
+            {
+              "source_file": "contracts/staking/StakingDYNA.sol",
+              "source_line": 94,
+              "source_end_line": 94,
+              "function": "deposit",
+              "function_line": 79,
+              "owner": "StakingDYNA",
+              "owner_kind": "contract"
+            }
+          ],
+          "mapping_reason": "Notion capitalizes stakeDetail; the else branch leaves lastProcessAt unchanged.",
+          "flatten_line": 519,
+          "source_code": "            stakeDetail.principal = stakeDetail.principal.add(_stakeAmount);",
+          "flatten_code": "            stakeDetail.principal = stakeDetail.principal.add(_stakeAmount);",
+          "source_sha256": "2aac8b8cebba3b60895dc60c5c4056471318f7fbf7004b7c9aa872c961b2ad6b",
+          "raw_source_path": "arithmetic/bsc@0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9/contracts/staking/StakingDYNA.sol"
+        }
+      ],
+      "notion_url": "https://web3sec.notion.site/4d62b532b92b44c5a2903152424e6581",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-02/DYNA_exp.sol",
+      "poc_snapshot_key": "src/test/2023-02/DYNA_exp.sol",
+      "poc_sha256": "975825a075331b43900a0b17383b2d7b73b7f871258f8c220acdb467f120ed79",
+      "poc_git_blob_sha": "8d9eea187fe9d3aaa46f1c4d7b2c29d945988846",
+      "poc_evidence": [
+        {
+          "marker": "StakingRewardList[i].deposit(amount)",
+          "matches": [
+            {
+              "line": 113,
+              "text": "StakingRewardList[i].deposit(amount);"
+            }
+          ]
+        },
+        {
+          "marker": "StakingRewardList[i].withdraw(amount)",
+          "matches": [
+            {
+              "line": 114,
+              "text": "StakingRewardList[i].withdraw(amount);"
+            }
+          ]
+        }
+      ],
+      "poc_fork_anchors": [
+        {
+          "line": 70,
+          "text": "cheats.createSelectFork(\"bsc\", 25_879_486);"
+        }
+      ],
+      "source_binding": {
+        "source_address": "0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9",
+        "source_address_literal_in_saved_poc": true,
+        "source_selection_uses_implementation": false,
+        "manifest_historical_block": 25879486,
+        "status": "direct_address_and_static_call_path; no new historical runtime equality check"
+      },
+      "compiler": {
+        "version": "0.8.13",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "saved_compile": {
+        "sample_id": "bsc_0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9.sol",
+        "name": "StakingDYNA.sol",
+        "path": "contracts/arithmetic/bsc/0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9/StakingDYNA.sol",
+        "version": "0.8.13",
+        "source_sha256": "ab6246f86524fec5434505f7d4bc6a69a481645bce761ac5d77ccb0b5e4163cb",
+        "solc_ok": "1",
+        "solc_binary_sha256": "a805dffa86ccd8ed5c9cd18ffcfcca6ff46f635216aa7fc0246546f7be413d62",
+        "compiler_flags": "--optimize --optimize-runs 200",
+        "error": ""
+      },
+      "checks": {
+        "source_hashes_match": true,
+        "saved_compile_matches_source_and_flags": true,
+        "poc_hash_and_git_blob_match": true,
+        "review_lines_in_exact_body": true
+      },
+      "label_origin": "not_exported_pending_review",
+      "human_approved": false,
+      "compile_rerun": false,
+      "exploit_replayed": false,
+      "promoted": false
+    },
+    {
+      "project": "DPC",
+      "status": "hold_taxonomy",
+      "proposed_lines": [],
+      "root_lines": [
+        1235,
+        1276
+      ],
+      "sink_lines": [
+        1289
+      ],
+      "root_cause": "getClaimQuota đã cộng oldClaimQuota nhưng caller lại cộng oldClaimQuota lần nữa.",
+      "static_call_path": "stake → warp → lặp claimStakeLp → claimDpcAirdrop",
+      "poc_markers": [
+        "DPC.claimStakeLp(",
+        "DPC.claimDpcAirdrop("
+      ],
+      "counterevidence": "Recurrence là oldQ mới = 2*oldQ + reward mới; không khẳng định chính xác nhân 2^9 khi oldQ ban đầu bằng 0.",
+      "proof_gap": "Double-counting cần duyệt rõ trong chính sách arithmetic mở rộng.",
+      "sample_id": "bsc_0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Review category and proposed root/sink locations against the stated export policy.",
+      "current_category": "arithmetic",
+      "proposed_category": null,
+      "original_label_lines": [
+        1235,
+        1276
+      ],
+      "baseline_final_lines": [
+        1235,
+        1276
+      ],
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/arithmetic/bsc/0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe/DPC.sol",
+      "source_sha256": "30c775a84db7470657c2135e47b1a3aa8e0d490263c8848e82fedec85046ce68",
+      "original_source_filename": "DPC.sol",
+      "source_url": "https://bscscan.com/address/0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe#code",
+      "source_evidence": [
+        {
+          "line": 1235,
+          "text": "                oldClaimQuota[_from] = oldClaimQuota[_from].add(getClaimQuota(_from));",
+          "roles": [
+            "root"
+          ]
+        },
+        {
+          "line": 1276,
+          "text": "               ClaimQuota = ClaimQuota.add(oldClaimQuota[addr]);",
+          "roles": [
+            "root"
+          ]
+        },
+        {
+          "line": 1289,
+          "text": "                _rOwned[addr] = _rOwned[addr].add(ClaimQuota);",
+          "roles": [
+            "sink"
+          ]
+        }
+      ],
+      "original_annotation_evidence": [
+        {
+          "block_id": "331f7b84-3f71-4d93-bf9a-8239eed729ac",
+          "snippet_line": 7,
+          "target_snippet_line": 7,
+          "annotation": "                oldClaimQuota[_from] = oldClaimQuota[_from].add(getClaimQuota(_from)); //vulnerable point",
+          "snippet_code": "oldClaimQuota[_from] = oldClaimQuota[_from].add(getClaimQuota(_from));",
+          "function": "claimStakeLp",
+          "marker_kind": "inline",
+          "function_snippet_line": 1,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "DPC.sol",
+              "source_line": 1234,
+              "source_end_line": 1234,
+              "function": "claimStakeLp",
+              "function_line": 1228,
+              "owner": "DPC",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 1235,
+          "source_code": "                oldClaimQuota[_from] = oldClaimQuota[_from].add(getClaimQuota(_from));",
+          "flatten_code": "                oldClaimQuota[_from] = oldClaimQuota[_from].add(getClaimQuota(_from));",
+          "source_sha256": "c1915c3a002e71327df7a29a4357594025f4746efe182c19a0282f1ae29df85c",
+          "raw_source_path": "arithmetic/bsc@0xB75cA3C3e99747d0e2F6e75A9fBD17F5Ac03cebE/DPC.sol"
+        },
+        {
+          "block_id": "331f7b84-3f71-4d93-bf9a-8239eed729ac",
+          "snippet_line": 47,
+          "target_snippet_line": 47,
+          "annotation": "               ClaimQuota = ClaimQuota.add(oldClaimQuota[addr]); //vulnerable point",
+          "snippet_code": "ClaimQuota = ClaimQuota.add(oldClaimQuota[addr]);",
+          "function": "getClaimQuota",
+          "marker_kind": "inline",
+          "function_snippet_line": 18,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "DPC.sol",
+              "source_line": 1275,
+              "source_end_line": 1275,
+              "function": "getClaimQuota",
+              "function_line": 1246,
+              "owner": "DPC",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 1276,
+          "source_code": "               ClaimQuota = ClaimQuota.add(oldClaimQuota[addr]);",
+          "flatten_code": "               ClaimQuota = ClaimQuota.add(oldClaimQuota[addr]);",
+          "source_sha256": "c1915c3a002e71327df7a29a4357594025f4746efe182c19a0282f1ae29df85c",
+          "raw_source_path": "arithmetic/bsc@0xB75cA3C3e99747d0e2F6e75A9fBD17F5Ac03cebE/DPC.sol"
+        }
+      ],
+      "notion_url": "https://web3sec.notion.site/5720b84241194f93acc075beba4db647",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-09/DPC_exp.sol",
+      "poc_snapshot_key": "src/test/2022-09/DPC_exp.sol",
+      "poc_sha256": "78cdd633afacee3f7fd347010c83827d3399ed7c835ed14c7251af13dbe00f66",
+      "poc_git_blob_sha": "72cd73f7f013d6d97e275d6871aefb8d2a85848c",
+      "poc_evidence": [
+        {
+          "marker": "DPC.claimStakeLp(",
+          "matches": [
+            {
+              "line": 57,
+              "text": "DPC.claimStakeLp(address(this), 1);"
+            }
+          ]
+        },
+        {
+          "marker": "DPC.claimDpcAirdrop(",
+          "matches": [
+            {
+              "line": 59,
+              "text": "DPC.claimDpcAirdrop(address(this));"
+            }
+          ]
+        }
+      ],
+      "poc_fork_anchors": [
+        {
+          "line": 35,
+          "text": "cheats.createSelectFork(\"bsc\", 21_179_209);"
+        }
+      ],
+      "source_binding": {
+        "source_address": "0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe",
+        "source_address_literal_in_saved_poc": true,
+        "source_selection_uses_implementation": false,
+        "manifest_historical_block": null,
+        "status": "direct_address_and_static_call_path; no new historical runtime equality check"
+      },
+      "compiler": {
+        "version": "0.8.7",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "saved_compile": {
+        "sample_id": "bsc_0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe.sol",
+        "name": "DPC.sol",
+        "path": "contracts/arithmetic/bsc/0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe/DPC.sol",
+        "version": "0.8.7",
+        "source_sha256": "30c775a84db7470657c2135e47b1a3aa8e0d490263c8848e82fedec85046ce68",
+        "solc_ok": "1",
+        "solc_binary_sha256": "003d75383e45212f9812d0b6add90329fd3b239e6c378d2882f61f9345896d99",
+        "compiler_flags": "--optimize --optimize-runs 200",
+        "error": ""
+      },
+      "checks": {
+        "source_hashes_match": true,
+        "saved_compile_matches_source_and_flags": true,
+        "poc_hash_and_git_blob_match": true,
+        "review_lines_in_exact_body": true
+      },
+      "label_origin": "not_exported_pending_review",
+      "human_approved": false,
+      "compile_rerun": false,
+      "exploit_replayed": false,
+      "promoted": false
+    },
+    {
+      "project": "BIGFI",
+      "status": "reject_current_category",
+      "proposed_lines": [],
+      "root_lines": [
+        951,
+        952,
+        953
+      ],
+      "sink_lines": [
+        953
+      ],
+      "root_cause": "Burn trộn nominal/reflection và giảm _tTotal mà không cập nhật _rTotal.",
+      "static_call_path": "burn → thay rate reflection → pair.sync → swap",
+      "poc_markers": [
+        "BIGFI.burn(",
+        "Pair.sync()"
+      ],
+      "counterevidence": "_addr là msg.sender nhưng không bảo đảm chỉ đốt đúng nominal balance của caller; mọi holder có thể bị đổi balance.",
+      "proof_gap": "Không nhận access_control cho claim hiện tại; chưa tự gán arithmetic.",
+      "sample_id": "bsc_0xd3d4b46db01c006fb165879f343fc13174a1ceeb.sol",
+      "cohort": "difference_22",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Review category and proposed root/sink locations against the stated export policy.",
+      "current_category": "access_control",
+      "proposed_category": null,
+      "original_label_lines": [
+        830
+      ],
+      "baseline_final_lines": null,
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/access_control/bsc/0xd3d4b46db01c006fb165879f343fc13174a1ceeb/DxBurnToken.sol",
+      "source_sha256": "18b43ae318657f54486f8a3669fdd9095071d3af968a5c86bde336453639b921",
+      "original_source_filename": "DxBurnToken.sol",
+      "source_url": "https://bscscan.com/address/0xd3d4b46db01c006fb165879f343fc13174a1ceeb#code",
+      "source_evidence": [
+        {
+          "line": 951,
+          "text": "        require(_value <= _rOwned[_addr]);",
+          "roles": [
+            "root"
+          ]
+        },
+        {
+          "line": 952,
+          "text": "        _rOwned[_addr] = _rOwned[_addr].sub(_value);",
+          "roles": [
+            "root"
+          ]
+        },
+        {
+          "line": 953,
+          "text": "        _tTotal = _tTotal.sub(_value);",
+          "roles": [
+            "root",
+            "sink"
+          ]
+        }
+      ],
+      "original_annotation_evidence": [
+        {
+          "block_id": "d0f26c27-4775-4f30-970c-6bc1df2d9d91",
+          "snippet_line": 1,
+          "target_snippet_line": 1,
+          "annotation": "function burn(uint256 _value) public { // Vulnerable Point: Public Burn function Without proper Access Control",
+          "snippet_code": "function burn(uint256 _value) public {",
+          "function": "burn",
+          "marker_kind": "inline",
+          "function_snippet_line": 1,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "DxBurnToken.sol",
+              "source_line": 829,
+              "source_end_line": 829,
+              "function": "burn",
+              "function_line": 829,
+              "owner": "DxBurnToken",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 830,
+          "source_code": "    function burn(uint256 _value) public {",
+          "flatten_code": "    function burn(uint256 _value) public {",
+          "source_sha256": "cbae471db064082bb4f33bbe50f67d51da393fc05201d75d418a390428cb6b6c",
+          "raw_source_path": "access_control/bsc@0xd3d4B46Db01C006Fb165879f343fc13174a1cEeB/DxBurnToken.sol"
+        }
+      ],
+      "notion_url": "https://web3sec.notion.site/f91fe4168c59469fb5f5deefc9e00af0",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-03/BIGFI_exp.sol",
+      "poc_snapshot_key": "src/test/2023-03/BIGFI_exp.sol",
+      "poc_sha256": "f6771c07ccd3f6e02ef2bfffdd3308a850dafd329dd4c1c0fdcf01d4cb4ce451",
+      "poc_git_blob_sha": "d74f7cbf285194c4b94020b1850e16e207f0b9df",
+      "poc_evidence": [
+        {
+          "marker": "BIGFI.burn(",
+          "matches": [
+            {
+              "line": 62,
+              "text": "BIGFI.burn(burnAmount);"
+            }
+          ]
+        },
+        {
+          "marker": "Pair.sync()",
+          "matches": [
+            {
+              "line": 63,
+              "text": "Pair.sync();"
+            }
+          ]
+        }
+      ],
+      "poc_fork_anchors": [
+        {
+          "line": 34,
+          "text": "cheats.createSelectFork(\"bsc\", 26_685_503);"
+        }
+      ],
+      "source_binding": {
+        "source_address": "0xd3d4b46db01c006fb165879f343fc13174a1ceeb",
+        "source_address_literal_in_saved_poc": true,
+        "source_selection_uses_implementation": false,
+        "manifest_historical_block": null,
+        "status": "direct_address_and_static_call_path; no new historical runtime equality check"
+      },
+      "compiler": {
+        "version": "0.8.7",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "saved_compile": {
+        "sample_id": "bsc_0xd3d4b46db01c006fb165879f343fc13174a1ceeb.sol",
+        "name": "DxBurnToken.sol",
+        "path": "snapshots/with_declarations/contracts/access_control/bsc/0xd3d4b46db01c006fb165879f343fc13174a1ceeb/DxBurnToken.sol",
+        "version": "0.8.7",
+        "source_sha256": "18b43ae318657f54486f8a3669fdd9095071d3af968a5c86bde336453639b921",
+        "solc_ok": "1",
+        "solc_binary_sha256": "003d75383e45212f9812d0b6add90329fd3b239e6c378d2882f61f9345896d99",
+        "compiler_flags": "--optimize --optimize-runs 200",
+        "error": ""
+      },
+      "checks": {
+        "source_hashes_match": true,
+        "saved_compile_matches_source_and_flags": true,
+        "poc_hash_and_git_blob_match": true,
+        "review_lines_in_exact_body": true
+      },
+      "label_origin": "not_exported_pending_review",
+      "human_approved": false,
+      "compile_rerun": false,
+      "exploit_replayed": false,
+      "promoted": false
+    },
+    {
+      "project": "Zeed Finance",
+      "status": "hold_taxonomy",
+      "proposed_lines": [],
+      "root_lines": [
+        863,
+        866,
+        869
+      ],
+      "sink_lines": [
+        863,
+        866,
+        869
+      ],
+      "root_cause": "Cộng nguyên rewardFee cho cả ba pair thay vì ba phần phân bổ.",
+      "static_call_path": "transfer → _takeReward → vòng skim các pair",
+      "poc_markers": [
+        "usdtYeedPair.skim(",
+        "hoYeedPair.skim("
+      ],
+      "counterevidence": "SafeMath không bảo vệ lỗi chọn sai đại lượng reward.",
+      "proof_gap": "Phải duyệt miscalculation/accounting rộng trước khi thêm vào arithmetic.",
+      "sample_id": "bsc_0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Review category and proposed root/sink locations against the stated export policy.",
+      "current_category": "arithmetic",
+      "proposed_category": null,
+      "original_label_lines": [
+        863,
+        866,
+        869
+      ],
+      "baseline_final_lines": [
+        863,
+        866,
+        869
+      ],
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/arithmetic/bsc/0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea/YEED.sol",
+      "source_sha256": "5198e53bfbc1cfc50b54e727b4351e9f3705722674d166b99ce2380238099eea",
+      "original_source_filename": "YEED.sol",
+      "source_url": "https://bscscan.com/address/0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea#code",
+      "source_evidence": [
+        {
+          "line": 863,
+          "text": "        _balances[swapPair] = _balances[swapPair].add(rewardFee);",
+          "roles": [
+            "root",
+            "sink"
+          ]
+        },
+        {
+          "line": 866,
+          "text": "        _balances[swapPairZeed] = _balances[swapPairZeed].add(rewardFee);",
+          "roles": [
+            "root",
+            "sink"
+          ]
+        },
+        {
+          "line": 869,
+          "text": "        _balances[swapPairHo] = _balances[swapPairHo].add(rewardFee);",
+          "roles": [
+            "root",
+            "sink"
+          ]
+        }
+      ],
+      "original_annotation_evidence": [
+        {
+          "block_id": "a79128cc-189a-4b18-9e07-79f608bb96ab",
+          "snippet_line": 10,
+          "target_snippet_line": 10,
+          "annotation": "        _balances[swapPair] = _balances[swapPair].add(rewardFee); //vulnerable point",
+          "snippet_code": "_balances[swapPair] = _balances[swapPair].add(rewardFee);",
+          "function": "_takeReward",
+          "marker_kind": "inline",
+          "function_snippet_line": 1,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "YEED.sol",
+              "source_line": 862,
+              "source_end_line": 862,
+              "function": "_takeReward",
+              "function_line": 853,
+              "owner": "YEED",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 863,
+          "source_code": "        _balances[swapPair] = _balances[swapPair].add(rewardFee);",
+          "flatten_code": "        _balances[swapPair] = _balances[swapPair].add(rewardFee);",
+          "source_sha256": "72779df2465c8398921b7d9cd8081c31a4f41d25e34ce499126dc6721e424c91",
+          "raw_source_path": "arithmetic/bsc@0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea/YEED.sol"
+        },
+        {
+          "block_id": "a79128cc-189a-4b18-9e07-79f608bb96ab",
+          "snippet_line": 13,
+          "target_snippet_line": 13,
+          "annotation": "        _balances[swapPairZeed] = _balances[swapPairZeed].add(rewardFee); //vulnerable point",
+          "snippet_code": "_balances[swapPairZeed] = _balances[swapPairZeed].add(rewardFee);",
+          "function": "_takeReward",
+          "marker_kind": "inline",
+          "function_snippet_line": 1,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "YEED.sol",
+              "source_line": 865,
+              "source_end_line": 865,
+              "function": "_takeReward",
+              "function_line": 853,
+              "owner": "YEED",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 866,
+          "source_code": "        _balances[swapPairZeed] = _balances[swapPairZeed].add(rewardFee);",
+          "flatten_code": "        _balances[swapPairZeed] = _balances[swapPairZeed].add(rewardFee);",
+          "source_sha256": "72779df2465c8398921b7d9cd8081c31a4f41d25e34ce499126dc6721e424c91",
+          "raw_source_path": "arithmetic/bsc@0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea/YEED.sol"
+        },
+        {
+          "block_id": "a79128cc-189a-4b18-9e07-79f608bb96ab",
+          "snippet_line": 16,
+          "target_snippet_line": 16,
+          "annotation": "        _balances[swapPairHo] = _balances[swapPairHo].add(rewardFee); //vulnerable point",
+          "snippet_code": "_balances[swapPairHo] = _balances[swapPairHo].add(rewardFee);",
+          "function": "_takeReward",
+          "marker_kind": "inline",
+          "function_snippet_line": 1,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "YEED.sol",
+              "source_line": 868,
+              "source_end_line": 868,
+              "function": "_takeReward",
+              "function_line": 853,
+              "owner": "YEED",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 869,
+          "source_code": "        _balances[swapPairHo] = _balances[swapPairHo].add(rewardFee);",
+          "flatten_code": "        _balances[swapPairHo] = _balances[swapPairHo].add(rewardFee);",
+          "source_sha256": "72779df2465c8398921b7d9cd8081c31a4f41d25e34ce499126dc6721e424c91",
+          "raw_source_path": "arithmetic/bsc@0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea/YEED.sol"
+        }
+      ],
+      "notion_url": "https://web3sec.notion.site/e5a71b06cbb24ca38a6adf24a015483d",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-04/Zeed_exp.sol",
+      "poc_snapshot_key": "src/test/2022-04/Zeed_exp.sol",
+      "poc_sha256": "73d4fc78a7ff07aa9de851073c7e07ebdd73d4f931a97bfe06cf09472b1573a4",
+      "poc_git_blob_sha": "1a888d08ae19e2d4d06a65a0adc624ba59ba63d8",
+      "poc_evidence": [
+        {
+          "marker": "usdtYeedPair.skim(",
+          "matches": [
+            {
+              "line": 39,
+              "text": "usdtYeedPair.skim(address(hoYeedPair));"
+            },
+            {
+              "line": 44,
+              "text": "usdtYeedPair.skim(address(this));"
+            }
+          ]
+        },
+        {
+          "marker": "hoYeedPair.skim(",
+          "matches": [
+            {
+              "line": 40,
+              "text": "hoYeedPair.skim(address(zeedYeedPair));"
+            },
+            {
+              "line": 45,
+              "text": "hoYeedPair.skim(address(this));"
+            }
+          ]
+        }
+      ],
+      "poc_fork_anchors": [
+        {
+          "line": 18,
+          "text": "cheats.createSelectFork(\"bsc\", 17_132_514); // fork bsc at block 17132514"
+        }
+      ],
+      "source_binding": {
+        "source_address": "0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea",
+        "source_address_literal_in_saved_poc": true,
+        "source_selection_uses_implementation": false,
+        "manifest_historical_block": null,
+        "status": "direct_address_and_static_call_path; no new historical runtime equality check"
+      },
+      "compiler": {
+        "version": "0.6.12",
+        "optimize": false,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "saved_compile": {
+        "sample_id": "bsc_0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea.sol",
+        "name": "YEED.sol",
+        "path": "contracts/arithmetic/bsc/0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea/YEED.sol",
+        "version": "0.6.12",
+        "source_sha256": "5198e53bfbc1cfc50b54e727b4351e9f3705722674d166b99ce2380238099eea",
+        "solc_ok": "1",
+        "solc_binary_sha256": "f6cb519b01dabc61cab4c184a3db11aa591d18151e362fcae850e42cffdfb09a",
+        "compiler_flags": "",
+        "error": ""
+      },
+      "checks": {
+        "source_hashes_match": true,
+        "saved_compile_matches_source_and_flags": true,
+        "poc_hash_and_git_blob_match": true,
+        "review_lines_in_exact_body": true
+      },
+      "label_origin": "not_exported_pending_review",
+      "human_approved": false,
+      "compile_rerun": false,
+      "exploit_replayed": false,
+      "promoted": false
+    },
+    {
+      "project": "SATX",
+      "status": "reject_current_category",
+      "proposed_lines": [],
+      "root_lines": [
+        986
+      ],
+      "sink_lines": [
+        1025
+      ],
+      "root_cause": "Nhánh bot chuyển token nhưng thiếu return, tiếp tục lần chuyển thứ hai.",
+      "static_call_path": "flashswap → skim → _transfer bot branch → fall-through transfer → sync",
+      "poc_markers": [
+        "pair_WBNB_SATX.skim(attacker)",
+        "pair_WBNB_SATX.sync()"
+      ],
+      "counterevidence": "Không nhận access_control cho claim này; missing-return/control-flow là root.",
+      "proof_gap": "Cần taxonomy ngoài nhãn access_control hiện tại.",
+      "sample_id": "bsc_0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Review category and proposed root/sink locations against the stated export policy.",
+      "current_category": "access_control",
+      "proposed_category": null,
+      "original_label_lines": [
+        986
+      ],
+      "baseline_final_lines": [
+        986
+      ],
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/access_control/bsc/0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508/SATX.sol",
+      "source_sha256": "42c370836a174b174e4e6a9a75980a5befa924d337fef41bcdd2c2f5dcf61643",
+      "original_source_filename": "SATX.sol",
+      "source_url": "https://bscscan.com/address/0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508#code",
+      "source_evidence": [
+        {
+          "line": 986,
+          "text": "                super._transfer(from, _tokenOwner, amount);",
+          "roles": [
+            "root"
+          ]
+        },
+        {
+          "line": 1025,
+          "text": "        super._transfer(from, to, amount);",
+          "roles": [
+            "sink"
+          ]
+        }
+      ],
+      "original_annotation_evidence": [
+        {
+          "block_id": "c43ac4ca-6a40-4355-a4b8-9a388b0241ee",
+          "snippet_line": 19,
+          "target_snippet_line": 19,
+          "annotation": "                super._transfer(from, _tokenOwner, amount); <-- vulnerable point",
+          "snippet_code": "super._transfer(from, _tokenOwner, amount);",
+          "function": "_transfer",
+          "marker_kind": "inline",
+          "function_snippet_line": 1,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "SATX.sol",
+              "source_line": 985,
+              "source_end_line": 985,
+              "function": "_transfer",
+              "function_line": 967,
+              "owner": "SATX",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 986,
+          "source_code": "                super._transfer(from, _tokenOwner, amount);",
+          "flatten_code": "                super._transfer(from, _tokenOwner, amount);",
+          "source_sha256": "d8bccbda1d3c4a9cf37436d95b7f748d46968874dcba0c8149d7e7d80d18487b",
+          "raw_source_path": "access_control/bsc@0xFd80a436dA2F4f4C42a5dBFA397064CfEB7D9508/SATX.sol"
+        }
+      ],
+      "notion_url": "https://web3sec.notion.site/24a3bf61b0ef4eeaa72d72e3d3c98e94",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-04/SATX_exp.sol",
+      "poc_snapshot_key": "src/test/2024-04/SATX_exp.sol",
+      "poc_sha256": "e008fd57970a2cd7f05e747cee9f5a5d27fb634eaafbbd6c5bfd320ce2f1d8ff",
+      "poc_git_blob_sha": "49a83865c71c998fa46de9883e0998aaf0b446be",
+      "poc_evidence": [
+        {
+          "marker": "pair_WBNB_SATX.skim(attacker)",
+          "matches": [
+            {
+              "line": 64,
+              "text": "pair_WBNB_SATX.skim(attacker);"
+            }
+          ]
+        },
+        {
+          "marker": "pair_WBNB_SATX.sync()",
+          "matches": [
+            {
+              "line": 65,
+              "text": "pair_WBNB_SATX.sync();"
+            }
+          ]
+        }
+      ],
+      "poc_fork_anchors": [
+        {
+          "line": 24,
+          "text": "vm.createSelectFork(\"bsc\", 37_914_434 - 1);"
+        }
+      ],
+      "source_binding": {
+        "source_address": "0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508",
+        "source_address_literal_in_saved_poc": true,
+        "source_selection_uses_implementation": false,
+        "manifest_historical_block": null,
+        "status": "direct_address_and_static_call_path; no new historical runtime equality check"
+      },
+      "compiler": {
+        "version": "0.8.18",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "saved_compile": {
+        "sample_id": "bsc_0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508.sol",
+        "name": "SATX.sol",
+        "path": "contracts/access_control/bsc/0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508/SATX.sol",
+        "version": "0.8.18",
+        "source_sha256": "42c370836a174b174e4e6a9a75980a5befa924d337fef41bcdd2c2f5dcf61643",
+        "solc_ok": "1",
+        "solc_binary_sha256": "95e6ed4949a63ad89afb443ecba1fb8302dd2860ee5e9baace3e674a0f48aa77",
+        "compiler_flags": "--optimize --optimize-runs 200",
+        "error": ""
+      },
+      "checks": {
+        "source_hashes_match": true,
+        "saved_compile_matches_source_and_flags": true,
+        "poc_hash_and_git_blob_match": true,
+        "review_lines_in_exact_body": true
+      },
+      "label_origin": "not_exported_pending_review",
+      "human_approved": false,
+      "compile_rerun": false,
+      "exploit_replayed": false,
+      "promoted": false
+    },
+    {
+      "project": "Orion Protocol",
+      "status": "hold_binding",
+      "proposed_lines": [],
+      "root_lines": [
+        1351
+      ],
+      "sink_lines": [
+        1437
+      ],
+      "root_cause": "Token callback reenter depositAsset trong chuỗi swap có thể làm lệch accounting.",
+      "static_call_path": "Exchange.swapThroughOrionPool → module._doSwapTokens → ATK.transfer → depositAsset",
+      "poc_markers": [
+        "Orion.swapThroughOrionPool(",
+        "exp.call(abi.encodeWithSignature(\"deposit()\"))"
+      ],
+      "counterevidence": "1351 là wrapper; cần xác định contract chứa control/state lỗi và link module đúng.",
+      "proof_gap": "Chưa chứng minh Exchange 0xb559… dùng module 0x420a… tại block 16542147.",
+      "sample_id": "eth_0x420a50a62b17c18b36c64478784536ba980feac8.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Resolve historical caller/proxy/module binding and retain actual responses.",
+      "current_category": "reentrancy",
+      "proposed_category": null,
+      "original_label_lines": [
+        1351
+      ],
+      "baseline_final_lines": [
+        1351
+      ],
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/reentrancy/eth/0x420a50a62b17c18b36c64478784536ba980feac8/PoolFunctionality.sol",
+      "source_sha256": "e1613fbd907be5f06e6b90b1c183f203f25121a88a7c42d302198b0fe78d364b",
+      "original_source_filename": "PoolFunctionality.sol",
+      "source_url": "https://etherscan.io/address/0x420a50a62b17c18b36c64478784536ba980feac8#code",
+      "source_evidence": [
+        {
+          "line": 1351,
+          "text": "        (uint256 userAmountIn, uint256 userAmountOut) = _doSwapTokens(InternalSwapData(",
+          "roles": [
+            "root"
+          ]
+        },
+        {
+          "line": 1437,
+          "text": "                _swap(swapData.curFactory, amounts, swapData.path, toAuto, swapData.supportingFee);",
+          "roles": [
+            "sink"
+          ]
+        }
+      ],
+      "original_annotation_evidence": [
+        {
+          "block_id": "f367f26c-b5fd-49aa-81c4-493dd97bb7d2",
+          "snippet_line": 29,
+          "target_snippet_line": 29,
+          "annotation": "        (uint256 userAmountIn, uint256 userAmountOut) = _doSwapTokens(InternalSwapData( //vulnerable point",
+          "snippet_code": "(uint256 userAmountIn, uint256 userAmountOut) = _doSwapTokens(InternalSwapData(",
+          "function": "doSwapThroughOrionPool",
+          "marker_kind": "inline",
+          "function_snippet_line": 1,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "contracts/libs/PoolFunctionality.sol",
+              "source_line": 106,
+              "source_end_line": 106,
+              "function": "doSwapThroughOrionPool",
+              "function_line": 78,
+              "owner": "PoolFunctionality",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 1351,
+          "source_code": "        (uint256 userAmountIn, uint256 userAmountOut) = _doSwapTokens(InternalSwapData(",
+          "flatten_code": "        (uint256 userAmountIn, uint256 userAmountOut) = _doSwapTokens(InternalSwapData(",
+          "source_sha256": "266c43945cb1b91de8cf8782c5bb8c3bb4c4b26c01cbf31a9232eab554e2f5d3",
+          "raw_source_path": "reentrancy/eth@0x420a50a62b17c18b36c64478784536ba980feac8/contracts/libs/PoolFunctionality.sol"
+        }
+      ],
+      "notion_url": "https://web3sec.notion.site/0102b3104d52439a93de79ea722d55c0",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-02/Orion_exp.sol",
+      "poc_snapshot_key": "src/test/2023-02/Orion_exp.sol",
+      "poc_sha256": "4a140cf34f463f0fff93dbcc21c2e980393c41af203323887e025d4e2763ab6b",
+      "poc_git_blob_sha": "c9a760a64d339646b7bd8749fb8a47e0e210df8b",
+      "poc_evidence": [
+        {
+          "marker": "Orion.swapThroughOrionPool(",
+          "matches": [
+            {
+              "line": 85,
+              "text": "Orion.swapThroughOrionPool(10_000, 0, path, true);"
+            }
+          ]
+        },
+        {
+          "marker": "exp.call(abi.encodeWithSignature(\"deposit()\"))",
+          "matches": [
+            {
+              "line": 147,
+              "text": "exp.call(abi.encodeWithSignature(\"deposit()\"));"
+            }
+          ]
+        }
+      ],
+      "poc_fork_anchors": [
+        {
+          "line": 51,
+          "text": "cheats.createSelectFork(\"mainnet\", 16_542_147);"
+        }
+      ],
+      "source_binding": {
+        "source_address": "0x420a50a62b17c18b36c64478784536ba980feac8",
+        "source_address_literal_in_saved_poc": false,
+        "source_selection_uses_implementation": false,
+        "manifest_historical_block": null,
+        "status": "unresolved_historical_relation",
+        "caller_address": "0xb5599f568d3f3e6113b286d010d2bca40a7745aa",
+        "historical_block": 16542147,
+        "relation_method": "Exchange to PoolFunctionality module relation",
+        "raw_response_retained": false,
+        "evidence_file": "report/semantic_review_2026-12-06/binding_attempts.json"
+      },
+      "compiler": {
+        "version": "0.7.4",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "saved_compile": {
+        "sample_id": "eth_0x420a50a62b17c18b36c64478784536ba980feac8.sol",
+        "name": "PoolFunctionality.sol",
+        "path": "contracts/reentrancy/eth/0x420a50a62b17c18b36c64478784536ba980feac8/PoolFunctionality.sol",
+        "version": "0.7.4",
+        "source_sha256": "e1613fbd907be5f06e6b90b1c183f203f25121a88a7c42d302198b0fe78d364b",
+        "solc_ok": "1",
+        "solc_binary_sha256": "e0fa6a8347a52bc6ec351e22537e645be06eb5041894460b1a9114f3732e9d07",
+        "compiler_flags": "--optimize --optimize-runs 200",
+        "error": ""
+      },
+      "checks": {
+        "source_hashes_match": true,
+        "saved_compile_matches_source_and_flags": true,
+        "poc_hash_and_git_blob_match": true,
+        "review_lines_in_exact_body": true
+      },
+      "label_origin": "not_exported_pending_review",
+      "human_approved": false,
+      "compile_rerun": false,
+      "exploit_replayed": false,
+      "promoted": false
+    },
+    {
+      "project": "Burner",
+      "status": "hold_lines_and_taxonomy",
+      "proposed_lines": [],
+      "root_lines": [
+        1347,
+        1354
+      ],
+      "sink_lines": [
+        1347,
+        1354
+      ],
+      "root_cause": "Treasury swap cho phép minConversionRate = 1 trong hai nhánh ETH/ERC20.",
+      "static_call_path": "bơm giá PNT → convertAndBurn ETH/WBTC/USDT → bán PNT",
+      "poc_markers": [
+        "burner_.convertAndBurn(tokens)",
+        "vm.deal(address(this), 70 ether)"
+      ],
+      "counterevidence": "PoC mô phỏng vốn vay bằng vm.deal, không gọi flashloan thật.",
+      "proof_gap": "Bổ sung nhánh 1354; giữ hold nghĩa front_running/sandwich/slippage.",
+      "sample_id": "eth_0x4d4d05e1205e3a412ae1469c99e0d954113aa76f.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Review category and proposed root/sink locations against the stated export policy.",
+      "current_category": "front_running",
+      "proposed_category": null,
+      "original_label_lines": [
+        1347
+      ],
+      "baseline_final_lines": [
+        1347
+      ],
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/front_running/eth/0x4d4d05e1205e3a412ae1469c99e0d954113aa76f/Burner.sol",
+      "source_sha256": "6135e386649f578c831e6fa278261a617d15c35cbcdd7e530f6c032552fc4214",
+      "original_source_filename": "Burner.sol",
+      "source_url": "https://etherscan.io/address/0x4d4d05e1205e3a412ae1469c99e0d954113aa76f#code",
+      "source_evidence": [
+        {
+          "line": 1347,
+          "text": "                .value(srcAmount)(ETHER, srcAmount, address(token), address(uint160(address(this))), BIG_LIMIT, 1, kyberFeeWallet);",
+          "roles": [
+            "root",
+            "sink"
+          ]
+        },
+        {
+          "line": 1354,
+          "text": "            converted = kyberNetwork.trade(srcToken, srcAmount, address(token), address(uint160(address(this))), BIG_LIMIT, 1, kyberFeeWallet);",
+          "roles": [
+            "root",
+            "sink"
+          ]
+        }
+      ],
+      "original_annotation_evidence": [
+        {
+          "block_id": "8ec3a756-ca1f-4d0d-a5a0-de0218b1e57a",
+          "snippet_line": 23,
+          "target_snippet_line": 23,
+          "annotation": "                .value(srcAmount)(ETHER, srcAmount, address(token), address(uint160(address(this))), BIG_LIMIT, 1, kyberFeeWallet); <-- vulnerable point",
+          "snippet_code": ".value(srcAmount)(ETHER, srcAmount, address(token), address(uint160(address(this))), BIG_LIMIT, 1, kyberFeeWallet);",
+          "function": "_convert",
+          "marker_kind": "inline",
+          "function_snippet_line": 17,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "Burner.sol",
+              "source_line": 1346,
+              "source_end_line": 1346,
+              "function": "_convert",
+              "function_line": 1340,
+              "owner": "Burner",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 1347,
+          "source_code": "                .value(srcAmount)(ETHER, srcAmount, address(token), address(uint160(address(this))), BIG_LIMIT, 1, kyberFeeWallet);",
+          "flatten_code": "                .value(srcAmount)(ETHER, srcAmount, address(token), address(uint160(address(this))), BIG_LIMIT, 1, kyberFeeWallet);",
+          "source_sha256": "c2e7d88876a8b41d837d823e9789ac765b6e7f3efe654772968f5df6427121ef",
+          "raw_source_path": "front_running/eth@0x4d4d05e1205e3A412ae1469C99e0d954113aa76F/Burner.sol"
+        }
+      ],
+      "notion_url": "https://web3sec.notion.site/31d05ff69a4c4b6ebeac403ca099bd5e",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-05/Burner_exp.sol",
+      "poc_snapshot_key": "src/test/2024-05/Burner_exp.sol",
+      "poc_sha256": "d39b5d0020edc54e745ee7c6f4b2f728fea3652d44dc537fb03cf42c959a9317",
+      "poc_git_blob_sha": "91c3f3555457a4bf70baeafdf2355a25548e3ed1",
+      "poc_evidence": [
+        {
+          "marker": "burner_.convertAndBurn(tokens)",
+          "matches": [
+            {
+              "line": 50,
+              "text": "burner_.convertAndBurn(tokens);"
+            }
+          ]
+        },
+        {
+          "marker": "vm.deal(address(this), 70 ether)",
+          "matches": [
+            {
+              "line": 33,
+              "text": "vm.deal(address(this), 70 ether); //simulation flashloan"
+            }
+          ]
+        }
+      ],
+      "poc_fork_anchors": [
+        {
+          "line": 28,
+          "text": "vm.createSelectFork(\"mainnet\", 19_917_290);"
+        }
+      ],
+      "source_binding": {
+        "source_address": "0x4d4d05e1205e3a412ae1469c99e0d954113aa76f",
+        "source_address_literal_in_saved_poc": true,
+        "source_selection_uses_implementation": false,
+        "manifest_historical_block": null,
+        "status": "direct_address_and_static_call_path; no new historical runtime equality check"
+      },
+      "compiler": {
+        "version": "0.5.17",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "saved_compile": {
+        "sample_id": "eth_0x4d4d05e1205e3a412ae1469c99e0d954113aa76f.sol",
+        "name": "Burner.sol",
+        "path": "contracts/front_running/eth/0x4d4d05e1205e3a412ae1469c99e0d954113aa76f/Burner.sol",
+        "version": "0.5.17",
+        "source_sha256": "6135e386649f578c831e6fa278261a617d15c35cbcdd7e530f6c032552fc4214",
+        "solc_ok": "1",
+        "solc_binary_sha256": "c35ce7a4d3ffa5747c178b1e24c8541b2e5d8a82c1db3719eb4433a1f19e16f3",
+        "compiler_flags": "--optimize --optimize-runs 200",
+        "error": ""
+      },
+      "checks": {
+        "source_hashes_match": true,
+        "saved_compile_matches_source_and_flags": true,
+        "poc_hash_and_git_blob_match": true,
+        "review_lines_in_exact_body": true
+      },
+      "label_origin": "not_exported_pending_review",
+      "human_approved": false,
+      "compile_rerun": false,
+      "exploit_replayed": false,
+      "promoted": false
+    },
+    {
+      "project": "Omni NFT",
+      "status": "hold_binding",
+      "proposed_lines": [],
+      "root_lines": [
+        5029
+      ],
+      "sink_lines": [
+        5029
+      ],
+      "root_cause": "Callback safeTransferFrom trong burn mở đường reentry vào pool.",
+      "static_call_path": "pool.withdrawERC721 → nToken.burn → underlying ERC721 callback → pool borrow/liquidation",
+      "poc_markers": [
+        "pool.withdrawERC721(",
+        "pool.borrow(",
+        "pool.liquidationERC721("
+      ],
+      "counterevidence": "burn có onlyPool; biến NToken trong PoC thực ra trỏ underlying Doodles, không phải bằng chứng implementation.",
+      "proof_gap": "Cần nối Pool → nToken proxy/module → source 0x4e21… tại block 15114361 và kiểm tra state/control ở Pool.",
+      "sample_id": "eth_0x4e21f48add00e579b774cdad1656c6625c280381.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Resolve historical caller/proxy/module binding and retain actual responses.",
+      "current_category": "reentrancy",
+      "proposed_category": null,
+      "original_label_lines": [
+        5029
+      ],
+      "baseline_final_lines": [
+        5029
+      ],
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/reentrancy/eth/0x4e21f48add00e579b774cdad1656c6625c280381/NToken.sol",
+      "source_sha256": "b8176fac924466a7262d86ed85ad6148f31745987d38e4c770401727d15313a0",
+      "original_source_filename": "NToken.sol",
+      "source_url": "https://etherscan.io/address/0x4e21f48add00e579b774cdad1656c6625c280381#code",
+      "source_evidence": [
+        {
+          "line": 5029,
+          "text": "                IERC721(_underlyingAsset).safeTransferFrom(",
+          "roles": [
+            "root",
+            "sink"
+          ]
+        }
+      ],
+      "original_annotation_evidence": [
+        {
+          "block_id": "15d55ecb-91dc-4c2c-8ace-e772413c9c0b",
+          "snippet_line": 12,
+          "target_snippet_line": 12,
+          "annotation": "                IERC721(_underlyingAsset).safeTransferFrom( //vulnerable point",
+          "snippet_code": "IERC721(_underlyingAsset).safeTransferFrom(",
+          "function": "burn",
+          "marker_kind": "inline",
+          "function_snippet_line": 2,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "contracts/protocol/tokenization/NToken.sol",
+              "source_line": 116,
+              "source_end_line": 116,
+              "function": "burn",
+              "function_line": 106,
+              "owner": "NToken",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 5029,
+          "source_code": "                IERC721(_underlyingAsset).safeTransferFrom(",
+          "flatten_code": "                IERC721(_underlyingAsset).safeTransferFrom(",
+          "source_sha256": "8a3ccd54ea20ea2f5832e4b6a463f06fcc90769ced5079513abeab5daef30a80",
+          "raw_source_path": "reentrancy/eth@0x4e21f48add00e579b774cdad1656c6625c280381/contracts/protocol/tokenization/NToken.sol"
+        }
+      ],
+      "notion_url": "https://web3sec.notion.site/95af0f471c024dbd9700775d9a5598ee",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-07/Omni_exp.sol",
+      "poc_snapshot_key": "src/test/2022-07/Omni_exp.sol",
+      "poc_sha256": "575523e5b082d7b7ebf77d887a8f30842de090019a13c225d3fc5de77989c05d",
+      "poc_git_blob_sha": "55642230c021f55aba6e6b41d46d5c7d03979b0a",
+      "poc_evidence": [
+        {
+          "marker": "pool.withdrawERC721(",
+          "matches": [
+            {
+              "line": 254,
+              "text": "require(pool.withdrawERC721(address(doodles), tokenIds, address(exp)) == 2, \"Withdraw Error.\");"
+            },
+            {
+              "line": 354,
+              "text": "pool.withdrawERC721(address(doodles), _specificIds, address(exp));"
+            }
+          ]
+        },
+        {
+          "marker": "pool.borrow(",
+          "matches": [
+            {
+              "line": 247,
+              "text": "pool.borrow(address(WETH), amount, 2, 0, address(this));"
+            },
+            {
+              "line": 326,
+              "text": "pool.borrow(address(WETH), amount, 2, 0, address(this));"
+            }
+          ]
+        },
+        {
+          "marker": "pool.liquidationERC721(",
+          "matches": [
+            {
+              "line": 125,
+              "text": "pool.liquidationERC721(address(doodles), address(WETH), address(_lib), 7425, 100 ether, false);"
+            }
+          ]
+        }
+      ],
+      "poc_fork_anchors": [
+        {
+          "line": 30,
+          "text": "cheats.createSelectFork(\"mainnet\", 15_114_361); // fork mainnet at block 15114361"
+        }
+      ],
+      "source_binding": {
+        "source_address": "0x4e21f48add00e579b774cdad1656c6625c280381",
+        "source_address_literal_in_saved_poc": false,
+        "source_selection_uses_implementation": false,
+        "manifest_historical_block": null,
+        "status": "unresolved_historical_relation",
+        "caller_address": "0xebe72cdafebc1abf26517dd64b28762df77912a9",
+        "historical_block": 15114361,
+        "relation_method": "Pool reserve nToken and nToken implementation relation",
+        "raw_response_retained": false,
+        "evidence_file": "report/semantic_review_2026-12-06/binding_attempts.json"
+      },
+      "compiler": {
+        "version": "0.8.10",
+        "optimize": true,
+        "runs": 100000,
+        "via_ir": false,
+        "evm": "london"
+      },
+      "saved_compile": {
+        "sample_id": "eth_0x4e21f48add00e579b774cdad1656c6625c280381.sol",
+        "name": "NToken.sol",
+        "path": "contracts/reentrancy/eth/0x4e21f48add00e579b774cdad1656c6625c280381/NToken.sol",
+        "version": "0.8.10",
+        "source_sha256": "b8176fac924466a7262d86ed85ad6148f31745987d38e4c770401727d15313a0",
+        "solc_ok": "1",
+        "solc_binary_sha256": "c7effacf28b9d64495f81b75228fbf4266ac0ec87e8f1adc489ddd8a4dd06d89",
+        "compiler_flags": "--optimize --optimize-runs 100000 --evm-version london",
+        "error": ""
+      },
+      "checks": {
+        "source_hashes_match": true,
+        "saved_compile_matches_source_and_flags": true,
+        "poc_hash_and_git_blob_match": true,
+        "review_lines_in_exact_body": true
+      },
+      "label_origin": "not_exported_pending_review",
+      "human_approved": false,
+      "compile_rerun": false,
+      "exploit_replayed": false,
+      "promoted": false
+    },
+    {
+      "project": "Nomad Bridge",
+      "status": "hold_binding",
+      "proposed_lines": [],
+      "root_lines": [
+        2056
+      ],
+      "sink_lines": [
+        2063
+      ],
+      "root_cause": "Root zero được chấp nhận khiến message chưa prove vẫn qua kiểm tra.",
+      "static_call_path": "Replica.process → acceptableRoot(messages[hash]) → handle",
+      "poc_markers": [
+        "Replica.process(_message)"
+      ],
+      "counterevidence": "1986 là cấu hình tạo điều kiện; không giả định được tham số _committedRoot chỉ từ source.",
+      "proof_gap": "PoC ghi proxy và logic, nhưng chưa có binding/state lịch sử tại block 15259100 trong evidence hiện có.",
+      "sample_id": "eth_0xb92336759618f55bd0f8313bd843604592e27bd8.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Resolve historical caller/proxy/module binding and retain actual responses.",
+      "context_lines": [
+        1986
+      ],
+      "current_category": "access_control",
+      "proposed_category": null,
+      "original_label_lines": [
+        2056
+      ],
+      "baseline_final_lines": [
+        2056
+      ],
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/access_control/eth/0xb92336759618f55bd0f8313bd843604592e27bd8/Replica.sol",
+      "source_sha256": "44f335349cd2874b51b889241933b0bf9871a56e674c1b0c33ef0ce9cf0f16b8",
+      "original_source_filename": "Replica.sol",
+      "source_url": "https://etherscan.io/address/0xb92336759618f55bd0f8313bd843604592e27bd8#code",
+      "source_evidence": [
+        {
+          "line": 1986,
+          "text": "        confirmAt[_committedRoot] = 1;",
+          "roles": [
+            "context"
+          ]
+        },
+        {
+          "line": 2056,
+          "text": "        require(acceptableRoot(messages[_messageHash]), \"!proven\");",
+          "roles": [
+            "root"
+          ]
+        },
+        {
+          "line": 2063,
+          "text": "        IMessageRecipient(_m.recipientAddress()).handle(",
+          "roles": [
+            "sink"
+          ]
+        }
+      ],
+      "original_annotation_evidence": [
+        {
+          "block_id": "caca3d61-df91-4695-9be5-efe9a5b12fc0",
+          "snippet_line": 23,
+          "target_snippet_line": 24,
+          "annotation": "\t\t\t\t// messages[_messageHash] 0x00 by default //vulnerable point",
+          "snippet_code": "require(acceptableRoot(messages[_messageHash]), \"!proven\");",
+          "function": "process",
+          "marker_kind": "following_statement",
+          "function_snippet_line": 17,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "packages/contracts-core/contracts/Replica.sol",
+              "source_line": 185,
+              "source_end_line": 185,
+              "function": "process",
+              "function_line": 179,
+              "owner": "Replica",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 2056,
+          "source_code": "        require(acceptableRoot(messages[_messageHash]), \"!proven\");",
+          "flatten_code": "        require(acceptableRoot(messages[_messageHash]), \"!proven\");",
+          "source_sha256": "91119b6aaae0adb2430f26b54f8c084ef8b144e56896c5ac04ab6a504ac457e8",
+          "raw_source_path": "access_control/eth@0xb92336759618f55bd0f8313bd843604592e27bd8/packages/contracts-core/contracts/Replica.sol"
+        }
+      ],
+      "notion_url": "https://web3sec.notion.site/97de72fb1a80471bb09f0b141883b883",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-08/NomadBridge_exp.sol",
+      "poc_snapshot_key": "src/test/2022-08/NomadBridge_exp.sol",
+      "poc_sha256": "6d18e0ae0f31569b695279bd4f1cf5d1a46ee3385e9a720dec12b2f354c9121b",
+      "poc_git_blob_sha": "79b58cca15abbaf72c6580e95ba620c819a41d0e",
+      "poc_evidence": [
+        {
+          "marker": "Replica.process(_message)",
+          "matches": [
+            {
+              "line": 79,
+              "text": "bool suc = Replica.process(_message);"
+            }
+          ]
+        }
+      ],
+      "poc_fork_anchors": [
+        {
+          "line": 37,
+          "text": "cheat.createSelectFork(\"mainnet\", 15_259_100);"
+        }
+      ],
+      "source_binding": {
+        "source_address": "0xb92336759618f55bd0f8313bd843604592e27bd8",
+        "source_address_literal_in_saved_poc": true,
+        "source_selection_uses_implementation": false,
+        "manifest_historical_block": null,
+        "status": "unresolved_historical_relation",
+        "caller_address": "0x5d94309e5a0090b165fa4181519701637b6daeba",
+        "historical_block": 15259100,
+        "relation_method": "Inspect proxy/beacon layout and historical implementation/root state",
+        "raw_response_retained": false,
+        "evidence_file": "report/semantic_review_2026-12-06/binding_attempts.json"
+      },
+      "compiler": {
+        "version": "0.7.6",
+        "optimize": true,
+        "runs": 999999,
+        "via_ir": false,
+        "evm": "istanbul"
+      },
+      "saved_compile": {
+        "sample_id": "eth_0xb92336759618f55bd0f8313bd843604592e27bd8.sol",
+        "name": "Replica.sol",
+        "path": "contracts/access_control/eth/0xb92336759618f55bd0f8313bd843604592e27bd8/Replica.sol",
+        "version": "0.7.6",
+        "source_sha256": "44f335349cd2874b51b889241933b0bf9871a56e674c1b0c33ef0ce9cf0f16b8",
+        "solc_ok": "1",
+        "solc_binary_sha256": "bd69ea85427bf2f4da74cb426ad951dd78db9dfdd01d791208eccc2d4958a6bb",
+        "compiler_flags": "--optimize --optimize-runs 999999 --evm-version istanbul",
+        "error": ""
+      },
+      "checks": {
+        "source_hashes_match": true,
+        "saved_compile_matches_source_and_flags": true,
+        "poc_hash_and_git_blob_match": true,
+        "review_lines_in_exact_body": true
+      },
+      "label_origin": "not_exported_pending_review",
+      "human_approved": false,
+      "compile_rerun": false,
+      "exploit_replayed": false,
+      "promoted": false
+    },
+    {
+      "project": "Cover Protocol",
+      "status": "hold_lines_and_taxonomy",
+      "proposed_lines": [],
+      "root_lines": [
+        716
+      ],
+      "sink_lines": [
+        723,
+        728
+      ],
+      "root_cause": "Copy Pool memory trước updatePool rồi dùng accRewardsPerToken cũ.",
+      "static_call_path": "deposit → memory Pool → updatePool → claim/writeoff bằng dữ liệu cũ → claimRewards",
+      "poc_markers": [
+        "bs.deposit(",
+        "bs.claimRewards("
+      ],
+      "counterevidence": "ClaimRewards copy sau update; bonusToken trong deposit cũng đọc sau update. 696,703,704,729 không chứng minh lỗi stale đang xét.",
+      "proof_gap": "Cần sửa label [716,728] với context 723 và duyệt taxonomy cached-state accounting.",
+      "sample_id": "eth_0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Review category and proposed root/sink locations against the stated export policy.",
+      "not_supported_for_stale_cache_claim": [
+        696,
+        703,
+        704,
+        729
+      ],
+      "current_category": "arithmetic",
+      "proposed_category": null,
+      "original_label_lines": [
+        696,
+        703,
+        704,
+        716,
+        728,
+        729
+      ],
+      "baseline_final_lines": [
+        696,
+        703,
+        704,
+        716,
+        728,
+        729
+      ],
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/arithmetic/eth/0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5/Blacksmith.sol",
+      "source_sha256": "f102d92bcfb70610920219265756bc5785f6ea3522b4cc70a191baec660c4725",
+      "original_source_filename": "Blacksmith.sol",
+      "source_url": "https://etherscan.io/address/0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5#code",
+      "source_evidence": [
+        {
+          "line": 716,
+          "text": "    Pool memory pool = pools[_lpToken];",
+          "roles": [
+            "root"
+          ]
+        },
+        {
+          "line": 723,
+          "text": "    _claimCoverRewards(pool, miner);",
+          "roles": [
+            "sink"
+          ]
+        },
+        {
+          "line": 728,
+          "text": "    miner.rewardWriteoff = miner.amount.mul(pool.accRewardsPerToken).div(CAL_MULTIPLIER);",
+          "roles": [
+            "sink"
+          ]
+        }
+      ],
+      "original_annotation_evidence": [
+        {
+          "block_id": "84ad430d-0a52-4f46-913c-559777b75bd6",
+          "snippet_line": 4,
+          "target_snippet_line": 4,
+          "annotation": "    Pool memory pool = pools[_lpToken];  //vulnerable point, data cached.",
+          "snippet_code": "Pool memory pool = pools[_lpToken];",
+          "function": "deposit",
+          "marker_kind": "inline",
+          "function_snippet_line": 1,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "contracts/Blacksmith.sol",
+              "source_line": 118,
+              "source_end_line": 118,
+              "function": "deposit",
+              "function_line": 115,
+              "owner": "Blacksmith",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 716,
+          "source_code": "    Pool memory pool = pools[_lpToken];",
+          "flatten_code": "    Pool memory pool = pools[_lpToken];",
+          "source_sha256": "1dea0479714edc73179955a707368739755668f739f7a94fc187e349fe62bacc",
+          "raw_source_path": "arithmetic/eth@0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5/contracts/Blacksmith.sol"
+        },
+        {
+          "block_id": "84ad430d-0a52-4f46-913c-559777b75bd6",
+          "snippet_line": 16,
+          "target_snippet_line": 16,
+          "annotation": "    miner.rewardWriteoff = miner.amount.mul(pool.accRewardsPerToken).div(CAL_MULTIPLIER);  //vulnerable point, old cached data used",
+          "snippet_code": "miner.rewardWriteoff = miner.amount.mul(pool.accRewardsPerToken).div(CAL_MULTIPLIER);",
+          "function": "deposit",
+          "marker_kind": "inline",
+          "function_snippet_line": 1,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "contracts/Blacksmith.sol",
+              "source_line": 130,
+              "source_end_line": 130,
+              "function": "deposit",
+              "function_line": 115,
+              "owner": "Blacksmith",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 728,
+          "source_code": "    miner.rewardWriteoff = miner.amount.mul(pool.accRewardsPerToken).div(CAL_MULTIPLIER);",
+          "flatten_code": "    miner.rewardWriteoff = miner.amount.mul(pool.accRewardsPerToken).div(CAL_MULTIPLIER);",
+          "source_sha256": "1dea0479714edc73179955a707368739755668f739f7a94fc187e349fe62bacc",
+          "raw_source_path": "arithmetic/eth@0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5/contracts/Blacksmith.sol"
+        },
+        {
+          "block_id": "84ad430d-0a52-4f46-913c-559777b75bd6",
+          "snippet_line": 17,
+          "target_snippet_line": 17,
+          "annotation": "    miner.bonusWriteoff = miner.amount.mul(bonusToken.accBonusPerToken).div(CAL_MULTIPLIER);  //vulnerable point, old cached data used",
+          "snippet_code": "miner.bonusWriteoff = miner.amount.mul(bonusToken.accBonusPerToken).div(CAL_MULTIPLIER);",
+          "function": "deposit",
+          "marker_kind": "inline",
+          "function_snippet_line": 1,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "contracts/Blacksmith.sol",
+              "source_line": 131,
+              "source_end_line": 131,
+              "function": "deposit",
+              "function_line": 115,
+              "owner": "Blacksmith",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 729,
+          "source_code": "    miner.bonusWriteoff = miner.amount.mul(bonusToken.accBonusPerToken).div(CAL_MULTIPLIER);",
+          "flatten_code": "    miner.bonusWriteoff = miner.amount.mul(bonusToken.accBonusPerToken).div(CAL_MULTIPLIER);",
+          "source_sha256": "1dea0479714edc73179955a707368739755668f739f7a94fc187e349fe62bacc",
+          "raw_source_path": "arithmetic/eth@0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5/contracts/Blacksmith.sol"
+        },
+        {
+          "block_id": "84ad430d-0a52-4f46-913c-559777b75bd6",
+          "snippet_line": 47,
+          "target_snippet_line": 47,
+          "annotation": "    Pool memory pool = pools[_lpToken]; //vulnerable point, data cached.",
+          "snippet_code": "Pool memory pool = pools[_lpToken];",
+          "function": "claimRewards",
+          "marker_kind": "inline",
+          "function_snippet_line": 44,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "contracts/Blacksmith.sol",
+              "source_line": 98,
+              "source_end_line": 98,
+              "function": "claimRewards",
+              "function_line": 95,
+              "owner": "Blacksmith",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 696,
+          "source_code": "    Pool memory pool = pools[_lpToken];",
+          "flatten_code": "    Pool memory pool = pools[_lpToken];",
+          "source_sha256": "1dea0479714edc73179955a707368739755668f739f7a94fc187e349fe62bacc",
+          "raw_source_path": "arithmetic/eth@0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5/contracts/Blacksmith.sol"
+        },
+        {
+          "block_id": "84ad430d-0a52-4f46-913c-559777b75bd6",
+          "snippet_line": 54,
+          "target_snippet_line": 54,
+          "annotation": "    miner.rewardWriteoff = miner.amount.mul(pool.accRewardsPerToken).div(CAL_MULTIPLIER);   //vulnerable point, old cached data used",
+          "snippet_code": "miner.rewardWriteoff = miner.amount.mul(pool.accRewardsPerToken).div(CAL_MULTIPLIER);",
+          "function": "claimRewards",
+          "marker_kind": "inline",
+          "function_snippet_line": 44,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "contracts/Blacksmith.sol",
+              "source_line": 105,
+              "source_end_line": 105,
+              "function": "claimRewards",
+              "function_line": 95,
+              "owner": "Blacksmith",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 703,
+          "source_code": "    miner.rewardWriteoff = miner.amount.mul(pool.accRewardsPerToken).div(CAL_MULTIPLIER);",
+          "flatten_code": "    miner.rewardWriteoff = miner.amount.mul(pool.accRewardsPerToken).div(CAL_MULTIPLIER);",
+          "source_sha256": "1dea0479714edc73179955a707368739755668f739f7a94fc187e349fe62bacc",
+          "raw_source_path": "arithmetic/eth@0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5/contracts/Blacksmith.sol"
+        },
+        {
+          "block_id": "84ad430d-0a52-4f46-913c-559777b75bd6",
+          "snippet_line": 55,
+          "target_snippet_line": 55,
+          "annotation": "    miner.bonusWriteoff = miner.amount.mul(bonusToken.accBonusPerToken).div(CAL_MULTIPLIER);   //vulnerable point, old cached data used",
+          "snippet_code": "miner.bonusWriteoff = miner.amount.mul(bonusToken.accBonusPerToken).div(CAL_MULTIPLIER);",
+          "function": "claimRewards",
+          "marker_kind": "inline",
+          "function_snippet_line": 44,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "contracts/Blacksmith.sol",
+              "source_line": 106,
+              "source_end_line": 106,
+              "function": "claimRewards",
+              "function_line": 95,
+              "owner": "Blacksmith",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 704,
+          "source_code": "    miner.bonusWriteoff = miner.amount.mul(bonusToken.accBonusPerToken).div(CAL_MULTIPLIER);",
+          "flatten_code": "    miner.bonusWriteoff = miner.amount.mul(bonusToken.accBonusPerToken).div(CAL_MULTIPLIER);",
+          "source_sha256": "1dea0479714edc73179955a707368739755668f739f7a94fc187e349fe62bacc",
+          "raw_source_path": "arithmetic/eth@0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5/contracts/Blacksmith.sol"
+        }
+      ],
+      "notion_url": "https://web3sec.notion.site/2baf16c4a2cf43139c32e52bee714ce6",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2020-12/Cover_exp.sol",
+      "poc_snapshot_key": "src/test/2020-12/Cover_exp.sol",
+      "poc_sha256": "d7498517d839053ffd7eebfadb38b471203e803d12627e29a90cf0920f9b359b",
+      "poc_git_blob_sha": "b6cec8aa5f83c49ef7b0baa734feef573d952d2f",
+      "poc_evidence": [
+        {
+          "marker": "bs.deposit(",
+          "matches": [
+            {
+              "line": 36,
+              "text": "bs.deposit(address(bpt), 15_255_552_810_089_260_015_361);"
+            }
+          ]
+        },
+        {
+          "marker": "bs.claimRewards(",
+          "matches": [
+            {
+              "line": 40,
+              "text": "bs.claimRewards(address(bpt));"
+            }
+          ]
+        }
+      ],
+      "poc_fork_anchors": [
+        {
+          "line": 31,
+          "text": "cheat.createSelectFork(\"mainnet\", 11_542_309); // fork mainnet at block 11542309"
+        }
+      ],
+      "source_binding": {
+        "source_address": "0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5",
+        "source_address_literal_in_saved_poc": true,
+        "source_selection_uses_implementation": false,
+        "manifest_historical_block": null,
+        "status": "direct_address_and_static_call_path; no new historical runtime equality check"
+      },
+      "compiler": {
+        "version": "0.7.4",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "saved_compile": {
+        "sample_id": "eth_0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5.sol",
+        "name": "Blacksmith.sol",
+        "path": "contracts/arithmetic/eth/0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5/Blacksmith.sol",
+        "version": "0.7.4",
+        "source_sha256": "f102d92bcfb70610920219265756bc5785f6ea3522b4cc70a191baec660c4725",
+        "solc_ok": "1",
+        "solc_binary_sha256": "e0fa6a8347a52bc6ec351e22537e645be06eb5041894460b1a9114f3732e9d07",
+        "compiler_flags": "--optimize --optimize-runs 200",
+        "error": ""
+      },
+      "checks": {
+        "source_hashes_match": true,
+        "saved_compile_matches_source_and_flags": true,
+        "poc_hash_and_git_blob_match": true,
+        "review_lines_in_exact_body": true
+      },
+      "label_origin": "not_exported_pending_review",
+      "human_approved": false,
+      "compile_rerun": false,
+      "exploit_replayed": false,
+      "promoted": false
+    },
+    {
+      "project": "SNOOD",
+      "status": "hold_binding",
+      "proposed_lines": [],
+      "root_lines": [
+        2183
+      ],
+      "sink_lines": [
+        1736
+      ],
+      "root_cause": "Đổi amount nominal qua _getStandardAmount trước check allowance có thể chia thành zero.",
+      "static_call_path": "transferFrom → _spendAllowance với amount/rate → allowance zero vẫn qua → _send",
+      "poc_markers": [
+        "SNOOD.transferFrom(",
+        "uniLP.sync()"
+      ],
+      "counterevidence": "2219 là phép chia; helper tự nó không chứng minh mọi caller sai. Không đồng nhất mọi reflection bug với BIGFI.",
+      "proof_gap": "Thiếu binding proxy 0xD457… → 0xeac2… tại block 14983660; taxonomy unit conversion/precision cũng chưa chốt.",
+      "sample_id": "eth_0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Resolve historical caller/proxy/module binding and retain actual responses.",
+      "context_lines": [
+        2219
+      ],
+      "current_category": "arithmetic",
+      "proposed_category": null,
+      "original_label_lines": [
+        2183
+      ],
+      "baseline_final_lines": [
+        2183
+      ],
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/arithmetic/eth/0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf/SchnoodleV9.sol",
+      "source_sha256": "5a583ad491b76e7d55c4abb277d850255427fae99c4f39d341cab0cc3aab9826",
+      "original_source_filename": "SchnoodleV9.sol",
+      "source_url": "https://etherscan.io/address/0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf#code",
+      "source_evidence": [
+        {
+          "line": 1736,
+          "text": "        _send(holder, recipient, amount, \"\", \"\", false);",
+          "roles": [
+            "sink"
+          ]
+        },
+        {
+          "line": 2183,
+          "text": "        super._spendAllowance(owner, spender, _getStandardAmount(amount));",
+          "roles": [
+            "root"
+          ]
+        },
+        {
+          "line": 2219,
+          "text": "        return reflectedAmount == 0 ? 0 : reflectedAmount / _getReflectRate();",
+          "roles": [
+            "context"
+          ]
+        }
+      ],
+      "original_annotation_evidence": [
+        {
+          "block_id": "34c6b9ba-2eed-4993-aaac-0d979ed88f73",
+          "snippet_line": 2,
+          "target_snippet_line": 2,
+          "annotation": "        super._spendAllowance(owner, spender, _getStandardAmount(amount)); //vulnerable point",
+          "snippet_code": "super._spendAllowance(owner, spender, _getStandardAmount(amount));",
+          "function": "_spendAllowance",
+          "marker_kind": "inline",
+          "function_snippet_line": 1,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "contracts/imports/SchnoodleV9Base.sol",
+              "source_line": 58,
+              "source_end_line": 58,
+              "function": "_spendAllowance",
+              "function_line": 57,
+              "owner": "SchnoodleV9Base",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 2183,
+          "source_code": "        super._spendAllowance(owner, spender, _getStandardAmount(amount));",
+          "flatten_code": "        super._spendAllowance(owner, spender, _getStandardAmount(amount));",
+          "source_sha256": "2067de99c5e2485586c8c0488b8e97fb582dc4b7164fe994b44768d49309b6fa",
+          "raw_source_path": "arithmetic/eth@0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf/contracts/imports/SchnoodleV9Base.sol"
+        }
+      ],
+      "notion_url": "https://web3sec.notion.site/a5ba632d10da4b41abcabd22354772df",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-06/Snood_exp.sol",
+      "poc_snapshot_key": "src/test/2022-06/Snood_exp.sol",
+      "poc_sha256": "d70a075ab1e676ac65f97a816ad124d899b5895a1a8fe794e2b724e84492fd9a",
+      "poc_git_blob_sha": "8b37973968796dea49f3cd8bccb12bbb8bd97ba1",
+      "poc_evidence": [
+        {
+          "marker": "SNOOD.transferFrom(",
+          "matches": [
+            {
+              "line": 34,
+              "text": "require(SNOOD.transferFrom(address(uniLP), address(this), balance - 1));"
+            }
+          ]
+        },
+        {
+          "marker": "uniLP.sync()",
+          "matches": [
+            {
+              "line": 35,
+              "text": "uniLP.sync();"
+            }
+          ]
+        }
+      ],
+      "poc_fork_anchors": [
+        {
+          "line": 23,
+          "text": "cheats.createSelectFork(\"mainnet\", 14_983_660); //fork mainnet at block 14983660"
+        }
+      ],
+      "source_binding": {
+        "source_address": "0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf",
+        "source_address_literal_in_saved_poc": false,
+        "source_selection_uses_implementation": false,
+        "manifest_historical_block": null,
+        "status": "unresolved_historical_relation",
+        "caller_address": "0xd45740ab9ec920bedbd9bab2e863519e59731941",
+        "historical_block": 14983660,
+        "relation_method": "Historical proxy implementation and source relation",
+        "raw_response_retained": false,
+        "evidence_file": "report/semantic_review_2026-12-06/binding_attempts.json"
+      },
+      "compiler": {
+        "version": "0.8.15",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": "london"
+      },
+      "saved_compile": {
+        "sample_id": "eth_0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf.sol",
+        "name": "SchnoodleV9.sol",
+        "path": "contracts/arithmetic/eth/0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf/SchnoodleV9.sol",
+        "version": "0.8.15",
+        "source_sha256": "5a583ad491b76e7d55c4abb277d850255427fae99c4f39d341cab0cc3aab9826",
+        "solc_ok": "1",
+        "solc_binary_sha256": "5189155ce322d57fb75e8518d9b39139627edea4fb25b5f0ebed0391c52e74cc",
+        "compiler_flags": "--optimize --optimize-runs 200 --evm-version london",
+        "error": ""
+      },
+      "checks": {
+        "source_hashes_match": true,
+        "saved_compile_matches_source_and_flags": true,
+        "poc_hash_and_git_blob_match": true,
+        "review_lines_in_exact_body": true
+      },
+      "label_origin": "not_exported_pending_review",
+      "human_approved": false,
+      "compile_rerun": false,
+      "exploit_replayed": false,
+      "promoted": false
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-05T20:55:25.488451+00:00",
+  "scope": "Offline proposal validation; saved compile records checked; no new compilation or exploit execution.",
+  "results": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "_tools/build_semantic_proposal.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"passed\", \"total\": 55, \"proposed\": 36, \"pending\": 19, \"proposed_from_final_33\": 17, \"proposed_from_difference_22\": 19, \"statuses\": {\"hold_binding\": 4, \"hold_lines_and_taxonomy\": 3, \"hold_taxonomy\": 10, \"proposed\": 36, \"reject_current_category\": 2}, \"categories\": {\"access_control\": 19, \"arithmetic\": 8, \"bad_randomness\": 2, \"denial_of_service\": 1, \"reentrancy\": 6}, \"proposed_label_positions\": 53}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_semantic_proposal.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_duplicate_or_missing_identity_is_rejected (test_semantic_proposal.SemanticProposalTests.test_duplicate_or_missing_identity_is_rejected) ... ok\ntest_export_is_disjoint_from_all_held_cases (test_semantic_proposal.SemanticProposalTests.test_export_is_disjoint_from_all_held_cases) ... ok\ntest_header_and_commented_out_auth_are_never_body_labels (test_semantic_proposal.SemanticProposalTests.test_header_and_commented_out_auth_are_never_body_labels) ... ok\ntest_held_case_cannot_silently_acquire_export_lines (test_semantic_proposal.SemanticProposalTests.test_held_case_cannot_silently_acquire_export_lines) ... ok\ntest_locked_input_changes_are_rejected_before_export (test_semantic_proposal.SemanticProposalTests.test_locked_input_changes_are_rejected_before_export) ... ok\ntest_missing_poc_evidence_is_rejected (test_semantic_proposal.SemanticProposalTests.test_missing_poc_evidence_is_rejected) ... ok\ntest_multiple_findings_and_source_only_branches_are_distinguished (test_semantic_proposal.SemanticProposalTests.test_multiple_findings_and_source_only_branches_are_distinguished) ... ok\ntest_reproduction_has_no_promotion_or_baseline_writes (test_semantic_proposal.SemanticProposalTests.test_reproduction_has_no_promotion_or_baseline_writes) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 3.040s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "dataset_bundles_2026-12-05/01_verified/verify.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"schema_path_source_hash_checks\": \"passed\", \"ground_truth_counts\": {\"ground_truth_with_declarations.json\": 55, \"ground_truth_body_only.json\": 33, \"final.json\": 33}, \"inventory_cases\": 55, \"label_scope\": \"Annotation đã đối chiếu, đã lọc các vấn đề đã biết; chưa kiểm chứng ngữ nghĩa toàn bộ\"}\n",
+      "stderr": ""
+    }
+  ],
+  "validated_files_sha256": {
+    "HANDOFF_README.md": "391c88afeef1cba54173e22851edbf0dabd3b8390d1459152da3c2b8b0e19eca",
+    "README.md": "655599d9dcc432a4a8241941f4f15d0b070a30c4c1b9643254e6be28f009095f",
+    "RESUME.md": "e6e9b0e11f766647eab9060c4d56d70e7ac6c8434035994332c53afe3f73259b",
+    "_tools/build_semantic_proposal.py": "c048be4e6416271932987290f692eef6e2bc685015cfd1ec544c7e0235ed6e82",
+    "dataset_bundles_2026-12-05/01_verified/ground_truth_proposed_36.json": "cf8793b9117b0918d8501c7da5e7def698cde8f6190d6231cebd6b0ce7bc310a",
+    "dataset_bundles_2026-12-05/01_verified/proposal_manifest_2026-12-06.json": "394e2390efa4907e4fb4d00258d25fc0fb2a7149e7cb76554b6112ad09aa8b21",
+    "labels/semantic_review_2026-12-06.json": "63f2825578956cfc2dc6c4b3817169d4319bb7c6d90f26ca67ed524f01e56992",
+    "labels/taxonomy_policy_2026-12-06.json": "ab2a79c28451af445a411c85e19783bca74d18b73044f05d2ac973ea9dc74d26",
+    "report/semantic_review_2026-12-06/README.txt": "30ff3cf49cd23ad9ef6c1dab511917d4a79715e3439ae6640ed743c8cfb7beea",
+    "report/semantic_review_2026-12-06/binding_attempts.json": "6ffee9f014bac3675fe06ea72232a8eb8f22481168593ccbcd07e26e363464df",
+    "report/semantic_review_2026-12-06/pending_review.json": "79e547e774fcb13da8b65087830e2242839822533f91e3b7c88ad159a65a4f5d",
+    "report/semantic_review_2026-12-06/review.csv": "ace2f04b46e04406f2b330bcd41d74bc92301cc7b0576d6d53e83c64e070ca40",
+    "report/semantic_review_2026-12-06/review.json": "1ad15626e04ddb5906e3f09a12d6658445068ab79449140eae21bddac9c31e4c",
+    "report/semantic_review_2026-12-06/verification.json": "d0fdf97466cb7724ee0509e70d277ae31467899757ffc471726da015330d41b3",
+    "tests/test_semantic_proposal.py": "88f2c2e6b5107bba559507556c44a23332fb14a645c14b90a0d1d1a4521c9e17"
+  }
+}

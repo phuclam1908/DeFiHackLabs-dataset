@@ -1,5 +1,7 @@
 # HANDOFF: Dataset lỗ hổng smart contract từ DeFiHackLabs
 
+> **Cập nhật 2026-12-06:** đã rà tĩnh 55 mẫu trên baseline `1e9a20a`; xuất **36 mẫu / 53 vị trí đề xuất**, giữ **19 mẫu chờ xử lý** ngoài export. Đây là đề xuất chưa duyệt. Đọc [hướng dẫn mới](report/semantic_review_2026-12-06/README.txt), [bảng 55 mẫu](report/semantic_review_2026-12-06/review.csv), [RESUME](RESUME.md) và policy ở `labels/taxonomy_policy_2026-12-06.json`. Source, final 33 mẫu, hai snapshot và manifest/inventory cũ giữ nguyên; không compile lại, replay exploit hay promote. Những nhận định “chưa rà toàn bộ 33/55” bên dưới là lịch sử trước lần rà mới này.
+
 > **Trạng thái sau review commit f4ac3f9:** `01_verified/final.json` và body-only còn **33**; bản có khai báo còn **55**. Đã đưa 8 mẫu có vấn đề target/category sang bộ 03, tăng lên **109**; bộ AI **101**, chưa có GT **41**, reference **7**. Bốn target đang sai/chưa ràng buộc bị chặn promotion bằng ID cũ. Danh sách và evidence: [semantic_review.json](report/reverification_2026-12-05/semantic_review.json); [Excel hiện tại](dataset_bundles_2026-12-05/all_bundles.xlsx). Các snapshot 69/71 và workbook thống kê ban đầu là lịch sử annotation/source, vẫn chứa các vấn đề ngữ nghĩa; không diễn giải thành chứng nhận lỗi. **Chưa kiểm chứng ngữ nghĩa đầy đủ cho 33/55 mẫu còn lại.**
 
 > **Tên file và chấm điểm:** file `.sol` giữ tên gốc trong `contracts/<category>/<chain>/<address>/`. Name có thể trùng; [evaluation adapter](_tools/EVALUATION.md) dùng chain/address và từ chối basename mơ hồ. Promotion đổi category dọn file/inventory cũ nếu không còn GT tham chiếu, lưu backup và rollback khi validation thất bại. Hai snapshot được giữ khi cập nhật final. Compiler và các kiểm tra hiện tại nằm trong `dataset_bundles_2026-12-05/validation_report.json`.
@@ -9,7 +11,7 @@
 > **Lịch sử bàn giao 2026-12-04:** Giữ nguyên 52 mẫu strict, khôi phục 11 mapping và thay target/source/compiler lịch sử cho 6 mẫu. GYM `0xb131…` đã vá bị loại khỏi ba bộ xuất mới; hai bộ legacy giữ nguyên. Hai mẫu BYToken/BabyDogeCoin02 xuất riêng; 58 request/response gốc vẫn replay trên `excluded_initial_20.json`. Peer-review lần bàn giao: agy approve #34, Codex approve #35. Hồ sơ tại `smartbugs_format/notion_marked_evidence/RESTORATION.md` và `restoration.json`.
 
 > Tài liệu bàn giao để một AI hoặc người khác tiếp tục dự án. Đọc hết file này trước khi chạy bất cứ thứ gì.
-> Cập nhật lần cuối: 2026-12-05. Mục 0 và 0.1 phản ánh trạng thái hiện tại; các mục lịch sử bên dưới giữ ngữ cảnh và đường dẫn của những phiên trước.
+> Cập nhật lần cuối: 2026-12-06. Khối cập nhật mới ở đầu tài liệu và RESUME phản ánh trạng thái đề xuất hiện tại; các mục bên dưới giữ ngữ cảnh những phiên trước.
 
 ---
 

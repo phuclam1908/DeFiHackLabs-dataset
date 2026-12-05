@@ -2,7 +2,13 @@
 
 Source smart contract đã verify từ Etherscan, phân tích Notion DeFi Hacks Analysis và PoC của SunWeb3Sec/DeFiHackLabs. Dữ liệu gốc có 325 dòng, 307 contract duy nhất thuộc 283 vụ; 187 dòng bị bỏ qua tương ứng 166 vụ. Lọc theo 9 loại lỗi; `short_addresses` chưa có mẫu.
 
-## Tình trạng hiện tại — 2026-12-05
+## Đề xuất sau rà source–line–PoC — 2026-12-06
+
+Đã rà tĩnh **55 mẫu** ở baseline `1e9a20a`: **36 mẫu / 53 vị trí** được đưa vào [GT đề xuất riêng](dataset_bundles_2026-12-05/01_verified/ground_truth_proposed_36.json), gồm 17 mẫu từ final cũ và 19 mẫu bổ sung. **19 mẫu còn chờ xử lý** được ghi riêng cùng lý do và bước tiếp theo. Đây là đề xuất để review; chưa được người dùng duyệt, chưa promote vào final.
+
+Bắt đầu từ [báo cáo và hướng dẫn kiểm tra](report/semantic_review_2026-12-06/README.txt), [bảng 55 mẫu](report/semantic_review_2026-12-06/review.csv) và [quy ước taxonomy đề xuất](labels/taxonomy_policy_2026-12-06.json). Mỗi mẫu có hash source/PoC, dòng source thực tế, anchor PoC, root/sink và mức bằng chứng binding. Không sửa source, final 33 mẫu hay hai snapshot GT hiện có; không compile lại hoặc replay exploit. Các số liệu bên dưới thuộc các lần bàn giao trước và giữ để truy vết.
+
+## Lịch sử kiểm tra — 2026-12-05
 
 **Bộ đã clean đạt kiểm tra toàn vẹn và tái lập snapshot. Category DASP còn cần review trước khi dùng làm ground truth để chấm theo loại lỗi.**
 

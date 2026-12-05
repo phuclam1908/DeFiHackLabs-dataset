@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "network_scope": "Read-only eth_getStorageAt; no transactions or exploit calls.",
+  "attempts": [
+    {
+      "project": "Nomad Bridge",
+      "endpoint": "https://eth.drpc.org",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getStorageAt",
+        "params": [
+          "0x5d94309e5a0090b165fa4181519701637b6daeba",
+          "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+          "0xe8d5dc"
+        ]
+      },
+      "observed_at_utc": "2026-12-05T20:46:09.831368+00:00",
+      "purpose": "Initial read-only slot probe; proxy/beacon layout must still be established before interpreting any result.",
+      "request_completed": false,
+      "error_type": "URLError",
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "project": "SNOOD",
+      "endpoint": "https://eth.drpc.org",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getStorageAt",
+        "params": [
+          "0xd45740ab9ec920bedbd9bab2e863519e59731941",
+          "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+          "0xe4a1ec"
+        ]
+      },
+      "observed_at_utc": "2026-12-05T20:46:09.832238+00:00",
+      "purpose": "Initial read-only slot probe; proxy/beacon layout must still be established before interpreting any result.",
+      "request_completed": false,
+      "error_type": "URLError",
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+    }
+  ],
+  "unresolved": [
+    "Orion Protocol",
+    "Omni NFT",
+    "Nomad Bridge",
+    "SNOOD"
+  ],
+  "orion_and_omni": "Need historical caller/module or reserve nToken chain, not a guessed EIP-1967 slot.",
+  "conclusion": "No historical relation is marked verified by these attempts. HTTP/DNS failures are not evidence of incorrect source."
+}
