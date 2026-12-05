@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "verified_at_utc": "2026-12-05T20:59:00Z",
+  "scope": "Read-only archive RPC historical proxy-to-implementation bindings for Bundle 02 candidates (and proven post-hack patched mismatches).",
+  "records": [
+    {
+      "bundle_idx": 8,
+      "project": "Bizness",
+      "chain": "base",
+      "rpc": "https://base.drpc.org",
+      "block": 24282213,
+      "proxy": "0x80b9c9c883e376c4aa43d72413ab1bd6a64a0654",
+      "method": "eth_getStorageAt(EIP1967)",
+      "resolved_impl": "0xd6a7cfa86a41b8f40b8dfeb987582a479eb10693",
+      "bundle_source_address": "0xd6a7cfa86a41b8f40b8dfeb987582a479eb10693",
+      "binding_match": true
+    },
+    {
+      "bundle_idx": 9,
+      "project": "XocolatlLiquidator",
+      "chain": "base",
+      "rpc": "https://base.drpc.org",
+      "block": 43801482,
+      "proxy": "0x4b75fb5b0d323672fc6eac5afbf487ae4c2ff6de",
+      "method": "eth_getStorageAt(EIP1967)",
+      "resolved_impl": "0xeab948ec7ce3f403b63787ba3884aaf43d07ca9c",
+      "bundle_source_address": "0xeab948ec7ce3f403b63787ba3884aaf43d07ca9c",
+      "binding_match": true
+    },
+    {
+      "bundle_idx": 30,
+      "project": "Paraluni",
+      "chain": "bsc",
+      "rpc": "https://bsc-mainnet.public.blastapi.io",
+      "block": 16008280,
+      "proxy": "0x633fa755a83b015cccdc451f82c57ea0bd32b4b4",
+      "method": "eth_call(implementation())",
+      "resolved_impl": "0xa386f30853a7eb7e6a25ec8389337a5c6973421d",
+      "bundle_source_address": "0xa386f30853a7eb7e6a25ec8389337a5c6973421d",
+      "binding_match": true
+    },
+    {
+      "bundle_idx": 44,
+      "project": "MidasCapitalXYZ",
+      "chain": "bsc",
+      "rpc": "https://bsc-mainnet.public.blastapi.io",
+      "block": 29185768,
+      "proxy": "0xf8527dc5611b589cbb365acacaac0d1dc70b25cb",
+      "method": "eth_call(implementation())",
+      "resolved_impl": "0xf3c870b7c201515e2552d018ec2a15910fd35909",
+      "bundle_source_address": "0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7",
+      "binding_match": false,
+      "note": "MISMATCH: Bundle 02 crawled post-hack impl 0x13a2eb85 (24189B, contains dust mitigation 'if (totalSupply - vars.redeemTokens < 1000)') instead of historical impl 0xf3c870b7 (23133B)."
+    },
+    {
+      "bundle_idx": 48,
+      "project": "ZkLinkNova",
+      "chain": "eth",
+      "rpc": "https://eth.drpc.org",
+      "block": 26294187,
+      "proxy": "0x1ee09a2caa0813a5183f90f5a6d0e4871f4c6002",
+      "method": "eth_getStorageAt(EIP1967)",
+      "resolved_impl": "0x7a0bb4805ecb7fd3c8dabbe4afa0e91cb1761e34",
+      "bundle_source_address": "0x7a0bb4805ecb7fd3c8dabbe4afa0e91cb1761e34",
+      "binding_match": true,
+      "note": "Latest slot upgraded to 0x3ea91379, confirming bundle captured exact historical vulnerable impl at blk 26294187."
+    },
+    {
+      "bundle_idx": 51,
+      "project": "DEPUSDT_LEVUSDC (LEVUSDC)",
+      "chain": "eth",
+      "rpc": "https://eth.drpc.org",
+      "block": 17484166,
+      "proxy": "0x2a2b195558cf89aa617979ce28880bbf7e17bc45",
+      "method": "eth_getStorageAt(EIP1967)",
+      "resolved_impl": "0x27c55a6bd85e79c70c9b2caa003d55a2ece01565",
+      "bundle_source_address": "0x27c55a6bd85e79c70c9b2caa003d55a2ece01565",
+      "binding_match": true
+    },
+    {
+      "bundle_idx": 60,
+      "project": "Hopelend",
+      "chain": "eth",
+      "rpc": "https://eth.drpc.org",
+      "block": 18377040,
+      "proxy": "0x53fbcada1201a465740f2d64ecdf6fac425f9030",
+      "method": "eth_getStorageAt(EIP1967)",
+      "resolved_impl": "0x3a6d9bf8286a4ada77c15ecf82d4c0c0af95be74",
+      "bundle_source_address": "0x3a6d9bf8286a4ada77c15ecf82d4c0c0af95be74",
+      "binding_match": true
+    },
+    {
+      "bundle_idx": 65,
+      "project": "DEPUSDT_LEVUSDC (DEPUSDT)",
+      "chain": "eth",
+      "rpc": "https://eth.drpc.org",
+      "block": 17484166,
+      "proxy": "0x7b190a928aa76eece5cb3e0f6b3bdb24fcdd9b4f",
+      "method": "eth_getStorageAt(EIP1967)",
+      "resolved_impl": "0x94290106d2a32bc89be9f1c3a3f3394f64578aa6",
+      "bundle_source_address": "0x94290106d2a32bc89be9f1c3a3f3394f64578aa6",
+      "binding_match": true
+    },
+    {
+      "bundle_idx": 71,
+      "project": "EarningFram",
+      "chain": "eth",
+      "rpc": "https://eth.drpc.org",
+      "block": 17875885,
+      "proxy": "0x5655c442227371267c165101048e4838a762675d",
+      "method": "eth_getStorageAt(EIP1967)",
+      "resolved_impl": "0x863e572b215fd67c855d973f870266cf827aea5e",
+      "bundle_source_address": "0x863e572b215fd67c855d973f870266cf827aea5e",
+      "binding_match": true
+    },
+    {
+      "bundle_idx": 74,
+      "project": "Cream Finance",
+      "chain": "eth",
+      "rpc": "https://eth.drpc.org",
+      "block": 13125070,
+      "proxy": "0x2db6c82ce72c8d7d770ba1b5f5ed0b6e075066d6",
+      "method": "eth_call(implementation())",
+      "resolved_impl": "0x3c710b981f5ef28da1807ce7ed3f2a28580e0754",
+      "bundle_source_address": "0x96cc0f943c3234625c618a7406f8592599a01627",
+      "binding_match": false,
+      "note": "MISMATCH: Bundle 02 crawled post-hack patched impl 0x96cc0f94 (CEI fixed: updates storage before doTransferOut) instead of historical vulnerable impl 0x3c710b98."
+    },
+    {
+      "bundle_idx": 88,
+      "project": "MahaLend",
+      "chain": "eth",
+      "rpc": "https://eth.drpc.org",
+      "block": 18546700,
+      "proxy": "0x76f0c94ced5b48020bf0d7f3d0ceabc877744cb5",
+      "method": "eth_getStorageAt(EIP1967)",
+      "resolved_impl": "0xfd11aba71c06061f446ade4eec057179f19c23c4",
+      "bundle_source_address": "0xfd11aba71c06061f446ade4eec057179f19c23c4",
+      "binding_match": true
+    }
+  ]
+}
