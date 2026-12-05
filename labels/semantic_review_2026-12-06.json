@@ -1149,9 +1149,13 @@
       "project": "Swapos V2",
       "status": "proposed",
       "proposed_lines": [
+        468,
+        469,
         470
       ],
       "root_lines": [
+        468,
+        469,
         470
       ],
       "sink_lines": [
@@ -1163,7 +1167,7 @@
       "poc_markers": [
         "swapPos.swap("
       ],
-      "counterevidence": "468–469 là các toán hạng scale; giữ 470 làm root chính.",
+      "counterevidence": "468–469 là các toán hạng scale; giữ 470 làm root chính. Uniform line policy after independent review: include both 10000-scaled adjustments and the mismatched 1000**2 invariant, as Uranium/Nimbus.",
       "proof_gap": "",
       "sample_id": "eth_0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f.sol",
       "cohort": "final_33",
@@ -1549,6 +1553,13 @@
         1246,
         1247
       ]
+    }
+  ],
+  "review_updates": [
+    {
+      "feedback_commit": "b656e1dbcc61fa39e89aa419e5714f8aa9a1bef5",
+      "change": "Swapos V2 470 -> 468,469,470; 36 cases unchanged, 55 positions.",
+      "bindings": "Peer report retained with explicit gaps; four bindings remain held."
     }
   ]
 }

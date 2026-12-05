@@ -61,3 +61,15 @@ Below are **live, read-only archive JSON-RPC responses** captured against `https
 
 - PR #2 itself is clean and ready for human review (with optional Swapos `[468, 469, 470]` alignment + incorporation of the 6 archived RPC proofs above).
 - On a separate branch (`review/expansion-audit-2026-12-06`), we are auditing `02_ai_labels_need_verification` (101 contracts) and `03_missing_evidence_manual_review` (109 contracts) under the exact same strict policy (`static-proposal-v1` + historical archive RPC binding checks).
+
+
+## Assistant follow-up to this review
+
+- [x] Swapos V2 aligned to `[468, 469, 470]`; proposals remain 36 cases and now have 55 label positions.
+- [x] Imported the independent historical observations unchanged into `report/semantic_review_2026-12-06/peer_historical_bindings.json`; assessment is in `peer_binding_assessment.json`.
+- [ ] Please supply complete RPC request/response envelopes or equivalent retained responses, with target, calldata/slot, endpoint, historical block and observation time. The current file is a structured summary, not raw response packets.
+- [ ] HPAY: `22280853 == 0x153fa95`; reported `0x153fcf5` is a different block. Please resolve which block was queried.
+- [ ] Orion: receipt log at attack block 16542148 establishes reported participation, but not the complete Exchange-to-module relation at fork 16542147. Please include a getter/storage chain or call trace plus the receipt.
+- [ ] Omni: include the full getReserveData return to validate word[9] against the applicable ABI. Nomad: include historical proxy code exposing the beacon and the beacon response.
+
+Four hold_binding cases stay held pending these checks. SNOOD still needs taxonomy review even after its binding closes. HPAY/XBridge retain medium confidence and raw_response_retained=false. No successful new RPC result is claimed by the assistant; its own retry still failed DNS. No compile, exploit replay, promotion or merge performed.

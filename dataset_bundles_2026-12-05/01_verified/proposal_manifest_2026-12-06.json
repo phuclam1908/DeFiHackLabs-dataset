@@ -4,7 +4,7 @@
   "baseline_commit": "1e9a20a54884a1d934fd1d2bfa08338572a5ee3a",
   "human_approved": false,
   "ground_truth_file": "ground_truth_proposed_36.json",
-  "ground_truth_sha256": "cf8793b9117b0918d8501c7da5e7def698cde8f6190d6231cebd6b0ce7bc310a",
+  "ground_truth_sha256": "354f753461cec0f70b52069de4077718f68e6022515da48fbe100b77620d0a5e",
   "summary": {
     "total": 55,
     "proposed": 36,
@@ -25,10 +25,10 @@
       "denial_of_service": 1,
       "reentrancy": 6
     },
-    "proposed_label_positions": 53
+    "proposed_label_positions": 55
   },
   "decisions_file": "labels/semantic_review_2026-12-06.json",
-  "decisions_sha256": "63f2825578956cfc2dc6c4b3817169d4319bb7c6d90f26ca67ed524f01e56992",
+  "decisions_sha256": "0051e5d5656f45be0a860beaf3d8840ee066d55d010a15201c8af9779645da8f",
   "policy_file": "labels/taxonomy_policy_2026-12-06.json",
   "policy_sha256": "ab2a79c28451af445a411c85e19783bca74d18b73044f05d2ac973ea9dc74d26",
   "locked_baseline_inputs": {
@@ -45,7 +45,9 @@
   },
   "supplementary_evidence_sha256": {
     "report/semantic_review_2026-12-06/binding_attempts.json": "6ffee9f014bac3675fe06ea72232a8eb8f22481168593ccbcd07e26e363464df",
-    "RESUME.md": "e6e9b0e11f766647eab9060c4d56d70e7ac6c8434035994332c53afe3f73259b"
+    "RESUME.md": "9801b2dfb01188d2eb59b8750e86bd9e16e46f0ad13bb1b41bccbe044fb961b2",
+    "report/semantic_review_2026-12-06/peer_historical_bindings.json": "0bfc485150328c6513d98ae8948d3b3b0764a7b3a86d4b81334b7d5a6936d359",
+    "report/semantic_review_2026-12-06/peer_binding_assessment.json": "f717b021c4385e74e709ee22b9feb0292c8ef536eeb2d5fd359bdf5e47057a67"
   },
   "source_files": {
     "snapshots/with_declarations/contracts/reentrancy/arb/0x7b8b944ab2f24c829504a7a6d70fce5298f2147c/PredyPool.sol": "d5365be434940efc428a4b42be4486846c9c4d5513263502910c48d6828bd046",

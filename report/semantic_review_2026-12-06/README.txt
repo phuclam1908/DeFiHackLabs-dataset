@@ -8,7 +8,7 @@ Không chạy exploit hoặc compiler mới. Đây là đề xuất CHƯA ĐƯ�
 
 KẾT QUẢ KHÔNG CỘNG TRÙNG
 
-36 mẫu / 53 vị trí đề xuất: 17 từ final cũ + 19 từ phần chênh 22.
+36 mẫu / 55 vị trí đề xuất: 17 từ final cũ + 19 từ phần chênh 22.
   access_control 19; reentrancy 6; arithmetic 8; bad_randomness 2; DoS 1.
 19 mẫu chưa xuất vào GT đề xuất:
   4 hold_binding: Orion Protocol, Omni NFT, Nomad Bridge, SNOOD.
@@ -110,3 +110,8 @@ file export/report riêng, không promote. Không gọi promote_final.py vì l�
 đó có bước compile bắt buộc. Không cần mạng hay API key cho ba lệnh trên.
 Kết quả test được báo trong PR; verification.json ghi các kiểm tra kỹ thuật,
 không giả lập approval hay kết quả compile/exploit mới.
+
+Cập nhật theo review commit b656e1d: Swapos giữ 468/469/470 cho đồng nhất
+Uranium/Nimbus. Peer RPC report lưu nguyên ở peer_historical_bindings.json;
+đánh giá riêng ở peer_binding_assessment.json. HPAY decimal/hex block lệch;
+Orion receipt log chưa thay thế full binding tại fork. Chưa đóng bốn hold.

@@ -97,7 +97,8 @@ def build(root, decisions=None):
     ledger = copy.deepcopy(decisions) if decisions is not None else load(root / DECISIONS)
     policy = load(root / POLICY)
     require(ledger["human_approved"] is False and policy["human_approved"] is False, "A proposal must not claim human approval")
-    evidence_files = [REPORT / "binding_attempts.json", Path("RESUME.md")]
+    evidence_files = [REPORT / "binding_attempts.json", Path("RESUME.md"),
+                      REPORT / "peer_historical_bindings.json", REPORT / "peer_binding_assessment.json"]
     evidence_digests = {str(p): sha((root / p).read_bytes()) for p in evidence_files}
     attempts = load(root / REPORT / "binding_attempts.json")
     require(set(attempts["unresolved"]) == {"Orion Protocol", "Omni NFT", "Nomad Bridge", "SNOOD"},

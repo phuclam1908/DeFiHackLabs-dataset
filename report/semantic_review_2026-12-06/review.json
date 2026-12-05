@@ -26,11 +26,13 @@
       "denial_of_service": 1,
       "reentrancy": 6
     },
-    "proposed_label_positions": 53
+    "proposed_label_positions": 55
   },
   "supplementary_evidence_sha256": {
     "report/semantic_review_2026-12-06/binding_attempts.json": "6ffee9f014bac3675fe06ea72232a8eb8f22481168593ccbcd07e26e363464df",
-    "RESUME.md": "e6e9b0e11f766647eab9060c4d56d70e7ac6c8434035994332c53afe3f73259b"
+    "RESUME.md": "9801b2dfb01188d2eb59b8750e86bd9e16e46f0ad13bb1b41bccbe044fb961b2",
+    "report/semantic_review_2026-12-06/peer_historical_bindings.json": "0bfc485150328c6513d98ae8948d3b3b0764a7b3a86d4b81334b7d5a6936d359",
+    "report/semantic_review_2026-12-06/peer_binding_assessment.json": "f717b021c4385e74e709ee22b9feb0292c8ef536eeb2d5fd359bdf5e47057a67"
   },
   "baseline_validation": {
     "ground_truth_with_declarations.json": 55,
@@ -6944,9 +6946,13 @@
       "project": "Swapos V2",
       "status": "proposed",
       "proposed_lines": [
+        468,
+        469,
         470
       ],
       "root_lines": [
+        468,
+        469,
         470
       ],
       "sink_lines": [
@@ -6958,7 +6964,7 @@
       "poc_markers": [
         "swapPos.swap("
       ],
-      "counterevidence": "468–469 là các toán hạng scale; giữ 470 làm root chính.",
+      "counterevidence": "468–469 là các toán hạng scale; giữ 470 làm root chính. Uniform line policy after independent review: include both 10000-scaled adjustments and the mismatched 1000**2 invariant, as Uranium/Nimbus.",
       "proof_gap": "",
       "sample_id": "eth_0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f.sol",
       "cohort": "final_33",
@@ -6990,6 +6996,22 @@
           "text": "        if (amount1Out > 0) _safeTransfer(_token1, to, amount1Out); // optimistically transfer tokens",
           "roles": [
             "sink"
+          ]
+        },
+        {
+          "line": 468,
+          "text": "        uint balance0Adjusted = balance0.mul(10000).sub(amount0In.mul(10));",
+          "roles": [
+            "label",
+            "root"
+          ]
+        },
+        {
+          "line": 469,
+          "text": "        uint balance1Adjusted = balance1.mul(10000).sub(amount1In.mul(10));",
+          "roles": [
+            "label",
+            "root"
           ]
         },
         {

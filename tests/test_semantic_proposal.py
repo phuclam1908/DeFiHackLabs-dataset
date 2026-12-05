@@ -30,7 +30,7 @@ class SemanticProposalTests(unittest.TestCase):
         self.assertEqual((len(ids), len(held), len(ids | held)), (36, 19, 55))
         self.assertFalse(ids & held)
         self.assertEqual({c["project"] for c in pending if c["status"] == "reject_current_category"}, {"SATX", "BIGFI"})
-        self.assertEqual(sum(len(v["lines"]) for e in gt for v in e["vulnerabilities"]), 53)
+        self.assertEqual(sum(len(v["lines"]) for e in gt for v in e["vulnerabilities"]), 55)
 
     def test_held_case_cannot_silently_acquire_export_lines(self):
         ledger, case = self.changed_ledger("BIGFI")

@@ -5,7 +5,7 @@
 User đã cung cấp hai báo cáo độc lập cho 22 + 33 mẫu, sau đó yêu cầu triển khai đề xuất và tạo PR để review. Phần lịch sử bên dưới giữ nguyên nội dung tại thời điểm ghi; các câu “đang chờ rà 33”, “chưa xuất báo cáo” và nhãn đề xuất cũ không còn mô tả trạng thái mới nhất.
 
 - Baseline dữ liệu: `1e9a20a54884a1d934fd1d2bfa08338572a5ee3a`. Nhánh đề xuất: `review/semantic-proposal-2026-12-06`, base PR: `review/dataset-bundles-2026-12-05`.
-- Đã đối chiếu tĩnh cả 55 mẫu. Bộ đề xuất riêng có **36 mẫu / 53 vị trí**: 17 từ final cũ + 19 từ chênh lệch 22. Đây là đề xuất chưa được người dùng duyệt, không phải 36 mẫu đã chạy thành công PoC.
+- Đã đối chiếu tĩnh cả 55 mẫu. Bộ đề xuất riêng có **36 mẫu / 55 vị trí**: 17 từ final cũ + 19 từ chênh lệch 22. Đây là đề xuất chưa được người dùng duyệt, không phải 36 mẫu đã chạy thành công PoC.
 - **19 mẫu chưa xuất vào đề xuất**: 4 thiếu binding lịch sử, 10 chờ taxonomy, 3 cần xử lý dòng và taxonomy, 2 không nhận nhãn access_control hiện tại (SATX, BIGFI).
 - Đầu đọc: [report/semantic_review_2026-12-06/README.txt](report/semantic_review_2026-12-06/README.txt). Quyết định 55 mẫu ở `labels/semantic_review_2026-12-06.json`; policy đề xuất ở `labels/taxonomy_policy_2026-12-06.json`. Hai file này là input của `_tools/build_semantic_proposal.py`.
 - GT riêng: `dataset_bundles_2026-12-05/01_verified/ground_truth_proposed_36.json`. Đường dẫn source tính từ thư mục JSON, trỏ tới source snapshot hiện có. Manifest riêng ghi hash và giới hạn bằng chứng.
