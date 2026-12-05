@@ -349,7 +349,63 @@
       "observed_implementation": null,
       "code_bytes_at_block": 11969,
       "status": "verified_direct_contract"
+    },
+    {
+      "bundle": "02_ai_labels_need_verification",
+      "index": 12,
+      "name": "TokenERC20.sol",
+      "chain": "bsc",
+      "proxy_address": "0x0dabdc92af35615443412a336344c591faed3f90",
+      "dataset_address": "0x0dabdc92af35615443412a336344c591faed3f90",
+      "block": 34141660,
+      "rpc": "https://bsc-mainnet.public.blastapi.io",
+      "method": "eth_getCode",
+      "observed_implementation": null,
+      "code_bytes_at_block": 45,
+      "status": "verified_eip1167_immutable_clone"
+    },
+    {
+      "bundle": "02_ai_labels_need_verification",
+      "index": 95,
+      "name": "LibertiVault.sol",
+      "chain": "poly",
+      "proxy_address": "0x9c80a455ecaca7025a45f5fa3b85fd6a462a447b",
+      "dataset_address": "0x9c80a455ecaca7025a45f5fa3b85fd6a462a447b",
+      "block": 44941584,
+      "rpc": "https://polygon.drpc.org",
+      "method": "eth_getCode",
+      "observed_implementation": null,
+      "code_bytes_at_block": 45,
+      "status": "verified_eip1167_immutable_clone"
+    },
+    {
+      "bundle": "03_missing_evidence_manual_review",
+      "index": 60,
+      "name": "BBTOKENv2.sol",
+      "chain": "eth",
+      "proxy_address": "0x3541499cda8ca51b24724bb8e7ce569727406e04",
+      "dataset_address": "0x3541499cda8ca51b24724bb8e7ce569727406e04",
+      "block": 19417822,
+      "rpc": "https://eth.drpc.org",
+      "method": "eth_getStorageAt(EIP-1967)",
+      "observed_implementation": "0x74463ed91bfa45bca06d59e8b383a89709842f69",
+      "code_bytes_at_block": 1159,
+      "status": "verified_proxy_to_unpatched_impl_source"
+    },
+    {
+      "bundle": "03_missing_evidence_manual_review",
+      "index": 65,
+      "name": "TokenERC20.sol",
+      "chain": "eth",
+      "proxy_address": "0x4b0e9a7da8bab813efae92a6651019b8bd6c0a29",
+      "dataset_address": "0x4b0e9a7da8bab813efae92a6651019b8bd6c0a29",
+      "block": 18730462,
+      "rpc": "https://eth.drpc.org",
+      "method": "eth_getCode",
+      "observed_implementation": null,
+      "code_bytes_at_block": 45,
+      "status": "verified_eip1167_immutable_clone"
     }
   ],
-  "total_records": 26
+  "total_records": 30
 }
