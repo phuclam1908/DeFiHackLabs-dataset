@@ -15,5 +15,11 @@
 
 ## Checklist thử sửa theo review
 
-- [ ] Cập nhật mục 1 & 2 trong `pr-workflow-test.md` (nếu bạn muốn thử vòng phản hồi ngược lại).
+- [x] Cập nhật mục 1 & 2 trong `pr-workflow-test.md` (nếu bạn muốn thử vòng phản hồi ngược lại).
 - [ ] Xóa `PR_REVIEW.md` và `pr-workflow-test.md` (hoặc đóng PR test) sau khi thử xong để giữ sạch nhánh chính.
+
+## Kết quả xử lý phản hồi
+
+- Đã cập nhật mục 1 và 2 trong [commit `40bd6b6`](https://github.com/phuclam1908/DeFiHackLabs-dataset/commit/40bd6b64e9cb06c59d61141e7f1b74913a7ac795): quy ước `PR_REVIEW.md`, chỉ stage đúng file review, kiểm tra danh sách staging và theo dõi yêu cầu bằng checkbox.
+- Đã bổ sung hướng dẫn dọn file hoặc đóng PR sau khi thử xong. Mục dọn file vẫn chưa đánh dấu vì vòng thử hiện tại đang tiếp tục.
+- Kiểm tra `git diff --check` đạt; chỉ chỉnh hai file Markdown của PR test, giữ nguyên source Solidity, ground truth và manifest.
