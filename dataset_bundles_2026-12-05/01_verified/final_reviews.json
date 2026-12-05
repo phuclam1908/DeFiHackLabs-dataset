@@ -1,16 +1,6 @@
 {
   "schema_version": 1,
   "contracts": {
-    "avax_0xc007f27b757a782c833c568f5851ae1dfe0e6ec7.sol": {
-      "source_sha256": "02f3e98a2610b4ee7cbc6572fa9a37cbc6e7718c2a4845b7f0acc37c02333131",
-      "label_sha256": "b3bc9c6e2f0159543f020ec09a5eb08fe45678a44f76ea9a179098f4ca375f58",
-      "reviewer": "saved_annotation_review_and_current_filter",
-      "scope": "static annotation/compile evidence; no open category flag in saved review; exploit not replayed",
-      "evidence": [
-        "https://web3sec.notion.site/74fc1a377a6e49b1b9ef4236c6e09594",
-        "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-02/Platypus_exp.sol"
-      ]
-    },
     "base_0x26fe408bbd7a490feb056da8e2d1e007938e5685.sol": {
       "source_sha256": "f4e76394b9a48f74e567020e500b5aca3d6d6684447b7544721bbd72a4802403",
       "label_sha256": "6df26a0930617d72d30b118cebb45ec93abaad591f72753e13c353be1df7ef95",
@@ -29,16 +19,6 @@
       "evidence": [
         "https://web3sec.notion.site/13bc12c60a24491086b5334242eb47dd",
         "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-06/PancakeHunny_exp.sol"
-      ]
-    },
-    "bsc_0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7.sol": {
-      "source_sha256": "38d5498ce8c795f2f962face41c5835dd10a0eb48dd8b6c6bd8a8158fa5467c0",
-      "label_sha256": "705df22a0cc6be22bd1b89f3a58e95cdeb24a93a94532b748f3136a3d3827852",
-      "reviewer": "saved_annotation_review_and_current_filter",
-      "scope": "static annotation/compile evidence; no open category flag in saved review; exploit not replayed",
-      "evidence": [
-        "https://web3sec.notion.site/8fb249fd24d74980aa71f6cff8525d6a",
-        "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-01/Midas_exp.sol"
       ]
     },
     "bsc_0x26f1457f067bf26881f311833391b52ca871a4b5.sol": {
@@ -201,16 +181,6 @@
         "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-04/SATX_exp.sol"
       ]
     },
-    "eth_0x35a254223960c18b69c0526c46b013d022e93902.sol": {
-      "source_sha256": "93c12f4b1f2914cd17ec212f73dea0a83ff631c33fa201062089e935a47f32fe",
-      "label_sha256": "524e3d360a9ab33b26c88cdcae61eea58d6ce28a9f7244839959f718951b39be",
-      "reviewer": "saved_annotation_review_and_current_filter",
-      "scope": "static annotation/compile evidence; no open category flag in saved review; exploit not replayed",
-      "evidence": [
-        "https://web3sec.notion.site/0dc0e611e6874f4ca54c219a7c70a3b8",
-        "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-01/Upswing_exp.sol"
-      ]
-    },
     "eth_0x420a50a62b17c18b36c64478784536ba980feac8.sol": {
       "source_sha256": "e1613fbd907be5f06e6b90b1c183f203f25121a88a7c42d302198b0fe78d364b",
       "label_sha256": "fb9b0797bf23c42bd4cd9cd2683f33a4767597cd40012d71b194c5cff8f3c3ee",
@@ -301,16 +271,6 @@
         "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2018-04/BEC_exp.sol"
       ]
     },
-    "eth_0xc9f27a50f82571c1c8423a42970613b8dbda14ef.sol": {
-      "source_sha256": "97da852350084046bfe78d9858dd929045f7118d5b90d6261f16051490f599d3",
-      "label_sha256": "09f51d9d8bc1dafa125684036f69a8ff8fe405b52c76b583b0e7a7c206eecd54",
-      "reviewer": "saved_annotation_review_and_current_filter",
-      "scope": "static annotation/compile evidence; no open category flag in saved review; exploit not replayed",
-      "evidence": [
-        "https://web3sec.notion.site/78b71faa9b69449db3e64b1e26c9611d",
-        "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-12/Visor_exp.sol"
-      ]
-    },
     "eth_0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf.sol": {
       "source_sha256": "479e25ea5797c342704433fcd47cc6b89ad2ebabaaab1dfb042a4752eadc1d41",
       "label_sha256": "c74b6d78b14173dd65926073017a8b09358f0905f29d8c116aafdbcb8a0a80da",
@@ -351,26 +311,6 @@
         "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-04/AkutarNFT_exp.sol"
       ]
     },
-    "eth_0xff20817765cb7f73d4bde2e66e067e58d11095c2.sol": {
-      "source_sha256": "2bce26dd5d967a62421ce365bc8142b5a81b5f3fca822ea9c9a3aa219b8af806",
-      "label_sha256": "304ee462f505ff29d49506e52fa0e3937f9c3129c3f5ebb4fb69290bfa91c779",
-      "reviewer": "saved_annotation_review_and_current_filter",
-      "scope": "static annotation/compile evidence; no open category flag in saved review; exploit not replayed",
-      "evidence": [
-        "https://web3sec.notion.site/ec6ef483727a4b90b7935f8e81fee64d",
-        "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-08/Cream_exp.sol"
-      ]
-    },
-    "gnosis_0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9.sol": {
-      "source_sha256": "15dcdba8455660f9d5dd4cb2dcc4a23f9acfd4769fa22f4cdf066f36ee3222b7",
-      "label_sha256": "6d25b3baf1116c8cbf09dccf2e661c64150c4d250d4a8fa38821901b78293b63",
-      "reviewer": "saved_annotation_review_and_current_filter",
-      "scope": "static annotation/compile evidence; no open category flag in saved review; exploit not replayed",
-      "evidence": [
-        "https://web3sec.notion.site/3428cd9941fc49b4988bcb0c1fbcfb37",
-        "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-03/HundredFinance_exp.sol"
-      ]
-    },
     "opt_0x7100cbca885905f922a19006cf7fd5d0e1bbb26c.sol": {
       "source_sha256": "0a30b0ee16668f5335315dec0c0287ec8a15f870f811df14e15deb6d4374bcab",
       "label_sha256": "8f9fb6de0a7c35863646edd78c86347cc282b786f8e59fc77aff357171fde495",
@@ -389,16 +329,6 @@
       "evidence": [
         "https://web3sec.notion.site/0e2e6e70f2c3433d9c8674bb8667c0a9",
         "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-05/Sonne_exp.sol"
-      ]
-    },
-    "poly_0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95.sol": {
-      "source_sha256": "a626853733d964f9322024052c4cdab36284de71b7d75e913c54787ab90b75c9",
-      "label_sha256": "4bca4e9cc9e9b65bd01bf48d514f57a547815d5abe6b64604901306d626bac80",
-      "reviewer": "saved_annotation_review_and_current_filter",
-      "scope": "static annotation/compile evidence; no open category flag in saved review; exploit not replayed",
-      "evidence": [
-        "https://web3sec.notion.site/98eef9de488640e29eed6e77d6eee240",
-        "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-06/SafeDollar_exp.sol"
       ]
     }
   }

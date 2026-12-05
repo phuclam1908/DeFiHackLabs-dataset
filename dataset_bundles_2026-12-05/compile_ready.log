@@ -1,2 +1,1 @@
-{"schema_path_source_hash_checks": "passed", "ground_truth_counts": {"ground_truth_with_declarations.json": 63, "ground_truth_body_only.json": 40, "final.json": 40}, "inventory_cases": 63, "label_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại"}
-Compiled 63/63 distinct source files. Exploit PoCs were not executed.
+Compiled 55/55 distinct source files. Exploit PoCs were not executed.

@@ -226,7 +226,7 @@ def main():
             results = list(pool.map(lambda e: compile_entry(root, e, manifest["cases"][sample_id(e)], args.artifacts), entries))
         if results:
             with (root / "compile_report.csv").open("w", encoding="utf-8", newline="") as stream:
-                writer = csv.DictWriter(stream, fieldnames=list(results[0]))
+                writer = csv.DictWriter(stream, fieldnames=list(results[0]), lineterminator="\n")
                 writer.writeheader()
                 writer.writerows(results)
         success = sum(r["solc_ok"] for r in results)

@@ -111,6 +111,20 @@
     ]
   },
   {
+    "name": "MasterPlatypusV4.sol",
+    "path": "contracts/arithmetic/avax/0xc007f27b757a782c833c568f5851ae1dfe0e6ec7/MasterPlatypusV4.sol",
+    "pragma": "0.8.15",
+    "source": "https://snowtrace.io/address/0xc007f27b757a782c833c568f5851ae1dfe0e6ec7#code",
+    "vulnerabilities": [
+      {
+        "lines": [
+          2097
+        ],
+        "category": "arithmetic"
+      }
+    ]
+  },
+  {
     "name": "CEther.sol",
     "path": "contracts/reentrancy/base/0x23811c17bac40500decd5fb92d4feb972ae1e607/CEther.sol",
     "pragma": "0.8.19",
@@ -180,6 +194,20 @@
           614
         ],
         "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "CErc20PluginRewardsDelegate.sol",
+    "path": "contracts/reentrancy/bsc/0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7/CErc20PluginRewardsDelegate.sol",
+    "pragma": "0.8.10",
+    "source": "https://bscscan.com/address/0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7#code",
+    "vulnerabilities": [
+      {
+        "lines": [
+          2551
+        ],
+        "category": "reentrancy"
       }
     ]
   },
@@ -411,6 +439,26 @@
           3656
         ],
         "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "RedKeysGame.sol",
+    "path": "contracts/arithmetic/bsc/0x71e3056aa4985de9f5441f079e6c74454a3c95f0/RedKeysGame.sol",
+    "pragma": "0.8.19",
+    "source": "https://bscscan.com/address/0x71e3056aa4985de9f5441f079e6c74454a3c95f0#code",
+    "vulnerabilities": [
+      {
+        "lines": [
+          211
+        ],
+        "category": "arithmetic"
+      },
+      {
+        "lines": [
+          211
+        ],
+        "category": "bad_randomness"
       }
     ]
   },
@@ -892,6 +940,20 @@
     ]
   },
   {
+    "name": "UpSwing.sol",
+    "path": "contracts/front_running/eth/0x35a254223960c18b69c0526c46b013d022e93902/UpSwing.sol",
+    "pragma": "0.6.0",
+    "source": "https://etherscan.io/address/0x35a254223960c18b69c0526c46b013d022e93902#code",
+    "vulnerabilities": [
+      {
+        "lines": [
+          597
+        ],
+        "category": "front_running"
+      }
+    ]
+  },
+  {
     "name": "ConicPoolV2.sol",
     "path": "contracts/reentrancy/eth/0x369cbc5c6f139b1132d3b91b87241b37fc5b971f/ConicPoolV2.sol",
     "pragma": "0.8.17",
@@ -1252,6 +1314,20 @@
     ]
   },
   {
+    "name": "RewardsHypervisor.sol",
+    "path": "contracts/reentrancy/eth/0xc9f27a50f82571c1c8423a42970613b8dbda14ef/RewardsHypervisor.sol",
+    "pragma": "0.7.6",
+    "source": "https://etherscan.io/address/0xc9f27a50f82571c1c8423a42970613b8dbda14ef#code",
+    "vulnerabilities": [
+      {
+        "lines": [
+          1720
+        ],
+        "category": "reentrancy"
+      }
+    ]
+  },
+  {
     "name": "AtomicQueue.sol",
     "path": "contracts/access_control/eth/0xd45884b592e316eb816199615a95c182f75dea07/AtomicQueue.sol",
     "pragma": "0.8.21",
@@ -1463,6 +1539,20 @@
     ]
   },
   {
+    "name": "Amp.sol",
+    "path": "contracts/reentrancy/eth/0xff20817765cb7f73d4bde2e66e067e58d11095c2/Amp.sol",
+    "pragma": "0.6.10",
+    "source": "https://etherscan.io/address/0xff20817765cb7f73d4bde2e66e067e58d11095c2#code",
+    "vulnerabilities": [
+      {
+        "lines": [
+          1668
+        ],
+        "category": "reentrancy"
+      }
+    ]
+  },
+  {
     "name": "RareStakingV1.sol",
     "path": "contracts/access_control/eth/0xffb512b9176d527c5d32189c3e310ed4ab2bb9ec/RareStakingV1.sol",
     "pragma": "0.8.28",
@@ -1474,6 +1564,21 @@
           2443
         ],
         "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "PermittableToken.sol",
+    "path": "contracts/reentrancy/gnosis/0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9/PermittableToken.sol",
+    "pragma": "0.4.24",
+    "source": "https://gnosisscan.io/address/0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9#code",
+    "vulnerabilities": [
+      {
+        "lines": [
+          724,
+          730
+        ],
+        "category": "reentrancy"
       }
     ]
   },
@@ -1576,6 +1681,20 @@
           2269
         ],
         "category": "reentrancy"
+      }
+    ]
+  },
+  {
+    "name": "MTokenERC777.sol",
+    "path": "contracts/arithmetic/poly/0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95/MTokenERC777.sol",
+    "pragma": "0.6.12",
+    "source": "https://polygonscan.com/address/0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95#code",
+    "vulnerabilities": [
+      {
+        "lines": [
+          1958
+        ],
+        "category": "arithmetic"
       }
     ]
   }

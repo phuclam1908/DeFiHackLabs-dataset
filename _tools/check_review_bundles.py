@@ -13,6 +13,7 @@ import zipfile
 
 import openpyxl
 import bundle_runtime as runtime
+from evaluation_identity import Catalog
 
 
 def csv_rows(path):
@@ -28,11 +29,16 @@ def main():
     root = args.root.resolve()
     out = args.packages.resolve() if args.packages else root / "dataset_bundles_2026-12-05"
     index = runtime.load(out / "index.json")
+    review_path = out / index["semantic_review"]
+    assert runtime.sha(review_path.read_bytes()) == index["semantic_review_sha256"]
+    quarantine = runtime.load(review_path)["cases"]
+    assert len(quarantine) == 8
+    assert all(index["assignment"][n] == "03_missing_evidence_manual_review" for n in quarantine)
     sb = root / "smartbugs_format"
     legacy = {e["name"]: e for e in runtime.load(sb / "vulnerabilities.json")}
     current = {e["name"]: e for e in runtime.load(sb / "vulnerabilities_verified_combined.json")}
     pair_set = lambda e: {(v["category"], n) for v in e["vulnerabilities"] for n in v["lines"]}
-    checks, frozen_names = {}, set()
+    checks, frozen_names, identity_audit = {}, set(), []
     corrected, implementation_links = 0, 0
     for role, info in index["packages"].items():
         folder = out / role
@@ -45,7 +51,14 @@ def main():
         process = subprocess.run([sys.executable, str(folder / "verify.py")], cwd="/tmp", capture_output=True, text=True)
         assert process.returncode == 0, process.stderr
         for spec in manifest["ground_truth_files"]:
-            for entry in runtime.load(folder / spec["path"]):
+            entries = runtime.load(folder / spec["path"])
+            assert len(Catalog(entries).entries) == len(entries), "Evaluation must preserve every identity"
+            basenames = Counter(e["name"].casefold() for e in entries)
+            identity_audit.append({"ground_truth": role + "/" + spec["path"], "records": len(entries),
+                                   "chain_address_keys": len(Catalog(entries).entries),
+                                   "unsafe_casefold_basename_keys": len(basenames),
+                                   "duplicate_basenames": {name: n for name, n in basenames.items() if n > 1}})
+            for entry in entries:
                 # final may later contain deliberately reviewed new labels; frozen exports must not.
                 if spec.get("mutable"):
                     continue
@@ -75,7 +88,14 @@ def main():
             for path in (row["Các file source đi kèm"] or "").splitlines():
                 assert (folder / path).is_file()
         if role == "01_verified":
-            assert sum(r["Cần xác định dòng trong thân hàm?"] == "Có" for r in rows) == 23
+            assert sum(r["Cần xác định dòng trong thân hàm?"] == "Có" for r in rows) == 22
+            assert not set(quarantine) & original_members
+            assert {n for n, q in quarantine.items() if q["block_same_target_promotion"]}.issubset(runtime.load(folder / "excluded_ids.json"))
+        if role == "03_missing_evidence_manual_review":
+            assert set(quarantine).issubset(original_members)
+            for row in rows:
+                if row["ID mẫu"] in quarantine:
+                    assert row["Lý do / việc cần làm"] == quarantine[row["ID mẫu"]]["reason"] + "\nCần làm: " + quarantine[row["ID mẫu"]]["required_review"]
         if role == "04_no_ground_truth":
             assert book["Skipped_187"].max_row - 1 == 187
             assert sum(r["Cần tìm source đúng target?"] == "Có" for r in rows) == 25
@@ -88,11 +108,11 @@ def main():
     final_files = {entry["path"] for entry in final}
     actual_final_files = {p.relative_to(ready).as_posix() for p in (ready / "contracts").rglob("*.sol")}
     assert final_files == actual_final_files, "final source tree must not contain extra unlabeled contracts"
-    assert len(list((ready / "snapshots/body_only/contracts").rglob("*.sol"))) == 40
-    assert len(list((ready / "snapshots/with_declarations/contracts").rglob("*.sol"))) == 63
+    assert len(list((ready / "snapshots/body_only/contracts").rglob("*.sol"))) == 33
+    assert len(list((ready / "snapshots/with_declarations/contracts").rglob("*.sol"))) == 55
     assert not any(v["category"] == "unchecked_low_level_calls" for e in runtime.load(ready / "ground_truth_with_declarations.json") for v in e["vulnerabilities"])
     compiled = csv_rows(ready / "compile_report.csv")
-    assert len(compiled) == 63 and all(r["solc_ok"] == "1" for r in compiled)
+    assert len(compiled) == 55 and all(r["solc_ok"] == "1" for r in compiled)
     for row in compiled:
         assert runtime.sha((ready / row["path"]).read_bytes()) == row["source_sha256"]
     report = {"checked_at_utc": datetime.now(timezone.utc).isoformat(), "packages": checks,
@@ -101,6 +121,10 @@ def main():
               "fresh_ready_compilation": {"total": len(compiled), "passed": len(compiled), "final_subset_compiled": len(final)},
               "label_pair_sets_preserved_in_frozen_exports": True, "copied_source_bytes_preserved": True,
               "original_source_filenames_preserved": True,
+              "evaluation_identity_counts_preserved": True,
+              "evaluation_identity_audit": identity_audit,
+              "target_category_review_holds": len(quarantine),
+              "remaining_cases_semantically_certified": False,
               "final_source_tree_isolated": True,
               "source_workbook_sha256": index["source_workbook_sha256"]}
     log = out / "tests.log"

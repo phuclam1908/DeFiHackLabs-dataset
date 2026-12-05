@@ -10,6 +10,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -54,6 +56,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -102,6 +106,8 @@
       "category_review": "Cần review taxonomy của nhóm 6 mẫu",
       "label_origin": "notion_with_external_correction",
       "label_verified": false,
+      "annotation_mapping_verified": true,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -149,6 +155,8 @@
       "category_review": "Có bằng chứng cần review: call có kiểm tra kết quả",
       "label_origin": "notion_with_external_correction",
       "label_verified": false,
+      "annotation_mapping_verified": true,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -192,6 +200,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -236,6 +246,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -284,6 +296,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -319,6 +333,155 @@
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-02/USDs_exp.sol",
       "notion": "https://web3sec.notion.site/1735b1b56c4e4cf9976d3f4f5a2f521a"
     },
+    "avax_0xc007f27b757a782c833c568f5851ae1dfe0e6ec7.sol": {
+      "project": "Platypusdefi",
+      "chain": "avax",
+      "address": "0xc007f27b757a782c833c568f5851ae1dfe0e6ec7",
+      "bucket": "03_missing_evidence_manual_review",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": false,
+      "annotation_mapping_verified": true,
+      "semantic_verification_status": "review_hold",
+      "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://snowtrace.io/address/0xc007f27b757a782c833c568f5851ae1dfe0e6ec7#code",
+      "source_address": "0xc007f27b757a782c833c568f5851ae1dfe0e6ec7",
+      "source_sha256": "02f3e98a2610b4ee7cbc6572fa9a37cbc6e7718c2a4845b7f0acc37c02333131",
+      "compiler": {
+        "version": "0.8.15",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": true,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "arithmetic/avax@0xc007f27b757a782c833c568f5851ae1dfe0e6ec7/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "original_source_filename": "MasterPlatypusV4.sol",
+      "original_source_path": "contracts/MasterPlatypusV4.sol",
+      "source_contract_name": "MasterPlatypusV4",
+      "contract_path": "contracts/arithmetic/avax/0xc007f27b757a782c833c568f5851ae1dfe0e6ec7/MasterPlatypusV4.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/avax_0xc007f27b757a782c833c568f5851ae1dfe0e6ec7.sol",
+      "input_label_pairs": [
+        [
+          "arithmetic",
+          2097
+        ]
+      ],
+      "source_files": [
+        "contracts/arithmetic/avax/0xc007f27b757a782c833c568f5851ae1dfe0e6ec7/MasterPlatypusV4.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-02/Platypus_exp.sol",
+      "notion": "https://web3sec.notion.site/74fc1a377a6e49b1b9ef4236c6e09594",
+      "semantic_review": {
+        "project": "Platypusdefi",
+        "kind": "category_unsubstantiated",
+        "reason": "Dòng 2097 là isSolvent(..., true) và require ở dòng 2098; nhãn arithmetic chưa được chứng minh bằng lỗi số học. Cần đối chiếu logic solvency/collateral; binding implementation với địa chỉ Master trong PoC cũng cần kiểm tra.",
+        "required_review": "Review logic solvency/emergencyWithdraw và mapping taxonomy; không ép logic flaw vào arithmetic.",
+        "block_same_target_promotion": false,
+        "candidate_labels_preserved": true,
+        "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-02/Platypus_exp.sol",
+        "saved_poc_key": "src/test/2023-02/Platypus_exp.sol",
+        "saved_poc_sha256": "75a6e4d5decc65a0b72f25c1a640007aab63afeb849a1c4f26ac9f65d6912dbc",
+        "source_path": "smartbugs_format/dataset/arithmetic/avax_0xc007f27b757a782c833c568f5851ae1dfe0e6ec7.sol",
+        "source_sha256": "02f3e98a2610b4ee7cbc6572fa9a37cbc6e7718c2a4845b7f0acc37c02333131",
+        "source_excerpt": [
+          {
+            "line": 2094,
+            "text": "        UserInfo storage user = userInfo[_pid][msg.sender];"
+          },
+          {
+            "line": 2095,
+            "text": ""
+          },
+          {
+            "line": 2096,
+            "text": "        if (address(platypusTreasure) != address(0x00)) {"
+          },
+          {
+            "line": 2097,
+            "text": "            (bool isSolvent, ) = platypusTreasure.isSolvent(msg.sender, address(poolInfo[_pid].lpToken), true);"
+          },
+          {
+            "line": 2098,
+            "text": "            require(isSolvent, 'remaining amount exceeds collateral factor');"
+          },
+          {
+            "line": 2099,
+            "text": "        }"
+          },
+          {
+            "line": 2100,
+            "text": ""
+          },
+          {
+            "line": 2101,
+            "text": "        // reset rewarder before we update lpSupply and sumOfFactors"
+          },
+          {
+            "line": 2102,
+            "text": "        IBoostedMultiRewarder rewarder = pool.rewarder;"
+          },
+          {
+            "line": 2103,
+            "text": "        if (address(rewarder) != address(0)) {"
+          },
+          {
+            "line": 2104,
+            "text": "            rewarder.onPtpReward(msg.sender, user.amount, 0, user.factor, 0);"
+          },
+          {
+            "line": 2105,
+            "text": "        }"
+          },
+          {
+            "line": 2106,
+            "text": ""
+          },
+          {
+            "line": 2107,
+            "text": "        // SafeERC20 is not needed as Asset will revert if transfer fails"
+          },
+          {
+            "line": 2108,
+            "text": "        pool.lpToken.transfer(address(msg.sender), user.amount);"
+          },
+          {
+            "line": 2109,
+            "text": ""
+          },
+          {
+            "line": 2110,
+            "text": "        // update non-dialuting factor"
+          },
+          {
+            "line": 2111,
+            "text": "        pool.sumOfFactors -= user.factor;"
+          },
+          {
+            "line": 2112,
+            "text": ""
+          },
+          {
+            "line": 2113,
+            "text": "        user.amount = 0;"
+          },
+          {
+            "line": 2114,
+            "text": "        user.factor = 0;"
+          },
+          {
+            "line": 2115,
+            "text": "        user.rewardDebt = 0;"
+          }
+        ],
+        "evidence_inputs": "smartbugs_format/notion_marked_evidence/inputs.json"
+      }
+    },
     "base_0x23811c17bac40500decd5fb92d4feb972ae1e607.sol": {
       "project": "SumerMoney",
       "chain": "base",
@@ -328,6 +491,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -376,6 +541,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "poc_description",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -424,6 +591,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -472,6 +641,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "poc_description",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -516,6 +687,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "poc_description",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -551,6 +724,155 @@
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-04/SubQuerySettings_exp.sol",
       "notion": ""
     },
+    "bsc_0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7.sol": {
+      "project": "MidasCapital",
+      "chain": "bsc",
+      "address": "0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7",
+      "bucket": "03_missing_evidence_manual_review",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": false,
+      "annotation_mapping_verified": true,
+      "semantic_verification_status": "review_hold",
+      "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7#code",
+      "source_address": "0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7",
+      "source_sha256": "38d5498ce8c795f2f962face41c5835dd10a0eb48dd8b6c6bd8a8158fa5467c0",
+      "compiler": {
+        "version": "0.8.10",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "reentrancy/bsc@0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "original_source_filename": "CErc20PluginRewardsDelegate.sol",
+      "original_source_path": "contracts/compound/CErc20PluginRewardsDelegate.sol",
+      "source_contract_name": "CErc20PluginRewardsDelegate",
+      "contract_path": "contracts/reentrancy/bsc/0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7/CErc20PluginRewardsDelegate.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/reentrancy/bsc_0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7.sol",
+      "input_label_pairs": [
+        [
+          "reentrancy",
+          2551
+        ]
+      ],
+      "source_files": [
+        "contracts/reentrancy/bsc/0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7/CErc20PluginRewardsDelegate.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-01/Midas_exp.sol",
+      "notion": "https://web3sec.notion.site/8fb249fd24d74980aa71f6cff8525d6a",
+      "semantic_review": {
+        "project": "MidasCapital",
+        "kind": "target_incident_mismatch",
+        "reason": "PoC đã lưu chạy Polygon block 38118347; source/ID hiện tại thuộc BSC và dòng 2551 là phép chia redeem. Chưa có binding cho cùng chain, vụ hack và phiên bản source. Không dùng source BSC này làm GT reentrancy của PoC Polygon.",
+        "required_review": "Tìm đúng target Polygon và source lịch sử của vụ 2023-01; hoặc tách vụ BSC thành hồ sơ độc lập với PoC/nhãn riêng.",
+        "block_same_target_promotion": true,
+        "candidate_labels_preserved": true,
+        "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-01/Midas_exp.sol",
+        "saved_poc_key": "src/test/2023-01/Midas_exp.sol",
+        "saved_poc_sha256": "92294ad3861d053fc7d6c880e0f8332a5e55408d482e54b9ccd49f124b39ab6b",
+        "source_path": "smartbugs_format/dataset/reentrancy/bsc_0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7.sol",
+        "source_sha256": "38d5498ce8c795f2f962face41c5835dd10a0eb48dd8b6c6bd8a8158fa5467c0",
+        "source_excerpt": [
+          {
+            "line": 2548,
+            "text": "       *  redeemAmount = redeemAmountIn"
+          },
+          {
+            "line": 2549,
+            "text": "       */"
+          },
+          {
+            "line": 2550,
+            "text": ""
+          },
+          {
+            "line": 2551,
+            "text": "      (vars.mathErr, vars.redeemTokens) = divScalarByExpTruncate("
+          },
+          {
+            "line": 2552,
+            "text": "        redeemAmountIn,"
+          },
+          {
+            "line": 2553,
+            "text": "        Exp({ mantissa: vars.exchangeRateMantissa })"
+          },
+          {
+            "line": 2554,
+            "text": "      );"
+          },
+          {
+            "line": 2555,
+            "text": "      if (vars.mathErr != MathError.NO_ERROR) {"
+          },
+          {
+            "line": 2556,
+            "text": "        return"
+          },
+          {
+            "line": 2557,
+            "text": "          failOpaque(Error.MATH_ERROR, FailureInfo.REDEEM_EXCHANGE_AMOUNT_CALCULATION_FAILED, uint256(vars.mathErr));"
+          },
+          {
+            "line": 2558,
+            "text": "      }"
+          },
+          {
+            "line": 2559,
+            "text": ""
+          },
+          {
+            "line": 2560,
+            "text": "      vars.redeemAmount = redeemAmountIn;"
+          },
+          {
+            "line": 2561,
+            "text": "    }"
+          },
+          {
+            "line": 2562,
+            "text": ""
+          },
+          {
+            "line": 2563,
+            "text": "    // don't allow dust tokens/assets to be left after"
+          },
+          {
+            "line": 2564,
+            "text": "    if (totalSupply - vars.redeemTokens < 1000) vars.redeemTokens = totalSupply;"
+          },
+          {
+            "line": 2565,
+            "text": ""
+          },
+          {
+            "line": 2566,
+            "text": "    /* Fail if redeem not allowed */"
+          },
+          {
+            "line": 2567,
+            "text": "    uint256 allowed = comptroller.redeemAllowed(address(this), redeemer, vars.redeemTokens);"
+          },
+          {
+            "line": 2568,
+            "text": "    if (allowed != 0) {"
+          },
+          {
+            "line": 2569,
+            "text": "      return failOpaque(Error.COMPTROLLER_REJECTION, FailureInfo.REDEEM_COMPTROLLER_REJECTION, allowed);"
+          }
+        ],
+        "evidence_inputs": "smartbugs_format/notion_marked_evidence/inputs.json"
+      }
+    },
     "bsc_0x17e801e17cefc6334059189c178d4783830e03d3.sol": {
       "project": "BonfireSwap",
       "chain": "bsc",
@@ -560,6 +882,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "poc_description",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -620,6 +944,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -672,6 +998,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -720,6 +1048,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "poc_description",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -764,6 +1094,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "poc_description",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -816,6 +1148,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -860,6 +1194,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -904,6 +1240,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -976,6 +1314,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "poc_description",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -1020,6 +1360,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -1068,6 +1410,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -1116,6 +1460,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "poc_description",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -1172,6 +1518,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "poc_description",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -1216,6 +1564,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -1260,6 +1610,8 @@
       "category_review": "Category kế thừa; chưa review toàn bộ",
       "label_origin": "poc_supported_statement",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -1294,6 +1646,159 @@
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-06/BYToken_exp.sol",
       "notion": "https://web3sec.notion.site/383729274113811aa030dabc9e67907f"
     },
+    "bsc_0x71e3056aa4985de9f5441f079e6c74454a3c95f0.sol": {
+      "project": "RedKeysCoin",
+      "chain": "bsc",
+      "address": "0x71e3056aa4985de9f5441f079e6c74454a3c95f0",
+      "bucket": "03_missing_evidence_manual_review",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": false,
+      "annotation_mapping_verified": true,
+      "semantic_verification_status": "review_hold",
+      "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0x71e3056aa4985de9f5441f079e6c74454a3c95f0#code",
+      "source_address": "0x71e3056aa4985de9f5441f079e6c74454a3c95f0",
+      "source_sha256": "9b1dfccc4e089d4e073dbdbdb4f269841239c4f67886226c0251468c5ad00dad",
+      "compiler": {
+        "version": "0.8.19",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "arithmetic/bsc@0x71e3056aa4985de9f5441f079e6c74454a3c95f0/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "original_source_filename": "RedKeysGame.sol",
+      "original_source_path": "RedKeysGame.sol",
+      "source_contract_name": "RedKeysGame",
+      "contract_path": "contracts/arithmetic/bsc/0x71e3056aa4985de9f5441f079e6c74454a3c95f0/RedKeysGame.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/bsc_0x71e3056aa4985de9f5441f079e6c74454a3c95f0.sol",
+      "input_label_pairs": [
+        [
+          "arithmetic",
+          211
+        ],
+        [
+          "bad_randomness",
+          211
+        ]
+      ],
+      "source_files": [
+        "contracts/arithmetic/bsc/0x71e3056aa4985de9f5441f079e6c74454a3c95f0/RedKeysGame.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-05/RedKeysCoin_exp.sol",
+      "notion": "https://web3sec.notion.site/96c38c420cce46b4a64bea8f98eae797",
+      "semantic_review": {
+        "project": "RedKeysCoin",
+        "kind": "category_unsubstantiated",
+        "reason": "Hai nhãn arithmetic và bad_randomness cùng chỉ vào header randomNumber() dòng 211. Body dùng block.timestamp/prevrandao/coinbase...; chưa có bằng chứng riêng cho arithmetic.",
+        "required_review": "Đánh giá predictability của RNG và chọn dòng statement; chỉ giữ category được chứng minh, bỏ arithmetic nếu không có căn cứ.",
+        "block_same_target_promotion": false,
+        "candidate_labels_preserved": true,
+        "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-05/RedKeysCoin_exp.sol",
+        "saved_poc_key": "src/test/2024-05/RedKeysCoin_exp.sol",
+        "saved_poc_sha256": "31dd0a7a07d250b43833561af68bebf8e1bdb98e46375cbe48d3397f3484d5bc",
+        "source_path": "smartbugs_format/dataset/arithmetic/bsc_0x71e3056aa4985de9f5441f079e6c74454a3c95f0.sol",
+        "source_sha256": "9b1dfccc4e089d4e073dbdbdb4f269841239c4f67886226c0251468c5ad00dad",
+        "source_excerpt": [
+          {
+            "line": 208,
+            "text": "        emit Game(counter);"
+          },
+          {
+            "line": 209,
+            "text": "    }"
+          },
+          {
+            "line": 210,
+            "text": ""
+          },
+          {
+            "line": 211,
+            "text": "    function randomNumber() internal view returns (uint256) {"
+          },
+          {
+            "line": 212,
+            "text": "        uint256 seed = uint256("
+          },
+          {
+            "line": 213,
+            "text": "            keccak256("
+          },
+          {
+            "line": 214,
+            "text": "                abi.encodePacked("
+          },
+          {
+            "line": 215,
+            "text": "                    counter +"
+          },
+          {
+            "line": 216,
+            "text": "                        block.timestamp +"
+          },
+          {
+            "line": 217,
+            "text": "                        block.prevrandao +"
+          },
+          {
+            "line": 218,
+            "text": "                        (("
+          },
+          {
+            "line": 219,
+            "text": "                            uint256(keccak256(abi.encodePacked(block.coinbase)))"
+          },
+          {
+            "line": 220,
+            "text": "                        ) / (block.timestamp)) +"
+          },
+          {
+            "line": 221,
+            "text": "                        block.gaslimit +"
+          },
+          {
+            "line": 222,
+            "text": "                        ((uint256(keccak256(abi.encodePacked(msg.sender)))) /"
+          },
+          {
+            "line": 223,
+            "text": "                            (block.timestamp)) +"
+          },
+          {
+            "line": 224,
+            "text": "                        block.number"
+          },
+          {
+            "line": 225,
+            "text": "                )"
+          },
+          {
+            "line": 226,
+            "text": "            )"
+          },
+          {
+            "line": 227,
+            "text": "        );"
+          },
+          {
+            "line": 228,
+            "text": ""
+          },
+          {
+            "line": 229,
+            "text": "        return (seed - ((seed / 1000) * 1000));"
+          }
+        ],
+        "evidence_inputs": "smartbugs_format/notion_marked_evidence/inputs.json"
+      }
+    },
     "bsc_0x760c2aaa22220f24b9343b2a91a62dd664953853.sol": {
       "project": "BetaPresale",
       "chain": "bsc",
@@ -1303,6 +1808,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "poc_description",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -1347,6 +1854,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -1391,6 +1900,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -1435,6 +1946,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -1491,6 +2004,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "poc_description",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -1535,6 +2050,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "poc_description",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -1583,6 +2100,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -1627,6 +2146,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "poc_description",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -1675,6 +2196,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -1719,6 +2242,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -1767,6 +2292,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -1811,6 +2338,8 @@
       "category_review": "Category kế thừa; chưa review toàn bộ",
       "label_origin": "poc_supported_statement",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -1854,6 +2383,8 @@
       "category_review": "Cần review taxonomy của nhóm 6 mẫu",
       "label_origin": "notion_strict",
       "label_verified": false,
+      "annotation_mapping_verified": true,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -1901,6 +2432,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -1945,6 +2478,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -1993,6 +2528,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -2041,6 +2578,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "poc_description",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -2089,6 +2628,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -2137,6 +2678,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -2197,6 +2740,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -2245,6 +2790,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "poc_description",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -2309,6 +2856,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "poc_description",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -2357,6 +2906,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -2401,6 +2952,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "poc_description",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -2449,6 +3002,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -2493,6 +3048,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "poc_description",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -2557,6 +3114,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "poc_description",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -2605,6 +3164,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "poc_description",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -2657,6 +3218,8 @@
       "category_review": "Có bằng chứng cần review: call có kiểm tra kết quả",
       "label_origin": "notion_with_external_correction",
       "label_verified": false,
+      "annotation_mapping_verified": true,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -2700,6 +3263,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -2739,6 +3304,155 @@
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-03/BBT_exp.sol",
       "notion": "https://web3sec.notion.site/1cd729274113806280cbeccd18150f5c"
     },
+    "eth_0x35a254223960c18b69c0526c46b013d022e93902.sol": {
+      "project": "UPS",
+      "chain": "eth",
+      "address": "0x35a254223960c18b69c0526c46b013d022e93902",
+      "bucket": "03_missing_evidence_manual_review",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": false,
+      "annotation_mapping_verified": true,
+      "semantic_verification_status": "review_hold",
+      "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://etherscan.io/address/0x35a254223960c18b69c0526c46b013d022e93902#code",
+      "source_address": "0x35a254223960c18b69c0526c46b013d022e93902",
+      "source_sha256": "93c12f4b1f2914cd17ec212f73dea0a83ff631c33fa201062089e935a47f32fe",
+      "compiler": {
+        "version": "0.6.0",
+        "optimize": false,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "front_running/eth@0x35a254223960c18B69C0526c46B013D022E93902/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "original_source_filename": "UpSwing.sol",
+      "original_source_path": "UpSwing.sol",
+      "source_contract_name": "UpSwing",
+      "contract_path": "contracts/front_running/eth/0x35a254223960c18b69c0526c46b013d022e93902/UpSwing.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/front_running/eth_0x35a254223960c18b69c0526c46b013d022e93902.sol",
+      "input_label_pairs": [
+        [
+          "front_running",
+          597
+        ]
+      ],
+      "source_files": [
+        "contracts/front_running/eth/0x35a254223960c18b69c0526c46b013d022e93902/UpSwing.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-01/Upswing_exp.sol",
+      "notion": "https://web3sec.notion.site/0dc0e611e6874f4ca54c219a7c70a3b8",
+      "semantic_review": {
+        "project": "UPS",
+        "kind": "category_unsubstantiated",
+        "reason": "Dòng 597 burn token của pool UNIv2; sync ở dòng 611. Cần chứng minh taxonomy cho logic pool-burn/manipulation, chưa đủ căn cứ gán front_running.",
+        "required_review": "Đọc toàn bộ đường gọi burn/pool sync và giao dịch PoC; review category riêng.",
+        "block_same_target_promotion": false,
+        "candidate_labels_preserved": true,
+        "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-01/Upswing_exp.sol",
+        "saved_poc_key": "src/test/2023-01/Upswing_exp.sol",
+        "saved_poc_sha256": "7090fd9c69573560bb4fb3a8939f29c9d6bae5e43cde083fc72aa48ddb33a4f0",
+        "source_path": "smartbugs_format/dataset/front_running/eth_0x35a254223960c18b69c0526c46b013d022e93902.sol",
+        "source_sha256": "93c12f4b1f2914cd17ec212f73dea0a83ff631c33fa201062089e935a47f32fe",
+        "source_excerpt": [
+          {
+            "line": 594,
+            "text": "            sellPressure[_address] = 0;"
+          },
+          {
+            "line": 595,
+            "text": "            addToSteam(_address, amount);"
+          },
+          {
+            "line": 596,
+            "text": "            "
+          },
+          {
+            "line": 597,
+            "text": "            ERC20._burn(UNIv2, amount);"
+          },
+          {
+            "line": 598,
+            "text": ""
+          },
+          {
+            "line": 599,
+            "text": "            _UPSBurned = _UPSBurned.add(amount);"
+          },
+          {
+            "line": 600,
+            "text": "            emit BurnedFromLiquidityPool(_address, amount);"
+          },
+          {
+            "line": 601,
+            "text": "            "
+          },
+          {
+            "line": 602,
+            "text": "            _generateSteamFromUPSBurn(_address);"
+          },
+          {
+            "line": 603,
+            "text": "            emit SteamGenerated(_address, amount);"
+          },
+          {
+            "line": 604,
+            "text": "            "
+          },
+          {
+            "line": 605,
+            "text": "            txCount[_address] = 0;"
+          },
+          {
+            "line": 606,
+            "text": "        } else if (amount > 0) {"
+          },
+          {
+            "line": 607,
+            "text": "            sellPressure[_address] = sellPressure[_address].div(2);"
+          },
+          {
+            "line": 608,
+            "text": "        }"
+          },
+          {
+            "line": 609,
+            "text": "        "
+          },
+          {
+            "line": 610,
+            "text": "        "
+          },
+          {
+            "line": 611,
+            "text": "       IUNIv2(UNIv2).sync();"
+          },
+          {
+            "line": 612,
+            "text": "    }"
+          },
+          {
+            "line": 613,
+            "text": "    "
+          },
+          {
+            "line": 614,
+            "text": "    function UPSMath(uint256 n) internal pure returns(uint256){"
+          },
+          {
+            "line": 615,
+            "text": "        uint _t = n*n + 1;"
+          }
+        ],
+        "evidence_inputs": "smartbugs_format/notion_marked_evidence/inputs.json"
+      }
+    },
     "eth_0x369cbc5c6f139b1132d3b91b87241b37fc5b971f.sol": {
       "project": "Conic Finance 02",
       "chain": "eth",
@@ -2748,6 +3462,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -2808,6 +3524,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -2852,6 +3570,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -2896,6 +3616,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -2940,6 +3662,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "poc_description",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -2984,6 +3708,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "poc_description",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -3072,6 +3798,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -3116,6 +3844,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -3164,6 +3894,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -3212,6 +3944,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -3260,6 +3994,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "poc_description",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -3304,6 +4040,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "poc_description",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -3364,6 +4102,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "poc_description",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -3408,6 +4148,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -3456,6 +4198,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -3500,6 +4244,8 @@
       "category_review": "Có bằng chứng cần review: call có kiểm tra kết quả",
       "label_origin": "notion_strict",
       "label_verified": false,
+      "annotation_mapping_verified": true,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -3543,6 +4289,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -3587,6 +4335,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "poc_description",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -3643,6 +4393,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -3687,6 +4439,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -3735,6 +4489,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -3795,6 +4551,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -3843,6 +4601,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -3882,6 +4642,155 @@
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-12/NFTTrader_exp.sol",
       "notion": "https://web3sec.notion.site/295fbb2d5b444e05a609973599ef7353"
     },
+    "eth_0xc9f27a50f82571c1c8423a42970613b8dbda14ef.sol": {
+      "project": "Visor Finance",
+      "chain": "eth",
+      "address": "0xc9f27a50f82571c1c8423a42970613b8dbda14ef",
+      "bucket": "03_missing_evidence_manual_review",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": false,
+      "annotation_mapping_verified": true,
+      "semantic_verification_status": "review_hold",
+      "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://etherscan.io/address/0xc9f27a50f82571c1c8423a42970613b8dbda14ef#code",
+      "source_address": "0xc9f27a50f82571c1c8423a42970613b8dbda14ef",
+      "source_sha256": "97da852350084046bfe78d9858dd929045f7118d5b90d6261f16051490f599d3",
+      "compiler": {
+        "version": "0.7.6",
+        "optimize": true,
+        "runs": 800,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "reentrancy/eth@0xc9f27a50f82571c1c8423a42970613b8dbda14ef/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "original_source_filename": "RewardsHypervisor.sol",
+      "original_source_path": "contracts/RewardsHypervisor.sol",
+      "source_contract_name": "RewardsHypervisor",
+      "contract_path": "contracts/reentrancy/eth/0xc9f27a50f82571c1c8423a42970613b8dbda14ef/RewardsHypervisor.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/reentrancy/eth_0xc9f27a50f82571c1c8423a42970613b8dbda14ef.sol",
+      "input_label_pairs": [
+        [
+          "reentrancy",
+          1720
+        ]
+      ],
+      "source_files": [
+        "contracts/reentrancy/eth/0xc9f27a50f82571c1c8423a42970613b8dbda14ef/RewardsHypervisor.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-12/Visor_exp.sol",
+      "notion": "https://web3sec.notion.site/78b71faa9b69449db3e64b1e26c9611d",
+      "semantic_review": {
+        "project": "Visor Finance",
+        "kind": "category_unsubstantiated",
+        "reason": "Dòng 1720 tin owner() từ contract from do caller chọn, sau đó gọi delegatedTransferERC20 và mint shares. Nhãn reentrancy chưa được chứng minh chỉ bằng việc có external call.",
+        "required_review": "Review validation của from, callback giả và collateral trước mint; chọn category có định nghĩa rõ hoặc để ngoài taxonomy hiện hành.",
+        "block_same_target_promotion": false,
+        "candidate_labels_preserved": true,
+        "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-12/Visor_exp.sol",
+        "saved_poc_key": "src/test/2021-12/Visor_exp.sol",
+        "saved_poc_sha256": "b940f6bf00db087a501bc2ecc4895bcf0b9c397092e56e423525f3863527d698",
+        "source_path": "smartbugs_format/dataset/reentrancy/eth_0xc9f27a50f82571c1c8423a42970613b8dbda14ef.sol",
+        "source_sha256": "97da852350084046bfe78d9858dd929045f7118d5b90d6261f16051490f599d3",
+        "source_excerpt": [
+          {
+            "line": 1717,
+            "text": "        }"
+          },
+          {
+            "line": 1718,
+            "text": ""
+          },
+          {
+            "line": 1719,
+            "text": "        if(isContract(from)) {"
+          },
+          {
+            "line": 1720,
+            "text": "          require(IVisor(from).owner() == msg.sender); "
+          },
+          {
+            "line": 1721,
+            "text": "          IVisor(from).delegatedTransferERC20(address(visr), address(this), visrDeposit);"
+          },
+          {
+            "line": 1722,
+            "text": "        }"
+          },
+          {
+            "line": 1723,
+            "text": "        else {"
+          },
+          {
+            "line": 1724,
+            "text": "          visr.safeTransferFrom(from, address(this), visrDeposit);"
+          },
+          {
+            "line": 1725,
+            "text": "        }"
+          },
+          {
+            "line": 1726,
+            "text": ""
+          },
+          {
+            "line": 1727,
+            "text": "        vvisr.mint(to, shares);"
+          },
+          {
+            "line": 1728,
+            "text": "    }"
+          },
+          {
+            "line": 1729,
+            "text": ""
+          },
+          {
+            "line": 1730,
+            "text": "    // @param shares Number of rewards shares to redeem for VISR"
+          },
+          {
+            "line": 1731,
+            "text": "    // @param to Address to which redeemed pool assets are sent"
+          },
+          {
+            "line": 1732,
+            "text": "    // @param from Address from which liquidity tokens are sent"
+          },
+          {
+            "line": 1733,
+            "text": "    // @return rewards Amount of visr redeemed by the submitted liquidity tokens"
+          },
+          {
+            "line": 1734,
+            "text": "    function withdraw("
+          },
+          {
+            "line": 1735,
+            "text": "        uint256 shares,"
+          },
+          {
+            "line": 1736,
+            "text": "        address to,"
+          },
+          {
+            "line": 1737,
+            "text": "        address payable from"
+          },
+          {
+            "line": 1738,
+            "text": "    ) external returns (uint256 rewards) {"
+          }
+        ],
+        "evidence_inputs": "smartbugs_format/notion_marked_evidence/inputs.json"
+      }
+    },
     "eth_0xd45884b592e316eb816199615a95c182f75dea07.sol": {
       "project": "EtherFiAtomicQueue",
       "chain": "eth",
@@ -3891,6 +4800,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "poc_description",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -3943,6 +4854,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -3995,6 +4908,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -4043,6 +4958,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -4087,6 +5004,8 @@
       "category_review": "Có bằng chứng cần review: call có kiểm tra kết quả",
       "label_origin": "notion_strict",
       "label_verified": false,
+      "annotation_mapping_verified": true,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -4130,6 +5049,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -4178,6 +5099,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -4226,6 +5149,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -4278,6 +5203,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -4326,6 +5253,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "poc_description",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -4370,6 +5299,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -4414,6 +5345,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -4462,6 +5395,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -4509,6 +5444,155 @@
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-06/AztecConnect_exp.sol",
       "notion": "https://web3sec.notion.site/38372927411381a9a264c0df9cfcccdf"
     },
+    "eth_0xff20817765cb7f73d4bde2e66e067e58d11095c2.sol": {
+      "project": "Cream Finance",
+      "chain": "eth",
+      "address": "0xff20817765cb7f73d4bde2e66e067e58d11095c2",
+      "bucket": "03_missing_evidence_manual_review",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": false,
+      "annotation_mapping_verified": true,
+      "semantic_verification_status": "review_hold",
+      "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://etherscan.io/address/0xff20817765cb7f73d4bde2e66e067e58d11095c2#code",
+      "source_address": "0xff20817765cb7f73d4bde2e66e067e58d11095c2",
+      "source_sha256": "2bce26dd5d967a62421ce365bc8142b5a81b5f3fca822ea9c9a3aa219b8af806",
+      "compiler": {
+        "version": "0.6.10",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "reentrancy/eth@0xfF20817765cB7f73d4bde2e66e067E58D11095C2/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "original_source_filename": "Amp.sol",
+      "original_source_path": "Amp.sol",
+      "source_contract_name": "Amp",
+      "contract_path": "contracts/reentrancy/eth/0xff20817765cb7f73d4bde2e66e067e58d11095c2/Amp.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/reentrancy/eth_0xff20817765cb7f73d4bde2e66e067e58d11095c2.sol",
+      "input_label_pairs": [
+        [
+          "reentrancy",
+          1668
+        ]
+      ],
+      "source_files": [
+        "contracts/reentrancy/eth/0xff20817765cb7f73d4bde2e66e067e58d11095c2/Amp.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-08/Cream_exp.sol",
+      "notion": "https://web3sec.notion.site/ec6ef483727a4b90b7935f8e81fee64d",
+      "semantic_review": {
+        "project": "Cream Finance",
+        "kind": "wrong_vulnerable_target",
+        "reason": "Source hiện tại là Amp; dòng 1668 gọi hook token. PoC borrow qua crAMP 0x2db6c82ce72c8d7d770ba1b5f5ed0b6e075066d6. Hook token tự nó chưa chứng minh Amp là contract có lỗi trong giao thức lending.",
+        "required_review": "Thu thập đúng crAMP/implementation tại block 13125070 và xác định đoạn cập nhật trạng thái/kiểm tra reentrancy của thị trường.",
+        "block_same_target_promotion": true,
+        "candidate_labels_preserved": true,
+        "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-08/Cream_exp.sol",
+        "saved_poc_key": "src/test/2021-08/Cream_exp.sol",
+        "saved_poc_sha256": "cf6b222e9adaa83d79a071d1d8656581d516cde227a22eb70711239061b58821",
+        "source_path": "smartbugs_format/dataset/reentrancy/eth_0xff20817765cb7f73d4bde2e66e067e58d11095c2.sol",
+        "source_sha256": "2bce26dd5d967a62421ce365bc8142b5a81b5f3fca822ea9c9a3aa219b8af806",
+        "source_excerpt": [
+          {
+            "line": 1665,
+            "text": "            }"
+          },
+          {
+            "line": 1666,
+            "text": "        }"
+          },
+          {
+            "line": 1667,
+            "text": ""
+          },
+          {
+            "line": 1668,
+            "text": "        _callPreTransferHooks("
+          },
+          {
+            "line": 1669,
+            "text": "            _fromPartition,"
+          },
+          {
+            "line": 1670,
+            "text": "            _operator,"
+          },
+          {
+            "line": 1671,
+            "text": "            _from,"
+          },
+          {
+            "line": 1672,
+            "text": "            _to,"
+          },
+          {
+            "line": 1673,
+            "text": "            _value,"
+          },
+          {
+            "line": 1674,
+            "text": "            _data,"
+          },
+          {
+            "line": 1675,
+            "text": "            _operatorData"
+          },
+          {
+            "line": 1676,
+            "text": "        );"
+          },
+          {
+            "line": 1677,
+            "text": ""
+          },
+          {
+            "line": 1678,
+            "text": "        require("
+          },
+          {
+            "line": 1679,
+            "text": "            _balanceOfByPartition[_from][_fromPartition] >= _value,"
+          },
+          {
+            "line": 1680,
+            "text": "            EC_52_INSUFFICIENT_BALANCE"
+          },
+          {
+            "line": 1681,
+            "text": "        );"
+          },
+          {
+            "line": 1682,
+            "text": ""
+          },
+          {
+            "line": 1683,
+            "text": "        bytes32 toPartition = PartitionUtils._getDestinationPartition("
+          },
+          {
+            "line": 1684,
+            "text": "            _data,"
+          },
+          {
+            "line": 1685,
+            "text": "            _fromPartition"
+          },
+          {
+            "line": 1686,
+            "text": "        );"
+          }
+        ],
+        "evidence_inputs": "smartbugs_format/notion_marked_evidence/inputs.json"
+      }
+    },
     "eth_0xffb512b9176d527c5d32189c3e310ed4ab2bb9ec.sol": {
       "project": "SuperRare",
       "chain": "eth",
@@ -4518,6 +5602,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -4557,6 +5643,183 @@
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2025-07/SuperRare_exp.sol",
       "notion": "https://web3sec.notion.site/3837292741138105b51fe5e314642f4b"
     },
+    "gnosis_0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9.sol": {
+      "project": "Hundred Finance",
+      "chain": "gnosis",
+      "address": "0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9",
+      "bucket": "03_missing_evidence_manual_review",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": false,
+      "annotation_mapping_verified": true,
+      "semantic_verification_status": "review_hold",
+      "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://gnosisscan.io/address/0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9#code",
+      "source_address": "0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9",
+      "source_sha256": "15dcdba8455660f9d5dd4cb2dcc4a23f9acfd4769fa22f4cdf066f36ee3222b7",
+      "compiler": {
+        "version": "0.4.24",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "reentrancy/gnosis@0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "original_source_filename": "PermittableToken.sol",
+      "original_source_path": "PermittableToken.sol",
+      "source_contract_name": "PermittableToken",
+      "contract_path": "contracts/reentrancy/gnosis/0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9/PermittableToken.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/reentrancy/gnosis_0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9.sol",
+      "input_label_pairs": [
+        [
+          "reentrancy",
+          724
+        ],
+        [
+          "reentrancy",
+          730
+        ]
+      ],
+      "source_files": [
+        "contracts/reentrancy/gnosis/0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9/PermittableToken.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-03/HundredFinance_exp.sol",
+      "notion": "https://web3sec.notion.site/3428cd9941fc49b4988bcb0c1fbcfb37",
+      "semantic_review": {
+        "project": "Hundred Finance",
+        "kind": "wrong_vulnerable_target",
+        "reason": "Source hiện tại là PermittableToken; dòng 724/730 gọi hook sau transfer. PoC liệt kê hToken 0x243e33aa7f6787154a8e59d3c27a66db3f8818ee và các thị trường khác; không liệt kê target token hiện tại.",
+        "required_review": "Tìm source hToken/implementation đúng block Gnosis 21120319, đối chiếu luồng borrow và callback rồi gán lại dòng.",
+        "block_same_target_promotion": true,
+        "candidate_labels_preserved": true,
+        "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-03/HundredFinance_exp.sol",
+        "saved_poc_key": "src/test/2022-03/HundredFinance_exp.sol",
+        "saved_poc_sha256": "0c20c431200552e2b4ee877eb0e0652d95a1e7efe8ff00a52474b5537f7ed0ab",
+        "source_path": "smartbugs_format/dataset/reentrancy/gnosis_0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9.sol",
+        "source_sha256": "15dcdba8455660f9d5dd4cb2dcc4a23f9acfd4769fa22f4cdf066f36ee3222b7",
+        "source_excerpt": [
+          {
+            "line": 721,
+            "text": ""
+          },
+          {
+            "line": 722,
+            "text": "    function transfer(address _to, uint256 _value) public returns (bool) {"
+          },
+          {
+            "line": 723,
+            "text": "        require(superTransfer(_to, _value));"
+          },
+          {
+            "line": 724,
+            "text": "        callAfterTransfer(msg.sender, _to, _value);"
+          },
+          {
+            "line": 725,
+            "text": "        return true;"
+          },
+          {
+            "line": 726,
+            "text": "    }"
+          },
+          {
+            "line": 727,
+            "text": ""
+          },
+          {
+            "line": 728,
+            "text": "    function transferFrom(address _from, address _to, uint256 _value) public returns (bool) {"
+          },
+          {
+            "line": 729,
+            "text": "        require(super.transferFrom(_from, _to, _value));"
+          },
+          {
+            "line": 730,
+            "text": "        callAfterTransfer(_from, _to, _value);"
+          },
+          {
+            "line": 731,
+            "text": "        return true;"
+          },
+          {
+            "line": 732,
+            "text": "    }"
+          },
+          {
+            "line": 733,
+            "text": ""
+          },
+          {
+            "line": 734,
+            "text": "    /**"
+          },
+          {
+            "line": 735,
+            "text": "     * @dev Internal function that calls onTokenTransfer callback on the receiver after the successful transfer."
+          },
+          {
+            "line": 736,
+            "text": "     * Since it is not present in the original ERC677 standard, the callback is only called on the bridge contract,"
+          },
+          {
+            "line": 737,
+            "text": "     * in order to simplify UX. In other cases, this token complies with the ERC677/ERC20 standard."
+          },
+          {
+            "line": 738,
+            "text": "     * @param _from tokens sender address."
+          },
+          {
+            "line": 739,
+            "text": "     * @param _to tokens receiver address."
+          },
+          {
+            "line": 740,
+            "text": "     * @param _value amount of sent tokens."
+          },
+          {
+            "line": 741,
+            "text": "     */"
+          },
+          {
+            "line": 742,
+            "text": "    function callAfterTransfer(address _from, address _to, uint256 _value) internal {"
+          },
+          {
+            "line": 743,
+            "text": "        if (isBridge(_to)) {"
+          },
+          {
+            "line": 744,
+            "text": "            require(contractFallback(_from, _to, _value, new bytes(0)));"
+          },
+          {
+            "line": 745,
+            "text": "        }"
+          },
+          {
+            "line": 746,
+            "text": "    }"
+          },
+          {
+            "line": 747,
+            "text": ""
+          },
+          {
+            "line": 748,
+            "text": "    function isBridge(address _address) public view returns (bool) {"
+          }
+        ],
+        "evidence_inputs": "smartbugs_format/notion_marked_evidence/inputs.json"
+      }
+    },
     "opt_0x13c0ef5f1996b4f119e9d6c32f5e23e8dc313109.sol": {
       "project": "ArcadiaFi",
       "chain": "opt",
@@ -4566,6 +5829,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -4614,6 +5879,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -4662,6 +5929,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -4706,6 +5975,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -4750,6 +6021,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "poc_description",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -4798,6 +6071,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "poc_description",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -4846,6 +6121,8 @@
       "category_review": "Chưa được review trong đợt này",
       "label_origin": "root_cause_text",
       "label_verified": false,
+      "annotation_mapping_verified": false,
+      "semantic_verification_status": "not_exhaustively_verified",
       "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
       "exploit_replayed": false,
       "categories_independently_reclassified": false,
@@ -4880,6 +6157,155 @@
       ],
       "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-02/SMOOFSStaking_exp.sol",
       "notion": "https://web3sec.notion.site/3cf3076e865f46df958c6e930994ec50"
+    },
+    "poly_0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95.sol": {
+      "project": "SafeDollar",
+      "chain": "poly",
+      "address": "0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95",
+      "bucket": "03_missing_evidence_manual_review",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": false,
+      "annotation_mapping_verified": true,
+      "semantic_verification_status": "review_hold",
+      "label_verification_scope": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://polygonscan.com/address/0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95#code",
+      "source_address": "0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95",
+      "source_sha256": "a626853733d964f9322024052c4cdab36284de71b7d75e913c54787ab90b75c9",
+      "compiler": {
+        "version": "0.6.12",
+        "optimize": true,
+        "runs": 9999,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "arithmetic/poly@0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "original_source_filename": "MTokenERC777.sol",
+      "original_source_path": "MTokenERC777.sol",
+      "source_contract_name": "MTokenERC777",
+      "contract_path": "contracts/arithmetic/poly/0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95/MTokenERC777.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/poly_0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95.sol",
+      "input_label_pairs": [
+        [
+          "arithmetic",
+          1958
+        ]
+      ],
+      "source_files": [
+        "contracts/arithmetic/poly/0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95/MTokenERC777.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-06/SafeDollar_exp.sol",
+      "notion": "https://web3sec.notion.site/98eef9de488640e29eed6e77d6eee240",
+      "semantic_review": {
+        "project": "SafeDollar",
+        "kind": "wrong_vulnerable_target",
+        "reason": "Source hiện tại là MTokenERC777, dòng 1958 burn trong transfer. PoC tương tác SdoRewardPOOL 0x17684f4d5385fac79e75ceafc93f22d90066ed5c. Hành vi token giảm phát không chứng minh lỗi arithmetic tại token.",
+        "required_review": "Tìm source SdoRewardPool tại Polygon block 16225172; xác minh accounting với token có phí/burn và gán lại target/category/dòng.",
+        "block_same_target_promotion": true,
+        "candidate_labels_preserved": true,
+        "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-06/SafeDollar_exp.sol",
+        "saved_poc_key": "src/test/2021-06/SafeDollar_exp.sol",
+        "saved_poc_sha256": "55394bc7c4189f27e029a4da3629120efda9c515829c1d112b9fc852852bac29",
+        "source_path": "smartbugs_format/dataset/arithmetic/poly_0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95.sol",
+        "source_sha256": "a626853733d964f9322024052c4cdab36284de71b7d75e913c54787ab90b75c9",
+        "source_excerpt": [
+          {
+            "line": 1955,
+            "text": "                    }"
+          },
+          {
+            "line": 1956,
+            "text": "                }"
+          },
+          {
+            "line": 1957,
+            "text": "                if (_burnAmount > 0) {"
+          },
+          {
+            "line": 1958,
+            "text": "                    _burn(from, _burnAmount, \"\", \"\");"
+          },
+          {
+            "line": 1959,
+            "text": "                }"
+          },
+          {
+            "line": 1960,
+            "text": "            }"
+          },
+          {
+            "line": 1961,
+            "text": "        }"
+          },
+          {
+            "line": 1962,
+            "text": ""
+          },
+          {
+            "line": 1963,
+            "text": "        _balances[from] = _balances[from].sub(_amount, \"MTokenERC777: transfer amount exceeds balance\");"
+          },
+          {
+            "line": 1964,
+            "text": "        _balances[to] = _balances[to].add(_amount);"
+          },
+          {
+            "line": 1965,
+            "text": "        _amountSent = _amount;"
+          },
+          {
+            "line": 1966,
+            "text": ""
+          },
+          {
+            "line": 1967,
+            "text": "        emit Sent(_operator, from, to, _amount, userData, operatorData);"
+          },
+          {
+            "line": 1968,
+            "text": "        emit Transfer(from, to, _amount);"
+          },
+          {
+            "line": 1969,
+            "text": "    }"
+          },
+          {
+            "line": 1970,
+            "text": ""
+          },
+          {
+            "line": 1971,
+            "text": "    /* ========== EMERGENCY ========== */"
+          },
+          {
+            "line": 1972,
+            "text": ""
+          },
+          {
+            "line": 1973,
+            "text": "    function governanceRecoverUnsupported("
+          },
+          {
+            "line": 1974,
+            "text": "        IERC20 _token,"
+          },
+          {
+            "line": 1975,
+            "text": "        uint256 _amount,"
+          },
+          {
+            "line": 1976,
+            "text": "        address _to"
+          }
+        ],
+        "evidence_inputs": "smartbugs_format/notion_marked_evidence/inputs.json"
+      }
     }
   },
   "original_clean_records": [
@@ -5427,6 +6853,241 @@
       ]
     },
     {
+      "name": "avax_0xc007f27b757a782c833c568f5851ae1dfe0e6ec7.sol",
+      "project": "Platypusdefi",
+      "date": "20230217",
+      "chain": "avax",
+      "address": "0xc007f27b757a782c833c568f5851ae1dfe0e6ec7",
+      "original_path": "dataset/arithmetic/avax_0xc007f27b757a782c833c568f5851ae1dfe0e6ec7.sol",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            2092
+          ],
+          "category": "arithmetic",
+          "function_range": [
+            2092,
+            2118
+          ]
+        }
+      ],
+      "original_categories": [
+        "arithmetic"
+      ],
+      "notion": "https://web3sec.notion.site/74fc1a377a6e49b1b9ef4236c6e09594",
+      "notion_cache_sha256": "6c0eaa3375c1104c30e7d82442470612b5d1b680f98f2db7aa28b6e6e638d26f",
+      "notion_type": "Incorrect logic,lending,Miscalculation",
+      "readme_type": "Business Logic Flaw",
+      "notion_title": "Platypusdefi",
+      "notion_date": "20230217",
+      "notion_poc_reference": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/Platypus_exp.sol",
+      "notion_github_links": [
+        "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/Platypus_exp.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-02/Platypus_exp.sol",
+      "poc_sha256": "75a6e4d5decc65a0b72f25c1a640007aab63afeb849a1c4f26ac9f65d6912dbc",
+      "poc_git_blob_sha": "8a42a888e17cb50f7e581ecf184315b784c99385",
+      "poc_tree_blob_matches": true,
+      "address_literal_in_poc": false,
+      "notion_source_links": [
+        "https://snowtrace.io/address/0xc007f27b757a782c833c568f5851ae1dfe0e6ec7#code#F1#L578"
+      ],
+      "notion_reference_targets": [
+        {
+          "url": "https://snowtrace.io/address/0xc007f27b757a782c833c568f5851ae1dfe0e6ec7#code#F1#L578",
+          "address": "0xc007f27b757a782c833c568f5851ae1dfe0e6ec7",
+          "reported_file_index": 1,
+          "reported_line": 578
+        }
+      ],
+      "markers": [
+        {
+          "block_id": "3792bba7-b695-4486-b2d6-594f67ead600",
+          "snippet_line": 6,
+          "target_snippet_line": 6,
+          "annotation": "            (bool isSolvent, ) = platypusTreasure.isSolvent(msg.sender, address(poolInfo[_pid].lpToken), true); //Vulnerable Point: No Check for Adjustment for borrowed funds",
+          "snippet_code": "(bool isSolvent, ) = platypusTreasure.isSolvent(msg.sender, address(poolInfo[_pid].lpToken), true);",
+          "function": "emergencyWithdraw",
+          "marker_kind": "inline",
+          "function_snippet_line": 1,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "contracts/MasterPlatypusV4.sol",
+              "source_line": 583,
+              "source_end_line": 583,
+              "function": "emergencyWithdraw",
+              "function_line": 578,
+              "owner": "MasterPlatypusV4",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 2097,
+          "source_code": "            (bool isSolvent, ) = platypusTreasure.isSolvent(msg.sender, address(poolInfo[_pid].lpToken), true);",
+          "flatten_code": "            (bool isSolvent, ) = platypusTreasure.isSolvent(msg.sender, address(poolInfo[_pid].lpToken), true);",
+          "source_sha256": "7432ef570d994f072e051c347d5ac22dcbd580c68255a7ff924ee534fb674c0a",
+          "raw_source_path": "arithmetic/avax@0xc007f27b757a782c833c568f5851ae1dfe0e6ec7/contracts/MasterPlatypusV4.sol"
+        }
+      ],
+      "issues": [],
+      "notes": [
+        "PoC is an incident reference; this address is not a literal in its saved text. No replay or historical proxy binding is claimed."
+      ],
+      "status": "accepted",
+      "source_address": "0xc007f27b757a782c833c568f5851ae1dfe0e6ec7",
+      "source_contract_name": "MasterPlatypusV4",
+      "deployment_contract_name": "MasterPlatypusV4",
+      "uses_implementation": false,
+      "config_path": "arithmetic/avax@0xc007f27b757a782c833c568f5851ae1dfe0e6ec7/config.json",
+      "config_sha256": "3d0c7c38b55cbf26ed9b83682bc9a52b2c16203b1dbc4ac0e26301d07303c523",
+      "etherscan_cache_sha256": "3728ef7b8d8489e1cf1eee2f82de8ba52a86d25b9af2976a83440a7d6cfc7e38",
+      "flatten_sha256": "02f3e98a2610b4ee7cbc6572fa9a37cbc6e7718c2a4845b7f0acc37c02333131",
+      "compiler_version": "v0.8.15+commit.e14f2714",
+      "compiler": {
+        "version": "0.8.15",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": true,
+        "evm": null
+      },
+      "target_and_base_contracts": [
+        "ContextUpgradeable",
+        "IMasterPlatypusV4",
+        "Initializable",
+        "MasterPlatypusV4",
+        "PausableUpgradeable",
+        "ReentrancyGuardUpgradeable",
+        "SafeOwnableUpgradeable"
+      ],
+      "source": "https://snowtrace.io/address/0xc007f27b757a782c833c568f5851ae1dfe0e6ec7#code",
+      "clean_lines": [
+        2097
+      ]
+    },
+    {
+      "name": "bsc_0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7.sol",
+      "project": "MidasCapital",
+      "date": "20230116",
+      "chain": "bsc",
+      "address": "0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7",
+      "original_path": "dataset/reentrancy/bsc_0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7.sol",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            2507
+          ],
+          "category": "reentrancy",
+          "function_range": [
+            2507,
+            2623
+          ]
+        }
+      ],
+      "original_categories": [
+        "reentrancy"
+      ],
+      "notion": "https://web3sec.notion.site/8fb249fd24d74980aa71f6cff8525d6a",
+      "notion_cache_sha256": "60f09444721922a08ac003284258a44805d95ec2862421d9a74545d4a7fe25c9",
+      "notion_type": "Reentrancy,lending,Oracle",
+      "readme_type": "Read-only Reentrancy",
+      "notion_title": "MidasCapital",
+      "notion_date": "20230116",
+      "notion_poc_reference": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/Midas_exp.sol",
+      "notion_github_links": [
+        "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/Midas_exp.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-01/Midas_exp.sol",
+      "poc_sha256": "92294ad3861d053fc7d6c880e0f8332a5e55408d482e54b9ccd49f124b39ab6b",
+      "poc_git_blob_sha": "2597a8237e4c94bad453c1e3337e3dfa90c39a66",
+      "poc_tree_blob_matches": true,
+      "address_literal_in_poc": false,
+      "notion_source_links": [
+        "https://bscscan.com/address/0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7#code#F6#L335"
+      ],
+      "notion_reference_targets": [
+        {
+          "url": "https://bscscan.com/address/0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7#code#F6#L335",
+          "address": "0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7",
+          "reported_file_index": 6,
+          "reported_line": 335
+        }
+      ],
+      "markers": [
+        {
+          "block_id": "fbf81188-8d4c-4172-960f-534001e2f8a4",
+          "snippet_line": 44,
+          "target_snippet_line": 44,
+          "annotation": "      (vars.mathErr, vars.redeemTokens) = divScalarByExpTruncate( //vulnerable point",
+          "snippet_code": "(vars.mathErr, vars.redeemTokens) = divScalarByExpTruncate(",
+          "function": "redeemFresh",
+          "marker_kind": "inline",
+          "function_snippet_line": 1,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "contracts/compound/CToken.sol",
+              "source_line": 379,
+              "source_end_line": 379,
+              "function": "redeemFresh",
+              "function_line": 335,
+              "owner": "CToken",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 2551,
+          "source_code": "      (vars.mathErr, vars.redeemTokens) = divScalarByExpTruncate(",
+          "flatten_code": "      (vars.mathErr, vars.redeemTokens) = divScalarByExpTruncate(",
+          "source_sha256": "12e231e6ba8571124cfe8a3dbde0d9f4ff9011bc5af9fa0bf609a7598efc6dd6",
+          "raw_source_path": "reentrancy/bsc@0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7/contracts/compound/CToken.sol"
+        }
+      ],
+      "issues": [],
+      "notes": [
+        "PoC is an incident reference; this address is not a literal in its saved text. No replay or historical proxy binding is claimed."
+      ],
+      "status": "accepted",
+      "source_address": "0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7",
+      "source_contract_name": "CErc20PluginRewardsDelegate",
+      "deployment_contract_name": "CErc20PluginRewardsDelegate",
+      "uses_implementation": false,
+      "config_path": "reentrancy/bsc@0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7/config.json",
+      "config_sha256": "b72aad93b515d905a749dfa5e657abf733d2161133ccce7ea89177d860e191c4",
+      "etherscan_cache_sha256": "dcb75b5addd11bed7e92cf24ab9d37062683269ee0ae9d2cf5745c118d741de8",
+      "flatten_sha256": "38d5498ce8c795f2f962face41c5835dd10a0eb48dd8b6c6bd8a8158fa5467c0",
+      "compiler_version": "v0.8.10+commit.fc410830",
+      "compiler": {
+        "version": "0.8.10",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "target_and_base_contracts": [
+        "CDelegateInterface",
+        "CDelegationStorage",
+        "CErc20",
+        "CErc20Delegate",
+        "CErc20Interface",
+        "CErc20PluginDelegate",
+        "CErc20PluginRewardsDelegate",
+        "CErc20Storage",
+        "CToken",
+        "CTokenAdminStorage",
+        "CTokenBaseInterface",
+        "CTokenInterface",
+        "CTokenStorage",
+        "CarefulMath",
+        "DiamondBase",
+        "Exponential",
+        "ExponentialNoError",
+        "TokenErrorReporter"
+      ],
+      "source": "https://bscscan.com/address/0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7#code",
+      "clean_lines": [
+        2551
+      ]
+    },
+    {
       "name": "bsc_0x6f50cffecd4e00ecf7e442774c08c089450b62ca.sol",
       "project": "BYToken",
       "date": "20260604",
@@ -5539,6 +7200,121 @@
           "matched": true,
           "actual": "_autoBurn(true);"
         }
+      ]
+    },
+    {
+      "name": "bsc_0x71e3056aa4985de9f5441f079e6c74454a3c95f0.sol",
+      "project": "RedKeysCoin",
+      "date": "20240527",
+      "chain": "bsc",
+      "address": "0x71e3056aa4985de9f5441f079e6c74454a3c95f0",
+      "original_path": "dataset/arithmetic/bsc_0x71e3056aa4985de9f5441f079e6c74454a3c95f0.sol",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            211
+          ],
+          "category": "arithmetic",
+          "function_range": [
+            211,
+            230
+          ]
+        },
+        {
+          "lines": [
+            211
+          ],
+          "category": "bad_randomness",
+          "function_range": [
+            211,
+            230
+          ]
+        }
+      ],
+      "original_categories": [
+        "arithmetic",
+        "bad_randomness"
+      ],
+      "notion": "https://web3sec.notion.site/96c38c420cce46b4a64bea8f98eae797",
+      "notion_cache_sha256": "7d24a21397b807f0a211d489f1ccbe88e5b59d2407e7924f2386305f23f67b68",
+      "notion_type": "Weak RNG,Math",
+      "readme_type": "Weak RNG",
+      "notion_title": "\nRedKeysCoin\n",
+      "notion_date": "\n20240527\n",
+      "notion_poc_reference": "\nhttps://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-05/RedKeysCoin_exp.sol\n",
+      "notion_github_links": [],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-05/RedKeysCoin_exp.sol",
+      "poc_sha256": "31dd0a7a07d250b43833561af68bebf8e1bdb98e46375cbe48d3397f3484d5bc",
+      "poc_git_blob_sha": "e69c67f42db513922fdf657a62a45d98fd3c36d0",
+      "poc_tree_blob_matches": true,
+      "address_literal_in_poc": true,
+      "notion_source_links": [
+        "https://bscscan.com/address/0x71e3056aa4985de9f5441f079e6c74454a3c95f0"
+      ],
+      "notion_reference_targets": [
+        {
+          "url": "https://bscscan.com/address/0x71e3056aa4985de9f5441f079e6c74454a3c95f0",
+          "address": "0x71e3056aa4985de9f5441f079e6c74454a3c95f0",
+          "reported_file_index": null,
+          "reported_line": null
+        }
+      ],
+      "markers": [
+        {
+          "block_id": "7bbd9275-0b27-483c-a128-892c3c8f032b",
+          "snippet_line": 1,
+          "target_snippet_line": 1,
+          "annotation": " function randomNumber() internal view returns (uint256) { <--vulnerable point",
+          "snippet_code": "function randomNumber() internal view returns (uint256) {",
+          "function": "randomNumber",
+          "marker_kind": "inline",
+          "function_snippet_line": 1,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "RedKeysGame.sol",
+              "source_line": 210,
+              "source_end_line": 210,
+              "function": "randomNumber",
+              "function_line": 210,
+              "owner": "RedKeysGame",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 211,
+          "source_code": "    function randomNumber() internal view returns (uint256) {",
+          "flatten_code": "    function randomNumber() internal view returns (uint256) {",
+          "source_sha256": "95095c415fac23917d6b5e009e18fbcdf9745fe7edb78be3b0e5a5491e1b83c3",
+          "raw_source_path": "arithmetic/bsc@0x71e3056aa4985de9f5441f079e6c74454a3c95f0/RedKeysGame.sol"
+        }
+      ],
+      "issues": [],
+      "notes": [],
+      "status": "accepted",
+      "source_address": "0x71e3056aa4985de9f5441f079e6c74454a3c95f0",
+      "source_contract_name": "RedKeysGame",
+      "deployment_contract_name": "RedKeysGame",
+      "uses_implementation": false,
+      "config_path": "arithmetic/bsc@0x71e3056aa4985de9f5441f079e6c74454a3c95f0/config.json",
+      "config_sha256": "0819e16c3dcbedf59a056f99fc3f771ea76663b88108a6bd409dc0054bc927d5",
+      "etherscan_cache_sha256": "0a0d62528b7ea99533d12dcfbf13ba229bfa96c3a3cca7ff4b02b8f28fa0f14d",
+      "flatten_sha256": "9b1dfccc4e089d4e073dbdbdb4f269841239c4f67886226c0251468c5ad00dad",
+      "compiler_version": "v0.8.19+commit.7dd6d404",
+      "compiler": {
+        "version": "0.8.19",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "target_and_base_contracts": [
+        "Ownable",
+        "RedKeysGame",
+        "ReentrancyGuard"
+      ],
+      "source": "https://bscscan.com/address/0x71e3056aa4985de9f5441f079e6c74454a3c95f0#code",
+      "clean_lines": [
+        211
       ]
     },
     {
@@ -5899,6 +7675,112 @@
       ]
     },
     {
+      "name": "eth_0x35a254223960c18b69c0526c46b013d022e93902.sol",
+      "project": "UPS",
+      "date": "20230118",
+      "chain": "eth",
+      "address": "0x35a254223960c18B69C0526c46B013D022E93902",
+      "original_path": "dataset/front_running/eth_0x35a254223960c18b69c0526c46b013d022e93902.sol",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            588
+          ],
+          "category": "front_running",
+          "function_range": [
+            588,
+            612
+          ]
+        }
+      ],
+      "original_categories": [
+        "front_running"
+      ],
+      "notion": "https://web3sec.notion.site/0dc0e611e6874f4ca54c219a7c70a3b8",
+      "notion_cache_sha256": "7a761a50476059a8c98ea5aa0658918a65da5c313bfd494cd41e6c4ea43663b5",
+      "notion_type": "Incorrect logic,Sandwich",
+      "readme_type": "business logic flaw",
+      "notion_title": "UPS",
+      "notion_date": "20230118",
+      "notion_poc_reference": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/Upswing_exp.sol",
+      "notion_github_links": [
+        "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/Upswing_exp.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-01/Upswing_exp.sol",
+      "poc_sha256": "7090fd9c69573560bb4fb3a8939f29c9d6bae5e43cde083fc72aa48ddb33a4f0",
+      "poc_git_blob_sha": "df36550cbb1eea9c7052ae329275a59278cfd4d0",
+      "poc_tree_blob_matches": true,
+      "address_literal_in_poc": true,
+      "notion_source_links": [
+        "https://etherscan.io/token/0x35a254223960c18b69c0526c46b013d022e93902#code#F6#L133"
+      ],
+      "notion_reference_targets": [
+        {
+          "url": "https://etherscan.io/token/0x35a254223960c18b69c0526c46b013d022e93902#code#F6#L133",
+          "address": "0x35a254223960c18b69c0526c46b013d022e93902",
+          "reported_file_index": 6,
+          "reported_line": 133
+        }
+      ],
+      "markers": [
+        {
+          "block_id": "d121f9dc-9736-4bd4-9a3f-aeb5379fe561",
+          "snippet_line": 10,
+          "target_snippet_line": 10,
+          "annotation": "            ERC20._burn(UNIv2, amount); //vulnerable point",
+          "snippet_code": "ERC20._burn(UNIv2, amount);",
+          "function": "releasePressure",
+          "marker_kind": "inline",
+          "function_snippet_line": 1,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "UpSwing.sol",
+              "source_line": 133,
+              "source_end_line": 133,
+              "function": "releasePressure",
+              "function_line": 124,
+              "owner": "UpSwing",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 597,
+          "source_code": "            ERC20._burn(UNIv2, amount);",
+          "flatten_code": "            ERC20._burn(UNIv2, amount);",
+          "source_sha256": "591b89c8e2d2a957e125d72eee4259ba7e774da5a8ab25ebdcb9c2c9c383f962",
+          "raw_source_path": "front_running/eth@0x35a254223960c18B69C0526c46B013D022E93902/UpSwing.sol"
+        }
+      ],
+      "issues": [],
+      "notes": [],
+      "status": "accepted",
+      "source_address": "0x35a254223960c18b69c0526c46b013d022e93902",
+      "source_contract_name": "UpSwing",
+      "deployment_contract_name": "UpSwing",
+      "uses_implementation": false,
+      "config_path": "front_running/eth@0x35a254223960c18B69C0526c46B013D022E93902/config.json",
+      "config_sha256": "08f959afc08780d9992e7053576eb1a68ade232a4f3aafaa7ab5e80e9a342947",
+      "etherscan_cache_sha256": "b1bf53ad5d109721ced1969c9b6a56da0a2e8b0e0e438fa178bb9e85089a9fe6",
+      "flatten_sha256": "93c12f4b1f2914cd17ec212f73dea0a83ff631c33fa201062089e935a47f32fe",
+      "compiler_version": "v0.6.0+commit.26b70077",
+      "compiler": {
+        "version": "0.6.0",
+        "optimize": false,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "target_and_base_contracts": [
+        "Context",
+        "ERC20",
+        "UpSwing"
+      ],
+      "source": "https://etherscan.io/address/0x35a254223960c18b69c0526c46b013d022e93902#code",
+      "clean_lines": [
+        597
+      ]
+    },
+    {
       "name": "eth_0x9f54e8eaa9658316bb8006e03fff1cb191aafbe6.sol",
       "project": "Dough Finance",
       "date": "20240712",
@@ -6002,6 +7884,110 @@
       "source": "https://etherscan.io/address/0x9f54e8eaa9658316bb8006e03fff1cb191aafbe6#code",
       "clean_lines": [
         2830
+      ]
+    },
+    {
+      "name": "eth_0xc9f27a50f82571c1c8423a42970613b8dbda14ef.sol",
+      "project": "Visor Finance",
+      "date": "20211221",
+      "chain": "eth",
+      "address": "0xc9f27a50f82571c1c8423a42970613b8dbda14ef",
+      "original_path": "dataset/reentrancy/eth_0xc9f27a50f82571c1c8423a42970613b8dbda14ef.sol",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1704
+          ],
+          "category": "reentrancy",
+          "function_range": [
+            1704,
+            1728
+          ]
+        }
+      ],
+      "original_categories": [
+        "reentrancy"
+      ],
+      "notion": "https://web3sec.notion.site/78b71faa9b69449db3e64b1e26c9611d",
+      "notion_cache_sha256": "d9290a8649c8dccefae096be2a9c12f5b4ec7662afdb9cac72e284ce6aff67d0",
+      "notion_type": "Dex/AMM,reentrancy,Insufficient validation",
+      "readme_type": "Reentrancy",
+      "notion_title": "Visor Finance",
+      "notion_date": "20211221",
+      "notion_poc_reference": "https://github.com/SunWeb3Sec/DeFiHackLabs#20211221-visor-finance---reentrancy",
+      "notion_github_links": [
+        "https://github.com/SunWeb3Sec/DeFiHackLabs#20211221-visor-finance---reentrancy"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-12/Visor_exp.sol",
+      "poc_sha256": "b940f6bf00db087a501bc2ecc4895bcf0b9c397092e56e423525f3863527d698",
+      "poc_git_blob_sha": "f78786a29e5e8c30bd02aea78106580458d31914",
+      "poc_tree_blob_matches": true,
+      "address_literal_in_poc": true,
+      "notion_source_links": [
+        "https://etherscan.io/address/0xc9f27a50f82571c1c8423a42970613b8dbda14ef#code#F1#L41"
+      ],
+      "notion_reference_targets": [
+        {
+          "url": "https://etherscan.io/address/0xc9f27a50f82571c1c8423a42970613b8dbda14ef#code#F1#L41",
+          "address": "0xc9f27a50f82571c1c8423a42970613b8dbda14ef",
+          "reported_file_index": 1,
+          "reported_line": 41
+        }
+      ],
+      "markers": [
+        {
+          "block_id": "e1e70d35-d44a-4bb8-8cf0-5e9340dd6807",
+          "snippet_line": 21,
+          "target_snippet_line": 21,
+          "annotation": "          require(IVisor(from).owner() == msg.sender);  //vulnerable point",
+          "snippet_code": "require(IVisor(from).owner() == msg.sender);",
+          "function": "deposit",
+          "marker_kind": "inline",
+          "function_snippet_line": 5,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "contracts/RewardsHypervisor.sol",
+              "source_line": 57,
+              "source_end_line": 57,
+              "function": "deposit",
+              "function_line": 41,
+              "owner": "RewardsHypervisor",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 1720,
+          "source_code": "          require(IVisor(from).owner() == msg.sender); ",
+          "flatten_code": "          require(IVisor(from).owner() == msg.sender); ",
+          "source_sha256": "a21c2cb94041b5e444aaaa750cef7264e2c7adc8b348d02a5a9ef0a166588ef2",
+          "raw_source_path": "reentrancy/eth@0xc9f27a50f82571c1c8423a42970613b8dbda14ef/contracts/RewardsHypervisor.sol"
+        }
+      ],
+      "issues": [],
+      "notes": [],
+      "status": "accepted",
+      "source_address": "0xc9f27a50f82571c1c8423a42970613b8dbda14ef",
+      "source_contract_name": "RewardsHypervisor",
+      "deployment_contract_name": "RewardsHypervisor",
+      "uses_implementation": false,
+      "config_path": "reentrancy/eth@0xc9f27a50f82571c1c8423a42970613b8dbda14ef/config.json",
+      "config_sha256": "bb544780e95b1df3874767e61350a6b872c4c8d8cb615617c83539d15ffd2c47",
+      "etherscan_cache_sha256": "d00786b793df3768899d8d7471347e3156c7a1e7089d0a502984622219eb0ef0",
+      "flatten_sha256": "97da852350084046bfe78d9858dd929045f7118d5b90d6261f16051490f599d3",
+      "compiler_version": "v0.7.6+commit.7338295f",
+      "compiler": {
+        "version": "0.7.6",
+        "optimize": true,
+        "runs": 800,
+        "via_ir": false,
+        "evm": null
+      },
+      "target_and_base_contracts": [
+        "RewardsHypervisor"
+      ],
+      "source": "https://etherscan.io/address/0xc9f27a50f82571c1c8423a42970613b8dbda14ef#code",
+      "clean_lines": [
+        1720
       ]
     },
     {
@@ -6113,6 +8099,435 @@
       "source": "https://etherscan.io/address/0xe7597f774fd0a15a617894dc39d45a28b97afa4f#code",
       "clean_lines": [
         270
+      ]
+    },
+    {
+      "name": "eth_0xff20817765cb7f73d4bde2e66e067e58d11095c2.sol",
+      "project": "Cream Finance",
+      "date": "20210830",
+      "chain": "eth",
+      "address": "0xfF20817765cB7f73d4bde2e66e067E58D11095C2",
+      "original_path": "dataset/reentrancy/eth_0xff20817765cb7f73d4bde2e66e067e58d11095c2.sol",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1635
+          ],
+          "category": "reentrancy",
+          "function_range": [
+            1635,
+            1716
+          ]
+        }
+      ],
+      "original_categories": [
+        "reentrancy"
+      ],
+      "notion": "https://web3sec.notion.site/ec6ef483727a4b90b7935f8e81fee64d",
+      "notion_cache_sha256": "0ddf7b99fd06d92a671029aa3c48b5039539041b143861aae667a9ab6542e657",
+      "notion_type": "lending,ERC777,Reentrancy",
+      "readme_type": "Flashloan Attack + Reentrancy",
+      "notion_title": "Cream Finance",
+      "notion_date": "20210830",
+      "notion_poc_reference": "https://github.com/SunWeb3Sec/DeFiHackLabs#20210830-cream-finance---flashloan-attack--reentrancy",
+      "notion_github_links": [
+        "https://github.com/SunWeb3Sec/DeFiHackLabs#20210830-cream-finance---flashloan-attack--reentrancy"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-08/Cream_exp.sol",
+      "poc_sha256": "cf6b222e9adaa83d79a071d1d8656581d516cde227a22eb70711239061b58821",
+      "poc_git_blob_sha": "55a7e42592ebeb4658f80335a952d058d0595ec1",
+      "poc_tree_blob_matches": true,
+      "address_literal_in_poc": true,
+      "notion_source_links": [
+        "https://etherscan.io/address/0x96cc0f947b6c8f4675159ea03144f8c17d5a2fc8#code#F1#L79",
+        "https://etherscan.io/address/0xfF20817765cB7f73d4bde2e66e067E58D11095C2#code#L1671"
+      ],
+      "notion_reference_targets": [
+        {
+          "url": "https://etherscan.io/address/0x96cc0f947b6c8f4675159ea03144f8c17d5a2fc8#code#F1#L79",
+          "address": "0x96cc0f947b6c8f4675159ea03144f8c17d5a2fc8",
+          "reported_file_index": 1,
+          "reported_line": 79
+        },
+        {
+          "url": "https://etherscan.io/address/0xfF20817765cB7f73d4bde2e66e067E58D11095C2#code#L1671",
+          "address": "0xff20817765cb7f73d4bde2e66e067e58d11095c2",
+          "reported_file_index": null,
+          "reported_line": 1671
+        }
+      ],
+      "markers": [
+        {
+          "block_id": "45d09878-3c50-4d9a-865f-d4bd40d36e9a",
+          "snippet_line": 34,
+          "target_snippet_line": 34,
+          "annotation": "        _callPreTransferHooks( //vulnerable point, call hook",
+          "snippet_code": "_callPreTransferHooks(",
+          "function": "_transferByPartition",
+          "marker_kind": "inline",
+          "function_snippet_line": 1,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "Amp.sol",
+              "source_line": 1667,
+              "source_end_line": 1667,
+              "function": "_transferByPartition",
+              "function_line": 1634,
+              "owner": "Amp",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 1668,
+          "source_code": "        _callPreTransferHooks(",
+          "flatten_code": "        _callPreTransferHooks(",
+          "source_sha256": "cdb3c94e8ce96f2cc322ee3a652f4ef02019b302448a1057d9462753a2a0d17f",
+          "raw_source_path": "reentrancy/eth@0xfF20817765cB7f73d4bde2e66e067E58D11095C2/Amp.sol"
+        }
+      ],
+      "issues": [],
+      "notes": [],
+      "status": "accepted",
+      "source_address": "0xff20817765cb7f73d4bde2e66e067e58d11095c2",
+      "source_contract_name": "Amp",
+      "deployment_contract_name": "Amp",
+      "uses_implementation": false,
+      "config_path": "reentrancy/eth@0xfF20817765cB7f73d4bde2e66e067E58D11095C2/config.json",
+      "config_sha256": "d2132a2bbd15bda25d59c587db4e44e36f97037c0b0732db399c2d5c21b49717",
+      "etherscan_cache_sha256": "a86ae411f69523d56bc939612fc2fdb2448b91e8a6fbf8246db7fb441fbce274",
+      "flatten_sha256": "2bce26dd5d967a62421ce365bc8142b5a81b5f3fca822ea9c9a3aa219b8af806",
+      "compiler_version": "v0.6.10+commit.00c0fcaf",
+      "compiler": {
+        "version": "0.6.10",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "target_and_base_contracts": [
+        "Amp",
+        "ERC1820Client",
+        "ERC1820Implementer",
+        "ErrorCodes",
+        "IERC20",
+        "Ownable"
+      ],
+      "source": "https://etherscan.io/address/0xff20817765cb7f73d4bde2e66e067e58d11095c2#code",
+      "clean_lines": [
+        1668
+      ]
+    },
+    {
+      "name": "gnosis_0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9.sol",
+      "project": "Hundred Finance",
+      "date": "20220313",
+      "chain": "gnosis",
+      "address": "0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9",
+      "original_path": "dataset/reentrancy/gnosis_0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9.sol",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            105
+          ],
+          "category": "reentrancy",
+          "function_range": [
+            105,
+            113
+          ]
+        },
+        {
+          "lines": [
+            210
+          ],
+          "category": "reentrancy",
+          "function_range": [
+            210,
+            227
+          ]
+        },
+        {
+          "lines": [
+            722
+          ],
+          "category": "reentrancy",
+          "function_range": [
+            722,
+            726
+          ]
+        },
+        {
+          "lines": [
+            728
+          ],
+          "category": "reentrancy",
+          "function_range": [
+            728,
+            732
+          ]
+        },
+        {
+          "lines": [
+            831
+          ],
+          "category": "reentrancy",
+          "function_range": [
+            831,
+            859
+          ]
+        }
+      ],
+      "original_categories": [
+        "reentrancy"
+      ],
+      "notion": "https://web3sec.notion.site/3428cd9941fc49b4988bcb0c1fbcfb37",
+      "notion_cache_sha256": "343b331ec64d20a30d7459769ed1e40d14fe6e14ad01cf474cea8320bbd1310f",
+      "notion_type": "lending,ERC667,Reentrancy",
+      "readme_type": "ERC667 Reentrancy",
+      "notion_title": "Hundred Finance",
+      "notion_date": "20220313",
+      "notion_poc_reference": "https://github.com/SunWeb3Sec/DeFiHackLabs#20220313-hundred-finance---erc667-reentrancy",
+      "notion_github_links": [
+        "https://github.com/SunWeb3Sec/DeFiHackLabs#20220313-hundred-finance---erc667-reentrancy"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-03/HundredFinance_exp.sol",
+      "poc_sha256": "0c20c431200552e2b4ee877eb0e0652d95a1e7efe8ff00a52474b5537f7ed0ab",
+      "poc_git_blob_sha": "ae12552cd5e2848e8ef9f601e2759d9c336e7855",
+      "poc_tree_blob_matches": true,
+      "address_literal_in_poc": false,
+      "notion_source_links": [
+        "https://gnosisscan.io/address/0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9#code#L724"
+      ],
+      "notion_reference_targets": [
+        {
+          "url": "https://gnosisscan.io/address/0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9#code#L724",
+          "address": "0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9",
+          "reported_file_index": null,
+          "reported_line": 724
+        }
+      ],
+      "markers": [
+        {
+          "block_id": "57defd35-fd31-4c1c-8721-736b0b1b3261",
+          "snippet_line": 3,
+          "target_snippet_line": 3,
+          "annotation": "        callAfterTransfer(msg.sender, _to, _value); //vulnerable point",
+          "snippet_code": "callAfterTransfer(msg.sender, _to, _value);",
+          "function": "transfer",
+          "marker_kind": "inline",
+          "function_snippet_line": 1,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "PermittableToken.sol",
+              "source_line": 723,
+              "source_end_line": 723,
+              "function": "transfer",
+              "function_line": 721,
+              "owner": "ERC677BridgeToken",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 724,
+          "source_code": "        callAfterTransfer(msg.sender, _to, _value);",
+          "flatten_code": "        callAfterTransfer(msg.sender, _to, _value);",
+          "source_sha256": "1c6b648989ed035567c3c0b331d48420a3c81925efc1f9efd41295ec55e1f002",
+          "raw_source_path": "reentrancy/gnosis@0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9/PermittableToken.sol"
+        },
+        {
+          "block_id": "57defd35-fd31-4c1c-8721-736b0b1b3261",
+          "snippet_line": 9,
+          "target_snippet_line": 9,
+          "annotation": "        callAfterTransfer(_from, _to, _value);  //vulnerable point",
+          "snippet_code": "callAfterTransfer(_from, _to, _value);",
+          "function": "transferFrom",
+          "marker_kind": "inline",
+          "function_snippet_line": 7,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "PermittableToken.sol",
+              "source_line": 729,
+              "source_end_line": 729,
+              "function": "transferFrom",
+              "function_line": 727,
+              "owner": "ERC677BridgeToken",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 730,
+          "source_code": "        callAfterTransfer(_from, _to, _value);",
+          "flatten_code": "        callAfterTransfer(_from, _to, _value);",
+          "source_sha256": "1c6b648989ed035567c3c0b331d48420a3c81925efc1f9efd41295ec55e1f002",
+          "raw_source_path": "reentrancy/gnosis@0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9/PermittableToken.sol"
+        }
+      ],
+      "issues": [],
+      "notes": [
+        "PoC is an incident reference; this address is not a literal in its saved text. No replay or historical proxy binding is claimed."
+      ],
+      "status": "accepted",
+      "source_address": "0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9",
+      "source_contract_name": "PermittableToken",
+      "deployment_contract_name": "PermittableToken",
+      "uses_implementation": false,
+      "config_path": "reentrancy/gnosis@0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9/config.json",
+      "config_sha256": "52dae3e251076f13a868db0ebb2e468055e0f24f6d2a00fe825b2b72d18dc2bc",
+      "etherscan_cache_sha256": "16c52f31df15d7e09548fc56211330ae9946eab934cb98e70bda292015eaa314",
+      "flatten_sha256": "15dcdba8455660f9d5dd4cb2dcc4a23f9acfd4769fa22f4cdf066f36ee3222b7",
+      "compiler_version": "v0.4.24+commit.e67f0147",
+      "compiler": {
+        "version": "0.4.24",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "target_and_base_contracts": [
+        "BasicToken",
+        "BurnableToken",
+        "Claimable",
+        "DetailedERC20",
+        "ERC20",
+        "ERC20Basic",
+        "ERC677",
+        "ERC677BridgeToken",
+        "IBurnableMintableERC677Token",
+        "MintableToken",
+        "Ownable",
+        "PermittableToken",
+        "StandardToken"
+      ],
+      "source": "https://gnosisscan.io/address/0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9#code",
+      "clean_lines": [
+        724,
+        730
+      ]
+    },
+    {
+      "name": "poly_0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95.sol",
+      "project": "SafeDollar",
+      "date": "20210628",
+      "chain": "poly",
+      "address": "0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95",
+      "original_path": "dataset/arithmetic/poly_0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95.sol",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1567
+          ],
+          "category": "arithmetic",
+          "function_range": [
+            1567,
+            1583
+          ]
+        },
+        {
+          "lines": [
+            1910
+          ],
+          "category": "arithmetic",
+          "function_range": [
+            1910,
+            1969
+          ]
+        }
+      ],
+      "original_categories": [
+        "arithmetic"
+      ],
+      "notion": "https://web3sec.notion.site/98eef9de488640e29eed6e77d6eee240",
+      "notion_cache_sha256": "4bd9ca60f7f1939891686de40a8b5061326e4800ae88646565949ddea27b67a6",
+      "notion_type": "Stablecoin,Deflationary token,WIP,Miscalculation",
+      "readme_type": "Deflationary token uncompatible",
+      "notion_title": "SafeDollar",
+      "notion_date": "20210628",
+      "notion_poc_reference": "https://github.com/SunWeb3Sec/DeFiHackLabs#20210628-safedollar---deflationary-token-uncompatible",
+      "notion_github_links": [
+        "https://github.com/SunWeb3Sec/DeFiHackLabs#20210628-safedollar---deflationary-token-uncompatible"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-06/SafeDollar_exp.sol",
+      "poc_sha256": "55394bc7c4189f27e029a4da3629120efda9c515829c1d112b9fc852852bac29",
+      "poc_git_blob_sha": "c4289321c1020309eef08516a149b8a882873eb0",
+      "poc_tree_blob_matches": true,
+      "address_literal_in_poc": false,
+      "notion_source_links": [
+        "https://polygonscan.com/address/0x17684f4d5385fac79e75ceafc93f22d90066ed5c#code#L730",
+        "https://polygonscan.com/address/0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95#code#L1913"
+      ],
+      "notion_reference_targets": [
+        {
+          "url": "https://polygonscan.com/address/0x17684f4d5385fac79e75ceafc93f22d90066ed5c#code#L730",
+          "address": "0x17684f4d5385fac79e75ceafc93f22d90066ed5c",
+          "reported_file_index": null,
+          "reported_line": 730
+        },
+        {
+          "url": "https://polygonscan.com/address/0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95#code#L1913",
+          "address": "0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95",
+          "reported_file_index": null,
+          "reported_line": 1913
+        }
+      ],
+      "markers": [
+        {
+          "block_id": "85657691-afc6-4c84-ad32-e3a6714c087f",
+          "snippet_line": 58,
+          "target_snippet_line": 58,
+          "annotation": "                    _burn(from, _burnAmount, \"\", \"\"); //vulnerable point, burn token",
+          "snippet_code": "_burn(from, _burnAmount, \"\", \"\");",
+          "function": "_move",
+          "marker_kind": "inline",
+          "function_snippet_line": 10,
+          "match_status": "exact_tokens",
+          "matches": [
+            {
+              "source_file": "MTokenERC777.sol",
+              "source_line": 1957,
+              "source_end_line": 1957,
+              "function": "_move",
+              "function_line": 1909,
+              "owner": "MTokenERC777",
+              "owner_kind": "contract"
+            }
+          ],
+          "flatten_line": 1958,
+          "source_code": "                    _burn(from, _burnAmount, \"\", \"\");",
+          "flatten_code": "                    _burn(from, _burnAmount, \"\", \"\");",
+          "source_sha256": "baf98634ee433f4620ed470466fd7ef3cd94399b4228febcbe9f8e741a0d04ab",
+          "raw_source_path": "arithmetic/poly@0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95/MTokenERC777.sol"
+        }
+      ],
+      "issues": [],
+      "notes": [
+        "PoC is an incident reference; this address is not a literal in its saved text. No replay or historical proxy binding is claimed."
+      ],
+      "status": "accepted",
+      "source_address": "0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95",
+      "source_contract_name": "MTokenERC777",
+      "deployment_contract_name": "MTokenERC777",
+      "uses_implementation": false,
+      "config_path": "arithmetic/poly@0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95/config.json",
+      "config_sha256": "1a4744d87d5dbd24516b375eff8f91bacff6df91a297549e7ef1937f2ab9c4d8",
+      "etherscan_cache_sha256": "694de7b474f992e81b37bb0dea7f646ff03286bc950450914f3817aec9dc06b1",
+      "flatten_sha256": "a626853733d964f9322024052c4cdab36284de71b7d75e913c54787ab90b75c9",
+      "compiler_version": "v0.6.12+commit.27d51765",
+      "compiler": {
+        "version": "0.6.12",
+        "optimize": true,
+        "runs": 9999,
+        "via_ir": false,
+        "evm": null
+      },
+      "target_and_base_contracts": [
+        "Context",
+        "ERC777OwnableUpgradeSafe",
+        "IERC20",
+        "IERC777",
+        "MTokenERC777"
+      ],
+      "source": "https://polygonscan.com/address/0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95#code",
+      "clean_lines": [
+        1958
       ]
     }
   ]

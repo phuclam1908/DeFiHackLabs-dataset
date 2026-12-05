@@ -1,2 +1,6 @@
 __pycache__/
 *.py[cod]
+
+# Generated local download archives duplicate dataset_bundles_*/
+/report/*.zip
+/report/smartbugs_packages_*/

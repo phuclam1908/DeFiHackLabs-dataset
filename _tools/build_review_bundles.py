@@ -26,7 +26,7 @@ sys.path.insert(0, str(ROOT))
 import crawl
 
 ROLES = {
-    "01_verified": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+    "01_verified": "Annotation đã đối chiếu, đã lọc các vấn đề đã biết; chưa kiểm chứng ngữ nghĩa toàn bộ",
     "02_ai_labels_need_verification": "Nhãn tay do AI gán, cần xác minh; không dùng như ground truth đã xác nhận",
     "03_missing_evidence_manual_review": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
     "04_no_ground_truth": "Chưa có nhãn ground truth; không phải mẫu âm tính/contract an toàn",
@@ -236,8 +236,8 @@ def write_excel(path, title, rows, skipped=None):
         ("Chưa có GT", "ground_truth.json = [] có nghĩa chưa có mẫu được gán nhãn, không có nghĩa các contract là benign/an toàn."),
         ("Nhật ký", "Các ghi chú 41 mẫu chưa GT được kế thừa từ hồ sơ cũ; chưa xác minh mới từng vụ."),
         ("Tên file và địa chỉ", "Tên .sol/name trong GT là tên file gốc. Thư mục category/chain/address phân biệt các mẫu trùng tên. ID mẫu là khóa nội bộ, không phải tên file source."),
-        ("Final", "final.json khởi tạo với 40 mẫu chỉ có vị trí trong thân hàm, không có 6 cờ category đã ghi nhận. Chỉ bổ sung sau review và compile; không tự gộp nhãn AI."),
-        ("Giới hạn", "Category các bộ cũ kế thừa; không tuyên bố đã kiểm chứng toàn bộ taxonomy hoặc replay exploit. Hai snapshot 40/63 giữ nguyên khi cập nhật final."),
+        ("Final", "final.json dùng vị trí trong thân hàm và đã loại các vấn đề target/category đã biết. Chỉ bổ sung sau review và compile; không tự gộp nhãn AI."),
+        ("Giới hạn", "Category các bộ cũ kế thừa; chưa kiểm chứng ngữ nghĩa/taxonomy toàn bộ hoặc replay exploit. Hai snapshot giữ nguyên khi cập nhật final. Xem semantic_review.json."),
     ]
     for n, pair in enumerate(notes):
         info.write_row(n, 0, pair)
@@ -284,9 +284,14 @@ def main():
     locations = read_csv(audit / "notion_locations.csv")
     headers = {r["name"] for r in locations if r["kind"] == "function_header"}
     categories_pending = {name for name, e in current.items() if any(v["category"] == "unchecked_low_level_calls" for v in e["vulnerabilities"])}
-    ready = {r["name"] for r in reports if r["status"] == "accepted"} - categories_pending
+    semantic_review = runtime.load(audit / "semantic_review.json")
+    quarantine = semantic_review["cases"]
+    accepted = {r["name"] for r in reports if r["status"] == "accepted"}
+    if len(quarantine) != 8 or not set(quarantine).issubset(accepted):
+        raise ValueError("Unexpected semantic review overlay; review the selection policy")
+    ready = accepted - categories_pending - set(quarantine)
     body_only = ready - headers
-    if len(ready) != 63 or len(body_only) != 40:
+    if len(ready) != 55 or len(body_only) != 33:
         raise ValueError("Selection changed; re-review filtering policy")
     no_gt = {name for name, row in workbook.items() if row["Trạng thái địa chỉ"] == "Chưa có ground truth xuất ra"}
     excluded = {name for name, row in workbook.items() if row["Trạng thái địa chỉ"] in {"Target cũ đã được thay thế", "Loại: phiên bản đã vá"}}
@@ -295,7 +300,7 @@ def main():
     buckets = {"01_verified": ready, "02_ai_labels_need_verification": ai,
                "03_missing_evidence_manual_review": manual, "04_no_ground_truth": no_gt,
                "05_excluded_reference": excluded}
-    if ([len(buckets[k]) for k in ROLES] != [63, 101, 101, 41, 7]
+    if ([len(buckets[k]) for k in ROLES] != [55, 101, 109, 41, 7]
             or sum(map(len, buckets.values())) != len(workbook) or len(workbook) != 313):
         raise ValueError("Unexpected address partition")
     if set().union(*buckets.values()) != set(workbook):
@@ -305,9 +310,12 @@ def main():
              "source_layout": "category/chain/address/original-source-filename; GT name is original filename",
              "source_workbook": source_book.relative_to(root).as_posix(),
              "source_workbook_sha256": runtime.sha(source_book.read_bytes()),
-             "selection_policy": "keep both 40 body-only and 63 declaration-inclusive snapshots; final begins with 40; exclude all six open category flags",
+             "selection_policy": "33 body-only and 55 declaration-inclusive; final begins with 33; exclude six prior category flags and eight target/category review holds; remaining cases are not exhaustively semantically verified",
+             "semantic_review": "semantic_review.json",
+             "semantic_review_sha256": runtime.sha((audit / "semantic_review.json").read_bytes()),
              "sample_ids": 313, "original_addresses": 307, "replacement_targets": 6,
              "final": "01_verified/final.json", "packages": {}, "assignment": {}}
+    shutil.copyfile(audit / "semantic_review.json", out / "semantic_review.json")
     all_rows = []
     for role, names in buckets.items():
         destination = out / role
@@ -323,7 +331,9 @@ def main():
             metadata = {"project": bookrow["Dự án"], "chain": chain, "address": address,
                         "bucket": role, "prior_workbook_status": bookrow["Trạng thái địa chỉ"],
                         "category_review": bookrow["Review category"],
-                        "label_origin": bookrow["Nguồn nhãn"], "label_verified": role == "01_verified",
+                        "label_origin": bookrow["Nguồn nhãn"], "label_verified": False,
+                        "annotation_mapping_verified": name in accepted,
+                        "semantic_verification_status": "review_hold" if name in quarantine else "not_exhaustively_verified",
                         "label_verification_scope": ROLES[role], "exploit_replayed": False,
                         "categories_independently_reclassified": False}
             copied = []
@@ -382,6 +392,8 @@ def main():
             metadata["source_files"] = copied
             metadata["poc"] = bookrow["Link PoC"] or ""
             metadata["notion"] = bookrow["Link Notion"] or ""
+            if name in quarantine:
+                metadata["semantic_review"] = quarantine[name]
             manifest["cases"][name] = metadata
             if record:
                 original_provenance.append(record)
@@ -391,24 +403,26 @@ def main():
             reason = bookrow["Kết luận / lý do chưa đạt"] or ""
             if name in categories_pending:
                 reason += "\nCần review taxonomy: tag Arbitrary call/Call-Delegatecall không tự chứng minh unchecked return value."
+            if name in quarantine:
+                reason = quarantine[name]["reason"] + "\nCần làm: " + quarantine[name]["required_review"]
             if role == "01_verified" and name not in body_only:
-                reason += "\nGiữ trong bản 63 có khai báo/tham số; chưa đưa vào final/body-only vì có vị trí ở header."
+                reason += "\nGiữ trong bản có khai báo/tham số; chưa đưa vào final/body-only vì có vị trí ở header."
             row = {
                 "id": name, "chain": chain, "address": address, "project": metadata["project"], "bundle": role,
                 "source_filename": metadata.get("original_source_filename", "Nhiều file gốc; xem danh sách"),
                 "contract_name": metadata.get("source_contract_name", ""),
-                "status": bookrow["Trạng thái địa chỉ"], "reason": reason,
+                "status": "Tạm giữ: cần review target/category" if name in quarantine else bookrow["Trạng thái địa chỉ"], "reason": reason,
                 "categories": bookrow["Category hiện tại"] or "", "source_address": metadata.get("source_address", ""),
-                "source_verified": "Có; theo snapshot" if name in current or name in bindings else "Chưa xác nhận đúng target lỗi",
+                "source_verified": "Chưa xác nhận đúng target lỗi" if name in quarantine and quarantine[name]["block_same_target_promotion"] else ("Có; theo snapshot source, chưa chứng minh target lỗi" if name in current or name in bindings else "Chưa xác nhận đúng target lỗi"),
                 "source": metadata["expected_source"], "poc": metadata["poc"], "notion": metadata["notion"],
                 "contract_path": metadata.get("contract_path") or "", "all_source_paths": join(copied),
                 "lines": "; ".join(map(str, sorted({n for _, n in pairs(entry)}))) if entry and role != "05_excluded_reference" else "",
                 "granularity": bookrow["Loại vị trí nhãn"] or "", "compiler": entry["pragma"] if entry else bookrow["Phiên bản compiler"] or "",
                 "compile_status": relevant_comp or "Chưa kiểm tra", "confidence": bookrow["Confidence nhãn AI cũ"] or "",
-                "need_source": "Có" if role == "04_no_ground_truth" and any(token in (bookrow["Nhóm lý do chưa có GT"] or "").lower() for token in ["implementation", "sai địa chỉ"]) else "Không",
+                "need_source": "Có" if (name in quarantine and quarantine[name]["block_same_target_promotion"]) or (role == "04_no_ground_truth" and any(token in (bookrow["Nhóm lý do chưa có GT"] or "").lower() for token in ["implementation", "sai địa chỉ"])) else "Không",
                 "need_binding": "Có" if role in {"02_ai_labels_need_verification", "03_missing_evidence_manual_review", "04_no_ground_truth"} and not (record and record.get("historical_block")) else "Không",
                 "need_annotation": "Có" if role in {"02_ai_labels_need_verification", "04_no_ground_truth"} or (role == "03_missing_evidence_manual_review" and name not in categories_pending) else "Không",
-                "need_statement": "Có" if role in {"02_ai_labels_need_verification", "04_no_ground_truth"} or (role == "01_verified" and name not in body_only) or (role == "03_missing_evidence_manual_review" and (is_header or name not in current)) else "Không",
+                "need_statement": "Có" if (name in quarantine and quarantine[name]["block_same_target_promotion"]) or role in {"02_ai_labels_need_verification", "04_no_ground_truth"} or (role == "01_verified" and name not in body_only) or (role == "03_missing_evidence_manual_review" and (is_header or name not in current)) else "Không",
                 "need_category": "Có" if role in {"02_ai_labels_need_verification", "03_missing_evidence_manual_review", "04_no_ground_truth"} else "Không",
                 "need_compiler": "Có" if missing_compiler else "Không",
                 "historical_evidence": str(record.get("historical_block", "")) if record else "Chưa ràng buộc lịch sử trong hồ sơ clean",
@@ -429,7 +443,7 @@ def main():
                                   "evidence": [manifest["cases"][runtime.sample_id(e)]["notion"], manifest["cases"][runtime.sample_id(e)]["poc"]]}
                       for e in files[-1][1]}
             dump(destination / "final_reviews.json", {"schema_version": 1, "contracts": ledger})
-            dump(destination / "excluded_ids.json", sorted(excluded))
+            dump(destination / "excluded_ids.json", sorted(excluded | {n for n, q in quarantine.items() if q["block_same_target_promotion"]}))
             dump(destination / "review_receipt.example.json", {
                 "instructions": "Copy this template; replace example values after manual review. Checks remain false until actually verified.",
                 "project": "Reviewed project", "reviewer": "Reviewer name", "chain": "eth",
@@ -458,6 +472,8 @@ def main():
         shutil.copyfile(Path(__file__).with_name("bundle_runtime.py"), destination / "verify.py")
         if role == "01_verified":
             shutil.copyfile(Path(__file__).with_name("promote_final.py"), destination / "promote_final.py")
+        for helper in ["evaluation_identity.py", "evaluate_function.py", "evaluate_identity_safe.py", "EVALUATION.md"]:
+            shutil.copyfile(Path(__file__).with_name(helper), destination / helper)
         excel_name = {"01_verified": "inventory.xlsx", "02_ai_labels_need_verification": "ai_labels_need_verification.xlsx",
                       "03_missing_evidence_manual_review": "missing_evidence.xlsx", "04_no_ground_truth": "unlabeled_contracts.xlsx",
                       "05_excluded_reference": "excluded_reference.xlsx"}[role]
@@ -467,15 +483,16 @@ def main():
                 f"ID mẫu: {len(names)}. Ground truth: " + ", ".join(f"{filename} ({len(es)} contract)" for filename, es, _ in files) + ".\n"
                 "Mỗi path trong JSON tính từ thư mục chứa JSON và trỏ đúng file .sol. Source là explorer của địa chỉ source; PoC nằm trong provenance/Excel.\n"
                 "Cấu trúc source: contracts/<category>/<chain>/<address>/<tên_file_gốc>.sol. name trong GT giữ nguyên tên file; khóa nội bộ trong manifest dùng chain+address để tránh nhầm các file trùng tên.\n"
+                "Chấm điểm: không dùng name/basename làm khóa. Dùng evaluate_identity_safe.py --evaluate-py /path/evaluate.py --gt <GT.json> [các cờ evaluator gốc]. Kết quả cần path/chain+address hoặc evaluation_manifest.json; basename trùng sẽ báo lỗi.\n"
                 "Source được copy nguyên bytes; không đổi dòng hoặc tự đánh lại nhãn. Một nhóm category có thể được gộp các dòng nhưng giữ nguyên mọi cặp (category, line).\n"
                 "Python 3.10+: python3 verify.py\nCompile (chỉ dùng compiler đã cài): python3 verify.py --compile\n"
                 "Các file JSON chỉ có đúng schema SmartBugs; metadata, compiler settings và trạng thái bằng chứng nằm ngoài GT trong manifest/provenance.\n"
                 "Ground truth = [] là chưa có nhãn; không diễn giải thành contract an toàn. Các bộ AI/review không phải nhãn đã verified.\n"
                 "Giới hạn: xác minh snapshot tĩnh, chưa replay exploit, chưa xác minh toàn bộ taxonomy. Bản thân việc compile không chứng minh có lỗ hổng.\n")
         if role == "01_verified":
-            text += ("\nfinal.json khởi tạo bằng 40 mẫu body-only, để cập nhật dần. Hai ground_truth_* là snapshot 40/63, không tự cập nhật theo final.\n"
-                     "Source riêng: final.json dùng contracts/ (40 file); bản body-only dùng snapshots/body_only/contracts/ (40); bản có khai báo dùng snapshots/with_declarations/contracts/ (63). Không quét gộp ba cây source khi chấm một GT.\n"
-                     "63 mẫu chỉ có nghĩa đã đối chiếu annotation và không có 6 cờ category của review hiện tại; không tuyên bố đã review lại mọi category.\n"
+            text += (f"\nfinal.json khởi tạo bằng {len(body_only)} mẫu body-only, để cập nhật dần. Hai ground_truth_* là snapshot {len(body_only)}/{len(ready)}, không tự cập nhật theo final.\n"
+                     f"Source riêng: final.json dùng contracts/ ({len(body_only)} file); bản body-only dùng snapshots/body_only/contracts/ ({len(body_only)}); bản có khai báo dùng snapshots/with_declarations/contracts/ ({len(ready)}). Không quét gộp ba cây source khi chấm một GT.\n"
+                     "Đã loại 6 cờ category cũ và 8 mẫu có vấn đề target/category bổ sung. 33/55 là mức bằng chứng tĩnh sau lọc; chưa chứng nhận ngữ nghĩa của toàn bộ mẫu còn lại.\n"
                      "Chạy: python3 verify.py --compile --gt final.json\n"
                      "Mẫu receipt: review_receipt.example.json. Ghi source hash, source address, compiler, reviewer và bằng chứng; chỉ bật checks sau review thật.\n"
                      "Bổ sung sau review: python3 promote_final.py --review review_receipt.json --dry-run; sau đó bỏ --dry-run để cập nhật final và ledger, giữ bản backup.\n")
@@ -491,10 +508,10 @@ def main():
     (out / "README.txt").write_text(
         "Các bộ SmartBugs theo thống kê địa chỉ ngày 2026-12-05\n\n" +
         "\n".join(f"{role}: {item['cases']} ID mẫu; " + str(item["ground_truths"]) for role, item in index["packages"].items()) +
-        "\n\nTổng phân bổ độc lập: 313 ID = 307 địa chỉ gốc + 6 target thay thế. Hai GT 40/63 và final là các góc nhìn chồng lấp trong cùng bộ 63, không cộng số contract của ba file.\n"
+        f"\n\nTổng phân bổ độc lập: 313 ID = 307 địa chỉ gốc + 6 target thay thế. Hai GT {len(body_only)}/{len(ready)} và final là các góc nhìn chồng lấp trong cùng bộ {len(ready)}, không cộng số contract của ba file.\n"
         "final chính: 01_verified/final.json. Các bộ AI/review/no-GT/excluded không tự gộp vào final.\n"
         "Source .sol có path tương đối từ JSON. PoC được lưu riêng; source trong GT là explorer của đúng source address/config. Metadata compiler ở manifest.json.\n"
-        "63/40 là mức bằng chứng tĩnh theo review hiện tại, chưa replay exploit hoặc phân loại lại toàn bộ taxonomy.\n", encoding="utf-8")
+        "33/55 là mức bằng chứng tĩnh sau lọc các vấn đề đã biết; chưa replay exploit hoặc kiểm chứng ngữ nghĩa/taxonomy toàn bộ. Chi tiết 8 mẫu tạm giữ: semantic_review.json và Excel bộ 03.\n", encoding="utf-8")
     print("Created", out, flush=True)
 
 

@@ -4,6 +4,7 @@ Nhãn tay do AI gán, cần xác minh; không dùng như ground truth đã xác 
 ID mẫu: 101. Ground truth: ground_truth_ai_candidates.json (101 contract).
 Mỗi path trong JSON tính từ thư mục chứa JSON và trỏ đúng file .sol. Source là explorer của địa chỉ source; PoC nằm trong provenance/Excel.
 Cấu trúc source: contracts/<category>/<chain>/<address>/<tên_file_gốc>.sol. name trong GT giữ nguyên tên file; khóa nội bộ trong manifest dùng chain+address để tránh nhầm các file trùng tên.
+Chấm điểm: không dùng name/basename làm khóa. Dùng evaluate_identity_safe.py --evaluate-py /path/evaluate.py --gt <GT.json> [các cờ evaluator gốc]. Kết quả cần path/chain+address hoặc evaluation_manifest.json; basename trùng sẽ báo lỗi.
 Source được copy nguyên bytes; không đổi dòng hoặc tự đánh lại nhãn. Một nhóm category có thể được gộp các dòng nhưng giữ nguyên mọi cặp (category, line).
 Python 3.10+: python3 verify.py
 Compile (chỉ dùng compiler đã cài): python3 verify.py --compile

@@ -1,12 +1,12 @@
 {
-  "checked_at_utc": "2026-12-05T04:26:08.265731+00:00",
+  "checked_at_utc": "2026-12-05T05:02:40.350255+00:00",
   "packages": {
     "01_verified": {
-      "snapshot_cases": 63,
+      "snapshot_cases": 55,
       "ground_truth_counts": {
-        "ground_truth_with_declarations.json": 63,
-        "ground_truth_body_only.json": 40,
-        "final.json": 40
+        "ground_truth_with_declarations.json": 55,
+        "ground_truth_body_only.json": 33,
+        "final.json": 33
       },
       "schema_paths_sources_hashes_workbooks": "passed"
     },
@@ -18,9 +18,9 @@
       "schema_paths_sources_hashes_workbooks": "passed"
     },
     "03_missing_evidence_manual_review": {
-      "snapshot_cases": 101,
+      "snapshot_cases": 109,
       "ground_truth_counts": {
-        "ground_truth_review_candidates.json": 101
+        "ground_truth_review_candidates.json": 109
       },
       "schema_paths_sources_hashes_workbooks": "passed"
     },
@@ -44,17 +44,94 @@
   "source_urls_corrected_from_poc": 194,
   "implementation_sources_bound": 20,
   "fresh_ready_compilation": {
-    "total": 63,
-    "passed": 63,
-    "final_subset_compiled": 40
+    "total": 55,
+    "passed": 55,
+    "final_subset_compiled": 33
   },
   "label_pair_sets_preserved_in_frozen_exports": true,
   "copied_source_bytes_preserved": true,
   "original_source_filenames_preserved": true,
+  "evaluation_identity_counts_preserved": true,
+  "evaluation_identity_audit": [
+    {
+      "ground_truth": "01_verified/ground_truth_with_declarations.json",
+      "records": 55,
+      "chain_address_keys": 55,
+      "unsafe_casefold_basename_keys": 52,
+      "duplicate_basenames": {
+        "stakingrewards.sol": 2,
+        "token.sol": 3
+      }
+    },
+    {
+      "ground_truth": "01_verified/ground_truth_body_only.json",
+      "records": 33,
+      "chain_address_keys": 33,
+      "unsafe_casefold_basename_keys": 32,
+      "duplicate_basenames": {
+        "token.sol": 2
+      }
+    },
+    {
+      "ground_truth": "01_verified/final.json",
+      "records": 33,
+      "chain_address_keys": 33,
+      "unsafe_casefold_basename_keys": 32,
+      "duplicate_basenames": {
+        "token.sol": 2
+      }
+    },
+    {
+      "ground_truth": "02_ai_labels_need_verification/ground_truth_ai_candidates.json",
+      "records": 101,
+      "chain_address_keys": 101,
+      "unsafe_casefold_basename_keys": 85,
+      "duplicate_basenames": {
+        "jamsettlement.sol": 2,
+        "cointoken.sol": 2,
+        "bankrollnetworkstack.sol": 2,
+        "token.sol": 3,
+        "rubicproxy.sol": 2,
+        "pool.sol": 2,
+        "vault.sol": 2,
+        "bpool.sol": 9
+      }
+    },
+    {
+      "ground_truth": "03_missing_evidence_manual_review/ground_truth_review_candidates.json",
+      "records": 109,
+      "chain_address_keys": 109,
+      "unsafe_casefold_basename_keys": 101,
+      "duplicate_basenames": {
+        "vault.sol": 4,
+        "staking.sol": 2,
+        "rewardschain.sol": 2,
+        "token.sol": 2,
+        "lendingpool.sol": 2,
+        "pool.sol": 2
+      }
+    },
+    {
+      "ground_truth": "04_no_ground_truth/ground_truth.json",
+      "records": 0,
+      "chain_address_keys": 0,
+      "unsafe_casefold_basename_keys": 0,
+      "duplicate_basenames": {}
+    },
+    {
+      "ground_truth": "05_excluded_reference/ground_truth.json",
+      "records": 0,
+      "chain_address_keys": 0,
+      "unsafe_casefold_basename_keys": 0,
+      "duplicate_basenames": {}
+    }
+  ],
+  "target_category_review_holds": 8,
+  "remaining_cases_semantically_certified": false,
   "final_source_tree_isolated": true,
   "source_workbook_sha256": "a07f092bee3bcfb291bb875cdd327964e7dbffab93e6a81e922293966e755b8e",
   "unit_tests": {
-    "passed": 54,
+    "passed": 70,
     "failed": 0
   }
 }

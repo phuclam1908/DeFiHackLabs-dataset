@@ -26,27 +26,27 @@ Hồ sơ lần rà soát: [kết luận và bằng chứng nhãn](report/reverif
 
 ## Các bộ đóng gói riêng từ thống kê địa chỉ
 
-Các bộ mới nằm trong [dataset_bundles_2026-12-05](dataset_bundles_2026-12-05/README.txt); dữ liệu cũ giữ nguyên. File tích lũy để dùng và cập nhật dần là [final.json](dataset_bundles_2026-12-05/01_verified/final.json), khởi tạo với **40 contract** chỉ có nhãn trong thân hàm và không có cờ category đang mở trong review hiện tại. Hai snapshot riêng giữ **40 mẫu body-only** và **63 mẫu gồm cả khai báo/tham số hàm**, đều loại cả 6 mẫu cần review `unchecked_low_level_calls`.
+Các bộ mới nằm trong [dataset_bundles_2026-12-05](dataset_bundles_2026-12-05/README.txt); dữ liệu cũ giữ nguyên. File tích lũy để dùng và cập nhật dần là [final.json](dataset_bundles_2026-12-05/01_verified/final.json), hiện còn **33 contract** có nhãn trong thân hàm sau lọc các vấn đề đã biết. Hai snapshot riêng còn **33 mẫu body-only** và **55 mẫu gồm cả khai báo/tham số hàm**. Đã loại 6 cờ category cũ và tạm chuyển thêm 8 mẫu có vấn đề target/category sang bộ 03; xem [bằng chứng và việc cần làm](report/reverification_2026-12-05/semantic_review.json). **Đây chưa phải chứng nhận ngữ nghĩa đầy đủ cho 33/55 mẫu còn lại.**
 
 | Thư mục | ID mẫu | Nội dung |
 |---|---:|---|
-| `01_verified/` | 63 | Hai ground truth 40/63 và `final.json` ban đầu 40; mỗi bản có cây source riêng |
+| `01_verified/` | 55 | Hai ground truth 33/55 và `final.json` hiện có 33; mỗi bản có cây source riêng |
 | `02_ai_labels_need_verification/` | 101 | Nhãn AI giữ nguyên vị trí/category, cần verified |
-| `03_missing_evidence_manual_review/` | 101 | 93 nhãn từ mô tả, 2 PoC bổ sung và 6 mẫu cần review category; có `missing_evidence.xlsx` |
+| `03_missing_evidence_manual_review/` | 109 | 93 nhãn từ mô tả, 2 PoC bổ sung, 6 cờ category cũ và 8 mẫu tạm giữ mới; có `missing_evidence.xlsx` |
 | `04_no_ground_truth/` | 41 | Source/config hiện có, Excel lý do thiếu GT và sheet 187 dòng skipped; GT là `[]` |
 | `05_excluded_reference/` | 7 | 6 target cũ đã thay và 1 bản GYM đã vá; GT là `[]` |
 
-Mỗi GT dùng đúng schema SmartBugs; `path` tính từ JSON và trỏ file `.sol`, `source` trỏ explorer của đúng source/implementation. Source copy nguyên bytes; PoC và metadata compiler nằm riêng trong provenance/Excel/manifest. Các bộ AI/review là nhãn ứng viên; `[]` không được hiểu là mẫu an toàn. Các số 40/63/final là các góc nhìn có phần giao nhau, không cộng thành các contract mới.
+Mỗi GT dùng đúng schema SmartBugs; `path` tính từ JSON và trỏ file `.sol`, `source` trỏ explorer của đúng source/implementation. Source copy nguyên bytes; PoC và metadata compiler nằm riêng trong provenance/Excel/manifest. Các bộ AI/review là nhãn ứng viên; `[]` không được hiểu là mẫu an toàn. Các số 33/55/final là các góc nhìn có phần giao nhau, không cộng thành các contract mới.
 
-Tên file giữ đúng tên nguồn gốc từ metadata/source verified, còn địa chỉ nằm ở thư mục: `contracts/<category>/<chain>/<address>/<tên_file_gốc>.sol`. Ví dụ `name` là `UraniumPair.sol`, `path` là `contracts/arithmetic/bsc/0x9b9bad4c6513e0ff3fb77c739359d59601c7caff/UraniumPair.sol`. Tên như `Token.sol` có thể trùng giữa các địa chỉ; công cụ phân biệt bằng chain/địa chỉ trong path. Nội dung flatten và số dòng nhãn giữ nguyên.
+Tên file giữ đúng tên nguồn gốc từ metadata/source verified, còn địa chỉ nằm ở thư mục: `contracts/<category>/<chain>/<address>/<tên_file_gốc>.sol`. Ví dụ `name` là `UraniumPair.sol`, `path` là `contracts/arithmetic/bsc/0x9b9bad4c6513e0ff3fb77c739359d59601c7caff/UraniumPair.sol`. Tên như `Token.sol` có thể trùng giữa các địa chỉ; công cụ phân biệt bằng chain/địa chỉ trong path. Nội dung flatten và số dòng nhãn giữ nguyên. **Không dùng evaluator ghi khóa theo name/basename trực tiếp**: dùng [adapter và hướng dẫn chấm theo chain/address](_tools/EVALUATION.md). Basename mơ hồ sẽ báo lỗi, không đoán mapping.
 
 Trong `01_verified`, chạy `python3 verify.py --compile --gt final.json`. Bổ sung sau review bằng `promote_final.py` và mẫu `review_receipt.example.json`; công cụ kiểm tra source hash, dòng trong thân hàm, category được reviewer xác nhận và compile, đồng thời lưu backup của final. Hai snapshot không bị ghi đè. Mức xác minh hiện tại vẫn là snapshot tĩnh; exploit chưa replay và category chưa phân loại lại toàn bộ.
 
-## Bộ Notion marked đã clean
+## Snapshot Notion marked lịch sử
 
 Đã xử lý toàn bộ 72 mẫu theo chỉ đạo founder ngày 2026-12-04. Giữ nguyên 52 mẫu strict, khôi phục 11 mẫu đã xác minh mapping và thay đúng target/source lịch sử cho 6 mẫu. Không thêm category hoặc suy nhãn từ tên hàm.
 
-File ground truth chính để sử dụng là [vulnerabilities_notion_marked.json](smartbugs_format/vulnerabilities_notion_marked.json), gồm **69 mẫu** đã đối chiếu annotation, source, target và dòng theo hồ sơ review. Chưa chạy lại exploit; hai mẫu PoC bổ sung nằm trong file riêng dưới đây.
+Snapshot annotation lịch sử là [vulnerabilities_notion_marked.json](smartbugs_format/vulnerabilities_notion_marked.json), gồm **69 mẫu** đã đối chiếu annotation, source, target và dòng theo hồ sơ review. Snapshot này vẫn chứa các mẫu có vấn đề target/category nêu trong semantic_review.json; không dùng trực tiếp như nhãn chắc chắn. Chưa chạy lại exploit; hai mẫu PoC bổ sung nằm trong file riêng dưới đây.
 
 | Bộ dữ liệu | Contract | Vị trí | Nhóm category | Nguồn nhãn |
 |---|---:|---:|---:|---|

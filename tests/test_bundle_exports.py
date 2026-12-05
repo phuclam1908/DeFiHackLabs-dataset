@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "_tools"))
@@ -142,6 +143,69 @@ class PortableBundleTests(unittest.TestCase):
         runtime.validate(self.root)
         with self.assertRaisesRegex(ValueError, "already final"):
             promote_final.promote(self.root, self.root / "review.json")
+
+    @unittest.skipUnless(runtime.solc_path("0.8.20"), "local solc 0.8.20 required")
+    def test_replacing_category_retires_unreferenced_source_and_inventory(self):
+        receipt = self.receipt()
+        self.dump("review.json", receipt)
+        promote_final.promote(self.root, self.root / "review.json")
+        old = next(e for e in runtime.load(self.root / "final.json") if runtime.sample_id(e) == self.new_sample)["path"]
+        receipt["entry"]["vulnerabilities"][0]["category"] = "arithmetic"
+        self.dump("review.json", receipt)
+        before = {p.relative_to(self.root): p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
+        promote_final.promote(self.root, self.root / "review.json", dry_run=True, replace_existing=True)
+        self.assertEqual(before, {p.relative_to(self.root): p.read_bytes() for p in self.root.rglob("*") if p.is_file()})
+        result = promote_final.promote(self.root, self.root / "review.json", replace_existing=True)
+        manifest, _, _ = runtime.validate(self.root)
+        current = manifest["cases"][self.new_sample]["contract_path"]
+        self.assertIn("/arithmetic/", current)
+        self.assertFalse((self.root / old).exists())
+        self.assertNotIn(old, manifest["source_files"])
+        self.assertNotIn(old, manifest["cases"][self.new_sample]["source_files"])
+        self.assertTrue((Path(result["backup"]) / old).is_file())
+        final_paths = {e["path"] for e in runtime.load(self.root / "final.json")}
+        self.assertEqual(final_paths, {p.relative_to(self.root).as_posix() for p in (self.root / "contracts").rglob("*.sol")})
+
+    @unittest.skipUnless(runtime.solc_path("0.8.20"), "local solc 0.8.20 required")
+    def test_replacing_category_preserves_source_referenced_by_frozen_snapshot(self):
+        receipt = self.receipt()
+        receipt.update(address="0x" + "2" * 40, source_address="0x" + "2" * 40)
+        receipt["entry"]["source"] = self.entry["source"]
+        receipt["entry"]["vulnerabilities"][0]["category"] = "arithmetic"
+        self.dump("review.json", receipt)
+        snapshots = {f: (self.root / f).read_bytes() for f in ["ground_truth_body_only.json", "ground_truth_with_declarations.json"]}
+        promote_final.promote(self.root, self.root / "review.json", replace_existing=True)
+        self.assertTrue((self.root / self.entry["path"]).is_file())
+        self.assertIn(self.entry["path"], runtime.load(self.root / "manifest.json")["source_files"])
+        self.assertTrue(runtime.load(self.root / "manifest.json")["cases"][self.sample]["label_verified"])
+        for filename, data in snapshots.items():
+            self.assertEqual((self.root / filename).read_bytes(), data)
+        runtime.validate(self.root)
+
+    @unittest.skipUnless(runtime.solc_path("0.8.20"), "local solc 0.8.20 required")
+    def test_failed_replacement_restores_json_and_retired_source(self):
+        receipt = self.receipt()
+        self.dump("review.json", receipt)
+        promote_final.promote(self.root, self.root / "review.json")
+        before = {f: (self.root / f).read_bytes() for f in ["final.json", "manifest.json", "final_reviews.json"]}
+        old = next(e for e in runtime.load(self.root / "final.json") if runtime.sample_id(e) == self.new_sample)["path"]
+        receipt["entry"]["vulnerabilities"][0]["category"] = "arithmetic"
+        self.dump("review.json", receipt)
+        validate = runtime.validate
+        calls = []
+        def fail_after_write(*args, **kwargs):
+            calls.append(1)
+            if len(calls) == 2:
+                raise ValueError("synthetic post-write validation failure")
+            return validate(*args, **kwargs)
+        with patch.object(promote_final.runtime, "validate", side_effect=fail_after_write):
+            with self.assertRaisesRegex(ValueError, "post-write"):
+                promote_final.promote(self.root, self.root / "review.json", replace_existing=True)
+        for filename, data in before.items():
+            self.assertEqual((self.root / filename).read_bytes(), data)
+        self.assertTrue((self.root / old).is_file())
+        self.assertFalse((self.root / old.replace("/access_control/", "/arithmetic/")).exists())
+        runtime.validate(self.root)
 
 
 if __name__ == "__main__":

@@ -101,6 +101,11 @@ def promote(root, receipt_path, dry_run=False, replace_existing=False, artifacts
         if compiled["solc_ok"] != 1:
             raise ValueError("Reviewed contract must compile before promotion: " + compiled["error"])
     final = sorted([e for e in final if runtime.sample_id(e) != sample] + [entry], key=runtime.sample_id)
+    referenced = {e["path"] for e in final}
+    for spec in manifest["ground_truth_files"]:
+        if spec["path"] != "final.json":
+            referenced.update(e["path"] for e in runtime.load(root / spec["path"]))
+    retired = {existing["path"]} - referenced if existing else set()
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     proof = {"reviewer": receipt["reviewer"], "evidence": evidence, "checks": receipt["checks"],
              "reviewed_at_utc": stamp, "label_sha256": runtime.label_hash(entry),
@@ -117,14 +122,23 @@ def promote(root, receipt_path, dry_run=False, replace_existing=False, artifacts
     for filename in ["final.json", "final_reviews.json", "manifest.json"]:
         shutil.copyfile(root / filename, backup / filename)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    if not destination.exists():
+    created_destination = not destination.exists()
+    if created_destination:
         destination.write_bytes(raw)
     if prior:
-        metadata = {**prior, "latest_final_review": proof}
+        metadata = {**prior, "contract_path": entry["path"], "latest_final_review": proof,
+                    "label_verified": True, "semantic_verification_status": "manual_receipt_verified",
+                    "label_verification_scope": "explicit manual review receipt"}
     else:
         metadata["latest_final_review"] = proof
+    metadata["source_files"] = sorted((set(metadata.get("source_files", [])) - retired) | {entry["path"]})
     manifest["cases"][sample] = metadata
     manifest["source_files"][entry["path"]] = receipt["source_sha256"]
+    for relative in retired:
+        saved = backup / relative
+        saved.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(root / relative, saved)
+        del manifest["source_files"][relative]
     for spec in manifest["ground_truth_files"]:
         if spec["path"] == "final.json":
             spec.setdefault("initial_count", spec["count"])
@@ -134,11 +148,23 @@ def promote(root, receipt_path, dry_run=False, replace_existing=False, artifacts
     reviews["contracts"][sample] = proof
     receipt_output = root / "review_receipts" / (stamp + "_" + sample + ".json")
     receipt_output.parent.mkdir(exist_ok=True)
-    atomic_json(receipt_output, receipt)
-    atomic_json(root / "manifest.json", manifest)
-    atomic_json(root / "final_reviews.json", reviews)
-    atomic_json(root / "final.json", final)
-    runtime.validate(root)
+    try:
+        atomic_json(receipt_output, receipt)
+        atomic_json(root / "manifest.json", manifest)
+        atomic_json(root / "final_reviews.json", reviews)
+        atomic_json(root / "final.json", final)
+        for relative in retired:
+            (root / relative).unlink()
+        runtime.validate(root)
+    except Exception:
+        for filename in ["final.json", "final_reviews.json", "manifest.json"]:
+            shutil.copyfile(backup / filename, root / filename)
+        for relative in retired:
+            shutil.copyfile(backup / relative, root / relative)
+        if created_destination:
+            destination.unlink(missing_ok=True)
+        receipt_output.unlink(missing_ok=True)
+        raise
     return {"dry_run": False, "sample_id": sample, "name": entry["name"], "final_count": len(final), "backup": str(backup)}
 
 

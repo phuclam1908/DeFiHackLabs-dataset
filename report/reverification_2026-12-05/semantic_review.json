@@ -1,0 +1,863 @@
+{
+  "schema_version": 1,
+  "reviewed_base_commit": "f4ac3f9adafb038c78f2a8813825bf55cfdbeedc",
+  "scope": "Saved PoC/source static comparison. No exploit replay, live historical lookup or complete semantic audit of remaining cases. Original annotation snapshots remain historical evidence, not certification.",
+  "cases": {
+    "poly_0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95.sol": {
+      "project": "SafeDollar",
+      "kind": "wrong_vulnerable_target",
+      "reason": "Source hiện tại là MTokenERC777, dòng 1958 burn trong transfer. PoC tương tác SdoRewardPOOL 0x17684f4d5385fac79e75ceafc93f22d90066ed5c. Hành vi token giảm phát không chứng minh lỗi arithmetic tại token.",
+      "required_review": "Tìm source SdoRewardPool tại Polygon block 16225172; xác minh accounting với token có phí/burn và gán lại target/category/dòng.",
+      "block_same_target_promotion": true,
+      "candidate_labels_preserved": true,
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-06/SafeDollar_exp.sol",
+      "saved_poc_key": "src/test/2021-06/SafeDollar_exp.sol",
+      "saved_poc_sha256": "55394bc7c4189f27e029a4da3629120efda9c515829c1d112b9fc852852bac29",
+      "source_path": "smartbugs_format/dataset/arithmetic/poly_0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95.sol",
+      "source_sha256": "a626853733d964f9322024052c4cdab36284de71b7d75e913c54787ab90b75c9",
+      "source_excerpt": [
+        {
+          "line": 1955,
+          "text": "                    }"
+        },
+        {
+          "line": 1956,
+          "text": "                }"
+        },
+        {
+          "line": 1957,
+          "text": "                if (_burnAmount > 0) {"
+        },
+        {
+          "line": 1958,
+          "text": "                    _burn(from, _burnAmount, \"\", \"\");"
+        },
+        {
+          "line": 1959,
+          "text": "                }"
+        },
+        {
+          "line": 1960,
+          "text": "            }"
+        },
+        {
+          "line": 1961,
+          "text": "        }"
+        },
+        {
+          "line": 1962,
+          "text": ""
+        },
+        {
+          "line": 1963,
+          "text": "        _balances[from] = _balances[from].sub(_amount, \"MTokenERC777: transfer amount exceeds balance\");"
+        },
+        {
+          "line": 1964,
+          "text": "        _balances[to] = _balances[to].add(_amount);"
+        },
+        {
+          "line": 1965,
+          "text": "        _amountSent = _amount;"
+        },
+        {
+          "line": 1966,
+          "text": ""
+        },
+        {
+          "line": 1967,
+          "text": "        emit Sent(_operator, from, to, _amount, userData, operatorData);"
+        },
+        {
+          "line": 1968,
+          "text": "        emit Transfer(from, to, _amount);"
+        },
+        {
+          "line": 1969,
+          "text": "    }"
+        },
+        {
+          "line": 1970,
+          "text": ""
+        },
+        {
+          "line": 1971,
+          "text": "    /* ========== EMERGENCY ========== */"
+        },
+        {
+          "line": 1972,
+          "text": ""
+        },
+        {
+          "line": 1973,
+          "text": "    function governanceRecoverUnsupported("
+        },
+        {
+          "line": 1974,
+          "text": "        IERC20 _token,"
+        },
+        {
+          "line": 1975,
+          "text": "        uint256 _amount,"
+        },
+        {
+          "line": 1976,
+          "text": "        address _to"
+        }
+      ],
+      "evidence_inputs": "smartbugs_format/notion_marked_evidence/inputs.json"
+    },
+    "avax_0xc007f27b757a782c833c568f5851ae1dfe0e6ec7.sol": {
+      "project": "Platypusdefi",
+      "kind": "category_unsubstantiated",
+      "reason": "Dòng 2097 là isSolvent(..., true) và require ở dòng 2098; nhãn arithmetic chưa được chứng minh bằng lỗi số học. Cần đối chiếu logic solvency/collateral; binding implementation với địa chỉ Master trong PoC cũng cần kiểm tra.",
+      "required_review": "Review logic solvency/emergencyWithdraw và mapping taxonomy; không ép logic flaw vào arithmetic.",
+      "block_same_target_promotion": false,
+      "candidate_labels_preserved": true,
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-02/Platypus_exp.sol",
+      "saved_poc_key": "src/test/2023-02/Platypus_exp.sol",
+      "saved_poc_sha256": "75a6e4d5decc65a0b72f25c1a640007aab63afeb849a1c4f26ac9f65d6912dbc",
+      "source_path": "smartbugs_format/dataset/arithmetic/avax_0xc007f27b757a782c833c568f5851ae1dfe0e6ec7.sol",
+      "source_sha256": "02f3e98a2610b4ee7cbc6572fa9a37cbc6e7718c2a4845b7f0acc37c02333131",
+      "source_excerpt": [
+        {
+          "line": 2094,
+          "text": "        UserInfo storage user = userInfo[_pid][msg.sender];"
+        },
+        {
+          "line": 2095,
+          "text": ""
+        },
+        {
+          "line": 2096,
+          "text": "        if (address(platypusTreasure) != address(0x00)) {"
+        },
+        {
+          "line": 2097,
+          "text": "            (bool isSolvent, ) = platypusTreasure.isSolvent(msg.sender, address(poolInfo[_pid].lpToken), true);"
+        },
+        {
+          "line": 2098,
+          "text": "            require(isSolvent, 'remaining amount exceeds collateral factor');"
+        },
+        {
+          "line": 2099,
+          "text": "        }"
+        },
+        {
+          "line": 2100,
+          "text": ""
+        },
+        {
+          "line": 2101,
+          "text": "        // reset rewarder before we update lpSupply and sumOfFactors"
+        },
+        {
+          "line": 2102,
+          "text": "        IBoostedMultiRewarder rewarder = pool.rewarder;"
+        },
+        {
+          "line": 2103,
+          "text": "        if (address(rewarder) != address(0)) {"
+        },
+        {
+          "line": 2104,
+          "text": "            rewarder.onPtpReward(msg.sender, user.amount, 0, user.factor, 0);"
+        },
+        {
+          "line": 2105,
+          "text": "        }"
+        },
+        {
+          "line": 2106,
+          "text": ""
+        },
+        {
+          "line": 2107,
+          "text": "        // SafeERC20 is not needed as Asset will revert if transfer fails"
+        },
+        {
+          "line": 2108,
+          "text": "        pool.lpToken.transfer(address(msg.sender), user.amount);"
+        },
+        {
+          "line": 2109,
+          "text": ""
+        },
+        {
+          "line": 2110,
+          "text": "        // update non-dialuting factor"
+        },
+        {
+          "line": 2111,
+          "text": "        pool.sumOfFactors -= user.factor;"
+        },
+        {
+          "line": 2112,
+          "text": ""
+        },
+        {
+          "line": 2113,
+          "text": "        user.amount = 0;"
+        },
+        {
+          "line": 2114,
+          "text": "        user.factor = 0;"
+        },
+        {
+          "line": 2115,
+          "text": "        user.rewardDebt = 0;"
+        }
+      ],
+      "evidence_inputs": "smartbugs_format/notion_marked_evidence/inputs.json"
+    },
+    "bsc_0x71e3056aa4985de9f5441f079e6c74454a3c95f0.sol": {
+      "project": "RedKeysCoin",
+      "kind": "category_unsubstantiated",
+      "reason": "Hai nhãn arithmetic và bad_randomness cùng chỉ vào header randomNumber() dòng 211. Body dùng block.timestamp/prevrandao/coinbase...; chưa có bằng chứng riêng cho arithmetic.",
+      "required_review": "Đánh giá predictability của RNG và chọn dòng statement; chỉ giữ category được chứng minh, bỏ arithmetic nếu không có căn cứ.",
+      "block_same_target_promotion": false,
+      "candidate_labels_preserved": true,
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-05/RedKeysCoin_exp.sol",
+      "saved_poc_key": "src/test/2024-05/RedKeysCoin_exp.sol",
+      "saved_poc_sha256": "31dd0a7a07d250b43833561af68bebf8e1bdb98e46375cbe48d3397f3484d5bc",
+      "source_path": "smartbugs_format/dataset/arithmetic/bsc_0x71e3056aa4985de9f5441f079e6c74454a3c95f0.sol",
+      "source_sha256": "9b1dfccc4e089d4e073dbdbdb4f269841239c4f67886226c0251468c5ad00dad",
+      "source_excerpt": [
+        {
+          "line": 208,
+          "text": "        emit Game(counter);"
+        },
+        {
+          "line": 209,
+          "text": "    }"
+        },
+        {
+          "line": 210,
+          "text": ""
+        },
+        {
+          "line": 211,
+          "text": "    function randomNumber() internal view returns (uint256) {"
+        },
+        {
+          "line": 212,
+          "text": "        uint256 seed = uint256("
+        },
+        {
+          "line": 213,
+          "text": "            keccak256("
+        },
+        {
+          "line": 214,
+          "text": "                abi.encodePacked("
+        },
+        {
+          "line": 215,
+          "text": "                    counter +"
+        },
+        {
+          "line": 216,
+          "text": "                        block.timestamp +"
+        },
+        {
+          "line": 217,
+          "text": "                        block.prevrandao +"
+        },
+        {
+          "line": 218,
+          "text": "                        (("
+        },
+        {
+          "line": 219,
+          "text": "                            uint256(keccak256(abi.encodePacked(block.coinbase)))"
+        },
+        {
+          "line": 220,
+          "text": "                        ) / (block.timestamp)) +"
+        },
+        {
+          "line": 221,
+          "text": "                        block.gaslimit +"
+        },
+        {
+          "line": 222,
+          "text": "                        ((uint256(keccak256(abi.encodePacked(msg.sender)))) /"
+        },
+        {
+          "line": 223,
+          "text": "                            (block.timestamp)) +"
+        },
+        {
+          "line": 224,
+          "text": "                        block.number"
+        },
+        {
+          "line": 225,
+          "text": "                )"
+        },
+        {
+          "line": 226,
+          "text": "            )"
+        },
+        {
+          "line": 227,
+          "text": "        );"
+        },
+        {
+          "line": 228,
+          "text": ""
+        },
+        {
+          "line": 229,
+          "text": "        return (seed - ((seed / 1000) * 1000));"
+        }
+      ],
+      "evidence_inputs": "smartbugs_format/notion_marked_evidence/inputs.json"
+    },
+    "eth_0x35a254223960c18b69c0526c46b013d022e93902.sol": {
+      "project": "UPS",
+      "kind": "category_unsubstantiated",
+      "reason": "Dòng 597 burn token của pool UNIv2; sync ở dòng 611. Cần chứng minh taxonomy cho logic pool-burn/manipulation, chưa đủ căn cứ gán front_running.",
+      "required_review": "Đọc toàn bộ đường gọi burn/pool sync và giao dịch PoC; review category riêng.",
+      "block_same_target_promotion": false,
+      "candidate_labels_preserved": true,
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-01/Upswing_exp.sol",
+      "saved_poc_key": "src/test/2023-01/Upswing_exp.sol",
+      "saved_poc_sha256": "7090fd9c69573560bb4fb3a8939f29c9d6bae5e43cde083fc72aa48ddb33a4f0",
+      "source_path": "smartbugs_format/dataset/front_running/eth_0x35a254223960c18b69c0526c46b013d022e93902.sol",
+      "source_sha256": "93c12f4b1f2914cd17ec212f73dea0a83ff631c33fa201062089e935a47f32fe",
+      "source_excerpt": [
+        {
+          "line": 594,
+          "text": "            sellPressure[_address] = 0;"
+        },
+        {
+          "line": 595,
+          "text": "            addToSteam(_address, amount);"
+        },
+        {
+          "line": 596,
+          "text": "            "
+        },
+        {
+          "line": 597,
+          "text": "            ERC20._burn(UNIv2, amount);"
+        },
+        {
+          "line": 598,
+          "text": ""
+        },
+        {
+          "line": 599,
+          "text": "            _UPSBurned = _UPSBurned.add(amount);"
+        },
+        {
+          "line": 600,
+          "text": "            emit BurnedFromLiquidityPool(_address, amount);"
+        },
+        {
+          "line": 601,
+          "text": "            "
+        },
+        {
+          "line": 602,
+          "text": "            _generateSteamFromUPSBurn(_address);"
+        },
+        {
+          "line": 603,
+          "text": "            emit SteamGenerated(_address, amount);"
+        },
+        {
+          "line": 604,
+          "text": "            "
+        },
+        {
+          "line": 605,
+          "text": "            txCount[_address] = 0;"
+        },
+        {
+          "line": 606,
+          "text": "        } else if (amount > 0) {"
+        },
+        {
+          "line": 607,
+          "text": "            sellPressure[_address] = sellPressure[_address].div(2);"
+        },
+        {
+          "line": 608,
+          "text": "        }"
+        },
+        {
+          "line": 609,
+          "text": "        "
+        },
+        {
+          "line": 610,
+          "text": "        "
+        },
+        {
+          "line": 611,
+          "text": "       IUNIv2(UNIv2).sync();"
+        },
+        {
+          "line": 612,
+          "text": "    }"
+        },
+        {
+          "line": 613,
+          "text": "    "
+        },
+        {
+          "line": 614,
+          "text": "    function UPSMath(uint256 n) internal pure returns(uint256){"
+        },
+        {
+          "line": 615,
+          "text": "        uint _t = n*n + 1;"
+        }
+      ],
+      "evidence_inputs": "smartbugs_format/notion_marked_evidence/inputs.json"
+    },
+    "eth_0xff20817765cb7f73d4bde2e66e067e58d11095c2.sol": {
+      "project": "Cream Finance",
+      "kind": "wrong_vulnerable_target",
+      "reason": "Source hiện tại là Amp; dòng 1668 gọi hook token. PoC borrow qua crAMP 0x2db6c82ce72c8d7d770ba1b5f5ed0b6e075066d6. Hook token tự nó chưa chứng minh Amp là contract có lỗi trong giao thức lending.",
+      "required_review": "Thu thập đúng crAMP/implementation tại block 13125070 và xác định đoạn cập nhật trạng thái/kiểm tra reentrancy của thị trường.",
+      "block_same_target_promotion": true,
+      "candidate_labels_preserved": true,
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-08/Cream_exp.sol",
+      "saved_poc_key": "src/test/2021-08/Cream_exp.sol",
+      "saved_poc_sha256": "cf6b222e9adaa83d79a071d1d8656581d516cde227a22eb70711239061b58821",
+      "source_path": "smartbugs_format/dataset/reentrancy/eth_0xff20817765cb7f73d4bde2e66e067e58d11095c2.sol",
+      "source_sha256": "2bce26dd5d967a62421ce365bc8142b5a81b5f3fca822ea9c9a3aa219b8af806",
+      "source_excerpt": [
+        {
+          "line": 1665,
+          "text": "            }"
+        },
+        {
+          "line": 1666,
+          "text": "        }"
+        },
+        {
+          "line": 1667,
+          "text": ""
+        },
+        {
+          "line": 1668,
+          "text": "        _callPreTransferHooks("
+        },
+        {
+          "line": 1669,
+          "text": "            _fromPartition,"
+        },
+        {
+          "line": 1670,
+          "text": "            _operator,"
+        },
+        {
+          "line": 1671,
+          "text": "            _from,"
+        },
+        {
+          "line": 1672,
+          "text": "            _to,"
+        },
+        {
+          "line": 1673,
+          "text": "            _value,"
+        },
+        {
+          "line": 1674,
+          "text": "            _data,"
+        },
+        {
+          "line": 1675,
+          "text": "            _operatorData"
+        },
+        {
+          "line": 1676,
+          "text": "        );"
+        },
+        {
+          "line": 1677,
+          "text": ""
+        },
+        {
+          "line": 1678,
+          "text": "        require("
+        },
+        {
+          "line": 1679,
+          "text": "            _balanceOfByPartition[_from][_fromPartition] >= _value,"
+        },
+        {
+          "line": 1680,
+          "text": "            EC_52_INSUFFICIENT_BALANCE"
+        },
+        {
+          "line": 1681,
+          "text": "        );"
+        },
+        {
+          "line": 1682,
+          "text": ""
+        },
+        {
+          "line": 1683,
+          "text": "        bytes32 toPartition = PartitionUtils._getDestinationPartition("
+        },
+        {
+          "line": 1684,
+          "text": "            _data,"
+        },
+        {
+          "line": 1685,
+          "text": "            _fromPartition"
+        },
+        {
+          "line": 1686,
+          "text": "        );"
+        }
+      ],
+      "evidence_inputs": "smartbugs_format/notion_marked_evidence/inputs.json"
+    },
+    "eth_0xc9f27a50f82571c1c8423a42970613b8dbda14ef.sol": {
+      "project": "Visor Finance",
+      "kind": "category_unsubstantiated",
+      "reason": "Dòng 1720 tin owner() từ contract from do caller chọn, sau đó gọi delegatedTransferERC20 và mint shares. Nhãn reentrancy chưa được chứng minh chỉ bằng việc có external call.",
+      "required_review": "Review validation của from, callback giả và collateral trước mint; chọn category có định nghĩa rõ hoặc để ngoài taxonomy hiện hành.",
+      "block_same_target_promotion": false,
+      "candidate_labels_preserved": true,
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-12/Visor_exp.sol",
+      "saved_poc_key": "src/test/2021-12/Visor_exp.sol",
+      "saved_poc_sha256": "b940f6bf00db087a501bc2ecc4895bcf0b9c397092e56e423525f3863527d698",
+      "source_path": "smartbugs_format/dataset/reentrancy/eth_0xc9f27a50f82571c1c8423a42970613b8dbda14ef.sol",
+      "source_sha256": "97da852350084046bfe78d9858dd929045f7118d5b90d6261f16051490f599d3",
+      "source_excerpt": [
+        {
+          "line": 1717,
+          "text": "        }"
+        },
+        {
+          "line": 1718,
+          "text": ""
+        },
+        {
+          "line": 1719,
+          "text": "        if(isContract(from)) {"
+        },
+        {
+          "line": 1720,
+          "text": "          require(IVisor(from).owner() == msg.sender); "
+        },
+        {
+          "line": 1721,
+          "text": "          IVisor(from).delegatedTransferERC20(address(visr), address(this), visrDeposit);"
+        },
+        {
+          "line": 1722,
+          "text": "        }"
+        },
+        {
+          "line": 1723,
+          "text": "        else {"
+        },
+        {
+          "line": 1724,
+          "text": "          visr.safeTransferFrom(from, address(this), visrDeposit);"
+        },
+        {
+          "line": 1725,
+          "text": "        }"
+        },
+        {
+          "line": 1726,
+          "text": ""
+        },
+        {
+          "line": 1727,
+          "text": "        vvisr.mint(to, shares);"
+        },
+        {
+          "line": 1728,
+          "text": "    }"
+        },
+        {
+          "line": 1729,
+          "text": ""
+        },
+        {
+          "line": 1730,
+          "text": "    // @param shares Number of rewards shares to redeem for VISR"
+        },
+        {
+          "line": 1731,
+          "text": "    // @param to Address to which redeemed pool assets are sent"
+        },
+        {
+          "line": 1732,
+          "text": "    // @param from Address from which liquidity tokens are sent"
+        },
+        {
+          "line": 1733,
+          "text": "    // @return rewards Amount of visr redeemed by the submitted liquidity tokens"
+        },
+        {
+          "line": 1734,
+          "text": "    function withdraw("
+        },
+        {
+          "line": 1735,
+          "text": "        uint256 shares,"
+        },
+        {
+          "line": 1736,
+          "text": "        address to,"
+        },
+        {
+          "line": 1737,
+          "text": "        address payable from"
+        },
+        {
+          "line": 1738,
+          "text": "    ) external returns (uint256 rewards) {"
+        }
+      ],
+      "evidence_inputs": "smartbugs_format/notion_marked_evidence/inputs.json"
+    },
+    "gnosis_0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9.sol": {
+      "project": "Hundred Finance",
+      "kind": "wrong_vulnerable_target",
+      "reason": "Source hiện tại là PermittableToken; dòng 724/730 gọi hook sau transfer. PoC liệt kê hToken 0x243e33aa7f6787154a8e59d3c27a66db3f8818ee và các thị trường khác; không liệt kê target token hiện tại.",
+      "required_review": "Tìm source hToken/implementation đúng block Gnosis 21120319, đối chiếu luồng borrow và callback rồi gán lại dòng.",
+      "block_same_target_promotion": true,
+      "candidate_labels_preserved": true,
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-03/HundredFinance_exp.sol",
+      "saved_poc_key": "src/test/2022-03/HundredFinance_exp.sol",
+      "saved_poc_sha256": "0c20c431200552e2b4ee877eb0e0652d95a1e7efe8ff00a52474b5537f7ed0ab",
+      "source_path": "smartbugs_format/dataset/reentrancy/gnosis_0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9.sol",
+      "source_sha256": "15dcdba8455660f9d5dd4cb2dcc4a23f9acfd4769fa22f4cdf066f36ee3222b7",
+      "source_excerpt": [
+        {
+          "line": 721,
+          "text": ""
+        },
+        {
+          "line": 722,
+          "text": "    function transfer(address _to, uint256 _value) public returns (bool) {"
+        },
+        {
+          "line": 723,
+          "text": "        require(superTransfer(_to, _value));"
+        },
+        {
+          "line": 724,
+          "text": "        callAfterTransfer(msg.sender, _to, _value);"
+        },
+        {
+          "line": 725,
+          "text": "        return true;"
+        },
+        {
+          "line": 726,
+          "text": "    }"
+        },
+        {
+          "line": 727,
+          "text": ""
+        },
+        {
+          "line": 728,
+          "text": "    function transferFrom(address _from, address _to, uint256 _value) public returns (bool) {"
+        },
+        {
+          "line": 729,
+          "text": "        require(super.transferFrom(_from, _to, _value));"
+        },
+        {
+          "line": 730,
+          "text": "        callAfterTransfer(_from, _to, _value);"
+        },
+        {
+          "line": 731,
+          "text": "        return true;"
+        },
+        {
+          "line": 732,
+          "text": "    }"
+        },
+        {
+          "line": 733,
+          "text": ""
+        },
+        {
+          "line": 734,
+          "text": "    /**"
+        },
+        {
+          "line": 735,
+          "text": "     * @dev Internal function that calls onTokenTransfer callback on the receiver after the successful transfer."
+        },
+        {
+          "line": 736,
+          "text": "     * Since it is not present in the original ERC677 standard, the callback is only called on the bridge contract,"
+        },
+        {
+          "line": 737,
+          "text": "     * in order to simplify UX. In other cases, this token complies with the ERC677/ERC20 standard."
+        },
+        {
+          "line": 738,
+          "text": "     * @param _from tokens sender address."
+        },
+        {
+          "line": 739,
+          "text": "     * @param _to tokens receiver address."
+        },
+        {
+          "line": 740,
+          "text": "     * @param _value amount of sent tokens."
+        },
+        {
+          "line": 741,
+          "text": "     */"
+        },
+        {
+          "line": 742,
+          "text": "    function callAfterTransfer(address _from, address _to, uint256 _value) internal {"
+        },
+        {
+          "line": 743,
+          "text": "        if (isBridge(_to)) {"
+        },
+        {
+          "line": 744,
+          "text": "            require(contractFallback(_from, _to, _value, new bytes(0)));"
+        },
+        {
+          "line": 745,
+          "text": "        }"
+        },
+        {
+          "line": 746,
+          "text": "    }"
+        },
+        {
+          "line": 747,
+          "text": ""
+        },
+        {
+          "line": 748,
+          "text": "    function isBridge(address _address) public view returns (bool) {"
+        }
+      ],
+      "evidence_inputs": "smartbugs_format/notion_marked_evidence/inputs.json"
+    },
+    "bsc_0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7.sol": {
+      "project": "MidasCapital",
+      "kind": "target_incident_mismatch",
+      "reason": "PoC đã lưu chạy Polygon block 38118347; source/ID hiện tại thuộc BSC và dòng 2551 là phép chia redeem. Chưa có binding cho cùng chain, vụ hack và phiên bản source. Không dùng source BSC này làm GT reentrancy của PoC Polygon.",
+      "required_review": "Tìm đúng target Polygon và source lịch sử của vụ 2023-01; hoặc tách vụ BSC thành hồ sơ độc lập với PoC/nhãn riêng.",
+      "block_same_target_promotion": true,
+      "candidate_labels_preserved": true,
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-01/Midas_exp.sol",
+      "saved_poc_key": "src/test/2023-01/Midas_exp.sol",
+      "saved_poc_sha256": "92294ad3861d053fc7d6c880e0f8332a5e55408d482e54b9ccd49f124b39ab6b",
+      "source_path": "smartbugs_format/dataset/reentrancy/bsc_0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7.sol",
+      "source_sha256": "38d5498ce8c795f2f962face41c5835dd10a0eb48dd8b6c6bd8a8158fa5467c0",
+      "source_excerpt": [
+        {
+          "line": 2548,
+          "text": "       *  redeemAmount = redeemAmountIn"
+        },
+        {
+          "line": 2549,
+          "text": "       */"
+        },
+        {
+          "line": 2550,
+          "text": ""
+        },
+        {
+          "line": 2551,
+          "text": "      (vars.mathErr, vars.redeemTokens) = divScalarByExpTruncate("
+        },
+        {
+          "line": 2552,
+          "text": "        redeemAmountIn,"
+        },
+        {
+          "line": 2553,
+          "text": "        Exp({ mantissa: vars.exchangeRateMantissa })"
+        },
+        {
+          "line": 2554,
+          "text": "      );"
+        },
+        {
+          "line": 2555,
+          "text": "      if (vars.mathErr != MathError.NO_ERROR) {"
+        },
+        {
+          "line": 2556,
+          "text": "        return"
+        },
+        {
+          "line": 2557,
+          "text": "          failOpaque(Error.MATH_ERROR, FailureInfo.REDEEM_EXCHANGE_AMOUNT_CALCULATION_FAILED, uint256(vars.mathErr));"
+        },
+        {
+          "line": 2558,
+          "text": "      }"
+        },
+        {
+          "line": 2559,
+          "text": ""
+        },
+        {
+          "line": 2560,
+          "text": "      vars.redeemAmount = redeemAmountIn;"
+        },
+        {
+          "line": 2561,
+          "text": "    }"
+        },
+        {
+          "line": 2562,
+          "text": ""
+        },
+        {
+          "line": 2563,
+          "text": "    // don't allow dust tokens/assets to be left after"
+        },
+        {
+          "line": 2564,
+          "text": "    if (totalSupply - vars.redeemTokens < 1000) vars.redeemTokens = totalSupply;"
+        },
+        {
+          "line": 2565,
+          "text": ""
+        },
+        {
+          "line": 2566,
+          "text": "    /* Fail if redeem not allowed */"
+        },
+        {
+          "line": 2567,
+          "text": "    uint256 allowed = comptroller.redeemAllowed(address(this), redeemer, vars.redeemTokens);"
+        },
+        {
+          "line": 2568,
+          "text": "    if (allowed != 0) {"
+        },
+        {
+          "line": 2569,
+          "text": "      return failOpaque(Error.COMPTROLLER_REJECTION, FailureInfo.REDEEM_COMPTROLLER_REJECTION, allowed);"
+        }
+      ],
+      "evidence_inputs": "smartbugs_format/notion_marked_evidence/inputs.json"
+    }
+  }
+}

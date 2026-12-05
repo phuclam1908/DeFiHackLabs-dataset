@@ -1,0 +1,42 @@
+{
+  "reviewed_base_commit": "f4ac3f9adafb038c78f2a8813825bf55cfdbeedc",
+  "status": "review branch only; do not merge yet",
+  "changes": {
+    "final": [
+      40,
+      33
+    ],
+    "with_declarations": [
+      63,
+      55
+    ],
+    "manual_review": [
+      101,
+      109
+    ],
+    "quarantined_ids": [
+      "avax_0xc007f27b757a782c833c568f5851ae1dfe0e6ec7.sol",
+      "bsc_0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7.sol",
+      "bsc_0x71e3056aa4985de9f5441f079e6c74454a3c95f0.sol",
+      "eth_0x35a254223960c18b69c0526c46b013d022e93902.sol",
+      "eth_0xc9f27a50f82571c1c8423a42970613b8dbda14ef.sol",
+      "eth_0xff20817765cb7f73d4bde2e66e067e58d11095c2.sol",
+      "gnosis_0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9.sol",
+      "poly_0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95.sol"
+    ],
+    "target_promotion_holds": 4
+  },
+  "evaluation": "Canonical chain/address keys; original .sol names retained; basename-only ambiguity fails explicitly. External evaluator adapter tested using an interface-compatible synthetic evaluator; the external evaluate.py is unavailable locally.",
+  "promotion": "Category replacement retires only unreferenced paths from disk and manifest; source backup and validation rollback tested.",
+  "remaining_semantics": "33/55 have no currently recorded hold; no claim of complete semantic verification or exploit replay.",
+  "historical_evidence": "Legacy 69/71 annotation GT and original statistics workbook retained as historical inputs. Active workbooks are in dataset_bundles_2026-12-05.",
+  "old_final_sha256": "661befb003a90ca78d5234cdc02462ee22f895370b97cf9e771ca453c4c16fdd",
+  "new_final_sha256": "6973bf2975172ebd4a2b287cb47c42ba37a42fe90dae8d1fc8d79307972a25ac",
+  "validation": {
+    "unit_tests": 70,
+    "ready_compile_passed": 55,
+    "ready_compile_total": 55,
+    "static_export_check": "passed",
+    "external_evaluate_py": "not available; adapter checked with compatible synthetic evaluator"
+  }
+}

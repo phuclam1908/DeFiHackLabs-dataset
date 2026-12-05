@@ -35,6 +35,17 @@ def save_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def portable(value, root):
+    """Normalize executor paths in generated reports, preserving source provenance."""
+    if isinstance(value, dict):
+        return {key: portable(item, root) for key, item in value.items()}
+    if isinstance(value, list):
+        return [portable(item, root) for item in value]
+    if isinstance(value, str):
+        return value.replace(str(Path.home() / ".solc-select/artifacts"), "$SOLC_SELECT_ARTIFACTS").replace(str(root), ".")
+    return value
+
+
 def save_csv(path, rows):
     if not rows:
         return
@@ -89,7 +100,7 @@ def main():
     def run_command(label, command, cwd=root, timeout=300):
         if args.reuse_results:
             old = next((r for r in previous["commands"] if r["label"] == label), None)
-            if old and old["argv"] == command and old["cwd"] == str(cwd):
+            if old and old["argv"] == portable(command, root) and old["cwd"] == portable(str(cwd), root):
                 summary["commands"].append({**old, "reused_unchanged_inputs": True})
                 check(old["exit_code"] == 0, "command_failed", old)
                 print(label, "reused", old["exit_code"], flush=True)
@@ -411,7 +422,8 @@ def main():
                               "DASP categories are inherited; this run does not independently reclassify vulnerabilities.",
                               "Declaration annotations remain declaration annotations; do not assume every label is a statement.",
                               "Legacy compilation and legacy labels are reported separately from the clean subset."]
-    save_json(out / "summary.json", summary)
+    summary["path_convention"] = "Executor paths are repository-relative; $SOLC_SELECT_ARTIFACTS denotes the local compiler directory. Original upstream compilation source paths are retained."
+    save_json(out / "summary.json", portable(summary, root))
     print(json.dumps({"clean_snapshot_integrity_passed": not errors, "integrity_errors": errors,
                       "compilation": {s: {k: v for k, v in summary["compilation"][s].items()
                                            if k not in {"unavailable", "failures"}}
