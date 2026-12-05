@@ -1,0 +1,71 @@
+OK: 20/20 verified records valid (offline replay passed); counts={'verified_on_saved_source_with_line': 11, 'confirmed_fixed_not_vulnerable': 1, 'wrong_contract_or_impl_saved': 6, 'verified_vulnerable_no_notion_inline_marker': 2}
+[ 1/20] Verifying GYMNetwork (bsc 0x0288fba0)...
+[ 2/20] Verifying GYMNetwork (bsc 0xb131c1cc)...
+[ 3/20] Verifying Templedao (eth 0xd2869042)...
+[ 4/20] Verifying MBC (bsc 0x4e87880a)...
+[ 5/20] Verifying SafeMoon (bsc 0x42981d0b)...
+[ 6/20] Verifying LegendaryMoneyMonNft (bsc 0x92D60629)...
+[ 7/20] Verifying BYToken (bsc 0x6f50cffE)...
+[ 8/20] Verifying Uranium (bsc 0xA943eA14)...
+[ 9/20] Verifying PancakeBunny (bsc 0x819eea71)...
+[10/20] Verifying RL Token (bsc 0x4bbfae57)...
+[11/20] Verifying DYNA (bsc 0xa7b5eabc)...
+[12/20] Verifying HundredFinance (opt 0x7100cbca)...
+[13/20] Verifying Swapos V2 (eth 0x8ce2F928)...
+[14/20] Verifying BabyDogeCoin02 (bsc 0xc7486730)...
+[15/20] Verifying Rari Capital (eth 0xe16db319)...
+[16/20] Verifying GoodDollar (eth 0x0c6c80d2)...
+[17/20] Verifying PredyFinance (arb 0x7b8b944a)...
+[18/20] Verifying Dexible (eth 0x33e690ae)...
+[19/20] Verifying Rico (arb 0x598c6c1c)...
+[20/20] Verifying MixedSwapRouter (arb 0x58637aaa)...
+test_annotation_inside_a_string_is_ignored (test_notion_marked.AnnotationMappingTests.test_annotation_inside_a_string_is_ignored) ... ok
+test_attack_flow_arrows_do_not_become_annotations (test_notion_marked.AnnotationMappingTests.test_attack_flow_arrows_do_not_become_annotations) ... ok
+test_body_annotation_is_not_mapped_to_function_declaration (test_notion_marked.AnnotationMappingTests.test_body_annotation_is_not_mapped_to_function_declaration) ... ok
+test_copied_source_annotations_cannot_supply_notion_evidence (test_notion_marked.AnnotationMappingTests.test_copied_source_annotations_cannot_supply_notion_evidence) ... ok
+test_fixed_modifier_cannot_match_vulnerable_signature (test_notion_marked.AnnotationMappingTests.test_fixed_modifier_cannot_match_vulnerable_signature) ... ok
+test_fixed_version_context_and_encoded_explorer_anchor (test_notion_marked.AnnotationMappingTests.test_fixed_version_context_and_encoded_explorer_anchor) ... ok
+test_interface_and_attack_steps_do_not_identify_source (test_notion_marked.AnnotationMappingTests.test_interface_and_attack_steps_do_not_identify_source) ... ok
+test_multiline_signature_preserves_annotated_parameter_line (test_notion_marked.AnnotationMappingTests.test_multiline_signature_preserves_annotated_parameter_line) ... ok
+test_repeated_statement_is_not_resolved_by_first_match (test_notion_marked.AnnotationMappingTests.test_repeated_statement_is_not_resolved_by_first_match) ... ok
+test_source_strings_and_unrelated_comments_do_not_suppress_new_annotation (test_notion_marked.AnnotationMappingTests.test_source_strings_and_unrelated_comments_do_not_suppress_new_annotation) ... ok
+test_standalone_annotation_maps_to_next_statement (test_notion_marked.AnnotationMappingTests.test_standalone_annotation_maps_to_next_statement) ... ok
+test_standalone_source_comment_is_not_a_notion_annotation (test_notion_marked.AnnotationMappingTests.test_standalone_source_comment_is_not_a_notion_annotation) ... ok
+test_this_breaks_source_comment_is_not_an_annotation (test_notion_marked.AnnotationMappingTests.test_this_breaks_source_comment_is_not_an_annotation) ... ok
+test_unrelated_contract_with_matching_code_is_rejected (test_notion_marked.AnnotationMappingTests.test_unrelated_contract_with_matching_code_is_rejected) ... ok
+test_all_candidates_have_an_explicit_disposition (test_notion_marked.DatasetEvidenceTests.test_all_candidates_have_an_explicit_disposition) ... ok
+test_babydoge_is_excluded_without_discarding_healths_real_annotation (test_notion_marked.DatasetEvidenceTests.test_babydoge_is_excluded_without_discarding_healths_real_annotation) ... ok
+test_etherscan_source_and_github_poc_are_content_bound (test_notion_marked.DatasetEvidenceTests.test_etherscan_source_and_github_poc_are_content_bound) ... ok
+test_export_and_root_alias_have_resolvable_paths (test_notion_marked.DatasetEvidenceTests.test_export_and_root_alias_have_resolvable_paths) ... ok
+test_gym_fixed_version_is_excluded (test_notion_marked.DatasetEvidenceTests.test_gym_fixed_version_is_excluded) ... ok
+test_invented_line_is_rejected (test_notion_marked.DatasetEvidenceTests.test_invented_line_is_rejected) ... ok
+test_known_foreign_contracts_are_not_labeled_as_targets (test_notion_marked.DatasetEvidenceTests.test_known_foreign_contracts_are_not_labeled_as_targets) ... ok
+test_missing_accepted_entry_and_path_escape_are_rejected (test_notion_marked.DatasetEvidenceTests.test_missing_accepted_entry_and_path_escape_are_rejected) ... ok
+test_new_category_is_rejected (test_notion_marked.DatasetEvidenceTests.test_new_category_is_rejected) ... ok
+test_original_categories_cannot_be_edited_inside_the_input_snapshot (test_notion_marked.DatasetEvidenceTests.test_original_categories_cannot_be_edited_inside_the_input_snapshot) ... ok
+test_original_input_is_preserved_byte_for_byte (test_notion_marked.DatasetEvidenceTests.test_original_input_is_preserved_byte_for_byte) ... ok
+test_safemoon_does_not_claim_current_implementation_is_historical_source (test_notion_marked.DatasetEvidenceTests.test_safemoon_does_not_claim_current_implementation_is_historical_source) ... ok
+test_satx_and_hundred_match_concrete_statements_not_overloads (test_notion_marked.DatasetEvidenceTests.test_satx_and_hundred_match_concrete_statements_not_overloads) ... ok
+test_source_comment_guard_blocks_babydoge_even_with_the_old_regex (test_notion_marked.DatasetEvidenceTests.test_source_comment_guard_blocks_babydoge_even_with_the_old_regex) ... ok
+test_source_link_cannot_be_replaced_with_poc_link (test_notion_marked.DatasetEvidenceTests.test_source_link_cannot_be_replaced_with_poc_link) ... ok
+test_52_baseline_entries_are_preserved_exactly (test_restoration.RestoredDatasetTests.test_52_baseline_entries_are_preserved_exactly) ... ok
+test_ambiguous_mixedswap_fragment_is_not_promoted (test_restoration.RestoredDatasetTests.test_ambiguous_mixedswap_fragment_is_not_promoted) ... ok
+test_counts_evidence_origins_and_fixed_version (test_restoration.RestoredDatasetTests.test_counts_evidence_origins_and_fixed_version) ... ok
+test_poc_only_labels_do_not_become_notion_annotations (test_restoration.RestoredDatasetTests.test_poc_only_labels_do_not_become_notion_annotations) ... ok
+test_replacement_source_change_is_rejected (test_restoration.RestoredDatasetTests.test_replacement_source_change_is_rejected) ... ok
+test_replacements_have_correct_identity_version_source_and_raw_mapping (test_restoration.RestoredDatasetTests.test_replacements_have_correct_identity_version_source_and_raw_mapping) ... ok
+test_source_cache_tampering_is_rejected_and_build_is_offline (test_restoration.RestoredDatasetTests.test_source_cache_tampering_is_rejected_and_build_is_offline) ... ok
+test_tampered_export_lines_or_target_cannot_validate (test_restoration.RestoredDatasetTests.test_tampered_export_lines_or_target_cannot_validate) ... ok
+test_uranium_binding_rejects_a_different_compiled_runtime (test_restoration.RestoredDatasetTests.test_uranium_binding_rejects_a_different_compiled_runtime) ... ok
+test_check_rejects_all_round2_query_provenance_and_cache_tamper_probes (test_verify_excluded_external.OfflineCheckAndTamperTests.test_check_rejects_all_round2_query_provenance_and_cache_tamper_probes) ... ok
+test_check_rejects_tampered_hashes_counts_lines_sources_queries_and_markdown (test_verify_excluded_external.OfflineCheckAndTamperTests.test_check_rejects_tampered_hashes_counts_lines_sources_queries_and_markdown) ... ok
+test_saved_artifacts_pass_check_and_historical_assertions (test_verify_excluded_external.OfflineCheckAndTamperTests.test_saved_artifacts_pass_check_and_historical_assertions) ... ok
+test_api_outage_forces_unresolved_for_all_20_samples (test_verify_excluded_external.VerifierFailureHandlingTests.test_api_outage_forces_unresolved_for_all_20_samples) ... ok
+test_json_rpc_error_and_null_result_fail_closed (test_verify_excluded_external.VerifierFailureHandlingTests.test_json_rpc_error_and_null_result_fail_closed) ... ok
+test_live_build_refuses_to_overwrite_good_report_on_api_outage (test_verify_excluded_external.VerifierFailureHandlingTests.test_live_build_refuses_to_overwrite_good_report_on_api_outage) ... ok
+test_negative_or_mismatched_evidence_returns_unresolved (test_verify_excluded_external.VerifierFailureHandlingTests.test_negative_or_mismatched_evidence_returns_unresolved) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 20.283s
+
+OK

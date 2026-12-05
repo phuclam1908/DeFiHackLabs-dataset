@@ -1,0 +1,39 @@
+{
+  "instructions": "Copy this template; replace example values after manual review. Checks remain false until actually verified.",
+  "project": "Reviewed project",
+  "reviewer": "Reviewer name",
+  "source_file": "../02_ai_labels_need_verification/contracts/access_control/eth_0x1111111111111111111111111111111111111111.sol",
+  "source_sha256": "REPLACE_WITH_ACTUAL_SOURCE_SHA256",
+  "source_address": "0x1111111111111111111111111111111111111111",
+  "compiler": {
+    "version": "0.8.20",
+    "optimize": false,
+    "runs": 200,
+    "via_ir": false,
+    "evm": null
+  },
+  "entry": {
+    "name": "eth_0x1111111111111111111111111111111111111111.sol",
+    "pragma": "0.8.20",
+    "source": "https://etherscan.io/address/0x1111111111111111111111111111111111111111#code",
+    "vulnerabilities": [
+      {
+        "lines": [
+          1
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  "checks": {
+    "source_verified": false,
+    "target_binding_verified": false,
+    "statement_lines_verified": false,
+    "category_verified": false
+  },
+  "evidence": [
+    "REPLACE_WITH_ACTUAL_EVIDENCE_REFERENCE"
+  ],
+  "exploit_replayed": false,
+  "notes": ""
+}

@@ -1,0 +1,2237 @@
+[
+  {
+    "name": "bsc_0x0288fba0bf19072d30490a0f3c81cd9b0634258a.sol",
+    "project": "GYMNetwork",
+    "date": "20220608",
+    "chain": "bsc",
+    "address": "0x0288fba0bf19072d30490a0f3c81cd9b0634258a",
+    "original_path": "dataset/access_control/bsc_0x0288fba0bf19072d30490a0f3c81cd9b0634258a.sol",
+    "original_vulnerabilities": [
+      {
+        "lines": [
+          1861
+        ],
+        "category": "access_control",
+        "function_range": [
+          1861,
+          1869
+        ]
+      }
+    ],
+    "original_categories": [
+      "access_control"
+    ],
+    "notion": "https://web3sec.notion.site/a1adc840b441461a8fabe4c6ecd53cd8",
+    "notion_cache_sha256": "e815d61593f1a17ed5fbc4c575d212a46c54c0fe9137d1a1ac88e05ea5b38cce",
+    "notion_type": "ERC20,Access Control",
+    "readme_type": "Accesscontrol",
+    "notion_title": "GYMNetwork",
+    "notion_date": "20220608",
+    "notion_poc_reference": "https://github.com/SunWeb3Sec/DeFiHackLabs#20220608-gymnetwork---access-control",
+    "notion_github_links": [
+      "https://github.com/SunWeb3Sec/DeFiHackLabs#20220608-gymnetwork---access-control"
+    ],
+    "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-06/Gym_2_exp.sol",
+    "poc_sha256": "7f858922b169cb505b7e6dd94e6f46f2b68dac50bf4ae128dbe479eae47da0e1",
+    "poc_git_blob_sha": "340c18e6018850e410b2a9974e15a35729157c06",
+    "poc_tree_blob_matches": true,
+    "address_literal_in_poc": false,
+    "notion_source_links": [
+      "https://bscscan.com/address/0x0288fba0bf19072d30490a0f3c81cd9b0634258a#code#F1#L291",
+      "https://bscscan.com/address/0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3#code#F1#L299"
+    ],
+    "notion_reference_targets": [
+      {
+        "url": "https://bscscan.com/address/0x0288fba0bf19072d30490a0f3c81cd9b0634258a#code#F1#L291",
+        "address": "0x0288fba0bf19072d30490a0f3c81cd9b0634258a",
+        "reported_file_index": 1,
+        "reported_line": 291
+      },
+      {
+        "url": "https://bscscan.com/address/0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3#code#F1#L299",
+        "address": "0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3",
+        "reported_file_index": 1,
+        "reported_line": 299
+      }
+    ],
+    "markers": [
+      {
+        "block_id": "aecca085-6890-4495-98cf-bc20079806a6",
+        "snippet_line": 10,
+        "target_snippet_line": 10,
+        "annotation": "    ) external external {  //vulnerable point",
+        "snippet_code": ") external external {",
+        "function": "depositFromOtherContract",
+        "marker_kind": "inline",
+        "function_snippet_line": 5,
+        "match_status": "marked_code_not_found_in_target",
+        "matches": [],
+        "matches_outside_deployed_contract": []
+      }
+    ],
+    "issues": [
+      "no_unique_marked_statement_in_deployed_contract_or_bases",
+      "unresolved_or_foreign_annotations"
+    ],
+    "notes": [
+      "PoC is an incident reference; this address is not a literal in its saved text. No replay or historical proxy binding is claimed."
+    ],
+    "status": "excluded",
+    "source_address": "0x0288fba0bf19072d30490a0f3c81cd9b0634258a",
+    "source_contract_name": "GymSinglePool",
+    "deployment_contract_name": "GymSinglePool",
+    "uses_implementation": false,
+    "config_path": "access_control/bsc@0x0288fba0bf19072d30490a0f3c81cd9b0634258a/config.json",
+    "config_sha256": "f8266aa01c76f71f8ecc73ec9e2ee088bd02a37ea4c7776fc1ddaa3da920067e",
+    "etherscan_cache_sha256": "29cd89eb4559ef5efd71d06c62edd203ddb513901d3bcd3d927bc519f72f3e5a",
+    "flatten_sha256": "c084cd38fe65f8f40e7be360cb8a37f96bfa0d353237922d9e1884d2818b8147",
+    "compiler_version": "v0.8.12+commit.f00d7308",
+    "compiler": {
+      "version": "0.8.12",
+      "optimize": true,
+      "runs": 200,
+      "via_ir": false,
+      "evm": null
+    },
+    "target_and_base_contracts": [
+      "ContextUpgradeable",
+      "GymSinglePool",
+      "Initializable",
+      "OwnableUpgradeable",
+      "ReentrancyGuardUpgradeable"
+    ]
+  },
+  {
+    "name": "bsc_0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3.sol",
+    "project": "GYMNetwork",
+    "date": "20220608",
+    "chain": "bsc",
+    "address": "0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3",
+    "original_path": "dataset/access_control/bsc_0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3.sol",
+    "original_vulnerabilities": [
+      {
+        "lines": [
+          1920
+        ],
+        "category": "access_control",
+        "function_range": [
+          1920,
+          1930
+        ]
+      }
+    ],
+    "original_categories": [
+      "access_control"
+    ],
+    "notion": "https://web3sec.notion.site/a1adc840b441461a8fabe4c6ecd53cd8",
+    "notion_cache_sha256": "e815d61593f1a17ed5fbc4c575d212a46c54c0fe9137d1a1ac88e05ea5b38cce",
+    "notion_type": "ERC20,Access Control",
+    "readme_type": "Accesscontrol",
+    "notion_title": "GYMNetwork",
+    "notion_date": "20220608",
+    "notion_poc_reference": "https://github.com/SunWeb3Sec/DeFiHackLabs#20220608-gymnetwork---access-control",
+    "notion_github_links": [
+      "https://github.com/SunWeb3Sec/DeFiHackLabs#20220608-gymnetwork---access-control"
+    ],
+    "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-06/Gym_2_exp.sol",
+    "poc_sha256": "7f858922b169cb505b7e6dd94e6f46f2b68dac50bf4ae128dbe479eae47da0e1",
+    "poc_git_blob_sha": "340c18e6018850e410b2a9974e15a35729157c06",
+    "poc_tree_blob_matches": true,
+    "address_literal_in_poc": false,
+    "notion_source_links": [
+      "https://bscscan.com/address/0x0288fba0bf19072d30490a0f3c81cd9b0634258a#code#F1#L291",
+      "https://bscscan.com/address/0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3#code#F1#L299"
+    ],
+    "notion_reference_targets": [
+      {
+        "url": "https://bscscan.com/address/0x0288fba0bf19072d30490a0f3c81cd9b0634258a#code#F1#L291",
+        "address": "0x0288fba0bf19072d30490a0f3c81cd9b0634258a",
+        "reported_file_index": 1,
+        "reported_line": 291
+      },
+      {
+        "url": "https://bscscan.com/address/0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3#code#F1#L299",
+        "address": "0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3",
+        "reported_file_index": 1,
+        "reported_line": 299
+      }
+    ],
+    "markers": [
+      {
+        "block_id": "aecca085-6890-4495-98cf-bc20079806a6",
+        "snippet_line": 10,
+        "target_snippet_line": 10,
+        "annotation": "    ) external external {  //vulnerable point",
+        "snippet_code": ") external external {",
+        "function": "depositFromOtherContract",
+        "marker_kind": "inline",
+        "function_snippet_line": 5,
+        "match_status": "marked_code_not_found_in_target",
+        "matches": [],
+        "matches_outside_deployed_contract": []
+      }
+    ],
+    "issues": [
+      "notion_identifies_this_address_as_bug_fixed",
+      "no_unique_marked_statement_in_deployed_contract_or_bases",
+      "unresolved_or_foreign_annotations"
+    ],
+    "notes": [
+      "PoC is an incident reference; this address is not a literal in its saved text. No replay or historical proxy binding is claimed."
+    ],
+    "status": "excluded",
+    "source_address": "0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3",
+    "source_contract_name": "GymSinglePool",
+    "deployment_contract_name": "GymSinglePool",
+    "uses_implementation": false,
+    "config_path": "access_control/bsc@0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3/config.json",
+    "config_sha256": "59b096d8dea05083fa837106b2d538332d7229d317935c71a0102f5a71c46b91",
+    "etherscan_cache_sha256": "d3a2feba5ec577a36493af87a2193c520efa221b764b591ce118a231d451017f",
+    "flatten_sha256": "ca5cd8620604f89bbd4e6ccd76d3e1146ebdf23ef87ca9f02a0f6ddb325533f6",
+    "compiler_version": "v0.8.12+commit.f00d7308",
+    "compiler": {
+      "version": "0.8.12",
+      "optimize": true,
+      "runs": 200,
+      "via_ir": false,
+      "evm": null
+    },
+    "target_and_base_contracts": [
+      "ContextUpgradeable",
+      "GymSinglePool",
+      "Initializable",
+      "OwnableUpgradeable",
+      "ReentrancyGuardUpgradeable"
+    ]
+  },
+  {
+    "name": "eth_0xd2869042e12a3506100af1d192b5b04d65137941.sol",
+    "project": "Templedao",
+    "date": "20221011",
+    "chain": "eth",
+    "address": "0xd2869042e12a3506100af1d192b5b04d65137941",
+    "original_path": "dataset/access_control/eth_0xd2869042e12a3506100af1d192b5b04d65137941.sol",
+    "original_vulnerabilities": [
+      {
+        "lines": [
+          1170
+        ],
+        "category": "access_control",
+        "function_range": [
+          1170,
+          1173
+        ]
+      }
+    ],
+    "original_categories": [
+      "access_control"
+    ],
+    "notion": "https://web3sec.notion.site/f5e0efb872754102b82731745b102ba3",
+    "notion_cache_sha256": "fdc8405a838d5b612224ce5a0ea1fcd5af5867f1194a3494b066b1bdab1e6328",
+    "notion_type": "Yield,Access Control",
+    "readme_type": "Insufficient access control",
+    "notion_title": "Templedao",
+    "notion_date": "20221011",
+    "notion_poc_reference": "https://github.com/SunWeb3Sec/DeFiHackLabs#20221011-templedao---insufficient-access-control",
+    "notion_github_links": [
+      "https://github.com/SunWeb3Sec/DeFiHackLabs#20221011-templedao---insufficient-access-control"
+    ],
+    "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-10/Templedao_exp.sol",
+    "poc_sha256": "3a459dd07a7fd3562e78c67ddce4d80988c5decd472e9031ee2d6c62ffe5d069",
+    "poc_git_blob_sha": "e83dd330b08ced761136e077f938feb599b13723",
+    "poc_tree_blob_matches": true,
+    "address_literal_in_poc": true,
+    "notion_source_links": [
+      "https://etherscan.io/address/0xd2869042e12a3506100af1d192b5b04d65137941#code#F1#L241"
+    ],
+    "notion_reference_targets": [
+      {
+        "url": "https://etherscan.io/address/0xd2869042e12a3506100af1d192b5b04d65137941#code#F1#L241",
+        "address": "0xd2869042e12a3506100af1d192b5b04d65137941",
+        "reported_file_index": 1,
+        "reported_line": 241
+      }
+    ],
+    "markers": [
+      {
+        "block_id": "4ea66f09-3e70-4207-a7cc-d97e0d17a83a",
+        "snippet_line": 10,
+        "target_snippet_line": 10,
+        "annotation": "    function migrateStake(address oldStaking, uint256 amount) external {. //vulnerable point",
+        "snippet_code": "function migrateStake(address oldStaking, uint256 amount) external {.",
+        "function": "migrateStake",
+        "marker_kind": "inline",
+        "function_snippet_line": 10,
+        "match_status": "marked_code_not_found_in_target",
+        "matches": [],
+        "matches_outside_deployed_contract": []
+      }
+    ],
+    "issues": [
+      "no_unique_marked_statement_in_deployed_contract_or_bases",
+      "unresolved_or_foreign_annotations"
+    ],
+    "notes": [],
+    "status": "excluded",
+    "source_address": "0xd2869042e12a3506100af1d192b5b04d65137941",
+    "source_contract_name": "StaxLPStaking",
+    "deployment_contract_name": "StaxLPStaking",
+    "uses_implementation": false,
+    "config_path": "access_control/eth@0xd2869042e12a3506100af1d192b5b04d65137941/config.json",
+    "config_sha256": "d400897392e777a0ff37fb21849a13264b1de371c6cab92384239a2962746984",
+    "etherscan_cache_sha256": "df05d1819a5faf90f0f6e52f9d513fef814a6fc2269a8b2fe07e198166b8bd84",
+    "flatten_sha256": "d7e7c6a876037b7da874efc20778108b801cbbc33bc05da58ec71b7c7df8057d",
+    "compiler_version": "v0.8.4+commit.c7e474f2",
+    "compiler": {
+      "version": "0.8.4",
+      "optimize": true,
+      "runs": 999999,
+      "via_ir": false,
+      "evm": null
+    },
+    "target_and_base_contracts": [
+      "Context",
+      "Ownable",
+      "StaxLPStaking"
+    ]
+  },
+  {
+    "name": "bsc_0x4e87880a72f6896e7e0a635a5838ffc89b13bd17.sol",
+    "project": "MBC",
+    "date": "20221129",
+    "chain": "bsc",
+    "address": "0x4e87880a72f6896e7e0a635a5838ffc89b13bd17",
+    "original_path": "dataset/access_control/bsc_0x4e87880a72f6896e7e0a635a5838ffc89b13bd17.sol",
+    "original_vulnerabilities": [
+      {
+        "lines": [
+          1260
+        ],
+        "category": "access_control",
+        "function_range": [
+          1260,
+          1264
+        ]
+      }
+    ],
+    "original_categories": [
+      "access_control"
+    ],
+    "notion": "https://web3sec.notion.site/f6db9bb68bb94381bc1063e9a9c3f88c",
+    "notion_cache_sha256": "ff704cb8cfcda1dc880defdf604b64c978da75dc3e3981f46327d31004b0d13d",
+    "notion_type": "Incorrect logic,Access Control",
+    "readme_type": "Business Logic Flaw & Access Control",
+    "notion_title": "MBC",
+    "notion_date": "20221129",
+    "notion_poc_reference": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/MBC_exp.sol",
+    "notion_github_links": [
+      "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/MBC_exp.sol"
+    ],
+    "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-11/MBC_ZZSH_exp.sol",
+    "poc_sha256": "6080b5b6c578786848e7694c8582f67420c817394c611fd1f3785c311660f1d8",
+    "poc_git_blob_sha": "2aca31b0aca7002d416cdc2d32cfa14801560147",
+    "poc_tree_blob_matches": true,
+    "address_literal_in_poc": true,
+    "notion_source_links": [
+      "https://bscscan.com/address/0x4e87880a72f6896e7e0a635a5838ffc89b13bd17#code#L1263"
+    ],
+    "notion_reference_targets": [
+      {
+        "url": "https://bscscan.com/address/0x4e87880a72f6896e7e0a635a5838ffc89b13bd17#code#L1263",
+        "address": "0x4e87880a72f6896e7e0a635a5838ffc89b13bd17",
+        "reported_file_index": null,
+        "reported_line": 1263
+      }
+    ],
+    "markers": [
+      {
+        "block_id": "2e0574a6-3bd3-4f7a-b498-465bc4e6b436",
+        "snippet_line": 1,
+        "target_snippet_line": 1,
+        "annotation": "function swapAndLiquifyStepv1() public {. //vulnerable point",
+        "snippet_code": "function swapAndLiquifyStepv1() public {.",
+        "function": "swapAndLiquifyStepv1",
+        "marker_kind": "inline",
+        "function_snippet_line": 1,
+        "match_status": "marked_code_not_found_in_target",
+        "matches": [],
+        "matches_outside_deployed_contract": []
+      }
+    ],
+    "issues": [
+      "no_unique_marked_statement_in_deployed_contract_or_bases",
+      "unresolved_or_foreign_annotations"
+    ],
+    "notes": [],
+    "status": "excluded",
+    "source_address": "0x4e87880a72f6896e7e0a635a5838ffc89b13bd17",
+    "source_contract_name": "MBC",
+    "deployment_contract_name": "MBC",
+    "uses_implementation": false,
+    "config_path": "access_control/bsc@0x4e87880a72f6896e7e0a635a5838ffc89b13bd17/config.json",
+    "config_sha256": "4667418b7b8d24c970f580160865b5b0a64bd273e61ddfb90b29f6e39bb92c39",
+    "etherscan_cache_sha256": "22dcf8b4a6634043c9db836c1c3dfb5953a2575649b3d8d486a0182e39d2566e",
+    "flatten_sha256": "005907ac7bc3d175376b59e92cd46adffe5ffcbbbf3d740a631401ff0dc66f1c",
+    "compiler_version": "v0.8.15+commit.e14f2714",
+    "compiler": {
+      "version": "0.8.15",
+      "optimize": true,
+      "runs": 200,
+      "via_ir": false,
+      "evm": null
+    },
+    "target_and_base_contracts": [
+      "Context",
+      "ERC20",
+      "IERC20",
+      "IERC20Metadata",
+      "MBC",
+      "Ownable"
+    ]
+  },
+  {
+    "name": "bsc_0x42981d0bfbaf196529376ee702f2a9eb9092fcb5.sol",
+    "project": "SafeMoon",
+    "date": "20230328",
+    "chain": "bsc",
+    "address": "0x42981d0bfbAf196529376EE702F2a9Eb9092fcB5",
+    "original_path": "dataset/access_control/bsc_0x42981d0bfbaf196529376ee702f2a9eb9092fcb5.sol",
+    "original_vulnerabilities": [
+      {
+        "lines": [
+          1763
+        ],
+        "category": "access_control",
+        "function_range": [
+          1763,
+          1768
+        ]
+      }
+    ],
+    "original_categories": [
+      "access_control"
+    ],
+    "notion": "https://web3sec.notion.site/fa3c3cffd3254c0181ae3f9cd640890b",
+    "notion_cache_sha256": "76350477ed6504cb3855127e2d08e4b96293dfec5a602aa3a0e6a018af065eb1",
+    "notion_type": "Access Control",
+    "readme_type": "Access Control",
+    "notion_title": "SafeMoon",
+    "notion_date": "20230328",
+    "notion_poc_reference": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/safeMoon_exp.sol",
+    "notion_github_links": [
+      "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/safeMoon_exp.sol"
+    ],
+    "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-03/safeMoon_exp.sol",
+    "poc_sha256": "0aa30c52a964fa9c01de0ff0e15a49aae0faab8b6cb5ae27c49441ed735f2ed0",
+    "poc_git_blob_sha": "23de3b636c9121a067c63fdfad1d7e0249ca8559",
+    "poc_tree_blob_matches": true,
+    "address_literal_in_poc": true,
+    "notion_source_links": [
+      "https://bscscan.com/address/0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a#code%23L1737"
+    ],
+    "notion_reference_targets": [
+      {
+        "url": "https://bscscan.com/address/0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a#code%23L1737",
+        "address": "0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a",
+        "reported_file_index": null,
+        "reported_line": 1737
+      }
+    ],
+    "markers": [
+      {
+        "block_id": "0f95bf5b-9310-4835-9f32-ba68a652d435",
+        "snippet_line": 1,
+        "target_snippet_line": 1,
+        "annotation": "function burn(address from, uint256 amount) public {   // Vulnerable Point: Public Burn function Without proper Access Control",
+        "snippet_code": "function burn(address from, uint256 amount) public {",
+        "function": "burn",
+        "marker_kind": "inline",
+        "function_snippet_line": 1,
+        "match_status": "marked_code_not_found_in_target",
+        "matches": [],
+        "matches_outside_deployed_contract": []
+      }
+    ],
+    "issues": [
+      "implementation_not_bound_to_notion_source_link",
+      "no_unique_marked_statement_in_deployed_contract_or_bases",
+      "unresolved_or_foreign_annotations"
+    ],
+    "notes": [],
+    "status": "excluded",
+    "source_address": "0xa35aae8d40da30bd4b524ae105c27430340b3618",
+    "source_contract_name": "Safemoon",
+    "deployment_contract_name": "TransparentUpgradeableProxy",
+    "uses_implementation": true,
+    "config_path": "access_control/bsc@0x42981d0bfbAf196529376EE702F2a9Eb9092fcB5/implementation/config.json",
+    "config_sha256": "70bd18a4262f8cf3144ba91b2628e28f50244c26b3152f586d06a212cdb0dc58",
+    "etherscan_cache_sha256": "fdd8b82313d05200c25a5999c9994bf5167664deabaaa35c3e96e4eac4df79c6",
+    "flatten_sha256": "6e0ac6ee9bee8185ba6714cd10eb34080c9fbfa05ea8a1f329c7bf463619c958",
+    "compiler_version": "v0.8.11+commit.d7f03943",
+    "compiler": {
+      "version": "0.8.11",
+      "optimize": true,
+      "runs": 200,
+      "via_ir": false,
+      "evm": null
+    },
+    "target_and_base_contracts": [
+      "ContextUpgradeable",
+      "ISafemoon",
+      "Initializable",
+      "OwnableUpgradeable",
+      "Safemoon"
+    ]
+  },
+  {
+    "name": "bsc_0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6.sol",
+    "project": "LegendaryMoneyMonNft",
+    "date": "20260528",
+    "chain": "bsc",
+    "address": "0x92D60629FF5d53a0098B51E9b1D59546D1D8e5B6",
+    "original_path": "dataset/access_control/bsc_0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6.sol",
+    "original_vulnerabilities": [
+      {
+        "lines": [
+          936
+        ],
+        "category": "access_control",
+        "function_range": [
+          936,
+          944
+        ]
+      }
+    ],
+    "original_categories": [
+      "access_control"
+    ],
+    "notion": "https://web3sec.notion.site/38372927411381e6bcfee7788b2ee464",
+    "notion_cache_sha256": "8db39c1f9873032af7305bec8c02ade02297cde50fc44995a8f1c522799de818",
+    "notion_type": "Signature,Insufficient validation,Access Control,NFT",
+    "readme_type": "ecrecover address(0) Signature Bypass",
+    "notion_title": "LegendaryMoneyMonNft",
+    "notion_date": "20260528",
+    "notion_poc_reference": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-05/LegendaryMoneyMonNft_exp.sol",
+    "notion_github_links": [
+      "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-05/LegendaryMoneyMonNft_exp.sol"
+    ],
+    "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-05/LegendaryMoneyMonNft_exp.sol",
+    "poc_sha256": "33fb54ba0ab44f5d5d540e4e57053a2792ae813ef1ea3a0533b108890c295892",
+    "poc_git_blob_sha": "2dc541ca48493f8add67581336934dd709bf5100",
+    "poc_tree_blob_matches": true,
+    "address_literal_in_poc": true,
+    "notion_source_links": [],
+    "notion_reference_targets": [],
+    "markers": [
+      {
+        "block_id": "1d8db353-d79e-4bc8-a91a-5a6171133a62",
+        "snippet_line": 3,
+        "target_snippet_line": 3,
+        "annotation": "    return ecrecover(hash, v, r, s);   // <-- never checks for the address(0) return",
+        "snippet_code": "return ecrecover(hash, v, r, s);",
+        "function": "recoverSigner",
+        "marker_kind": "inline",
+        "function_snippet_line": 1,
+        "match_status": "marked_code_not_found_in_target",
+        "matches": [],
+        "matches_outside_deployed_contract": []
+      }
+    ],
+    "issues": [
+      "no_unique_marked_statement_in_deployed_contract_or_bases",
+      "unresolved_or_foreign_annotations"
+    ],
+    "notes": [],
+    "status": "excluded",
+    "source_address": "0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6",
+    "source_contract_name": "LegendaryMoneyMonNft",
+    "deployment_contract_name": "LegendaryMoneyMonNft",
+    "uses_implementation": false,
+    "config_path": "access_control/bsc@0x92D60629FF5d53a0098B51E9b1D59546D1D8e5B6/config.json",
+    "config_sha256": "766d26127020cb0ec6e8443e5ef1e2670979e389de7696a1a69816db2362ef15",
+    "etherscan_cache_sha256": "9e11fd8615161aad5efd23e2dc8933aef3fe794fc28ec8ed3cbccf5b6e7f6538",
+    "flatten_sha256": "23a103b3d262e73bcd4dc8cd0eb8146e13a4b8184b54c01a7bfb65a7eb6f6ee3",
+    "compiler_version": "v0.8.14+commit.80d49f37",
+    "compiler": {
+      "version": "0.8.14",
+      "optimize": true,
+      "runs": 200,
+      "via_ir": false,
+      "evm": null
+    },
+    "target_and_base_contracts": [
+      "Context",
+      "ERC165",
+      "IERC165",
+      "IERC721",
+      "IERC721Metadata",
+      "LegendaryMoneyMonNft",
+      "Ownable",
+      "ReentrancyGuard"
+    ]
+  },
+  {
+    "name": "bsc_0x6f50cffecd4e00ecf7e442774c08c089450b62ca.sol",
+    "project": "BYToken",
+    "date": "20260604",
+    "chain": "bsc",
+    "address": "0x6f50cffEcd4e00EcF7E442774C08c089450B62Ca",
+    "original_path": "dataset/access_control/bsc_0x6f50cffecd4e00ecf7e442774c08c089450b62ca.sol",
+    "original_vulnerabilities": [
+      {
+        "lines": [
+          3656
+        ],
+        "category": "access_control",
+        "function_range": [
+          3656,
+          3658
+        ]
+      }
+    ],
+    "original_categories": [
+      "access_control"
+    ],
+    "notion": "https://web3sec.notion.site/383729274113811aa030dabc9e67907f",
+    "notion_cache_sha256": "0e4ba7b527a26cc1e1655e79f307d38479a9cd019a5b57ccae14f60ce6d25db2",
+    "notion_type": "Access Control,Price Manipulation,Dex/AMM,ERC20,Incorrect logic",
+    "readme_type": "Permissionless triggerAutoBurn Reserve Manipulation",
+    "notion_title": "BYToken",
+    "notion_date": "20260604",
+    "notion_poc_reference": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-06/BYToken_exp.sol",
+    "notion_github_links": [
+      "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-06/BYToken_exp.sol"
+    ],
+    "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-06/BYToken_exp.sol",
+    "poc_sha256": "1eb898204ba0d2a22bdf3b2b92384c365f52fd5f33d9724bf47e5365a0a86dcf",
+    "poc_git_blob_sha": "9c8b6da7787b358e531e376cbf2aa35f17dad8d0",
+    "poc_tree_blob_matches": true,
+    "address_literal_in_poc": true,
+    "notion_source_links": [],
+    "notion_reference_targets": [],
+    "markers": [],
+    "issues": [
+      "no_explicit_source_annotation",
+      "no_unique_marked_statement_in_deployed_contract_or_bases"
+    ],
+    "notes": [],
+    "status": "excluded",
+    "source_address": "0x6f50cffecd4e00ecf7e442774c08c089450b62ca",
+    "source_contract_name": "BYToken",
+    "deployment_contract_name": "BYToken",
+    "uses_implementation": false,
+    "config_path": "access_control/bsc@0x6f50cffEcd4e00EcF7E442774C08c089450B62Ca/config.json",
+    "config_sha256": "03f16f8c926772e23743cc0c8bcd1cbab1dcdd283d6e207d2667210318f1bcaf",
+    "etherscan_cache_sha256": "13143cf99069a08a10a37ba99966f2402bda89123be221963830495df7475fdf",
+    "flatten_sha256": "2b2ce6929b6a66537d80063ce197dabc4b3118c54cc69573c22b412f4c400a00",
+    "compiler_version": "v0.8.20+commit.a1b79de6",
+    "compiler": {
+      "version": "0.8.20",
+      "optimize": true,
+      "runs": 1,
+      "via_ir": true,
+      "evm": "london"
+    },
+    "target_and_base_contracts": [
+      "AccessControl",
+      "BYToken",
+      "Context",
+      "EIP712",
+      "ERC165",
+      "ERC20",
+      "ERC20Permit",
+      "IAccessControl",
+      "IBYToken",
+      "IERC165",
+      "IERC20",
+      "IERC20Metadata",
+      "IERC20Permit",
+      "IERC5267",
+      "ReentrancyGuard"
+    ]
+  },
+  {
+    "name": "bsc_0xa943ea143cd7e79806d670f4a7cf08f8922a454f.sol",
+    "project": "Uranium",
+    "date": "20210428",
+    "chain": "bsc",
+    "address": "0xA943eA143cd7E79806d670f4a7cf08F8922a454F",
+    "original_path": "dataset/arithmetic/bsc_0xa943ea143cd7e79806d670f4a7cf08f8922a454f.sol",
+    "original_vulnerabilities": [
+      {
+        "lines": [
+          450
+        ],
+        "category": "arithmetic",
+        "function_range": [
+          450,
+          478
+        ]
+      }
+    ],
+    "original_categories": [
+      "arithmetic"
+    ],
+    "notion": "https://web3sec.notion.site/5382319195184d1d85ab70b193b7d444",
+    "notion_cache_sha256": "3e5d21f86fa4ae0a5a49a0f2d3ff0298fb4ed1a48a46b5a6a229315995a45997",
+    "notion_type": "Dex/AMM,ERC20,Miscalculation",
+    "readme_type": "Miscalculation",
+    "notion_title": "Uranium",
+    "notion_date": "20210428",
+    "notion_poc_reference": "https://github.com/SunWeb3Sec/DeFiHackLabs#20210428-uranium---miscalculation",
+    "notion_github_links": [
+      "https://github.com/SunWeb3Sec/DeFiHackLabs#20210428-uranium---miscalculation"
+    ],
+    "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-04/Uranium_exp.sol",
+    "poc_sha256": "d3c7d96485eafc8aaf71397dae163bd31cac7866e5c6b11aa14ec7a255b11963",
+    "poc_git_blob_sha": "87c6545b00a20e7437053531fef39a883b02469c",
+    "poc_tree_blob_matches": true,
+    "address_literal_in_poc": true,
+    "notion_source_links": [
+      "https://bscscan.com/address/0xA943eA143cd7E79806d670f4a7cf08F8922a454F#code#F3#L180"
+    ],
+    "notion_reference_targets": [
+      {
+        "url": "https://bscscan.com/address/0xA943eA143cd7E79806d670f4a7cf08F8922a454F#code#F3#L180",
+        "address": "0xa943ea143cd7e79806d670f4a7cf08f8922a454f",
+        "reported_file_index": 3,
+        "reported_line": 180
+      }
+    ],
+    "markers": [
+      {
+        "block_id": "afcb0c9c-12bc-42d1-9e68-1aa03dae7823",
+        "snippet_line": 22,
+        "target_snippet_line": 22,
+        "annotation": "        uint balance0Adjusted = balance0.mul(10000).sub(amount0In.mul(16)); //vulnerable point",
+        "snippet_code": "uint balance0Adjusted = balance0.mul(10000).sub(amount0In.mul(16));",
+        "function": "swap",
+        "marker_kind": "inline",
+        "function_snippet_line": 1,
+        "match_status": "marked_code_not_found_in_target",
+        "matches": [],
+        "matches_outside_deployed_contract": [
+          {
+            "source_file": "home/camille/Project/swap/uranium/swap-core/contracts/UraniumPair.sol",
+            "source_line": 180,
+            "source_end_line": 180,
+            "function": "swap",
+            "function_line": 159,
+            "owner": "UraniumPair",
+            "owner_kind": "contract"
+          }
+        ]
+      },
+      {
+        "block_id": "afcb0c9c-12bc-42d1-9e68-1aa03dae7823",
+        "snippet_line": 23,
+        "target_snippet_line": 23,
+        "annotation": "        uint balance1Adjusted = balance1.mul(10000).sub(amount1In.mul(16)); //vulnerable point",
+        "snippet_code": "uint balance1Adjusted = balance1.mul(10000).sub(amount1In.mul(16));",
+        "function": "swap",
+        "marker_kind": "inline",
+        "function_snippet_line": 1,
+        "match_status": "marked_code_not_found_in_target",
+        "matches": [],
+        "matches_outside_deployed_contract": [
+          {
+            "source_file": "home/camille/Project/swap/uranium/swap-core/contracts/UraniumPair.sol",
+            "source_line": 181,
+            "source_end_line": 181,
+            "function": "swap",
+            "function_line": 159,
+            "owner": "UraniumPair",
+            "owner_kind": "contract"
+          }
+        ]
+      },
+      {
+        "block_id": "afcb0c9c-12bc-42d1-9e68-1aa03dae7823",
+        "snippet_line": 24,
+        "target_snippet_line": 24,
+        "annotation": "        require(balance0Adjusted.mul(balance1Adjusted) >= uint(_reserve0).mul(_reserve1).mul(1000**2), 'UraniumSwap: K'); //vulnerable",
+        "snippet_code": "require(balance0Adjusted.mul(balance1Adjusted) >= uint(_reserve0).mul(_reserve1).mul(1000**2), 'UraniumSwap: K');",
+        "function": "swap",
+        "marker_kind": "inline",
+        "function_snippet_line": 1,
+        "match_status": "marked_code_not_found_in_target",
+        "matches": [],
+        "matches_outside_deployed_contract": [
+          {
+            "source_file": "home/camille/Project/swap/uranium/swap-core/contracts/UraniumPair.sol",
+            "source_line": 182,
+            "source_end_line": 182,
+            "function": "swap",
+            "function_line": 159,
+            "owner": "UraniumPair",
+            "owner_kind": "contract"
+          }
+        ]
+      }
+    ],
+    "issues": [
+      "no_unique_marked_statement_in_deployed_contract_or_bases",
+      "unresolved_or_foreign_annotations"
+    ],
+    "notes": [],
+    "status": "excluded",
+    "source_address": "0xa943ea143cd7e79806d670f4a7cf08f8922a454f",
+    "source_contract_name": "UraniumFactory",
+    "deployment_contract_name": "UraniumFactory",
+    "uses_implementation": false,
+    "config_path": "arithmetic/bsc@0xA943eA143cd7E79806d670f4a7cf08F8922a454F/config.json",
+    "config_sha256": "02b7619f7f9e6b550d886f01dad7c71ab81e7f97f157d2885888416855f05b7c",
+    "etherscan_cache_sha256": "9fd8c7ca21370d64cd8ca337efc6ecaa358cd00133d2c74eda2546e7b2eefdc3",
+    "flatten_sha256": "96403dbac64af15e4bd77c498e8dde1b95aa9bda84f4d99401c249cf73c7fd69",
+    "compiler_version": "v0.5.16+commit.9c3226ce",
+    "compiler": {
+      "version": "0.5.16",
+      "optimize": true,
+      "runs": 999999,
+      "via_ir": false,
+      "evm": "istanbul"
+    },
+    "target_and_base_contracts": [
+      "IUraniumFactory",
+      "UraniumFactory"
+    ]
+  },
+  {
+    "name": "bsc_0x819eea71d3f93bb604816f1797d4828c90219b5d.sol",
+    "project": "PancakeBunny",
+    "date": "20210519",
+    "chain": "bsc",
+    "address": "0x819eea71d3f93bb604816f1797d4828c90219b5d",
+    "original_path": "dataset/arithmetic/bsc_0x819eea71d3f93bb604816f1797d4828c90219b5d.sol",
+    "original_vulnerabilities": [
+      {
+        "lines": [
+          1605
+        ],
+        "category": "arithmetic",
+        "function_range": [
+          1605,
+          1636
+        ]
+      }
+    ],
+    "original_categories": [
+      "arithmetic"
+    ],
+    "notion": "https://web3sec.notion.site/b83b7861e5e0468298b5e3396c70547f",
+    "notion_cache_sha256": "fca9d253c1f09ed1573a90b04442d60f0732dfe116a36f5672863f4932137c9b",
+    "notion_type": "Yield,Flashloans,Miscalculation",
+    "readme_type": "Price Oracle Manipulation",
+    "notion_title": "PancakeBunny",
+    "notion_date": "20210519",
+    "notion_poc_reference": "https://github.com/SunWeb3Sec/DeFiHackLabs#20210519-pancakebunny---price-oracle-manipulation",
+    "notion_github_links": [
+      "https://github.com/SunWeb3Sec/DeFiHackLabs#20210519-pancakebunny---price-oracle-manipulation"
+    ],
+    "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-05/PancakeBunny_exp.sol",
+    "poc_sha256": "17527a36b6a4efc3128073faf89fc83d4b6bf377e23fd6be58df837559d4f51e",
+    "poc_git_blob_sha": "9fd67b8a4758b5bab9896c69188083c304a1107d",
+    "poc_tree_blob_matches": true,
+    "address_literal_in_poc": false,
+    "notion_source_links": [
+      "https://bscscan.com/address/0x819eea71d3f93bb604816f1797d4828c90219b5d#code#F1#L204",
+      "https://www.bscscan.com/address/0xed1443def66e4e8901377467d449499eaba1559a#code#F1#L235"
+    ],
+    "notion_reference_targets": [
+      {
+        "url": "https://bscscan.com/address/0x819eea71d3f93bb604816f1797d4828c90219b5d#code#F1#L204",
+        "address": "0x819eea71d3f93bb604816f1797d4828c90219b5d",
+        "reported_file_index": 1,
+        "reported_line": 204
+      },
+      {
+        "url": "https://www.bscscan.com/address/0xed1443def66e4e8901377467d449499eaba1559a#code#F1#L235",
+        "address": "0xed1443def66e4e8901377467d449499eaba1559a",
+        "reported_file_index": 1,
+        "reported_line": 235
+      }
+    ],
+    "markers": [
+      {
+        "block_id": "288fe497-10df-48fa-bf2f-fbf11da70f3d",
+        "snippet_line": 28,
+        "target_snippet_line": 28,
+        "annotation": "                valueInBNB = amount.mul(IBEP20(WBNB).balanceOf(address(asset))).mul(2).div(IPancakePair(asset).totalSupply()); //vulnerable point, incorrect calculation",
+        "snippet_code": "valueInBNB = amount.mul(IBEP20(WBNB).balanceOf(address(asset))).mul(2).div(IPancakePair(asset).totalSupply());",
+        "function": "valueOfAsset",
+        "marker_kind": "inline",
+        "function_snippet_line": 19,
+        "match_status": "marked_code_not_found_in_target",
+        "matches": [],
+        "matches_outside_deployed_contract": [
+          {
+            "source_file": "contracts/dashboard/calculator/PriceCalculatorBSC.sol",
+            "source_line": 110,
+            "source_end_line": 110,
+            "function": "valueOfAsset",
+            "function_line": 101,
+            "owner": "PriceCalculatorBSC",
+            "owner_kind": "contract"
+          }
+        ]
+      }
+    ],
+    "issues": [
+      "no_unique_marked_statement_in_deployed_contract_or_bases",
+      "unresolved_or_foreign_annotations"
+    ],
+    "notes": [
+      "PoC is an incident reference; this address is not a literal in its saved text. No replay or historical proxy binding is claimed."
+    ],
+    "status": "excluded",
+    "source_address": "0x819eea71d3f93bb604816f1797d4828c90219b5d",
+    "source_contract_name": "BunnyMinterV2",
+    "deployment_contract_name": "BunnyMinterV2",
+    "uses_implementation": false,
+    "config_path": "arithmetic/bsc@0x819eea71d3f93bb604816f1797d4828c90219b5d/config.json",
+    "config_sha256": "a0cdba5c9769a07b39ee61aa208167a575cd57b37cb7594d009619e87e362e39",
+    "etherscan_cache_sha256": "4a1cc2279584a251af3db66e00fd429fc04197d083bc8e4e30f6fdd77d061e5e",
+    "flatten_sha256": "6a9e2486b1efab08d6d8fc2a43b4f35614e612e99ba99377bd802716dec80e9d",
+    "compiler_version": "v0.6.12+commit.27d51765",
+    "compiler": {
+      "version": "0.6.12",
+      "optimize": true,
+      "runs": 200,
+      "via_ir": false,
+      "evm": "istanbul"
+    },
+    "target_and_base_contracts": [
+      "BunnyMinterV2",
+      "ContextUpgradeable",
+      "IBunnyMinterV2",
+      "Initializable",
+      "OwnableUpgradeable"
+    ]
+  },
+  {
+    "name": "bsc_0x4bbfae575dd47bcfd5770ab4bc54eb83db088888.sol",
+    "project": "RL Token",
+    "date": "20221001",
+    "chain": "bsc",
+    "address": "0x4bbfae575dd47bcfd5770ab4bc54eb83db088888",
+    "original_path": "dataset/arithmetic/bsc_0x4bbfae575dd47bcfd5770ab4bc54eb83db088888.sol",
+    "original_vulnerabilities": [
+      {
+        "lines": [
+          1107
+        ],
+        "category": "arithmetic",
+        "function_range": [
+          1107,
+          1121
+        ]
+      },
+      {
+        "lines": [
+          1123
+        ],
+        "category": "arithmetic",
+        "function_range": [
+          1123,
+          1134
+        ]
+      }
+    ],
+    "original_categories": [
+      "arithmetic"
+    ],
+    "notion": "https://web3sec.notion.site/123fea6439714bc48bbc42c585f2cb2b",
+    "notion_cache_sha256": "7979b8a3464083116e4ddef395df4b7b8ac42f68de682fc28c2c1735299897b3",
+    "notion_type": "ERC20,Flashloans,Pricemanipulation",
+    "readme_type": "Incorrect Reward calculation",
+    "notion_title": "RL Token",
+    "notion_date": "20221001",
+    "notion_poc_reference": "https://github.com/SunWeb3Sec/DeFiHackLabs#20221001-RL-Token---Incorrect-Reward-calculation",
+    "notion_github_links": [
+      "https://github.com/SunWeb3Sec/DeFiHackLabs#20221001-RL-Token---Incorrect-Reward-calculation"
+    ],
+    "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-10/RL_exp.sol",
+    "poc_sha256": "12e7f7e95046e55a04492ff10b0aa4c3939fba311a27a686995138e5dc7aaa4d",
+    "poc_git_blob_sha": "3459fdfa3b0f0724ced2f0c413d2749153de15be",
+    "poc_tree_blob_matches": true,
+    "address_literal_in_poc": true,
+    "notion_source_links": [
+      "https://bscscan.com/address/0x335ddcE3f07b0bdaFc03F56c1b30D3b269366666#code#F1#L49",
+      "https://bscscan.com/address/0x4bbfae575dd47bcfd5770ab4bc54eb83db088888#code#F1#L129"
+    ],
+    "notion_reference_targets": [
+      {
+        "url": "https://bscscan.com/address/0x335ddcE3f07b0bdaFc03F56c1b30D3b269366666#code#F1#L49",
+        "address": "0x335ddce3f07b0bdafc03f56c1b30d3b269366666",
+        "reported_file_index": 1,
+        "reported_line": 49
+      },
+      {
+        "url": "https://bscscan.com/address/0x4bbfae575dd47bcfd5770ab4bc54eb83db088888#code#F1#L129",
+        "address": "0x4bbfae575dd47bcfd5770ab4bc54eb83db088888",
+        "reported_file_index": 1,
+        "reported_line": 129
+      }
+    ],
+    "markers": [
+      {
+        "block_id": "6fe0deda-7441-41c7-accd-0960a3ff3959",
+        "snippet_line": 6,
+        "target_snippet_line": 6,
+        "annotation": "        uint256 rewards = getUserUnclaimedRewards(user); //vulnerable point",
+        "snippet_code": "uint256 rewards = getUserUnclaimedRewards(user);",
+        "function": "distributeAirdrop",
+        "marker_kind": "inline",
+        "function_snippet_line": 1,
+        "match_status": "marked_code_not_found_in_target",
+        "matches": [],
+        "matches_outside_deployed_contract": [
+          {
+            "source_file": "contracts/demo/LpIncentive.sol",
+            "source_line": 55,
+            "source_end_line": 55,
+            "function": "distributeAirdrop",
+            "function_line": 50,
+            "owner": "LpIncentive",
+            "owner_kind": "contract"
+          }
+        ]
+      },
+      {
+        "block_id": "6fe0deda-7441-41c7-accd-0960a3ff3959",
+        "snippet_line": 25,
+        "target_snippet_line": 26,
+        "annotation": "\t\t\t\t//vulnerable point, Incorrect Reward calculation. only check balanceof of user without any requirement.",
+        "snippet_code": "return userUnclaimedRewards[user] + (newIndex - userIndex) * lpToken.balanceOf(user) / PRECISION;",
+        "function": "getUserUnclaimedRewards",
+        "marker_kind": "following_statement",
+        "function_snippet_line": 16,
+        "match_status": "marked_code_not_found_in_target",
+        "matches": [],
+        "matches_outside_deployed_contract": [
+          {
+            "source_file": "contracts/demo/LpIncentive.sol",
+            "source_line": 75,
+            "source_end_line": 75,
+            "function": "getUserUnclaimedRewards",
+            "function_line": 66,
+            "owner": "LpIncentive",
+            "owner_kind": "contract"
+          }
+        ]
+      }
+    ],
+    "issues": [
+      "no_unique_marked_statement_in_deployed_contract_or_bases",
+      "unresolved_or_foreign_annotations"
+    ],
+    "notes": [],
+    "status": "excluded",
+    "source_address": "0x4bbfae575dd47bcfd5770ab4bc54eb83db088888",
+    "source_contract_name": "RLToken",
+    "deployment_contract_name": "RLToken",
+    "uses_implementation": false,
+    "config_path": "arithmetic/bsc@0x4bbfae575dd47bcfd5770ab4bc54eb83db088888/config.json",
+    "config_sha256": "4585aa6488dd7cd2020690fe641448d5901f09d7f72a3f4f77d0983246681c2b",
+    "etherscan_cache_sha256": "4c077067e16c494c9b0dbbab045d09c0dcdcf33adf1643b3d33310a9b053892e",
+    "flatten_sha256": "55d371277dfc4117048f5c04e9955e5f4d7306c68da20da8f531cc24071ccbab",
+    "compiler_version": "v0.8.4+commit.c7e474f2",
+    "compiler": {
+      "version": "0.8.4",
+      "optimize": false,
+      "runs": 200,
+      "via_ir": false,
+      "evm": null
+    },
+    "target_and_base_contracts": [
+      "Context",
+      "ERC20",
+      "IERC20",
+      "IERC20Metadata",
+      "ITokenInterface",
+      "Ownable",
+      "RLToken"
+    ]
+  },
+  {
+    "name": "bsc_0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9.sol",
+    "project": "DYNA",
+    "date": "20230222",
+    "chain": "bsc",
+    "address": "0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9",
+    "original_path": "dataset/arithmetic/bsc_0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9.sol",
+    "original_vulnerabilities": [
+      {
+        "lines": [
+          504
+        ],
+        "category": "arithmetic",
+        "function_range": [
+          504,
+          523
+        ]
+      }
+    ],
+    "original_categories": [
+      "arithmetic"
+    ],
+    "notion": "https://web3sec.notion.site/4d62b532b92b44c5a2903152424e6581",
+    "notion_cache_sha256": "d9669eef519bf929fa340733466f9615de44401bd17b94c79ef4ff550b5b4e4f",
+    "notion_type": "staking,Miscalculation,Flashloans",
+    "readme_type": "Business Logic Flaw",
+    "notion_title": "DYNA",
+    "notion_date": "20230222",
+    "notion_poc_reference": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/DYNA_exp.sol",
+    "notion_github_links": [
+      "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/DYNA_exp.sol"
+    ],
+    "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-02/DYNA_exp.sol",
+    "poc_sha256": "975825a075331b43900a0b17383b2d7b73b7f871258f8c220acdb467f120ed79",
+    "poc_git_blob_sha": "8d9eea187fe9d3aaa46f1c4d7b2c29d945988846",
+    "poc_tree_blob_matches": true,
+    "address_literal_in_poc": true,
+    "notion_source_links": [
+      "https://bscscan.com/address/0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9#code#F1#L79"
+    ],
+    "notion_reference_targets": [
+      {
+        "url": "https://bscscan.com/address/0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9#code#F1#L79",
+        "address": "0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9",
+        "reported_file_index": 1,
+        "reported_line": 79
+      }
+    ],
+    "markers": [
+      {
+        "block_id": "c607911c-873b-4234-92c3-34ad7e301aff",
+        "snippet_line": 16,
+        "target_snippet_line": 16,
+        "annotation": "\t\tStakeDetail.principal = stakeDetail.principal.add(_stakeAmount); // Vulnerable Point: Does not update lastProcessAt.",
+        "snippet_code": "StakeDetail.principal = stakeDetail.principal.add(_stakeAmount);",
+        "function": "deposit",
+        "marker_kind": "inline",
+        "function_snippet_line": 1,
+        "match_status": "marked_code_not_found_in_target",
+        "matches": [],
+        "matches_outside_deployed_contract": []
+      }
+    ],
+    "issues": [
+      "no_unique_marked_statement_in_deployed_contract_or_bases",
+      "unresolved_or_foreign_annotations"
+    ],
+    "notes": [],
+    "status": "excluded",
+    "source_address": "0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9",
+    "source_contract_name": "StakingDYNA",
+    "deployment_contract_name": "StakingDYNA",
+    "uses_implementation": false,
+    "config_path": "arithmetic/bsc@0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9/config.json",
+    "config_sha256": "ad9eb9f3ecb28de1050ae573411b71894940779d0fe38b98f50601336a70382b",
+    "etherscan_cache_sha256": "1aaf4befa2b26cdf68a971911969ccc25be4bcf0a566a507b4b9e9d865168576",
+    "flatten_sha256": "ab6246f86524fec5434505f7d4bc6a69a481645bce761ac5d77ccb0b5e4163cb",
+    "compiler_version": "v0.8.13+commit.abaa5c0e",
+    "compiler": {
+      "version": "0.8.13",
+      "optimize": true,
+      "runs": 200,
+      "via_ir": false,
+      "evm": null
+    },
+    "target_and_base_contracts": [
+      "Context",
+      "Ownable",
+      "StakingDYNA"
+    ]
+  },
+  {
+    "name": "opt_0x7100cbca885905f922a19006cf7fd5d0e1bbb26c.sol",
+    "project": "HundredFinance",
+    "date": "20230415",
+    "chain": "opt",
+    "address": "0x7100cbca885905f922a19006cf7fd5d0e1bbb26c",
+    "original_path": "dataset/arithmetic/opt_0x7100cbca885905f922a19006cf7fd5d0e1bbb26c.sol",
+    "original_vulnerabilities": [
+      {
+        "lines": [
+          1838
+        ],
+        "category": "arithmetic",
+        "function_range": [
+          1838,
+          1929
+        ]
+      }
+    ],
+    "original_categories": [
+      "arithmetic"
+    ],
+    "notion": "https://web3sec.notion.site/e7c51d4fa49f45d59222e8822d2d4f13",
+    "notion_cache_sha256": "9a9204e43b57b6a14fbfe58bcae5c63a21743389df9886bbe762380613641c97",
+    "notion_type": "Math,Donate,Under/Overflow",
+    "readme_type": "Donate Inflation ExchangeRate && Rounding Error",
+    "notion_title": "HundredFinance",
+    "notion_date": "20230415",
+    "notion_poc_reference": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/HundredFinance_2_exp.sol",
+    "notion_github_links": [
+      "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/HundredFinance_2_exp.sol"
+    ],
+    "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-04/HundredFinance_2_exp.sol",
+    "poc_sha256": "8b9068a3b9474214880a128ccc8f3729e8ebbf7d4d88a42f0706ed8ccae8ea90",
+    "poc_git_blob_sha": "5397e5c8e9b2f3ad566a6446a0fdc4bf0150586b",
+    "poc_tree_blob_matches": true,
+    "address_literal_in_poc": false,
+    "notion_source_links": [
+      "https://optimistic.etherscan.io/address/0x7100cbca885905f922a19006cf7fd5d0e1bbb26c#code#F8#L123"
+    ],
+    "notion_reference_targets": [
+      {
+        "url": "https://optimistic.etherscan.io/address/0x7100cbca885905f922a19006cf7fd5d0e1bbb26c#code#F8#L123",
+        "address": "0x7100cbca885905f922a19006cf7fd5d0e1bbb26c",
+        "reported_file_index": 8,
+        "reported_line": 123
+      }
+    ],
+    "markers": [
+      {
+        "block_id": "3cc5c1f0-d731-46de-a0b4-1cd134bfe92f",
+        "snippet_line": 4,
+        "target_snippet_line": 4,
+        "annotation": "\t\t(vars.mathErr, vars.redeemTokens) = divScalarByExpTruncate(redeemAmountIn, Exp(vars.exchangeRateMantissa));  // rounded down from 1.9999 -> 1 (should be rounded up to 2)",
+        "snippet_code": "(vars.mathErr, vars.redeemTokens) = divScalarByExpTruncate(redeemAmountIn, Exp(vars.exchangeRateMantissa));",
+        "function": "redeemFresh",
+        "marker_kind": "inline",
+        "function_snippet_line": 1,
+        "match_status": "marked_code_not_found_in_target",
+        "matches": [],
+        "matches_outside_deployed_contract": []
+      }
+    ],
+    "issues": [
+      "no_unique_marked_statement_in_deployed_contract_or_bases",
+      "unresolved_or_foreign_annotations"
+    ],
+    "notes": [
+      "PoC is an incident reference; this address is not a literal in its saved text. No replay or historical proxy binding is claimed."
+    ],
+    "status": "excluded",
+    "source_address": "0x7100cbca885905f922a19006cf7fd5d0e1bbb26c",
+    "source_contract_name": "CErc20Delegate",
+    "deployment_contract_name": "CErc20Delegate",
+    "uses_implementation": false,
+    "config_path": "arithmetic/opt@0x7100cbca885905f922a19006cf7fd5d0e1bbb26c/config.json",
+    "config_sha256": "1d0d943c1193d33c09ab34dd37d168a3a57a74a62e6aab4d45c3528c0d070c3e",
+    "etherscan_cache_sha256": "66cbb38b5683b8d1b43073692a81c5cca546e880dcc8b8e0a6eab9e349f2651e",
+    "flatten_sha256": "0a30b0ee16668f5335315dec0c0287ec8a15f870f811df14e15deb6d4374bcab",
+    "compiler_version": "v0.5.16+commit.9c3226ce",
+    "compiler": {
+      "version": "0.5.16",
+      "optimize": true,
+      "runs": 200,
+      "via_ir": false,
+      "evm": null
+    },
+    "target_and_base_contracts": [
+      "CDelegateInterface",
+      "CDelegationStorage",
+      "CErc20",
+      "CErc20Delegate",
+      "CErc20Interface",
+      "CErc20Storage",
+      "CToken",
+      "CTokenInterface",
+      "CTokenStorage",
+      "CarefulMath",
+      "Exponential",
+      "ExponentialNoError",
+      "TokenErrorReporter"
+    ]
+  },
+  {
+    "name": "eth_0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f.sol",
+    "project": "Swapos V2",
+    "date": "20230416",
+    "chain": "eth",
+    "address": "0x8ce2F9286F50FbE2464BFd881FAb8eFFc8Dc584f",
+    "original_path": "dataset/arithmetic/eth_0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f.sol",
+    "original_vulnerabilities": [
+      {
+        "lines": [
+          447
+        ],
+        "category": "arithmetic",
+        "function_range": [
+          447,
+          475
+        ]
+      }
+    ],
+    "original_categories": [
+      "arithmetic"
+    ],
+    "notion": "https://web3sec.notion.site/84008aa2e24840be92b1ecf156c24d0a",
+    "notion_cache_sha256": "3fffc85cce741ca7609a2f7ac3743a0e7aa0da3de547c5aa03f8296acbfd63ad",
+    "notion_type": "Math",
+    "readme_type": "error k value Attack",
+    "notion_title": "Swapos V2",
+    "notion_date": "20230416",
+    "notion_poc_reference": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/Swapos_exp.sol",
+    "notion_github_links": [
+      "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/Swapos_exp.sol"
+    ],
+    "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-04/Swapos_exp.sol",
+    "poc_sha256": "6ece621f489c6a74efa9eefe121e6b79dd22fdb1c661d11032577b1c8e3d1cb4",
+    "poc_git_blob_sha": "cb338d27bdf9e0199c20818777ed26ca0ed7d9e5",
+    "poc_tree_blob_matches": true,
+    "address_literal_in_poc": true,
+    "notion_source_links": [
+      "https://etherscan.io/address/0x2df07c054138bf29348f35a12a22550230bd1405"
+    ],
+    "notion_reference_targets": [
+      {
+        "url": "https://etherscan.io/address/0x2df07c054138bf29348f35a12a22550230bd1405",
+        "address": "0x2df07c054138bf29348f35a12a22550230bd1405",
+        "reported_file_index": null,
+        "reported_line": null
+      }
+    ],
+    "markers": [
+      {
+        "block_id": "f160c0e0-f601-40f7-beca-09b579d7b3b2",
+        "snippet_line": 24,
+        "target_snippet_line": 24,
+        "annotation": "        require(balance0Adjusted.mul(balance1Adjusted) >= uint(_reserve0).mul(_reserve1).mul(1000**2), 'UniswapV2: K');  // @audit: should be 10_000 as above",
+        "snippet_code": "require(balance0Adjusted.mul(balance1Adjusted) >= uint(_reserve0).mul(_reserve1).mul(1000**2), 'UniswapV2: K');",
+        "function": "swap",
+        "marker_kind": "inline",
+        "function_snippet_line": 1,
+        "match_status": "marked_code_not_found_in_target",
+        "matches": [],
+        "matches_outside_deployed_contract": []
+      }
+    ],
+    "issues": [
+      "no_unique_marked_statement_in_deployed_contract_or_bases",
+      "unresolved_or_foreign_annotations"
+    ],
+    "notes": [],
+    "status": "excluded",
+    "source_address": "0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f",
+    "source_contract_name": "SwaposV2Pair",
+    "deployment_contract_name": "SwaposV2Pair",
+    "uses_implementation": false,
+    "config_path": "arithmetic/eth@0x8ce2F9286F50FbE2464BFd881FAb8eFFc8Dc584f/config.json",
+    "config_sha256": "5fed2bd331fb8b3eb76ef01e05298f1f01367518fc4d6564bc0c6f464dfc6392",
+    "etherscan_cache_sha256": "ab7086fd96ef1e148f3f86eb8a1f6e71f33c371fbb1618d9596d3633881601a7",
+    "flatten_sha256": "444b8bc69647a3eca97b07c2711ac63d60724c190e1df70d4ae920b797dc665e",
+    "compiler_version": "v0.5.16+commit.9c3226ce",
+    "compiler": {
+      "version": "0.5.16",
+      "optimize": false,
+      "runs": 200,
+      "via_ir": false,
+      "evm": null
+    },
+    "target_and_base_contracts": [
+      "ISwaposV2ERC20",
+      "ISwaposV2Pair",
+      "SwaposV2ERC20",
+      "SwaposV2Pair"
+    ]
+  },
+  {
+    "name": "bsc_0xc748673057861a797275cd8a068abb95a902e8de.sol",
+    "project": "BabyDogeCoin02",
+    "date": "20230621",
+    "chain": "bsc",
+    "address": "0xc748673057861a797275CD8A068AbB95A902e8de",
+    "original_path": "dataset/front_running/bsc_0xc748673057861a797275cd8a068abb95a902e8de.sol",
+    "original_vulnerabilities": [
+      {
+        "lines": [
+          1049
+        ],
+        "category": "front_running",
+        "function_range": [
+          1049,
+          1070
+        ]
+      }
+    ],
+    "original_categories": [
+      "front_running"
+    ],
+    "notion": "https://web3sec.notion.site/cd3a13edb39646d4b449cd7a59cd4315",
+    "notion_cache_sha256": "d8cb06c1f268c8712275da76a1513bd3a91c5130ec8c7f7fe48fa35044376bfb",
+    "notion_type": "Flashloans,Price Manipulation",
+    "readme_type": "Lack Slippage Protection",
+    "notion_title": "\nBabyDogeCoin02\n",
+    "notion_date": "\n20230621\n",
+    "notion_poc_reference": "\nhttps://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-06/BabyDogeCoin02_exp.sol\n",
+    "notion_github_links": [],
+    "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-06/BabyDogeCoin02_exp.sol",
+    "poc_sha256": "602aaabbb933e909b4b0fbce89030ddc1c77fd8ed3234a6d4b1d3e52b751f3e4",
+    "poc_git_blob_sha": "3b201b9f3132d2b331cebc5ebbf9705a094d74d3",
+    "poc_tree_blob_matches": true,
+    "address_literal_in_poc": true,
+    "notion_source_links": [],
+    "notion_reference_targets": [],
+    "markers": [],
+    "issues": [
+      "no_explicit_source_annotation",
+      "no_unique_marked_statement_in_deployed_contract_or_bases"
+    ],
+    "notes": [],
+    "status": "excluded",
+    "source_address": "0xc748673057861a797275cd8a068abb95a902e8de",
+    "source_contract_name": "CoinToken",
+    "deployment_contract_name": "CoinToken",
+    "uses_implementation": false,
+    "config_path": "front_running/bsc@0xc748673057861a797275CD8A068AbB95A902e8de/config.json",
+    "config_sha256": "c6f1f1dd63ffeef149d5cfc36d2bfd9ba9d65db9771fced0ba3d40afe8392131",
+    "etherscan_cache_sha256": "0ed2fa4bb9043fe128db52548d46cd3f120ea6f6b5f544d74439c443ec3b07a1",
+    "flatten_sha256": "8afcc7980ac6cc51e6f133bc2db6388a7631004e2bb00420fec34f3d36f8b0d3",
+    "compiler_version": "v0.6.12+commit.27d51765",
+    "compiler": {
+      "version": "0.6.12",
+      "optimize": true,
+      "runs": 200,
+      "via_ir": false,
+      "evm": null
+    },
+    "target_and_base_contracts": [
+      "CoinToken",
+      "Context",
+      "IERC20",
+      "Ownable"
+    ]
+  },
+  {
+    "name": "eth_0xe16db319d9da7ce40b666dd2e365a4b8b3c18217.sol",
+    "project": "Rari Capital",
+    "date": "20220430",
+    "chain": "eth",
+    "address": "0xe16db319d9da7ce40b666dd2e365a4b8b3c18217",
+    "original_path": "dataset/reentrancy/eth_0xe16db319d9da7ce40b666dd2e365a4b8b3c18217.sol",
+    "original_vulnerabilities": [
+      {
+        "lines": [
+          2278
+        ],
+        "category": "reentrancy",
+        "function_range": [
+          2278,
+          2350
+        ]
+      }
+    ],
+    "original_categories": [
+      "reentrancy"
+    ],
+    "notion": "https://web3sec.notion.site/9f8f506388c54105abec2af9e6018628",
+    "notion_cache_sha256": "5f3dc24a0991189ec9687c2f290295c6be0c29d35007d9f00057da408cde2043",
+    "notion_type": "lending,Payable,Flashloans,Reentrancy",
+    "readme_type": "Flashloan Attack + Reentrancy",
+    "notion_title": "Rari Capital",
+    "notion_date": "20220430",
+    "notion_poc_reference": "https://github.com/SunWeb3Sec/DeFiHackLabs#20220430-rari-capitalfei-protocol---flashloan-attack--reentrancy",
+    "notion_github_links": [
+      "https://github.com/SunWeb3Sec/DeFiHackLabs#20220430-rari-capitalfei-protocol---flashloan-attack--reentrancy"
+    ],
+    "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-04/Rari_exp.sol",
+    "poc_sha256": "7ffa961e45cb89fd5144f62f49b8a583e25ab376ea46664620af37bcf819747e",
+    "poc_git_blob_sha": "ddf9335d53f30f151625c691614983a4a8fc0b99",
+    "poc_tree_blob_matches": true,
+    "address_literal_in_poc": false,
+    "notion_source_links": [
+      "https://etherscan.io/address/0xe16db319d9da7ce40b666dd2e365a4b8b3c18217#code#F13#L812",
+      "https://etherscan.io/address/0xe16db319d9da7ce40b666dd2e365a4b8b3c18217#code#F6#L136"
+    ],
+    "notion_reference_targets": [
+      {
+        "url": "https://etherscan.io/address/0xe16db319d9da7ce40b666dd2e365a4b8b3c18217#code#F13#L812",
+        "address": "0xe16db319d9da7ce40b666dd2e365a4b8b3c18217",
+        "reported_file_index": 13,
+        "reported_line": 812
+      },
+      {
+        "url": "https://etherscan.io/address/0xe16db319d9da7ce40b666dd2e365a4b8b3c18217#code#F6#L136",
+        "address": "0xe16db319d9da7ce40b666dd2e365a4b8b3c18217",
+        "reported_file_index": 6,
+        "reported_line": 136
+      }
+    ],
+    "markers": [
+      {
+        "block_id": "242e7fc8-4181-47fc-8e90-0107edb10b9a",
+        "snippet_line": 13,
+        "target_snippet_line": 13,
+        "annotation": "        doTransferOut(borrower, borrowAmount);  //vulnerable point",
+        "snippet_code": "doTransferOut(borrower, borrowAmount);",
+        "function": "borrowFresh",
+        "marker_kind": "inline",
+        "function_snippet_line": 1,
+        "match_status": "marked_code_not_found_in_target",
+        "matches": [],
+        "matches_outside_deployed_contract": [
+          {
+            "source_file": "CToken.sol",
+            "source_line": 812,
+            "source_end_line": 812,
+            "function": "borrowFresh",
+            "function_line": 755,
+            "owner": "CToken",
+            "owner_kind": "contract"
+          }
+        ]
+      }
+    ],
+    "issues": [
+      "no_unique_marked_statement_in_deployed_contract_or_bases",
+      "unresolved_or_foreign_annotations"
+    ],
+    "notes": [
+      "PoC is an incident reference; this address is not a literal in its saved text. No replay or historical proxy binding is claimed."
+    ],
+    "status": "excluded",
+    "source_address": "0xe16db319d9da7ce40b666dd2e365a4b8b3c18217",
+    "source_contract_name": "Comptroller",
+    "deployment_contract_name": "Comptroller",
+    "uses_implementation": false,
+    "config_path": "reentrancy/eth@0xe16db319d9da7ce40b666dd2e365a4b8b3c18217/config.json",
+    "config_sha256": "3228a9a27b9ae4dd200986e546bcabea9a84be97e6352f2f61bc55e0ad955bfd",
+    "etherscan_cache_sha256": "8597bae1b85adbbd1195fa02a64efa15919a1608ff6b84039bf2160860613a8a",
+    "flatten_sha256": "5c140ed60458e2591100fdcef79194eb5693c72956b11f12e1bf8bbc7e145e73",
+    "compiler_version": "v0.5.17+commit.d19bba13",
+    "compiler": {
+      "version": "0.5.17",
+      "optimize": true,
+      "runs": 200,
+      "via_ir": false,
+      "evm": null
+    },
+    "target_and_base_contracts": [
+      "CarefulMath",
+      "Comptroller",
+      "ComptrollerErrorReporter",
+      "ComptrollerInterface",
+      "ComptrollerV1Storage",
+      "ComptrollerV2Storage",
+      "ComptrollerV3Storage",
+      "Exponential",
+      "ExponentialNoError",
+      "UnitrollerAdminStorage"
+    ]
+  },
+  {
+    "name": "eth_0x0c6c80d2061afa35e160f3799411d83bdeea0a5a.sol",
+    "project": "GoodDollar",
+    "date": "20231216",
+    "chain": "eth",
+    "address": "0x0c6c80d2061afa35e160f3799411d83bdeea0a5a",
+    "original_path": "dataset/reentrancy/eth_0x0c6c80d2061afa35e160f3799411d83bdeea0a5a.sol",
+    "original_vulnerabilities": [
+      {
+        "lines": [
+          8753
+        ],
+        "category": "reentrancy",
+        "function_range": [
+          8753,
+          8840
+        ]
+      }
+    ],
+    "original_categories": [
+      "reentrancy"
+    ],
+    "notion": "https://web3sec.notion.site/e6a56f740c554977af4f9b3a67ba8619",
+    "notion_cache_sha256": "2b7858ae684b2411d9ddbb16fbb7a7b820b714697481548f9d61559f27e882bb",
+    "notion_type": "Reentrancy,Insufficient validation",
+    "readme_type": "Lack of Input Validation & Reentrancy",
+    "notion_title": "\nGoodDollar\n",
+    "notion_date": "\n20231216\n",
+    "notion_poc_reference": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-12/GoodDollar_exp.sol",
+    "notion_github_links": [
+      "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-12/GoodDollar_exp.sol"
+    ],
+    "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-12/GoodDollar_exp.sol",
+    "poc_sha256": "2ddcd07ca2e68e35b77917276938b2a28a9203045951d3050ecdb310b0efacba",
+    "poc_git_blob_sha": "237528aaeaa410e9e3febd6039224f224a7a6dff",
+    "poc_tree_blob_matches": true,
+    "address_literal_in_poc": true,
+    "notion_source_links": [
+      "https://www.oklink.com/es-la/eth/address/0x0c6c80d2061afa35e160f3799411d83bdeea0a5a/contract"
+    ],
+    "notion_reference_targets": [
+      {
+        "url": "https://www.oklink.com/es-la/eth/address/0x0c6c80d2061afa35e160f3799411d83bdeea0a5a/contract",
+        "address": "0x0c6c80d2061afa35e160f3799411d83bdeea0a5a",
+        "reported_file_index": null,
+        "reported_line": null
+      }
+    ],
+    "markers": [
+      {
+        "block_id": "6f6f2285-c641-47ac-9441-b9a4ee644c7c",
+        "snippet_line": 11,
+        "target_snippet_line": 11,
+        "annotation": "\t\taddress[] calldata _stakingContracts, <-- vulnerable point: untrusted input",
+        "snippet_code": "address[] calldata _stakingContracts,",
+        "function": "collectInterest",
+        "marker_kind": "inline",
+        "function_snippet_line": 10,
+        "match_status": "marked_code_not_found_in_target",
+        "matches": [],
+        "matches_outside_deployed_contract": []
+      }
+    ],
+    "issues": [
+      "implementation_not_bound_to_notion_source_link",
+      "no_unique_marked_statement_in_deployed_contract_or_bases",
+      "unresolved_or_foreign_annotations"
+    ],
+    "notes": [],
+    "status": "excluded",
+    "source_address": "0xaacbaab8571cbeceb46ba85b5981efdb8928545e",
+    "source_contract_name": "GoodFundManager",
+    "deployment_contract_name": "ERC1967Proxy",
+    "uses_implementation": true,
+    "config_path": "reentrancy/eth@0x0c6c80d2061afa35e160f3799411d83bdeea0a5a/implementation/config.json",
+    "config_sha256": "5ed2808a4ac366ad64f65a7c7932e69975a514fe4f4118aeb4dc983be49815f7",
+    "etherscan_cache_sha256": "fd3449306406d6483a2fb52c813baa8626756d42f771e811c4fcea2068c26adc",
+    "flatten_sha256": "acbb7b79494f7c455de724161ac1afa7d5828a84ae78f6c8b05f23e8029f2175",
+    "compiler_version": "v0.8.19+commit.7dd6d404",
+    "compiler": {
+      "version": "0.8.19",
+      "optimize": true,
+      "runs": 0,
+      "via_ir": false,
+      "evm": null
+    },
+    "target_and_base_contracts": [
+      "DAOContract",
+      "DAOUpgradeableContract",
+      "DSMath",
+      "ERC1967UpgradeUpgradeable",
+      "GoodFundManager",
+      "IERC1822ProxiableUpgradeable",
+      "Initializable",
+      "UUPSUpgradeable"
+    ]
+  },
+  {
+    "name": "arb_0x7b8b944ab2f24c829504a7a6d70fce5298f2147c.sol",
+    "project": "PredyFinance",
+    "date": "20240514",
+    "chain": "arb",
+    "address": "0x7b8b944ab2f24c829504a7a6d70fce5298f2147c",
+    "original_path": "dataset/reentrancy/arb_0x7b8b944ab2f24c829504a7a6d70fce5298f2147c.sol",
+    "original_vulnerabilities": [
+      {
+        "lines": [
+          7210
+        ],
+        "category": "reentrancy",
+        "function_range": [
+          7210,
+          7228
+        ]
+      },
+      {
+        "lines": [
+          7555
+        ],
+        "category": "reentrancy",
+        "function_range": [
+          7555,
+          7568
+        ]
+      }
+    ],
+    "original_categories": [
+      "reentrancy"
+    ],
+    "notion": "https://web3sec.notion.site/3ce17881b4e645e7a750d24ea58afb89",
+    "notion_cache_sha256": "90debb8aa8aaef6dc9f38fd7d050aa7df29447b8a30d1ab5250b515e6fa8f235",
+    "notion_type": "Reentrancy",
+    "readme_type": "Reentrancy",
+    "notion_title": "\nPredyFinance\n",
+    "notion_date": "\n20240514\n",
+    "notion_poc_reference": "\nhttps://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-05/PredyFinance_exp.sol\n",
+    "notion_github_links": [],
+    "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-05/PredyFinance_exp.sol",
+    "poc_sha256": "bdbb450f4647d99bca59f8e5dfd83e7ff5db47c084680f179bda3c5987529ade",
+    "poc_git_blob_sha": "529c7b8968239f7b2f30b5c118a84b3ceb4c5ef3",
+    "poc_tree_blob_matches": true,
+    "address_literal_in_poc": true,
+    "notion_source_links": [
+      "https://arbiscan.io/address/0x7b8b944ab2f24c829504a7a6d70fce5298f2147c#code"
+    ],
+    "notion_reference_targets": [
+      {
+        "url": "https://arbiscan.io/address/0x7b8b944ab2f24c829504a7a6d70fce5298f2147c#code",
+        "address": "0x7b8b944ab2f24c829504a7a6d70fce5298f2147c",
+        "reported_file_index": null,
+        "reported_line": null
+      }
+    ],
+    "markers": [
+      {
+        "block_id": "b8dbda9f-4b4d-4431-9dc1-3ede589cde91",
+        "snippet_line": 5,
+        "target_snippet_line": 5,
+        "annotation": "    ) external returns (IPredyPool.TradeResult memory tradeResult) { <-- no reentrancy guard",
+        "snippet_code": ") external returns (IPredyPool.TradeResult memory tradeResult) {",
+        "function": "trade",
+        "marker_kind": "inline",
+        "function_snippet_line": 1,
+        "match_status": "marked_code_not_found_in_target",
+        "matches": [],
+        "matches_outside_deployed_contract": [
+          {
+            "source_file": "src/libraries/Trade.sol",
+            "source_line": 36,
+            "source_end_line": 36,
+            "function": "trade",
+            "function_line": 32,
+            "owner": "Trade",
+            "owner_kind": "library"
+          },
+          {
+            "source_file": "src/libraries/logic/TradeLogic.sol",
+            "source_line": 33,
+            "source_end_line": 33,
+            "function": "trade",
+            "function_line": 29,
+            "owner": "TradeLogic",
+            "owner_kind": "library"
+          }
+        ]
+      },
+      {
+        "block_id": "b8dbda9f-4b4d-4431-9dc1-3ede589cde91",
+        "snippet_line": 24,
+        "target_snippet_line": 24,
+        "annotation": "        callTradeAfterCallback(globalData, tradeParams, tradeResult); <-- vulnerable point",
+        "snippet_code": "callTradeAfterCallback(globalData, tradeParams, tradeResult);",
+        "function": "trade",
+        "marker_kind": "inline",
+        "function_snippet_line": 1,
+        "match_status": "marked_code_not_found_in_target",
+        "matches": [],
+        "matches_outside_deployed_contract": [
+          {
+            "source_file": "src/libraries/logic/TradeLogic.sol",
+            "source_line": 52,
+            "source_end_line": 52,
+            "function": "trade",
+            "function_line": 29,
+            "owner": "TradeLogic",
+            "owner_kind": "library"
+          }
+        ]
+      },
+      {
+        "block_id": "b8dbda9f-4b4d-4431-9dc1-3ede589cde91",
+        "snippet_line": 46,
+        "target_snippet_line": 46,
+        "annotation": "        IHooks(msg.sender).predyTradeAfterCallback(tradeParams, tradeResult); <-- vulnerable callback point",
+        "snippet_code": "IHooks(msg.sender).predyTradeAfterCallback(tradeParams, tradeResult);",
+        "function": "callTradeAfterCallback",
+        "marker_kind": "inline",
+        "function_snippet_line": 39,
+        "match_status": "marked_code_not_found_in_target",
+        "matches": [],
+        "matches_outside_deployed_contract": [
+          {
+            "source_file": "src/libraries/logic/TradeLogic.sol",
+            "source_line": 75,
+            "source_end_line": 75,
+            "function": "callTradeAfterCallback",
+            "function_line": 68,
+            "owner": "TradeLogic",
+            "owner_kind": "library"
+          }
+        ]
+      }
+    ],
+    "issues": [
+      "no_unique_marked_statement_in_deployed_contract_or_bases",
+      "unresolved_or_foreign_annotations"
+    ],
+    "notes": [],
+    "status": "excluded",
+    "source_address": "0x7b8b944ab2f24c829504a7a6d70fce5298f2147c",
+    "source_contract_name": "PredyPool",
+    "deployment_contract_name": "PredyPool",
+    "uses_implementation": false,
+    "config_path": "reentrancy/arb@0x7b8b944ab2f24c829504a7a6d70fce5298f2147c/config.json",
+    "config_sha256": "2dc656f4534864466a9fc277d7b6441e8e32847e23b29855ee55e32410d776fa",
+    "etherscan_cache_sha256": "55afdcc9243228f83fd7535d450ff296a0388999425db7c03b08345c2d185cf7",
+    "flatten_sha256": "d5365be434940efc428a4b42be4486846c9c4d5513263502910c48d6828bd046",
+    "compiler_version": "v0.8.19+commit.7dd6d404",
+    "compiler": {
+      "version": "0.8.19",
+      "optimize": true,
+      "runs": 200,
+      "via_ir": false,
+      "evm": null
+    },
+    "target_and_base_contracts": [
+      "IPredyPool",
+      "IUniswapV3MintCallback",
+      "Initializable",
+      "PredyPool",
+      "ReentrancyGuardUpgradeable"
+    ]
+  },
+  {
+    "name": "eth_0x33e690aea97e4ef25f0d140f1bf044d663091daf.sol",
+    "project": "Dexible",
+    "date": "20230217",
+    "chain": "eth",
+    "address": "0x33e690aea97e4ef25f0d140f1bf044d663091daf",
+    "original_path": "dataset/unchecked_low_level_calls/eth_0x33e690aea97e4ef25f0d140f1bf044d663091daf.sol",
+    "original_vulnerabilities": [
+      {
+        "lines": [
+          3798
+        ],
+        "category": "unchecked_low_level_calls",
+        "function_range": [
+          3798,
+          3823
+        ]
+      }
+    ],
+    "original_categories": [
+      "unchecked_low_level_calls"
+    ],
+    "notion": "https://web3sec.notion.site/0e3c798c78114198839e5094ecbc84b5",
+    "notion_cache_sha256": "0e7dfe20e98ad6582fa997d1f851acdda446b58aca70e4944aae0de43a16e1b1",
+    "notion_type": "Arbitrary call,Dex/AMM",
+    "readme_type": "Arbitrary External Call Vulnerability",
+    "notion_title": "Dexible",
+    "notion_date": "20230217",
+    "notion_poc_reference": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/Dexible_exp.sol",
+    "notion_github_links": [
+      "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/Dexible_exp.sol"
+    ],
+    "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-02/Dexible_exp.sol",
+    "poc_sha256": "a03d546e9b624a284569a9e4d6408d8cb5d9ab391926d8ee708504d0ef599a0e",
+    "poc_git_blob_sha": "364a9ab99fc12539dcccb97c94e6d18fbe246a23",
+    "poc_tree_blob_matches": true,
+    "address_literal_in_poc": false,
+    "notion_source_links": [
+      "https://etherscan.io/address/0x33e690aea97e4ef25f0d140f1bf044d663091daf#code#F19#L38"
+    ],
+    "notion_reference_targets": [
+      {
+        "url": "https://etherscan.io/address/0x33e690aea97e4ef25f0d140f1bf044d663091daf#code#F19#L38",
+        "address": "0x33e690aea97e4ef25f0d140f1bf044d663091daf",
+        "reported_file_index": 19,
+        "reported_line": 38
+      }
+    ],
+    "markers": [
+      {
+        "block_id": "5be54dab-bc24-4434-bebf-070247e67a5b",
+        "snippet_line": 9,
+        "target_snippet_line": 9,
+        "annotation": "\t\t(bool s, ) = rr.router.call.(routerData); //Vulnerable Point: The attacker can make an arbitrary external call from the contract.",
+        "snippet_code": "(bool s, ) = rr.router.call.(routerData);",
+        "function": "fill",
+        "marker_kind": "inline",
+        "function_snippet_line": 1,
+        "match_status": "marked_code_not_found_in_target",
+        "matches": [],
+        "matches_outside_deployed_contract": []
+      }
+    ],
+    "issues": [
+      "no_unique_marked_statement_in_deployed_contract_or_bases",
+      "unresolved_or_foreign_annotations"
+    ],
+    "notes": [
+      "PoC is an incident reference; this address is not a literal in its saved text. No replay or historical proxy binding is claimed."
+    ],
+    "status": "excluded",
+    "source_address": "0x33e690aea97e4ef25f0d140f1bf044d663091daf",
+    "source_contract_name": "Dexible",
+    "deployment_contract_name": "Dexible",
+    "uses_implementation": false,
+    "config_path": "unchecked_low_level_calls/eth@0x33e690aea97e4ef25f0d140f1bf044d663091daf/config.json",
+    "config_sha256": "076de74422b440e8359809c8413e278928c1f455872291183481a122cdd442ad",
+    "etherscan_cache_sha256": "3b684c0035cc6146131373cde377a2b44894470423b9b7edebecac9956677b3f",
+    "flatten_sha256": "dd3bffb14471a1b7db596354fdbe3acec8eb4267dac8a9f5df1f4b35e464772c",
+    "compiler_version": "v0.8.17+commit.8df45f5f",
+    "compiler": {
+      "version": "0.8.17",
+      "optimize": true,
+      "runs": 100,
+      "via_ir": false,
+      "evm": null
+    },
+    "target_and_base_contracts": [
+      "AdminBase",
+      "ConfigBase",
+      "Dexible",
+      "DexibleView",
+      "IDexible",
+      "IDexibleConfig",
+      "IDexibleEvents",
+      "IDexibleView",
+      "IPausable",
+      "ISwapHandler",
+      "SwapHandler"
+    ]
+  },
+  {
+    "name": "arb_0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b.sol",
+    "project": "Rico",
+    "date": "20240420",
+    "chain": "arb",
+    "address": "0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b",
+    "original_path": "dataset/unchecked_low_level_calls/arb_0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b.sol",
+    "original_vulnerabilities": [
+      {
+        "lines": [
+          1029
+        ],
+        "category": "unchecked_low_level_calls",
+        "function_range": [
+          1029,
+          1043
+        ]
+      }
+    ],
+    "original_categories": [
+      "unchecked_low_level_calls"
+    ],
+    "notion": "https://web3sec.notion.site/043c427811c34620941df00ecf92449d",
+    "notion_cache_sha256": "05e5562e1e02a033da4926f1ff04314cfba1b1f828149516dfcd167b53372f05",
+    "notion_type": "Arbitrary call",
+    "readme_type": "Arbitrary Call",
+    "notion_title": "\nRico\n",
+    "notion_date": "\n20240420\n",
+    "notion_poc_reference": "\nhttps://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-04/Rico_exp.sol\n",
+    "notion_github_links": [],
+    "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-04/Rico_exp.sol",
+    "poc_sha256": "91e171d0d885f40925edef2dd40532ec80f67aeec37f79ca59b7e1dc1cdd934e",
+    "poc_git_blob_sha": "0c0ef6eeef36c0edad66b450d7bc97e40f1d8e66",
+    "poc_tree_blob_matches": true,
+    "address_literal_in_poc": true,
+    "notion_source_links": [
+      "https://arbiscan.io/address/0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b"
+    ],
+    "notion_reference_targets": [
+      {
+        "url": "https://arbiscan.io/address/0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b",
+        "address": "0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b",
+        "reported_file_index": null,
+        "reported_line": null
+      }
+    ],
+    "markers": [
+      {
+        "block_id": "9d595879-9d6e-4cad-9e88-6a3662446029",
+        "snippet_line": 11,
+        "target_snippet_line": 11,
+        "annotation": "        (ok, result) = code.call(data); <-- vulnerable point",
+        "snippet_code": "(ok, result) = code.call(data);",
+        "function": "flash",
+        "marker_kind": "inline",
+        "function_snippet_line": 2,
+        "match_status": "exact_tokens",
+        "matches": [
+          {
+            "source_file": "src/vat.sol",
+            "source_line": 295,
+            "source_end_line": 295,
+            "function": "flash",
+            "function_line": 286,
+            "owner": "Vat",
+            "owner_kind": "contract"
+          }
+        ],
+        "flatten_line": 1038,
+        "source_code": "        (ok, result) = code.call(data);",
+        "flatten_code": "        (ok, result) = code.call(data);",
+        "source_sha256": "d7ba200695378a6bc26d68bcba58ddfed4eac5eafccbc7306742a7c5e74f2972",
+        "raw_source_path": "unchecked_low_level_calls/arb@0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b/implementation/src/vat.sol"
+      }
+    ],
+    "issues": [
+      "implementation_not_bound_to_notion_source_link"
+    ],
+    "notes": [],
+    "status": "excluded",
+    "source_address": "0xc6d7b37fe18a3dd007f9b1c3b339b8c6043b3ccf",
+    "source_contract_name": "Vat",
+    "deployment_contract_name": "BankDiamond",
+    "uses_implementation": true,
+    "config_path": "unchecked_low_level_calls/arb@0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b/implementation/config.json",
+    "config_sha256": "35836d5714806817132fa730b0f81871bdba24cbe2af54c3eda49c08a185efbb",
+    "etherscan_cache_sha256": "6c543eb5f260452b84022de4b487d333ba76587ab12ec6dbfa68b485cbc4e1d6",
+    "flatten_sha256": "a24384ea6d136a02419ea859be40072987f0ca21e986821743704cb7a6909cdc",
+    "compiler_version": "v0.8.19+commit.7dd6d404",
+    "compiler": {
+      "version": "0.8.19",
+      "optimize": true,
+      "runs": 10000,
+      "via_ir": false,
+      "evm": null
+    },
+    "target_and_base_contracts": [
+      "Bank",
+      "Flog",
+      "Math",
+      "OwnableInternal",
+      "Palm",
+      "Vat"
+    ]
+  },
+  {
+    "name": "arb_0x58637aaac44e2a2f190d9e1976e236d86d691542.sol",
+    "project": "MixedSwapRouter",
+    "date": "20240531",
+    "chain": "arb",
+    "address": "0x58637aaac44e2a2f190d9e1976e236d86d691542",
+    "original_path": "dataset/unchecked_low_level_calls/arb_0x58637aaac44e2a2f190d9e1976e236d86d691542.sol",
+    "original_vulnerabilities": [
+      {
+        "lines": [
+          2471
+        ],
+        "category": "unchecked_low_level_calls",
+        "function_range": [
+          2471,
+          2477
+        ]
+      },
+      {
+        "lines": [
+          2479
+        ],
+        "category": "unchecked_low_level_calls",
+        "function_range": [
+          2479,
+          2516
+        ]
+      },
+      {
+        "lines": [
+          2602
+        ],
+        "category": "unchecked_low_level_calls",
+        "function_range": [
+          2602,
+          2637
+        ]
+      }
+    ],
+    "original_categories": [
+      "unchecked_low_level_calls"
+    ],
+    "notion": "https://web3sec.notion.site/0e96c96233264517b07ef06aedf312f4",
+    "notion_cache_sha256": "70768530fd450b5635ef21fffefdd748f4915ee6964801e3a484cfb139f30e1a",
+    "notion_type": "Arbitrary call",
+    "readme_type": "Arbitrary Call",
+    "notion_title": "\nMixedSwapRouter\n",
+    "notion_date": "\n20240531\n",
+    "notion_poc_reference": "\nhttps://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-05/MixedSwapRouter_exp.sol\n",
+    "notion_github_links": [],
+    "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-05/MixedSwapRouter_exp.sol",
+    "poc_sha256": "2269ea33e2814e6dc5ff60a61df8cd193030858d342670932e0f7688a861efa2",
+    "poc_git_blob_sha": "de0cfe6348ce9b64b1a994b2896c77e4935261e9",
+    "poc_tree_blob_matches": true,
+    "address_literal_in_poc": true,
+    "notion_source_links": [
+      "https://arbiscan.io/address/0x58637aaac44e2a2f190d9e1976e236d86d691542"
+    ],
+    "notion_reference_targets": [
+      {
+        "url": "https://arbiscan.io/address/0x58637aaac44e2a2f190d9e1976e236d86d691542",
+        "address": "0x58637aaac44e2a2f190d9e1976e236d86d691542",
+        "reported_file_index": null,
+        "reported_line": null
+      }
+    ],
+    "markers": [
+      {
+        "block_id": "1d26a763-9bcc-4349-b78b-09e741f58cd3",
+        "snippet_line": 5,
+        "target_snippet_line": 5,
+        "annotation": "        bytes calldata data <-- vulnerable point",
+        "snippet_code": "bytes calldata data",
+        "function": "algebraSwapCallback",
+        "marker_kind": "inline",
+        "function_snippet_line": 2,
+        "match_status": "exact_tokens",
+        "matches": [
+          {
+            "source_file": "contracts/swap/MixedSwapRouter.sol",
+            "source_line": 181,
+            "source_end_line": 181,
+            "function": "algebraSwapCallback",
+            "function_line": 178,
+            "owner": "MixedSwapRouter",
+            "owner_kind": "contract"
+          }
+        ],
+        "flatten_line": 2474,
+        "source_code": "        bytes calldata data",
+        "flatten_code": "        bytes calldata data",
+        "source_sha256": "12ef52215930937be8b721983784b4685f6c34ec562505c1016097817a80e5a1",
+        "raw_source_path": "unchecked_low_level_calls/arb@0x58637aaac44e2a2f190d9e1976e236d86d691542/contracts/swap/MixedSwapRouter.sol"
+      },
+      {
+        "block_id": "1d26a763-9bcc-4349-b78b-09e741f58cd3",
+        "snippet_line": 40,
+        "target_snippet_line": 40,
+        "annotation": "                    data. <-- vulnerable point",
+        "snippet_code": "data.",
+        "function": "_processV3Callback",
+        "marker_kind": "inline",
+        "function_snippet_line": 10,
+        "match_status": "ambiguous_marked_statement",
+        "matches": [
+          {
+            "source_file": "contracts/swap/MixedSwapRouter.sol",
+            "source_line": 194,
+            "source_end_line": 194,
+            "function": "_processV3Callback",
+            "function_line": 186,
+            "owner": "MixedSwapRouter",
+            "owner_kind": "contract"
+          },
+          {
+            "source_file": "contracts/swap/MixedSwapRouter.sol",
+            "source_line": 195,
+            "source_end_line": 195,
+            "function": "_processV3Callback",
+            "function_line": 186,
+            "owner": "MixedSwapRouter",
+            "owner_kind": "contract"
+          },
+          {
+            "source_file": "contracts/swap/MixedSwapRouter.sol",
+            "source_line": 199,
+            "source_end_line": 199,
+            "function": "_processV3Callback",
+            "function_line": 186,
+            "owner": "MixedSwapRouter",
+            "owner_kind": "contract"
+          },
+          {
+            "source_file": "contracts/swap/MixedSwapRouter.sol",
+            "source_line": 207,
+            "source_end_line": 207,
+            "function": "_processV3Callback",
+            "function_line": 186,
+            "owner": "MixedSwapRouter",
+            "owner_kind": "contract"
+          },
+          {
+            "source_file": "contracts/swap/MixedSwapRouter.sol",
+            "source_line": 210,
+            "source_end_line": 210,
+            "function": "_processV3Callback",
+            "function_line": 186,
+            "owner": "MixedSwapRouter",
+            "owner_kind": "contract"
+          },
+          {
+            "source_file": "contracts/swap/MixedSwapRouter.sol",
+            "source_line": 211,
+            "source_end_line": 211,
+            "function": "_processV3Callback",
+            "function_line": 186,
+            "owner": "MixedSwapRouter",
+            "owner_kind": "contract"
+          },
+          {
+            "source_file": "contracts/swap/MixedSwapRouter.sol",
+            "source_line": 211,
+            "source_end_line": 211,
+            "function": "_processV3Callback",
+            "function_line": 186,
+            "owner": "MixedSwapRouter",
+            "owner_kind": "contract"
+          },
+          {
+            "source_file": "contracts/swap/MixedSwapRouter.sol",
+            "source_line": 220,
+            "source_end_line": 220,
+            "function": "_processV3Callback",
+            "function_line": 186,
+            "owner": "MixedSwapRouter",
+            "owner_kind": "contract"
+          }
+        ]
+      },
+      {
+        "block_id": "1d26a763-9bcc-4349-b78b-09e741f58cd3",
+        "snippet_line": 68,
+        "target_snippet_line": 68,
+        "annotation": "        (int256 amount0Delta, int256 amount1Delta) = IUniswap(data.pool).swap(    <-- data.pool vulnerable point",
+        "snippet_code": "(int256 amount0Delta, int256 amount1Delta) = IUniswap(data.pool).swap(",
+        "function": "_exactOutputInternalV3",
+        "marker_kind": "inline",
+        "function_snippet_line": 50,
+        "match_status": "exact_tokens",
+        "matches": [
+          {
+            "source_file": "contracts/swap/MixedSwapRouter.sol",
+            "source_line": 327,
+            "source_end_line": 327,
+            "function": "_exactOutputInternalV3",
+            "function_line": 309,
+            "owner": "MixedSwapRouter",
+            "owner_kind": "contract"
+          }
+        ],
+        "flatten_line": 2620,
+        "source_code": "        (int256 amount0Delta, int256 amount1Delta) = IUniswap(data.pool).swap(",
+        "flatten_code": "        (int256 amount0Delta, int256 amount1Delta) = IUniswap(data.pool).swap(",
+        "source_sha256": "12ef52215930937be8b721983784b4685f6c34ec562505c1016097817a80e5a1",
+        "raw_source_path": "unchecked_low_level_calls/arb@0x58637aaac44e2a2f190d9e1976e236d86d691542/contracts/swap/MixedSwapRouter.sol"
+      }
+    ],
+    "issues": [
+      "unresolved_or_foreign_annotations"
+    ],
+    "notes": [],
+    "status": "excluded",
+    "source_address": "0x58637aaac44e2a2f190d9e1976e236d86d691542",
+    "source_contract_name": "MixedSwapRouter",
+    "deployment_contract_name": "MixedSwapRouter",
+    "uses_implementation": false,
+    "config_path": "unchecked_low_level_calls/arb@0x58637aaac44e2a2f190d9e1976e236d86d691542/config.json",
+    "config_sha256": "44de33b4198869cb9beea503df7d5925f52296fe44ca2b109434f27a8f5a7fbb",
+    "etherscan_cache_sha256": "cc210f47518d74b3d33200768d00d252687298e5dbf1b81d9fe6d13327e210e7",
+    "flatten_sha256": "d7696ac3ef161962b8677cb9862b2af238cb0817629e3d67c276afa7f32f09a0",
+    "compiler_version": "v0.8.12+commit.f00d7308",
+    "compiler": {
+      "version": "0.8.12",
+      "optimize": true,
+      "runs": 200,
+      "via_ir": false,
+      "evm": null
+    },
+    "target_and_base_contracts": [
+      "ContextUpgradeable",
+      "ERC1967UpgradeUpgradeable",
+      "IERC1822ProxiableUpgradeable",
+      "IERC1967Upgradeable",
+      "IPeripheryPayments",
+      "Initializable",
+      "MixedSwapRouter",
+      "OwnableUpgradeable",
+      "PeripheryPayments",
+      "ReentrancyGuardUpgradeable",
+      "UUPSUpgradeable"
+    ]
+  }
+]

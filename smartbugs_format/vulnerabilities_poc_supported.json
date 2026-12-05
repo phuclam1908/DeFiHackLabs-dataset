@@ -1,0 +1,30 @@
+[
+  {
+    "name": "bsc_0x6f50cffecd4e00ecf7e442774c08c089450b62ca.sol",
+    "path": "dataset/access_control/bsc_0x6f50cffecd4e00ecf7e442774c08c089450b62ca.sol",
+    "pragma": "0.8.20",
+    "source": "https://bscscan.com/address/0x6f50cffecd4e00ecf7e442774c08c089450b62ca#code",
+    "vulnerabilities": [
+      {
+        "lines": [
+          3656
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "bsc_0xc748673057861a797275cd8a068abb95a902e8de.sol",
+    "path": "dataset/front_running/bsc_0xc748673057861a797275cd8a068abb95a902e8de.sol",
+    "pragma": "0.6.12",
+    "source": "https://bscscan.com/address/0xc748673057861a797275cd8a068abb95a902e8de#code",
+    "vulnerabilities": [
+      {
+        "lines": [
+          1061
+        ],
+        "category": "front_running"
+      }
+    ]
+  }
+]

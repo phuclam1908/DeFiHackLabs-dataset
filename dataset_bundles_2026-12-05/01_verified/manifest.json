@@ -1,0 +1,2863 @@
+{
+  "schema_version": 1,
+  "role": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+  "scope": "offline static evidence; no exploit replay",
+  "ground_truth_files": [
+    {
+      "path": "ground_truth_with_declarations.json",
+      "count": 63,
+      "mutable": false,
+      "body_only": false,
+      "sha256": "3369a49a8d3702493f35e02f3830beb7a345f9313da9097874d7c810f024baba"
+    },
+    {
+      "path": "ground_truth_body_only.json",
+      "count": 40,
+      "mutable": false,
+      "body_only": true,
+      "sha256": "e81999436187479ee138fa1fcc20dd9b039fb6418d73481765e42994de2bcb4f"
+    },
+    {
+      "path": "final.json",
+      "count": 40,
+      "mutable": true,
+      "body_only": true,
+      "sha256": "40092abfce9755756782a26fb8626ca0fd0ab1a5ba760c204ac97b5c3f05b9e4"
+    }
+  ],
+  "cases": {
+    "arb_0x7b8b944ab2f24c829504a7a6d70fce5298f2147c.sol": {
+      "project": "PredyFinance",
+      "chain": "arb",
+      "address": "0x7b8b944ab2f24c829504a7a6d70fce5298f2147c",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_with_external_correction",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://arbiscan.io/address/0x7b8b944ab2f24c829504a7a6d70fce5298f2147c#code",
+      "source_address": "0x7b8b944ab2f24c829504a7a6d70fce5298f2147c",
+      "source_sha256": "d5365be434940efc428a4b42be4486846c9c4d5513263502910c48d6828bd046",
+      "compiler": {
+        "version": "0.8.19",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "reentrancy/arb@0x7b8b944ab2f24c829504a7a6d70fce5298f2147c/config.json",
+      "historical_block": 211107441,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "snapshots/with_declarations/contracts/reentrancy/arb_0x7b8b944ab2f24c829504a7a6d70fce5298f2147c.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/reentrancy/arb_0x7b8b944ab2f24c829504a7a6d70fce5298f2147c.sol",
+      "input_label_pairs": [
+        [
+          "reentrancy",
+          7175
+        ],
+        [
+          "reentrancy",
+          7194
+        ],
+        [
+          "reentrancy",
+          7217
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/reentrancy/arb_0x7b8b944ab2f24c829504a7a6d70fce5298f2147c.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-05/PredyFinance_exp.sol",
+      "notion": "https://web3sec.notion.site/3ce17881b4e645e7a750d24ea58afb89"
+    },
+    "avax_0xc007f27b757a782c833c568f5851ae1dfe0e6ec7.sol": {
+      "project": "Platypusdefi",
+      "chain": "avax",
+      "address": "0xc007f27b757a782c833c568f5851ae1dfe0e6ec7",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://snowtrace.io/address/0xc007f27b757a782c833c568f5851ae1dfe0e6ec7#code",
+      "source_address": "0xc007f27b757a782c833c568f5851ae1dfe0e6ec7",
+      "source_sha256": "02f3e98a2610b4ee7cbc6572fa9a37cbc6e7718c2a4845b7f0acc37c02333131",
+      "compiler": {
+        "version": "0.8.15",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": true,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "arithmetic/avax@0xc007f27b757a782c833c568f5851ae1dfe0e6ec7/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/arithmetic/avax_0xc007f27b757a782c833c568f5851ae1dfe0e6ec7.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/avax_0xc007f27b757a782c833c568f5851ae1dfe0e6ec7.sol",
+      "input_label_pairs": [
+        [
+          "arithmetic",
+          2097
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/arithmetic/avax_0xc007f27b757a782c833c568f5851ae1dfe0e6ec7.sol",
+        "snapshots/body_only/contracts/arithmetic/avax_0xc007f27b757a782c833c568f5851ae1dfe0e6ec7.sol",
+        "contracts/arithmetic/avax_0xc007f27b757a782c833c568f5851ae1dfe0e6ec7.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-02/Platypus_exp.sol",
+      "notion": "https://web3sec.notion.site/74fc1a377a6e49b1b9ef4236c6e09594"
+    },
+    "base_0x26fe408bbd7a490feb056da8e2d1e007938e5685.sol": {
+      "project": "CAROLProtocol",
+      "chain": "base",
+      "address": "0x26fe408bbd7a490feb056da8e2d1e007938e5685",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://basescan.org/address/0x26fe408bbd7a490feb056da8e2d1e007938e5685#code",
+      "source_address": "0x26fe408bbd7a490feb056da8e2d1e007938e5685",
+      "source_sha256": "f4e76394b9a48f74e567020e500b5aca3d6d6684447b7544721bbd72a4802403",
+      "compiler": {
+        "version": "0.8.18",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "reentrancy/base@0x26fe408bbd7a490feb056da8e2d1e007938e5685/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/reentrancy/base_0x26fe408bbd7a490feb056da8e2d1e007938e5685.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/reentrancy/base_0x26fe408bbd7a490feb056da8e2d1e007938e5685.sol",
+      "input_label_pairs": [
+        [
+          "reentrancy",
+          973
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/reentrancy/base_0x26fe408bbd7a490feb056da8e2d1e007938e5685.sol",
+        "snapshots/body_only/contracts/reentrancy/base_0x26fe408bbd7a490feb056da8e2d1e007938e5685.sol",
+        "contracts/reentrancy/base_0x26fe408bbd7a490feb056da8e2d1e007938e5685.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-11/CAROLProtocol_exp.sol",
+      "notion": "https://web3sec.notion.site/3f513ef8d6394b7287c42d8d1997c61b"
+    },
+    "base_0x75ac62ea5d058a7f88f0c3a5f8f73195277c93da.sol": {
+      "project": "TSURU",
+      "chain": "base",
+      "address": "0x75ac62ea5d058a7f88f0c3a5f8f73195277c93da",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://basescan.org/address/0x75ac62ea5d058a7f88f0c3a5f8f73195277c93da#code",
+      "source_address": "0x75ac62ea5d058a7f88f0c3a5f8f73195277c93da",
+      "source_sha256": "26aeeb20cac3267dd07c867d23bae71c538a853fc861492bdbc7785622d47632",
+      "compiler": {
+        "version": "0.8.25",
+        "optimize": false,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "access_control/base@0x75Ac62EA5D058A7F88f0C3a5F8f73195277c93dA/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/base_0x75ac62ea5d058a7f88f0c3a5f8f73195277c93da.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/access_control/base_0x75ac62ea5d058a7f88f0c3a5f8f73195277c93da.sol",
+      "input_label_pairs": [
+        [
+          "access_control",
+          1845
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/access_control/base_0x75ac62ea5d058a7f88f0c3a5f8f73195277c93da.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-05/TSURU_exp.sol",
+      "notion": "https://web3sec.notion.site/c62ed2fc87ed44ff8d564655f328dc00"
+    },
+    "bsc_0x0288fba0bf19072d30490a0f3c81cd9b0634258a.sol": {
+      "project": "GYMNetwork",
+      "chain": "bsc",
+      "address": "0x0288fba0bf19072d30490a0f3c81cd9b0634258a",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_with_external_correction",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0x0288fba0bf19072d30490a0f3c81cd9b0634258a#code",
+      "source_address": "0x0288fba0bf19072d30490a0f3c81cd9b0634258a",
+      "source_sha256": "c084cd38fe65f8f40e7be360cb8a37f96bfa0d353237922d9e1884d2818b8147",
+      "compiler": {
+        "version": "0.8.12",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "access_control/bsc@0x0288fba0bf19072d30490a0f3c81cd9b0634258a/config.json",
+      "historical_block": 18501049,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/bsc_0x0288fba0bf19072d30490a0f3c81cd9b0634258a.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/access_control/bsc_0x0288fba0bf19072d30490a0f3c81cd9b0634258a.sol",
+      "input_label_pairs": [
+        [
+          "access_control",
+          1866
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/access_control/bsc_0x0288fba0bf19072d30490a0f3c81cd9b0634258a.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-06/Gym_2_exp.sol",
+      "notion": "https://web3sec.notion.site/a1adc840b441461a8fabe4c6ecd53cd8"
+    },
+    "bsc_0x109ea28dbdea5e6ec126fbc8c33845dfe812a300.sol": {
+      "project": "PancakeHunny",
+      "chain": "bsc",
+      "address": "0x109ea28dbdea5e6ec126fbc8c33845dfe812a300",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0x109ea28dbdea5e6ec126fbc8c33845dfe812a300#code",
+      "source_address": "0x109ea28dbdea5e6ec126fbc8c33845dfe812a300",
+      "source_sha256": "69dc153dbfb5f0f9aa93f222c9b7c992a94b02aafe585286fe1653c19bb67763",
+      "compiler": {
+        "version": "0.6.12",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "arithmetic/bsc@0x109Ea28dbDea5E6ec126FbC8c33845DFe812a300/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/arithmetic/bsc_0x109ea28dbdea5e6ec126fbc8c33845dfe812a300.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/bsc_0x109ea28dbdea5e6ec126fbc8c33845dfe812a300.sol",
+      "input_label_pairs": [
+        [
+          "arithmetic",
+          2970
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/arithmetic/bsc_0x109ea28dbdea5e6ec126fbc8c33845dfe812a300.sol",
+        "snapshots/body_only/contracts/arithmetic/bsc_0x109ea28dbdea5e6ec126fbc8c33845dfe812a300.sol",
+        "contracts/arithmetic/bsc_0x109ea28dbdea5e6ec126fbc8c33845dfe812a300.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-06/PancakeHunny_exp.sol",
+      "notion": "https://web3sec.notion.site/13bc12c60a24491086b5334242eb47dd"
+    },
+    "bsc_0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7.sol": {
+      "project": "MidasCapital",
+      "chain": "bsc",
+      "address": "0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7#code",
+      "source_address": "0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7",
+      "source_sha256": "38d5498ce8c795f2f962face41c5835dd10a0eb48dd8b6c6bd8a8158fa5467c0",
+      "compiler": {
+        "version": "0.8.10",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "reentrancy/bsc@0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/reentrancy/bsc_0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/reentrancy/bsc_0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7.sol",
+      "input_label_pairs": [
+        [
+          "reentrancy",
+          2551
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/reentrancy/bsc_0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7.sol",
+        "snapshots/body_only/contracts/reentrancy/bsc_0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7.sol",
+        "contracts/reentrancy/bsc_0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-01/Midas_exp.sol",
+      "notion": "https://web3sec.notion.site/8fb249fd24d74980aa71f6cff8525d6a"
+    },
+    "bsc_0x2287c04a15bb11ad1358ba5702c1c95e2d13a5e0.sol": {
+      "project": "SpaceGodzilla",
+      "chain": "bsc",
+      "address": "0x2287c04a15bb11ad1358ba5702c1c95e2d13a5e0",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0x2287c04a15bb11ad1358ba5702c1c95e2d13a5e0#code",
+      "source_address": "0x2287c04a15bb11ad1358ba5702c1c95e2d13a5e0",
+      "source_sha256": "a6901a06eb9882e7b607b58ddc92d7dcded2e268386ba16140815f97cdaffcd7",
+      "compiler": {
+        "version": "0.8.7",
+        "optimize": false,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "access_control/bsc@0x2287c04a15bb11ad1358ba5702c1c95e2d13a5e0/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/bsc_0x2287c04a15bb11ad1358ba5702c1c95e2d13a5e0.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/access_control/bsc_0x2287c04a15bb11ad1358ba5702c1c95e2d13a5e0.sol",
+      "input_label_pairs": [
+        [
+          "access_control",
+          1230
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/access_control/bsc_0x2287c04a15bb11ad1358ba5702c1c95e2d13a5e0.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-07/SpaceGodzilla_exp.sol",
+      "notion": "https://web3sec.notion.site/25b8a47d86024ad6819c9a959cdc91bb"
+    },
+    "bsc_0x26f1457f067bf26881f311833391b52ca871a4b5.sol": {
+      "project": "RFB",
+      "chain": "bsc",
+      "address": "0x26f1457f067bf26881f311833391b52ca871a4b5",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0x26f1457f067bf26881f311833391b52ca871a4b5#code",
+      "source_address": "0x26f1457f067bf26881f311833391b52ca871a4b5",
+      "source_sha256": "fe2cba7da673f65ac22273631dd9ec0924c15fbac56beb7f0fd5c587c7208d40",
+      "compiler": {
+        "version": "0.8.16",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "bad_randomness/bsc@0x26f1457f067bF26881F311833391b52cA871a4b5/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/bad_randomness/bsc_0x26f1457f067bf26881f311833391b52ca871a4b5.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/bad_randomness/bsc_0x26f1457f067bf26881f311833391b52ca871a4b5.sol",
+      "input_label_pairs": [
+        [
+          "bad_randomness",
+          416
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/bad_randomness/bsc_0x26f1457f067bf26881f311833391b52ca871a4b5.sol",
+        "snapshots/body_only/contracts/bad_randomness/bsc_0x26f1457f067bf26881f311833391b52ca871a4b5.sol",
+        "contracts/bad_randomness/bsc_0x26f1457f067bf26881f311833391b52ca871a4b5.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-12/RFB_exp.sol",
+      "notion": "https://web3sec.notion.site/b85eef0524454becb2a807b71afed2e0"
+    },
+    "bsc_0x274b3e185c9c8f4ddef79cb9a8dc0d94f73a7675.sol": {
+      "project": "SellToken01",
+      "chain": "bsc",
+      "address": "0x274b3e185c9c8f4ddef79cb9a8dc0d94f73a7675",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0x274b3e185c9c8f4ddef79cb9a8dc0d94f73a7675#code",
+      "source_address": "0x274b3e185c9c8f4ddef79cb9a8dc0d94f73a7675",
+      "source_sha256": "65e86cc1aad82b45bbff36adb3d01f5ec1ad6deada70ced46d032ea3c4852810",
+      "compiler": {
+        "version": "0.8.4",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "access_control/bsc@0x274b3e185c9c8f4ddef79cb9a8dc0d94f73a7675/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/bsc_0x274b3e185c9c8f4ddef79cb9a8dc0d94f73a7675.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/access_control/bsc_0x274b3e185c9c8f4ddef79cb9a8dc0d94f73a7675.sol",
+      "input_label_pairs": [
+        [
+          "access_control",
+          547
+        ],
+        [
+          "access_control",
+          562
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/access_control/bsc_0x274b3e185c9c8f4ddef79cb9a8dc0d94f73a7675.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-05/SELLC_exp.sol",
+      "notion": "https://web3sec.notion.site/c30d3fce9e13476ea116137aefcf3a10"
+    },
+    "bsc_0x32b166e082993af6598a89397e82e123ca44e74e.sol": {
+      "project": "HEALTH",
+      "chain": "bsc",
+      "address": "0x32b166e082993af6598a89397e82e123ca44e74e",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0x32b166e082993af6598a89397e82e123ca44e74e#code",
+      "source_address": "0x32b166e082993af6598a89397e82e123ca44e74e",
+      "source_sha256": "364781625b1a7d385e61b9548f1d513babe0d14ae0ec00894ba65b2f9be95f1c",
+      "compiler": {
+        "version": "0.6.12",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "arithmetic/bsc@0x32B166e082993Af6598a89397E82e123ca44e74E/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/arithmetic/bsc_0x32b166e082993af6598a89397e82e123ca44e74e.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/bsc_0x32b166e082993af6598a89397e82e123ca44e74e.sol",
+      "input_label_pairs": [
+        [
+          "arithmetic",
+          796
+        ],
+        [
+          "arithmetic",
+          797
+        ],
+        [
+          "arithmetic",
+          798
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/arithmetic/bsc_0x32b166e082993af6598a89397e82e123ca44e74e.sol",
+        "snapshots/body_only/contracts/arithmetic/bsc_0x32b166e082993af6598a89397e82e123ca44e74e.sol",
+        "contracts/arithmetic/bsc_0x32b166e082993af6598a89397e82e123ca44e74e.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-10/HEALTH_exp.sol",
+      "notion": "https://web3sec.notion.site/707caeef323b4e7091b58ba5b7e69e29"
+    },
+    "bsc_0x335ddce3f07b0bdafc03f56c1b30d3b269366666.sol": {
+      "project": "RL Token",
+      "chain": "bsc",
+      "address": "0x335ddce3f07b0bdafc03f56c1b30d3b269366666",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_with_external_correction",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0x335ddce3f07b0bdafc03f56c1b30d3b269366666#code",
+      "source_address": "0x335ddce3f07b0bdafc03f56c1b30d3b269366666",
+      "source_sha256": "f9143c44186cc0964d70826fd3328b227a07676fb021a1da84542000f147672f",
+      "compiler": {
+        "version": "0.8.4",
+        "optimize": false,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": null,
+      "historical_block": 21794289,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/arithmetic/bsc_0x335ddce3f07b0bdafc03f56c1b30d3b269366666.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/bsc_0x335ddce3f07b0bdafc03f56c1b30d3b269366666.sol",
+      "input_label_pairs": [
+        [
+          "arithmetic",
+          243
+        ],
+        [
+          "arithmetic",
+          263
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/arithmetic/bsc_0x335ddce3f07b0bdafc03f56c1b30d3b269366666.sol",
+        "snapshots/body_only/contracts/arithmetic/bsc_0x335ddce3f07b0bdafc03f56c1b30d3b269366666.sol",
+        "contracts/arithmetic/bsc_0x335ddce3f07b0bdafc03f56c1b30d3b269366666.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-10/RL_exp.sol",
+      "notion": "https://web3sec.notion.site/123fea6439714bc48bbc42c585f2cb2b"
+    },
+    "bsc_0x4e87880a72f6896e7e0a635a5838ffc89b13bd17.sol": {
+      "project": "MBC",
+      "chain": "bsc",
+      "address": "0x4e87880a72f6896e7e0a635a5838ffc89b13bd17",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_with_external_correction",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0x4e87880a72f6896e7e0a635a5838ffc89b13bd17#code",
+      "source_address": "0x4e87880a72f6896e7e0a635a5838ffc89b13bd17",
+      "source_sha256": "005907ac7bc3d175376b59e92cd46adffe5ffcbbbf3d740a631401ff0dc66f1c",
+      "compiler": {
+        "version": "0.8.15",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "access_control/bsc@0x4e87880a72f6896e7e0a635a5838ffc89b13bd17/config.json",
+      "historical_block": 23474460,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/bsc_0x4e87880a72f6896e7e0a635a5838ffc89b13bd17.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/access_control/bsc_0x4e87880a72f6896e7e0a635a5838ffc89b13bd17.sol",
+      "input_label_pairs": [
+        [
+          "access_control",
+          1260
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/access_control/bsc_0x4e87880a72f6896e7e0a635a5838ffc89b13bd17.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-11/MBC_ZZSH_exp.sol",
+      "notion": "https://web3sec.notion.site/f6db9bb68bb94381bc1063e9a9c3f88c"
+    },
+    "bsc_0x5abde8b434133c98c36f4b21476791d95d888bf5.sol": {
+      "project": "NeverFall",
+      "chain": "bsc",
+      "address": "0x5abde8b434133c98c36f4b21476791d95d888bf5",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0x5abde8b434133c98c36f4b21476791d95d888bf5#code",
+      "source_address": "0x5abde8b434133c98c36f4b21476791d95d888bf5",
+      "source_sha256": "38fde7957044f77d81ca02a098de44b692c4f1574d46e500689a84fd4baeff7e",
+      "compiler": {
+        "version": "0.8.18",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "front_running/bsc@0x5ABDe8B434133C98c36F4B21476791D95D888bF5/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/front_running/bsc_0x5abde8b434133c98c36f4b21476791d95d888bf5.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/front_running/bsc_0x5abde8b434133c98c36f4b21476791d95d888bf5.sol",
+      "input_label_pairs": [
+        [
+          "front_running",
+          1144
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/front_running/bsc_0x5abde8b434133c98c36f4b21476791d95d888bf5.sol",
+        "snapshots/body_only/contracts/front_running/bsc_0x5abde8b434133c98c36f4b21476791d95d888bf5.sol",
+        "contracts/front_running/bsc_0x5abde8b434133c98c36f4b21476791d95d888bf5.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-05/NeverFall_exp.sol",
+      "notion": "https://web3sec.notion.site/db4319144ade4696a03e2402eb6bddce"
+    },
+    "bsc_0x70678291bddfd95498d1214be368e19e882f7614.sol": {
+      "project": "AurumNodePool (AUR)",
+      "chain": "bsc",
+      "address": "0x70678291bddfd95498d1214be368e19e882f7614",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0x70678291bddfd95498d1214be368e19e882f7614#code",
+      "source_address": "0x70678291bddfd95498d1214be368e19e882f7614",
+      "source_sha256": "1bff7ff1b462f5effd35cc85051c50f0d92a4b868da23422312af8fb9e681f05",
+      "compiler": {
+        "version": "0.8.13",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "access_control/bsc@0x70678291bDDfd95498d1214BE368e19e882f7614/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/bsc_0x70678291bddfd95498d1214be368e19e882f7614.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/access_control/bsc_0x70678291bddfd95498d1214be368e19e882f7614.sol",
+      "input_label_pairs": [
+        [
+          "access_control",
+          575
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/access_control/bsc_0x70678291bddfd95498d1214be368e19e882f7614.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-11/AUR_exp.sol",
+      "notion": "https://web3sec.notion.site/d11884eb7b164178b6bd70801fd639f9"
+    },
+    "bsc_0x71e3056aa4985de9f5441f079e6c74454a3c95f0.sol": {
+      "project": "RedKeysCoin",
+      "chain": "bsc",
+      "address": "0x71e3056aa4985de9f5441f079e6c74454a3c95f0",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0x71e3056aa4985de9f5441f079e6c74454a3c95f0#code",
+      "source_address": "0x71e3056aa4985de9f5441f079e6c74454a3c95f0",
+      "source_sha256": "9b1dfccc4e089d4e073dbdbdb4f269841239c4f67886226c0251468c5ad00dad",
+      "compiler": {
+        "version": "0.8.19",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "arithmetic/bsc@0x71e3056aa4985de9f5441f079e6c74454a3c95f0/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "snapshots/with_declarations/contracts/arithmetic/bsc_0x71e3056aa4985de9f5441f079e6c74454a3c95f0.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/bsc_0x71e3056aa4985de9f5441f079e6c74454a3c95f0.sol",
+      "input_label_pairs": [
+        [
+          "arithmetic",
+          211
+        ],
+        [
+          "bad_randomness",
+          211
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/arithmetic/bsc_0x71e3056aa4985de9f5441f079e6c74454a3c95f0.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-05/RedKeysCoin_exp.sol",
+      "notion": "https://web3sec.notion.site/96c38c420cce46b4a64bea8f98eae797"
+    },
+    "bsc_0x81ef2bc1e02fee5414e46accc6ae14d833eebba0.sol": {
+      "project": "PancakeBunny",
+      "chain": "bsc",
+      "address": "0x81ef2bc1e02fee5414e46accc6ae14d833eebba0",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_with_external_correction",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0x81ef2bc1e02fee5414e46accc6ae14d833eebba0#code",
+      "source_address": "0x81ef2bc1e02fee5414e46accc6ae14d833eebba0",
+      "source_sha256": "5a368f0d0dec3534844c7405bdcaeb57bc1da8e46acc84a3edeeb356b7715b86",
+      "compiler": {
+        "version": "0.6.12",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": "istanbul"
+      },
+      "uses_implementation": false,
+      "config_path": null,
+      "historical_block": 7556330,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/arithmetic/bsc_0x81ef2bc1e02fee5414e46accc6ae14d833eebba0.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/bsc_0x81ef2bc1e02fee5414e46accc6ae14d833eebba0.sol",
+      "input_label_pairs": [
+        [
+          "arithmetic",
+          888
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/arithmetic/bsc_0x81ef2bc1e02fee5414e46accc6ae14d833eebba0.sol",
+        "snapshots/body_only/contracts/arithmetic/bsc_0x81ef2bc1e02fee5414e46accc6ae14d833eebba0.sol",
+        "contracts/arithmetic/bsc_0x81ef2bc1e02fee5414e46accc6ae14d833eebba0.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-05/PancakeBunny_exp.sol",
+      "notion": "https://web3sec.notion.site/b83b7861e5e0468298b5e3396c70547f"
+    },
+    "bsc_0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e.sol": {
+      "project": "CS Token",
+      "chain": "bsc",
+      "address": "0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e#code",
+      "source_address": "0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e",
+      "source_sha256": "d3fe834541a28f83b917ed10506562b5fd7301f9c97c028b75843d9bde3a5850",
+      "compiler": {
+        "version": "0.8.18",
+        "optimize": true,
+        "runs": 500,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "arithmetic/bsc@0x8BC6Ce23E5e2c4f0A96429E3C9d482d74171215e/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/arithmetic/bsc_0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/bsc_0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e.sol",
+      "input_label_pairs": [
+        [
+          "arithmetic",
+          708
+        ],
+        [
+          "arithmetic",
+          740
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/arithmetic/bsc_0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e.sol",
+        "snapshots/body_only/contracts/arithmetic/bsc_0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e.sol",
+        "contracts/arithmetic/bsc_0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-05/CS_exp.sol",
+      "notion": "https://web3sec.notion.site/367e398d4fb144fb9c89228216eb3176"
+    },
+    "bsc_0x8bfaa473a899439d8e07bf86a8c6ce5de42fe54b.sol": {
+      "project": "Poolz",
+      "chain": "bsc",
+      "address": "0x8bfaa473a899439d8e07bf86a8c6ce5de42fe54b",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0x8bfaa473a899439d8e07bf86a8c6ce5de42fe54b#code",
+      "source_address": "0x8bfaa473a899439d8e07bf86a8c6ce5de42fe54b",
+      "source_sha256": "4d71586164241f2ba8c988aef0232b55e2c823777adab2691e99daa01be87465",
+      "compiler": {
+        "version": "0.6.12",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": "byzantium"
+      },
+      "uses_implementation": false,
+      "config_path": "arithmetic/bsc@0x8BfAA473a899439d8E07BF86a8C6cE5De42fE54B/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/arithmetic/bsc_0x8bfaa473a899439d8e07bf86a8c6ce5de42fe54b.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/bsc_0x8bfaa473a899439d8e07bf86a8c6ce5de42fe54b.sol",
+      "input_label_pairs": [
+        [
+          "arithmetic",
+          1158
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/arithmetic/bsc_0x8bfaa473a899439d8e07bf86a8c6ce5de42fe54b.sol",
+        "snapshots/body_only/contracts/arithmetic/bsc_0x8bfaa473a899439d8e07bf86a8c6ce5de42fe54b.sol",
+        "contracts/arithmetic/bsc_0x8bfaa473a899439d8e07bf86a8c6ce5de42fe54b.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-03/poolz_exp.sol",
+      "notion": "https://web3sec.notion.site/748f37f2cab04769a883235b8c123d23"
+    },
+    "bsc_0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6.sol": {
+      "project": "LegendaryMoneyMonNft",
+      "chain": "bsc",
+      "address": "0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_with_external_correction",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6#code",
+      "source_address": "0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6",
+      "source_sha256": "23a103b3d262e73bcd4dc8cd0eb8146e13a4b8184b54c01a7bfb65a7eb6f6ee3",
+      "compiler": {
+        "version": "0.8.14",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "access_control/bsc@0x92D60629FF5d53a0098B51E9b1D59546D1D8e5B6/config.json",
+      "historical_block": 100937038,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/access_control/bsc_0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/access_control/bsc_0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6.sol",
+      "input_label_pairs": [
+        [
+          "access_control",
+          943
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/access_control/bsc_0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6.sol",
+        "snapshots/body_only/contracts/access_control/bsc_0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6.sol",
+        "contracts/access_control/bsc_0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-05/LegendaryMoneyMonNft_exp.sol",
+      "notion": "https://web3sec.notion.site/38372927411381e6bcfee7788b2ee464"
+    },
+    "bsc_0x9b9bad4c6513e0ff3fb77c739359d59601c7caff.sol": {
+      "project": "Uranium",
+      "chain": "bsc",
+      "address": "0x9b9bad4c6513e0ff3fb77c739359d59601c7caff",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_with_external_correction",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0x9b9bad4c6513e0ff3fb77c739359d59601c7caff#code",
+      "source_address": "0x9b9bad4c6513e0ff3fb77c739359d59601c7caff",
+      "source_sha256": "f4067e63e0f8155af82f3dca01d8012e277746f6403dbbd549b71e90a5cc115e",
+      "compiler": {
+        "version": "0.5.16",
+        "optimize": true,
+        "runs": 999999,
+        "via_ir": false,
+        "evm": "istanbul"
+      },
+      "uses_implementation": false,
+      "config_path": null,
+      "historical_block": 6920000,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/arithmetic/bsc_0x9b9bad4c6513e0ff3fb77c739359d59601c7caff.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/bsc_0x9b9bad4c6513e0ff3fb77c739359d59601c7caff.sol",
+      "input_label_pairs": [
+        [
+          "arithmetic",
+          471
+        ],
+        [
+          "arithmetic",
+          472
+        ],
+        [
+          "arithmetic",
+          473
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/arithmetic/bsc_0x9b9bad4c6513e0ff3fb77c739359d59601c7caff.sol",
+        "snapshots/body_only/contracts/arithmetic/bsc_0x9b9bad4c6513e0ff3fb77c739359d59601c7caff.sol",
+        "contracts/arithmetic/bsc_0x9b9bad4c6513e0ff3fb77c739359d59601c7caff.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-04/Uranium_exp.sol",
+      "notion": "https://web3sec.notion.site/5382319195184d1d85ab70b193b7d444"
+    },
+    "bsc_0xa608985f5b40cdf6862bec775207f84280a91e3a.sol": {
+      "project": "NGFS",
+      "chain": "bsc",
+      "address": "0xa608985f5b40cdf6862bec775207f84280a91e3a",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0xa608985f5b40cdf6862bec775207f84280a91e3a#code",
+      "source_address": "0xa608985f5b40cdf6862bec775207f84280a91e3a",
+      "source_sha256": "655cecf2c4f93a6b3139517200ffd6c617055878f894ea6eac9c514da3aa372b",
+      "compiler": {
+        "version": "0.8.24",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "access_control/bsc@0xa608985f5b40cdf6862bec775207f84280a91e3a/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/bsc_0xa608985f5b40cdf6862bec775207f84280a91e3a.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/access_control/bsc_0xa608985f5b40cdf6862bec775207f84280a91e3a.sol",
+      "input_label_pairs": [
+        [
+          "access_control",
+          1165
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/access_control/bsc_0xa608985f5b40cdf6862bec775207f84280a91e3a.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-04/NGFS_exp.sol",
+      "notion": "https://web3sec.notion.site/747796b0721e42a1be35729deeeadae9"
+    },
+    "bsc_0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9.sol": {
+      "project": "DYNA",
+      "chain": "bsc",
+      "address": "0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_with_external_correction",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9#code",
+      "source_address": "0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9",
+      "source_sha256": "ab6246f86524fec5434505f7d4bc6a69a481645bce761ac5d77ccb0b5e4163cb",
+      "compiler": {
+        "version": "0.8.13",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "arithmetic/bsc@0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9/config.json",
+      "historical_block": 25879486,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/arithmetic/bsc_0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/bsc_0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9.sol",
+      "input_label_pairs": [
+        [
+          "arithmetic",
+          519
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/arithmetic/bsc_0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9.sol",
+        "snapshots/body_only/contracts/arithmetic/bsc_0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9.sol",
+        "contracts/arithmetic/bsc_0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-02/DYNA_exp.sol",
+      "notion": "https://web3sec.notion.site/4d62b532b92b44c5a2903152424e6581"
+    },
+    "bsc_0xae191ca19f0f8e21d754c6cab99107ed62b6fe53.sol": {
+      "project": "Thunder Brawl",
+      "chain": "bsc",
+      "address": "0xae191ca19f0f8e21d754c6cab99107ed62b6fe53",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0xae191ca19f0f8e21d754c6cab99107ed62b6fe53#code",
+      "source_address": "0xae191ca19f0f8e21d754c6cab99107ed62b6fe53",
+      "source_sha256": "ddf18ff2c18a83a86a205f0bda82fe8405958654a3741cd3b2a3d64df856a8b0",
+      "compiler": {
+        "version": "0.8.7",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "reentrancy/bsc@0xae191Ca19F0f8E21d754c6CAb99107eD62B6fe53/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/reentrancy/bsc_0xae191ca19f0f8e21d754c6cab99107ed62b6fe53.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/reentrancy/bsc_0xae191ca19f0f8e21d754c6cab99107ed62b6fe53.sol",
+      "input_label_pairs": [
+        [
+          "reentrancy",
+          265
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/reentrancy/bsc_0xae191ca19f0f8e21d754c6cab99107ed62b6fe53.sol",
+        "snapshots/body_only/contracts/reentrancy/bsc_0xae191ca19f0f8e21d754c6cab99107ed62b6fe53.sol",
+        "contracts/reentrancy/bsc_0xae191ca19f0f8e21d754c6cab99107ed62b6fe53.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-09/THB_exp.sol",
+      "notion": "https://web3sec.notion.site/2e3de6dc99254ec4a52bbcdf9abc27cf"
+    },
+    "bsc_0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe.sol": {
+      "project": "DPC",
+      "chain": "bsc",
+      "address": "0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe#code",
+      "source_address": "0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe",
+      "source_sha256": "30c775a84db7470657c2135e47b1a3aa8e0d490263c8848e82fedec85046ce68",
+      "compiler": {
+        "version": "0.8.7",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "arithmetic/bsc@0xB75cA3C3e99747d0e2F6e75A9fBD17F5Ac03cebE/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/arithmetic/bsc_0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/bsc_0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe.sol",
+      "input_label_pairs": [
+        [
+          "arithmetic",
+          1235
+        ],
+        [
+          "arithmetic",
+          1276
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/arithmetic/bsc_0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe.sol",
+        "snapshots/body_only/contracts/arithmetic/bsc_0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe.sol",
+        "contracts/arithmetic/bsc_0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-09/DPC_exp.sol",
+      "notion": "https://web3sec.notion.site/5720b84241194f93acc075beba4db647"
+    },
+    "bsc_0xd3d4b46db01c006fb165879f343fc13174a1ceeb.sol": {
+      "project": "BIGFI",
+      "chain": "bsc",
+      "address": "0xd3d4b46db01c006fb165879f343fc13174a1ceeb",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0xd3d4b46db01c006fb165879f343fc13174a1ceeb#code",
+      "source_address": "0xd3d4b46db01c006fb165879f343fc13174a1ceeb",
+      "source_sha256": "18b43ae318657f54486f8a3669fdd9095071d3af968a5c86bde336453639b921",
+      "compiler": {
+        "version": "0.8.7",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "access_control/bsc@0xd3d4B46Db01C006Fb165879f343fc13174a1cEeB/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/bsc_0xd3d4b46db01c006fb165879f343fc13174a1ceeb.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/access_control/bsc_0xd3d4b46db01c006fb165879f343fc13174a1ceeb.sol",
+      "input_label_pairs": [
+        [
+          "access_control",
+          830
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/access_control/bsc_0xd3d4b46db01c006fb165879f343fc13174a1ceeb.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-03/BIGFI_exp.sol",
+      "notion": "https://web3sec.notion.site/f91fe4168c59469fb5f5deefc9e00af0"
+    },
+    "bsc_0xd55f01b4b51b7f48912cd8ca3cdd8070a1a9dba5.sol": {
+      "project": "Rikkei Finance",
+      "chain": "bsc",
+      "address": "0xd55f01b4b51b7f48912cd8ca3cdd8070a1a9dba5",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0xd55f01b4b51b7f48912cd8ca3cdd8070a1a9dba5#code",
+      "source_address": "0xd55f01b4b51b7f48912cd8ca3cdd8070a1a9dba5",
+      "source_sha256": "2a59042a2aa95ee85114b4c18dcf963583defaa7442f832f4e1045385bd06a4a",
+      "compiler": {
+        "version": "0.5.16",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "access_control/bsc@0xd55f01b4b51b7f48912cd8ca3cdd8070a1a9dba5/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/bsc_0xd55f01b4b51b7f48912cd8ca3cdd8070a1a9dba5.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/access_control/bsc_0xd55f01b4b51b7f48912cd8ca3cdd8070a1a9dba5.sol",
+      "input_label_pairs": [
+        [
+          "access_control",
+          2916
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/access_control/bsc_0xd55f01b4b51b7f48912cd8ca3cdd8070a1a9dba5.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-04/Rikkei_exp.sol",
+      "notion": "https://web3sec.notion.site/a46226e2ada841299d2c661cef49f496"
+    },
+    "bsc_0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21.sol": {
+      "project": "XSURGE",
+      "chain": "bsc",
+      "address": "0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21#code",
+      "source_address": "0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21",
+      "source_sha256": "ba4a6a95583d919a1fab72947440e2abaa0737e08166bd9dccd45dc259d92f66",
+      "compiler": {
+        "version": "0.8.5",
+        "optimize": false,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "reentrancy/bsc@0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/reentrancy/bsc_0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/reentrancy/bsc_0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21.sol",
+      "input_label_pairs": [
+        [
+          "reentrancy",
+          592
+        ],
+        [
+          "reentrancy",
+          597
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/reentrancy/bsc_0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21.sol",
+        "snapshots/body_only/contracts/reentrancy/bsc_0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21.sol",
+        "contracts/reentrancy/bsc_0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-08/XSURGE_exp.sol",
+      "notion": "https://web3sec.notion.site/ccb19a3d51fa48e29525ae74e4105abc"
+    },
+    "bsc_0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea.sol": {
+      "project": "Zeed Finance",
+      "chain": "bsc",
+      "address": "0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea#code",
+      "source_address": "0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea",
+      "source_sha256": "5198e53bfbc1cfc50b54e727b4351e9f3705722674d166b99ce2380238099eea",
+      "compiler": {
+        "version": "0.6.12",
+        "optimize": false,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "arithmetic/bsc@0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/arithmetic/bsc_0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/bsc_0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea.sol",
+      "input_label_pairs": [
+        [
+          "arithmetic",
+          863
+        ],
+        [
+          "arithmetic",
+          866
+        ],
+        [
+          "arithmetic",
+          869
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/arithmetic/bsc_0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea.sol",
+        "snapshots/body_only/contracts/arithmetic/bsc_0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea.sol",
+        "contracts/arithmetic/bsc_0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-04/Zeed_exp.sol",
+      "notion": "https://web3sec.notion.site/e5a71b06cbb24ca38a6adf24a015483d"
+    },
+    "bsc_0xe9bc03ef08e991a99f1bd095a8590499931dcc30.sol": {
+      "project": "HPAY",
+      "chain": "bsc",
+      "address": "0xe9bc03ef08e991a99f1bd095a8590499931dcc30",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0xe9bc03ef08e991a99f1bd095a8590499931dcc30#code",
+      "source_address": "0xe9bc03ef08e991a99f1bd095a8590499931dcc30",
+      "source_sha256": "4382fa78aebe3823a69a8fd61e2d4e8350f1a3cbdbabd712968eb7480d54a844",
+      "compiler": {
+        "version": "0.8.9",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "access_control/bsc@0xe9bc03ef08e991a99f1bd095a8590499931dcc30/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/bsc_0xe9bc03ef08e991a99f1bd095a8590499931dcc30.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/access_control/bsc_0xe9bc03ef08e991a99f1bd095a8590499931dcc30.sol",
+      "input_label_pairs": [
+        [
+          "access_control",
+          3749
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/access_control/bsc_0xe9bc03ef08e991a99f1bd095a8590499931dcc30.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-10/HPAY_exp.sol",
+      "notion": "https://web3sec.notion.site/f821d5a061f34404bb2e262a87cda4d9"
+    },
+    "bsc_0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a.sol": {
+      "project": "SafeMoon",
+      "chain": "bsc",
+      "address": "0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_with_external_correction",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a#code",
+      "source_address": "0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a",
+      "source_sha256": "0caa6dedc7832391f843c5815c58c8aac59f07457bb399ccaaac31ae64c4a213",
+      "compiler": {
+        "version": "0.6.12",
+        "optimize": true,
+        "runs": 0,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": true,
+      "config_path": null,
+      "historical_block": 26864889,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/bsc_0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/access_control/bsc_0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a.sol",
+      "input_label_pairs": [
+        [
+          "access_control",
+          1734
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/access_control/bsc_0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-03/safeMoon_exp.sol",
+      "notion": "https://web3sec.notion.site/fa3c3cffd3254c0181ae3f9cd640890b"
+    },
+    "bsc_0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f.sol": {
+      "project": "MetaDragon",
+      "chain": "bsc",
+      "address": "0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f#code",
+      "source_address": "0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f",
+      "source_sha256": "707e3c2c39d7d2a87e89478eb16cdec092e19aed8e6536b93956978b62ad008a",
+      "compiler": {
+        "version": "0.8.24",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "access_control/bsc@0xEF1f39d8391cdDcaee62b8b383cB992F46a6ce4f/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/access_control/bsc_0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/access_control/bsc_0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f.sol",
+      "input_label_pairs": [
+        [
+          "access_control",
+          978
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/access_control/bsc_0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f.sol",
+        "snapshots/body_only/contracts/access_control/bsc_0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f.sol",
+        "contracts/access_control/bsc_0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-05/MetaDragon_exp.sol",
+      "notion": "https://web3sec.notion.site/f2fa869fa2ad454a8bbe3efca8fa8f8a"
+    },
+    "bsc_0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508.sol": {
+      "project": "SATX",
+      "chain": "bsc",
+      "address": "0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508#code",
+      "source_address": "0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508",
+      "source_sha256": "42c370836a174b174e4e6a9a75980a5befa924d337fef41bcdd2c2f5dcf61643",
+      "compiler": {
+        "version": "0.8.18",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "access_control/bsc@0xFd80a436dA2F4f4C42a5dBFA397064CfEB7D9508/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/access_control/bsc_0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/access_control/bsc_0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508.sol",
+      "input_label_pairs": [
+        [
+          "access_control",
+          986
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/access_control/bsc_0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508.sol",
+        "snapshots/body_only/contracts/access_control/bsc_0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508.sol",
+        "contracts/access_control/bsc_0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-04/SATX_exp.sol",
+      "notion": "https://web3sec.notion.site/24a3bf61b0ef4eeaa72d72e3d3c98e94"
+    },
+    "eth_0x044b75f554b886a065b9567891e45c79542d7357.sol": {
+      "project": "SushiSwap",
+      "chain": "eth",
+      "address": "0x044b75f554b886a065b9567891e45c79542d7357",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://etherscan.io/address/0x044b75f554b886a065b9567891e45c79542d7357#code",
+      "source_address": "0x044b75f554b886a065b9567891e45c79542d7357",
+      "source_sha256": "4f4036d3223613d35d1531ed63eff41153fa4f619e8735a8d9646493579f8042",
+      "compiler": {
+        "version": "0.8.10",
+        "optimize": true,
+        "runs": 10000000,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "access_control/eth@0x044b75f554b886A065b9567891e45c79542d7357/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/eth_0x044b75f554b886a065b9567891e45c79542d7357.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/access_control/eth_0x044b75f554b886a065b9567891e45c79542d7357.sol",
+      "input_label_pairs": [
+        [
+          "access_control",
+          953
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/access_control/eth_0x044b75f554b886a065b9567891e45c79542d7357.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-04/Sushi_Router_exp.sol",
+      "notion": "https://web3sec.notion.site/f2829a332a7c420eb625c70022ac5613"
+    },
+    "eth_0x051ebd717311350f1684f89335bed4abd083a2b6.sol": {
+      "project": "DODO",
+      "chain": "eth",
+      "address": "0x051ebd717311350f1684f89335bed4abd083a2b6",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://etherscan.io/address/0x051ebd717311350f1684f89335bed4abd083a2b6#code",
+      "source_address": "0x051ebd717311350f1684f89335bed4abd083a2b6",
+      "source_sha256": "e28acdf89a473139ce75ea2aa937d50c5b3ed3196898229293231c0e09b5b00d",
+      "compiler": {
+        "version": "0.6.9",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "access_control/eth@0x051ebd717311350f1684f89335bed4abd083a2b6/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/eth_0x051ebd717311350f1684f89335bed4abd083a2b6.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/access_control/eth_0x051ebd717311350f1684f89335bed4abd083a2b6.sol",
+      "input_label_pairs": [
+        [
+          "access_control",
+          1425
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/access_control/eth_0x051ebd717311350f1684f89335bed4abd083a2b6.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-03/dodo_flashloan_exp.sol",
+      "notion": "https://web3sec.notion.site/41a4545d548f4b7a8e75471c1295afee"
+    },
+    "eth_0x354cca2f55dde182d36fe34d673430e226a3cb8c.sol": {
+      "project": "XBridge",
+      "chain": "eth",
+      "address": "0x354cca2f55dde182d36fe34d673430e226a3cb8c",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://etherscan.io/address/0x354cca2f55dde182d36fe34d673430e226a3cb8c#code",
+      "source_address": "0x354cca2f55dde182d36fe34d673430e226a3cb8c",
+      "source_sha256": "d248ae3f45e998bca2c7bd36033ff6f0a5de9ff3f6a76a7fd778cdb1133c4e1a",
+      "compiler": {
+        "version": "0.8.20",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": true,
+        "evm": "paris"
+      },
+      "uses_implementation": false,
+      "config_path": "access_control/eth@0x354cca2f55dde182d36fe34d673430e226a3cb8c/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/eth_0x354cca2f55dde182d36fe34d673430e226a3cb8c.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/access_control/eth_0x354cca2f55dde182d36fe34d673430e226a3cb8c.sol",
+      "input_label_pairs": [
+        [
+          "access_control",
+          1298
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/access_control/eth_0x354cca2f55dde182d36fe34d673430e226a3cb8c.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-04/XBridge_exp.sol",
+      "notion": "https://web3sec.notion.site/85c42ed99ac64a75acd64c13def54b84"
+    },
+    "eth_0x35a254223960c18b69c0526c46b013d022e93902.sol": {
+      "project": "UPS",
+      "chain": "eth",
+      "address": "0x35a254223960c18b69c0526c46b013d022e93902",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://etherscan.io/address/0x35a254223960c18b69c0526c46b013d022e93902#code",
+      "source_address": "0x35a254223960c18b69c0526c46b013d022e93902",
+      "source_sha256": "93c12f4b1f2914cd17ec212f73dea0a83ff631c33fa201062089e935a47f32fe",
+      "compiler": {
+        "version": "0.6.0",
+        "optimize": false,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "front_running/eth@0x35a254223960c18B69C0526c46B013D022E93902/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/front_running/eth_0x35a254223960c18b69c0526c46b013d022e93902.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/front_running/eth_0x35a254223960c18b69c0526c46b013d022e93902.sol",
+      "input_label_pairs": [
+        [
+          "front_running",
+          597
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/front_running/eth_0x35a254223960c18b69c0526c46b013d022e93902.sol",
+        "snapshots/body_only/contracts/front_running/eth_0x35a254223960c18b69c0526c46b013d022e93902.sol",
+        "contracts/front_running/eth_0x35a254223960c18b69c0526c46b013d022e93902.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-01/Upswing_exp.sol",
+      "notion": "https://web3sec.notion.site/0dc0e611e6874f4ca54c219a7c70a3b8"
+    },
+    "eth_0x418c24191ae947a78c99fdc0e45a1f96afb254be.sol": {
+      "project": "Uerii",
+      "chain": "eth",
+      "address": "0x418c24191ae947a78c99fdc0e45a1f96afb254be",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://etherscan.io/address/0x418c24191ae947a78c99fdc0e45a1f96afb254be#code",
+      "source_address": "0x418c24191ae947a78c99fdc0e45a1f96afb254be",
+      "source_sha256": "b64e0af21f703372dfb4410dcf7287aa4fb61a5e8329410bee7e0baa53e8d367",
+      "compiler": {
+        "version": "0.8.7",
+        "optimize": false,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "access_control/eth@0x418c24191ae947a78c99fdc0e45a1f96afb254be/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/eth_0x418c24191ae947a78c99fdc0e45a1f96afb254be.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/access_control/eth_0x418c24191ae947a78c99fdc0e45a1f96afb254be.sol",
+      "input_label_pairs": [
+        [
+          "access_control",
+          490
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/access_control/eth_0x418c24191ae947a78c99fdc0e45a1f96afb254be.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-10/Uerii_exp.sol",
+      "notion": "https://web3sec.notion.site/b96a3407da09492f92033c7e5b1286eb"
+    },
+    "eth_0x420a50a62b17c18b36c64478784536ba980feac8.sol": {
+      "project": "Orion Protocol",
+      "chain": "eth",
+      "address": "0x420a50a62b17c18b36c64478784536ba980feac8",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://etherscan.io/address/0x420a50a62b17c18b36c64478784536ba980feac8#code",
+      "source_address": "0x420a50a62b17c18b36c64478784536ba980feac8",
+      "source_sha256": "e1613fbd907be5f06e6b90b1c183f203f25121a88a7c42d302198b0fe78d364b",
+      "compiler": {
+        "version": "0.7.4",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "reentrancy/eth@0x420a50a62b17c18b36c64478784536ba980feac8/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/reentrancy/eth_0x420a50a62b17c18b36c64478784536ba980feac8.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/reentrancy/eth_0x420a50a62b17c18b36c64478784536ba980feac8.sol",
+      "input_label_pairs": [
+        [
+          "reentrancy",
+          1351
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/reentrancy/eth_0x420a50a62b17c18b36c64478784536ba980feac8.sol",
+        "snapshots/body_only/contracts/reentrancy/eth_0x420a50a62b17c18b36c64478784536ba980feac8.sol",
+        "contracts/reentrancy/eth_0x420a50a62b17c18b36c64478784536ba980feac8.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-02/Orion_exp.sol",
+      "notion": "https://web3sec.notion.site/0102b3104d52439a93de79ea722d55c0"
+    },
+    "eth_0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929.sol": {
+      "project": "GoodDollar",
+      "chain": "eth",
+      "address": "0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_with_external_correction",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://etherscan.io/address/0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929#code",
+      "source_address": "0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929",
+      "source_sha256": "a7bf596d16bb3f63ea97ad81a93474415bcda2a946e79de63ff8bcc83dc2b4dc",
+      "compiler": {
+        "version": "0.8.16",
+        "optimize": true,
+        "runs": 0,
+        "via_ir": false,
+        "evm": "london"
+      },
+      "uses_implementation": true,
+      "config_path": null,
+      "historical_block": 18802014,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "snapshots/with_declarations/contracts/reentrancy/eth_0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/reentrancy/eth_0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929.sol",
+      "input_label_pairs": [
+        [
+          "reentrancy",
+          8556
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/reentrancy/eth_0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-12/GoodDollar_exp.sol",
+      "notion": "https://web3sec.notion.site/e6a56f740c554977af4f9b3a67ba8619"
+    },
+    "eth_0x4d4d05e1205e3a412ae1469c99e0d954113aa76f.sol": {
+      "project": "Burner",
+      "chain": "eth",
+      "address": "0x4d4d05e1205e3a412ae1469c99e0d954113aa76f",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://etherscan.io/address/0x4d4d05e1205e3a412ae1469c99e0d954113aa76f#code",
+      "source_address": "0x4d4d05e1205e3a412ae1469c99e0d954113aa76f",
+      "source_sha256": "6135e386649f578c831e6fa278261a617d15c35cbcdd7e530f6c032552fc4214",
+      "compiler": {
+        "version": "0.5.17",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "front_running/eth@0x4d4d05e1205e3A412ae1469C99e0d954113aa76F/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/front_running/eth_0x4d4d05e1205e3a412ae1469c99e0d954113aa76f.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/front_running/eth_0x4d4d05e1205e3a412ae1469c99e0d954113aa76f.sol",
+      "input_label_pairs": [
+        [
+          "front_running",
+          1347
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/front_running/eth_0x4d4d05e1205e3a412ae1469c99e0d954113aa76f.sol",
+        "snapshots/body_only/contracts/front_running/eth_0x4d4d05e1205e3a412ae1469c99e0d954113aa76f.sol",
+        "contracts/front_running/eth_0x4d4d05e1205e3a412ae1469c99e0d954113aa76f.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-05/Burner_exp.sol",
+      "notion": "https://web3sec.notion.site/31d05ff69a4c4b6ebeac403ca099bd5e"
+    },
+    "eth_0x4e21f48add00e579b774cdad1656c6625c280381.sol": {
+      "project": "Omni NFT",
+      "chain": "eth",
+      "address": "0x4e21f48add00e579b774cdad1656c6625c280381",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://etherscan.io/address/0x4e21f48add00e579b774cdad1656c6625c280381#code",
+      "source_address": "0x4e21f48add00e579b774cdad1656c6625c280381",
+      "source_sha256": "b8176fac924466a7262d86ed85ad6148f31745987d38e4c770401727d15313a0",
+      "compiler": {
+        "version": "0.8.10",
+        "optimize": true,
+        "runs": 100000,
+        "via_ir": false,
+        "evm": "london"
+      },
+      "uses_implementation": false,
+      "config_path": "reentrancy/eth@0x4e21f48add00e579b774cdad1656c6625c280381/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/reentrancy/eth_0x4e21f48add00e579b774cdad1656c6625c280381.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/reentrancy/eth_0x4e21f48add00e579b774cdad1656c6625c280381.sol",
+      "input_label_pairs": [
+        [
+          "reentrancy",
+          5029
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/reentrancy/eth_0x4e21f48add00e579b774cdad1656c6625c280381.sol",
+        "snapshots/body_only/contracts/reentrancy/eth_0x4e21f48add00e579b774cdad1656c6625c280381.sol",
+        "contracts/reentrancy/eth_0x4e21f48add00e579b774cdad1656c6625c280381.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-07/Omni_exp.sol",
+      "notion": "https://web3sec.notion.site/95af0f471c024dbd9700775d9a5598ee"
+    },
+    "eth_0x50f5474724e0ee42d9a4e711ccfb275809fd6d4a.sol": {
+      "project": "Sandbox LAND",
+      "chain": "eth",
+      "address": "0x50f5474724e0ee42d9a4e711ccfb275809fd6d4a",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://etherscan.io/address/0x50f5474724e0ee42d9a4e711ccfb275809fd6d4a#code",
+      "source_address": "0x50f5474724e0ee42d9a4e711ccfb275809fd6d4a",
+      "source_sha256": "8726884007d69dea1872dcb535a0081c4b11c319a021fcccb7ceadca621f8b95",
+      "compiler": {
+        "version": "0.5.9",
+        "optimize": true,
+        "runs": 2000,
+        "via_ir": false,
+        "evm": "petersburg"
+      },
+      "uses_implementation": false,
+      "config_path": "access_control/eth@0x50f5474724e0ee42d9a4e711ccfb275809fd6d4a/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/eth_0x50f5474724e0ee42d9a4e711ccfb275809fd6d4a.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/access_control/eth_0x50f5474724e0ee42d9a4e711ccfb275809fd6d4a.sol",
+      "input_label_pairs": [
+        [
+          "access_control",
+          545
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/access_control/eth_0x50f5474724e0ee42d9a4e711ccfb275809fd6d4a.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-02/Sandbox_exp.sol",
+      "notion": "https://web3sec.notion.site/9dfaffe3934f449ab0c2eec8a6c785d1"
+    },
+    "eth_0x5f58058c0ec971492166763c8c22632b583f667f.sol": {
+      "project": "Bancor Protocol",
+      "chain": "eth",
+      "address": "0x5f58058c0ec971492166763c8c22632b583f667f",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://etherscan.io/address/0x5f58058c0ec971492166763c8c22632b583f667f#code",
+      "source_address": "0x5f58058c0ec971492166763c8c22632b583f667f",
+      "source_sha256": "6e75058860f68e6743e2db1841ad9db85d7d7c6190e52dc0201e04aa7dc4a908",
+      "compiler": {
+        "version": "0.4.26",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "access_control/eth@0x5f58058c0ec971492166763c8c22632b583f667f/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/eth_0x5f58058c0ec971492166763c8c22632b583f667f.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/access_control/eth_0x5f58058c0ec971492166763c8c22632b583f667f.sol",
+      "input_label_pairs": [
+        [
+          "access_control",
+          548
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/access_control/eth_0x5f58058c0ec971492166763c8c22632b583f667f.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2020-06/Bancor_exp.sol",
+      "notion": "https://web3sec.notion.site/924d19d0a5c643cbb777f0c4cf100a2e"
+    },
+    "eth_0x863df6bfa4469f3ead0be8f9f2aae51c91a907b4.sol": {
+      "project": "Parity",
+      "chain": "eth",
+      "address": "0x863df6bfa4469f3ead0be8f9f2aae51c91a907b4",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://etherscan.io/address/0x863df6bfa4469f3ead0be8f9f2aae51c91a907b4#code",
+      "source_address": "0x863df6bfa4469f3ead0be8f9f2aae51c91a907b4",
+      "source_sha256": "714c5421f72cf8cf48ee01c97e83f43b5b216f0ccc79023f7ed6658cdc456457",
+      "compiler": {
+        "version": "0.4.10",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "access_control/eth@0x863df6bfa4469f3ead0be8f9f2aae51c91a907b4/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/eth_0x863df6bfa4469f3ead0be8f9f2aae51c91a907b4.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/access_control/eth_0x863df6bfa4469f3ead0be8f9f2aae51c91a907b4.sol",
+      "input_label_pairs": [
+        [
+          "access_control",
+          220
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/access_control/eth_0x863df6bfa4469f3ead0be8f9f2aae51c91a907b4.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2017-11/Parity_kill_exp.sol",
+      "notion": "https://web3sec.notion.site/92c833cc1c87420c86172374e99da428"
+    },
+    "eth_0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f.sol": {
+      "project": "Swapos V2",
+      "chain": "eth",
+      "address": "0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_with_external_correction",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://etherscan.io/address/0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f#code",
+      "source_address": "0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f",
+      "source_sha256": "444b8bc69647a3eca97b07c2711ac63d60724c190e1df70d4ae920b797dc665e",
+      "compiler": {
+        "version": "0.5.16",
+        "optimize": false,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "arithmetic/eth@0x8ce2F9286F50FbE2464BFd881FAb8eFFc8Dc584f/config.json",
+      "historical_block": 17057419,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/arithmetic/eth_0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/eth_0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f.sol",
+      "input_label_pairs": [
+        [
+          "arithmetic",
+          470
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/arithmetic/eth_0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f.sol",
+        "snapshots/body_only/contracts/arithmetic/eth_0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f.sol",
+        "contracts/arithmetic/eth_0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-04/Swapos_exp.sol",
+      "notion": "https://web3sec.notion.site/84008aa2e24840be92b1ecf156c24d0a"
+    },
+    "eth_0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967.sol": {
+      "project": "LuckeyTiger",
+      "chain": "eth",
+      "address": "0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://etherscan.io/address/0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967#code",
+      "source_address": "0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967",
+      "source_sha256": "693c06721b15a52287b10e2cc3603ada84837834f9abb00a4a7527473a5eee0d",
+      "compiler": {
+        "version": "0.8.16",
+        "optimize": false,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "bad_randomness/eth@0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/bad_randomness/eth_0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/bad_randomness/eth_0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967.sol",
+      "input_label_pairs": [
+        [
+          "bad_randomness",
+          1438
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/bad_randomness/eth_0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967.sol",
+        "snapshots/body_only/contracts/bad_randomness/eth_0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967.sol",
+        "contracts/bad_randomness/eth_0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-08/LuckyTiger_exp.sol",
+      "notion": "https://web3sec.notion.site/065b877af6224f8297104480318c72c6"
+    },
+    "eth_0xb3fb1d01b07a706736ca175f827e4f56021b85de.sol": {
+      "project": "Umbrella Network",
+      "chain": "eth",
+      "address": "0xb3fb1d01b07a706736ca175f827e4f56021b85de",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://etherscan.io/address/0xb3fb1d01b07a706736ca175f827e4f56021b85de#code",
+      "source_address": "0xb3fb1d01b07a706736ca175f827e4f56021b85de",
+      "source_sha256": "a64eac426a5479d80508642f897f04059c999ecb7a76df458f81605a39ed6977",
+      "compiler": {
+        "version": "0.7.5",
+        "optimize": false,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "arithmetic/eth@0xb3fb1d01b07a706736ca175f827e4f56021b85de/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/arithmetic/eth_0xb3fb1d01b07a706736ca175f827e4f56021b85de.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/eth_0xb3fb1d01b07a706736ca175f827e4f56021b85de.sol",
+      "input_label_pairs": [
+        [
+          "arithmetic",
+          1541
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/arithmetic/eth_0xb3fb1d01b07a706736ca175f827e4f56021b85de.sol",
+        "snapshots/body_only/contracts/arithmetic/eth_0xb3fb1d01b07a706736ca175f827e4f56021b85de.sol",
+        "contracts/arithmetic/eth_0xb3fb1d01b07a706736ca175f827e4f56021b85de.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-03/Umbrella_exp.sol",
+      "notion": "https://web3sec.notion.site/162bf49e15db4bc4abedd10af9aace47"
+    },
+    "eth_0xb92336759618f55bd0f8313bd843604592e27bd8.sol": {
+      "project": "Nomad Bridge",
+      "chain": "eth",
+      "address": "0xb92336759618f55bd0f8313bd843604592e27bd8",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://etherscan.io/address/0xb92336759618f55bd0f8313bd843604592e27bd8#code",
+      "source_address": "0xb92336759618f55bd0f8313bd843604592e27bd8",
+      "source_sha256": "44f335349cd2874b51b889241933b0bf9871a56e674c1b0c33ef0ce9cf0f16b8",
+      "compiler": {
+        "version": "0.7.6",
+        "optimize": true,
+        "runs": 999999,
+        "via_ir": false,
+        "evm": "istanbul"
+      },
+      "uses_implementation": false,
+      "config_path": "access_control/eth@0xb92336759618f55bd0f8313bd843604592e27bd8/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/access_control/eth_0xb92336759618f55bd0f8313bd843604592e27bd8.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/access_control/eth_0xb92336759618f55bd0f8313bd843604592e27bd8.sol",
+      "input_label_pairs": [
+        [
+          "access_control",
+          2056
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/access_control/eth_0xb92336759618f55bd0f8313bd843604592e27bd8.sol",
+        "snapshots/body_only/contracts/access_control/eth_0xb92336759618f55bd0f8313bd843604592e27bd8.sol",
+        "contracts/access_control/eth_0xb92336759618f55bd0f8313bd843604592e27bd8.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-08/NomadBridge_exp.sol",
+      "notion": "https://web3sec.notion.site/97de72fb1a80471bb09f0b141883b883"
+    },
+    "eth_0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1.sol": {
+      "project": "Nimbus Platform",
+      "chain": "eth",
+      "address": "0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://etherscan.io/address/0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1#code",
+      "source_address": "0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1",
+      "source_sha256": "889e41ebd91e1dd82ff95bfb978e810fb155e177642318faffb8ffd17c73726d",
+      "compiler": {
+        "version": "0.8.0",
+        "optimize": true,
+        "runs": 999999,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "arithmetic/eth@0xc0A6B8c534FaD86dF8FA1AbB17084A70F86EDDc1/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/arithmetic/eth_0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/eth_0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1.sol",
+      "input_label_pairs": [
+        [
+          "arithmetic",
+          406
+        ],
+        [
+          "arithmetic",
+          407
+        ],
+        [
+          "arithmetic",
+          408
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/arithmetic/eth_0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1.sol",
+        "snapshots/body_only/contracts/arithmetic/eth_0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1.sol",
+        "contracts/arithmetic/eth_0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-09/Nimbus_exp.sol",
+      "notion": "https://web3sec.notion.site/103a1804eea8429d8507eeb5c7d30892"
+    },
+    "eth_0xc5d105e63711398af9bbff092d4b6769c82f793d.sol": {
+      "project": "Beauty Chain",
+      "chain": "eth",
+      "address": "0xc5d105e63711398af9bbff092d4b6769c82f793d",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://etherscan.io/address/0xc5d105e63711398af9bbff092d4b6769c82f793d#code",
+      "source_address": "0xc5d105e63711398af9bbff092d4b6769c82f793d",
+      "source_sha256": "7508fa81b7d8a8b981ac65dcdce36dad6ea0c797e7078b7868acbc4d65b00ce7",
+      "compiler": {
+        "version": "0.4.19",
+        "optimize": false,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "arithmetic/eth@0xc5d105e63711398af9bbff092d4b6769c82f793d/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/arithmetic/eth_0xc5d105e63711398af9bbff092d4b6769c82f793d.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/eth_0xc5d105e63711398af9bbff092d4b6769c82f793d.sol",
+      "input_label_pairs": [
+        [
+          "arithmetic",
+          258
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/arithmetic/eth_0xc5d105e63711398af9bbff092d4b6769c82f793d.sol",
+        "snapshots/body_only/contracts/arithmetic/eth_0xc5d105e63711398af9bbff092d4b6769c82f793d.sol",
+        "contracts/arithmetic/eth_0xc5d105e63711398af9bbff092d4b6769c82f793d.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2018-04/BEC_exp.sol",
+      "notion": "https://web3sec.notion.site/a56a0e841e48483e9a008491af17f150"
+    },
+    "eth_0xc9f27a50f82571c1c8423a42970613b8dbda14ef.sol": {
+      "project": "Visor Finance",
+      "chain": "eth",
+      "address": "0xc9f27a50f82571c1c8423a42970613b8dbda14ef",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://etherscan.io/address/0xc9f27a50f82571c1c8423a42970613b8dbda14ef#code",
+      "source_address": "0xc9f27a50f82571c1c8423a42970613b8dbda14ef",
+      "source_sha256": "97da852350084046bfe78d9858dd929045f7118d5b90d6261f16051490f599d3",
+      "compiler": {
+        "version": "0.7.6",
+        "optimize": true,
+        "runs": 800,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "reentrancy/eth@0xc9f27a50f82571c1c8423a42970613b8dbda14ef/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/reentrancy/eth_0xc9f27a50f82571c1c8423a42970613b8dbda14ef.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/reentrancy/eth_0xc9f27a50f82571c1c8423a42970613b8dbda14ef.sol",
+      "input_label_pairs": [
+        [
+          "reentrancy",
+          1720
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/reentrancy/eth_0xc9f27a50f82571c1c8423a42970613b8dbda14ef.sol",
+        "snapshots/body_only/contracts/reentrancy/eth_0xc9f27a50f82571c1c8423a42970613b8dbda14ef.sol",
+        "contracts/reentrancy/eth_0xc9f27a50f82571c1c8423a42970613b8dbda14ef.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-12/Visor_exp.sol",
+      "notion": "https://web3sec.notion.site/78b71faa9b69449db3e64b1e26c9611d"
+    },
+    "eth_0xd2869042e12a3506100af1d192b5b04d65137941.sol": {
+      "project": "Templedao",
+      "chain": "eth",
+      "address": "0xd2869042e12a3506100af1d192b5b04d65137941",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_with_external_correction",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://etherscan.io/address/0xd2869042e12a3506100af1d192b5b04d65137941#code",
+      "source_address": "0xd2869042e12a3506100af1d192b5b04d65137941",
+      "source_sha256": "d7e7c6a876037b7da874efc20778108b801cbbc33bc05da58ec71b7c7df8057d",
+      "compiler": {
+        "version": "0.8.4",
+        "optimize": true,
+        "runs": 999999,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "access_control/eth@0xd2869042e12a3506100af1d192b5b04d65137941/config.json",
+      "historical_block": 15725066,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/eth_0xd2869042e12a3506100af1d192b5b04d65137941.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/access_control/eth_0xd2869042e12a3506100af1d192b5b04d65137941.sol",
+      "input_label_pairs": [
+        [
+          "access_control",
+          1170
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/access_control/eth_0xd2869042e12a3506100af1d192b5b04d65137941.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-10/Templedao_exp.sol",
+      "notion": "https://web3sec.notion.site/f5e0efb872754102b82731745b102ba3"
+    },
+    "eth_0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf.sol": {
+      "project": "Rari Capital",
+      "chain": "eth",
+      "address": "0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_with_external_correction",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://etherscan.io/address/0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf#code",
+      "source_address": "0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf",
+      "source_sha256": "479e25ea5797c342704433fcd47cc6b89ad2ebabaaab1dfb042a4752eadc1d41",
+      "compiler": {
+        "version": "0.5.17",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": "istanbul"
+      },
+      "uses_implementation": false,
+      "config_path": null,
+      "historical_block": 14684813,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/reentrancy/eth_0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/reentrancy/eth_0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf.sol",
+      "input_label_pairs": [
+        [
+          "reentrancy",
+          2335
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/reentrancy/eth_0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf.sol",
+        "snapshots/body_only/contracts/reentrancy/eth_0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf.sol",
+        "contracts/reentrancy/eth_0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-04/Rari_exp.sol",
+      "notion": "https://web3sec.notion.site/9f8f506388c54105abec2af9e6018628"
+    },
+    "eth_0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5.sol": {
+      "project": "Cover Protocol",
+      "chain": "eth",
+      "address": "0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://etherscan.io/address/0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5#code",
+      "source_address": "0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5",
+      "source_sha256": "f102d92bcfb70610920219265756bc5785f6ea3522b4cc70a191baec660c4725",
+      "compiler": {
+        "version": "0.7.4",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "arithmetic/eth@0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/arithmetic/eth_0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/eth_0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5.sol",
+      "input_label_pairs": [
+        [
+          "arithmetic",
+          696
+        ],
+        [
+          "arithmetic",
+          703
+        ],
+        [
+          "arithmetic",
+          704
+        ],
+        [
+          "arithmetic",
+          716
+        ],
+        [
+          "arithmetic",
+          728
+        ],
+        [
+          "arithmetic",
+          729
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/arithmetic/eth_0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5.sol",
+        "snapshots/body_only/contracts/arithmetic/eth_0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5.sol",
+        "contracts/arithmetic/eth_0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2020-12/Cover_exp.sol",
+      "notion": "https://web3sec.notion.site/2baf16c4a2cf43139c32e52bee714ce6"
+    },
+    "eth_0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf.sol": {
+      "project": "SNOOD",
+      "chain": "eth",
+      "address": "0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://etherscan.io/address/0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf#code",
+      "source_address": "0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf",
+      "source_sha256": "5a583ad491b76e7d55c4abb277d850255427fae99c4f39d341cab0cc3aab9826",
+      "compiler": {
+        "version": "0.8.15",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": "london"
+      },
+      "uses_implementation": false,
+      "config_path": "arithmetic/eth@0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/arithmetic/eth_0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/eth_0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf.sol",
+      "input_label_pairs": [
+        [
+          "arithmetic",
+          2183
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/arithmetic/eth_0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf.sol",
+        "snapshots/body_only/contracts/arithmetic/eth_0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf.sol",
+        "contracts/arithmetic/eth_0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-06/Snood_exp.sol",
+      "notion": "https://web3sec.notion.site/a5ba632d10da4b41abcabd22354772df"
+    },
+    "eth_0xf0b7de03134857391d8d43ed48e20edf21461097.sol": {
+      "project": "88mph",
+      "chain": "eth",
+      "address": "0xf0b7de03134857391d8d43ed48e20edf21461097",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://etherscan.io/address/0xf0b7de03134857391d8d43ed48e20edf21461097#code",
+      "source_address": "0xf0b7de03134857391d8d43ed48e20edf21461097",
+      "source_sha256": "80118f528c58100774280dadbd36bc6ec13be21c38393fde623a58faa577890c",
+      "compiler": {
+        "version": "0.5.17",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "access_control/eth@0xF0b7DE03134857391d8D43Ed48e20EDF21461097/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "snapshots/with_declarations/contracts/access_control/eth_0xf0b7de03134857391d8d43ed48e20edf21461097.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/access_control/eth_0xf0b7de03134857391d8d43ed48e20edf21461097.sol",
+      "input_label_pairs": [
+        [
+          "access_control",
+          1092
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/access_control/eth_0xf0b7de03134857391d8d43ed48e20edf21461097.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-06/88mph_exp.sol",
+      "notion": "https://web3sec.notion.site/36e81a49ab014865a7e4455d0e422a05"
+    },
+    "eth_0xf42c318dbfbaab0eee040279c6a2588fa01a961d.sol": {
+      "project": "Akutar NFT",
+      "chain": "eth",
+      "address": "0xf42c318dbfbaab0eee040279c6a2588fa01a961d",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://etherscan.io/address/0xf42c318dbfbaab0eee040279c6a2588fa01a961d#code",
+      "source_address": "0xf42c318dbfbaab0eee040279c6a2588fa01a961d",
+      "source_sha256": "db86cce75b1c70624a1eb1cf471e038802d4a30c4a7ff933fa829c2ba77d9063",
+      "compiler": {
+        "version": "0.8.13",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "denial_of_service/eth@0xf42c318dbfbaab0eee040279c6a2588fa01a961d/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/denial_of_service/eth_0xf42c318dbfbaab0eee040279c6a2588fa01a961d.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/denial_of_service/eth_0xf42c318dbfbaab0eee040279c6a2588fa01a961d.sol",
+      "input_label_pairs": [
+        [
+          "denial_of_service",
+          617
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/denial_of_service/eth_0xf42c318dbfbaab0eee040279c6a2588fa01a961d.sol",
+        "snapshots/body_only/contracts/denial_of_service/eth_0xf42c318dbfbaab0eee040279c6a2588fa01a961d.sol",
+        "contracts/denial_of_service/eth_0xf42c318dbfbaab0eee040279c6a2588fa01a961d.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-04/AkutarNFT_exp.sol",
+      "notion": "https://web3sec.notion.site/eb82257d44d94a7aac1e67af45aae88f"
+    },
+    "eth_0xff20817765cb7f73d4bde2e66e067e58d11095c2.sol": {
+      "project": "Cream Finance",
+      "chain": "eth",
+      "address": "0xff20817765cb7f73d4bde2e66e067e58d11095c2",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://etherscan.io/address/0xff20817765cb7f73d4bde2e66e067e58d11095c2#code",
+      "source_address": "0xff20817765cb7f73d4bde2e66e067e58d11095c2",
+      "source_sha256": "2bce26dd5d967a62421ce365bc8142b5a81b5f3fca822ea9c9a3aa219b8af806",
+      "compiler": {
+        "version": "0.6.10",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "reentrancy/eth@0xfF20817765cB7f73d4bde2e66e067E58D11095C2/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/reentrancy/eth_0xff20817765cb7f73d4bde2e66e067e58d11095c2.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/reentrancy/eth_0xff20817765cb7f73d4bde2e66e067e58d11095c2.sol",
+      "input_label_pairs": [
+        [
+          "reentrancy",
+          1668
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/reentrancy/eth_0xff20817765cb7f73d4bde2e66e067e58d11095c2.sol",
+        "snapshots/body_only/contracts/reentrancy/eth_0xff20817765cb7f73d4bde2e66e067e58d11095c2.sol",
+        "contracts/reentrancy/eth_0xff20817765cb7f73d4bde2e66e067e58d11095c2.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-08/Cream_exp.sol",
+      "notion": "https://web3sec.notion.site/ec6ef483727a4b90b7935f8e81fee64d"
+    },
+    "gnosis_0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9.sol": {
+      "project": "Hundred Finance",
+      "chain": "gnosis",
+      "address": "0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://gnosisscan.io/address/0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9#code",
+      "source_address": "0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9",
+      "source_sha256": "15dcdba8455660f9d5dd4cb2dcc4a23f9acfd4769fa22f4cdf066f36ee3222b7",
+      "compiler": {
+        "version": "0.4.24",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "reentrancy/gnosis@0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/reentrancy/gnosis_0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/reentrancy/gnosis_0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9.sol",
+      "input_label_pairs": [
+        [
+          "reentrancy",
+          724
+        ],
+        [
+          "reentrancy",
+          730
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/reentrancy/gnosis_0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9.sol",
+        "snapshots/body_only/contracts/reentrancy/gnosis_0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9.sol",
+        "contracts/reentrancy/gnosis_0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-03/HundredFinance_exp.sol",
+      "notion": "https://web3sec.notion.site/3428cd9941fc49b4988bcb0c1fbcfb37"
+    },
+    "opt_0x7100cbca885905f922a19006cf7fd5d0e1bbb26c.sol": {
+      "project": "HundredFinance",
+      "chain": "opt",
+      "address": "0x7100cbca885905f922a19006cf7fd5d0e1bbb26c",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_with_external_correction",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://optimistic.etherscan.io/address/0x7100cbca885905f922a19006cf7fd5d0e1bbb26c#code",
+      "source_address": "0x7100cbca885905f922a19006cf7fd5d0e1bbb26c",
+      "source_sha256": "0a30b0ee16668f5335315dec0c0287ec8a15f870f811df14e15deb6d4374bcab",
+      "compiler": {
+        "version": "0.5.16",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "arithmetic/opt@0x7100cbca885905f922a19006cf7fd5d0e1bbb26c/config.json",
+      "historical_block": 90760765,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/arithmetic/opt_0x7100cbca885905f922a19006cf7fd5d0e1bbb26c.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/opt_0x7100cbca885905f922a19006cf7fd5d0e1bbb26c.sol",
+      "input_label_pairs": [
+        [
+          "arithmetic",
+          1869
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/arithmetic/opt_0x7100cbca885905f922a19006cf7fd5d0e1bbb26c.sol",
+        "snapshots/body_only/contracts/arithmetic/opt_0x7100cbca885905f922a19006cf7fd5d0e1bbb26c.sol",
+        "contracts/arithmetic/opt_0x7100cbca885905f922a19006cf7fd5d0e1bbb26c.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-04/HundredFinance_2_exp.sol",
+      "notion": "https://web3sec.notion.site/e7c51d4fa49f45d59222e8822d2d4f13"
+    },
+    "opt_0xe3b81318b1b6776f0877c3770afddff97b9f5fe5.sol": {
+      "project": "Sonne Finance",
+      "chain": "opt",
+      "address": "0xe3b81318b1b6776f0877c3770afddff97b9f5fe5",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://optimistic.etherscan.io/address/0xe3b81318b1b6776f0877c3770afddff97b9f5fe5#code",
+      "source_address": "0xe3b81318b1b6776f0877c3770afddff97b9f5fe5",
+      "source_sha256": "5049b44c67ba9438dbb581cccfa8fc29a1e8aeeda29bcc0aeae3366d563f7c05",
+      "compiler": {
+        "version": "0.8.10",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": "london"
+      },
+      "uses_implementation": false,
+      "config_path": "arithmetic/opt@0xe3b81318b1b6776f0877c3770afddff97b9f5fe5/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/arithmetic/opt_0xe3b81318b1b6776f0877c3770afddff97b9f5fe5.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/opt_0xe3b81318b1b6776f0877c3770afddff97b9f5fe5.sol",
+      "input_label_pairs": [
+        [
+          "arithmetic",
+          1247
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/arithmetic/opt_0xe3b81318b1b6776f0877c3770afddff97b9f5fe5.sol",
+        "snapshots/body_only/contracts/arithmetic/opt_0xe3b81318b1b6776f0877c3770afddff97b9f5fe5.sol",
+        "contracts/arithmetic/opt_0xe3b81318b1b6776f0877c3770afddff97b9f5fe5.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-05/Sonne_exp.sol",
+      "notion": "https://web3sec.notion.site/0e2e6e70f2c3433d9c8674bb8667c0a9"
+    },
+    "poly_0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95.sol": {
+      "project": "SafeDollar",
+      "chain": "poly",
+      "address": "0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95",
+      "bucket": "01_verified",
+      "prior_workbook_status": "Đạt bằng chứng tĩnh (Notion)",
+      "category_review": "Category kế thừa; chưa review toàn bộ",
+      "label_origin": "notion_strict",
+      "label_verified": true,
+      "label_verification_scope": "Annotation đã đối chiếu; không có cờ category cần review trong lần rà soát hiện tại",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://polygonscan.com/address/0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95#code",
+      "source_address": "0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95",
+      "source_sha256": "a626853733d964f9322024052c4cdab36284de71b7d75e913c54787ab90b75c9",
+      "compiler": {
+        "version": "0.6.12",
+        "optimize": true,
+        "runs": 9999,
+        "via_ir": false,
+        "evm": null
+      },
+      "uses_implementation": false,
+      "config_path": "arithmetic/poly@0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95/config.json",
+      "historical_block": null,
+      "source_binding_scope": "saved annotation/source/target provenance and reviewed historical corrections",
+      "contract_path": "contracts/arithmetic/poly_0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/poly_0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95.sol",
+      "input_label_pairs": [
+        [
+          "arithmetic",
+          1958
+        ]
+      ],
+      "source_files": [
+        "snapshots/with_declarations/contracts/arithmetic/poly_0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95.sol",
+        "snapshots/body_only/contracts/arithmetic/poly_0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95.sol",
+        "contracts/arithmetic/poly_0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-06/SafeDollar_exp.sol",
+      "notion": "https://web3sec.notion.site/98eef9de488640e29eed6e77d6eee240"
+    }
+  },
+  "source_files": {
+    "snapshots/with_declarations/contracts/reentrancy/arb_0x7b8b944ab2f24c829504a7a6d70fce5298f2147c.sol": "d5365be434940efc428a4b42be4486846c9c4d5513263502910c48d6828bd046",
+    "snapshots/with_declarations/contracts/arithmetic/avax_0xc007f27b757a782c833c568f5851ae1dfe0e6ec7.sol": "02f3e98a2610b4ee7cbc6572fa9a37cbc6e7718c2a4845b7f0acc37c02333131",
+    "snapshots/body_only/contracts/arithmetic/avax_0xc007f27b757a782c833c568f5851ae1dfe0e6ec7.sol": "02f3e98a2610b4ee7cbc6572fa9a37cbc6e7718c2a4845b7f0acc37c02333131",
+    "contracts/arithmetic/avax_0xc007f27b757a782c833c568f5851ae1dfe0e6ec7.sol": "02f3e98a2610b4ee7cbc6572fa9a37cbc6e7718c2a4845b7f0acc37c02333131",
+    "snapshots/with_declarations/contracts/reentrancy/base_0x26fe408bbd7a490feb056da8e2d1e007938e5685.sol": "f4e76394b9a48f74e567020e500b5aca3d6d6684447b7544721bbd72a4802403",
+    "snapshots/body_only/contracts/reentrancy/base_0x26fe408bbd7a490feb056da8e2d1e007938e5685.sol": "f4e76394b9a48f74e567020e500b5aca3d6d6684447b7544721bbd72a4802403",
+    "contracts/reentrancy/base_0x26fe408bbd7a490feb056da8e2d1e007938e5685.sol": "f4e76394b9a48f74e567020e500b5aca3d6d6684447b7544721bbd72a4802403",
+    "snapshots/with_declarations/contracts/access_control/base_0x75ac62ea5d058a7f88f0c3a5f8f73195277c93da.sol": "26aeeb20cac3267dd07c867d23bae71c538a853fc861492bdbc7785622d47632",
+    "snapshots/with_declarations/contracts/access_control/bsc_0x0288fba0bf19072d30490a0f3c81cd9b0634258a.sol": "c084cd38fe65f8f40e7be360cb8a37f96bfa0d353237922d9e1884d2818b8147",
+    "snapshots/with_declarations/contracts/arithmetic/bsc_0x109ea28dbdea5e6ec126fbc8c33845dfe812a300.sol": "69dc153dbfb5f0f9aa93f222c9b7c992a94b02aafe585286fe1653c19bb67763",
+    "snapshots/body_only/contracts/arithmetic/bsc_0x109ea28dbdea5e6ec126fbc8c33845dfe812a300.sol": "69dc153dbfb5f0f9aa93f222c9b7c992a94b02aafe585286fe1653c19bb67763",
+    "contracts/arithmetic/bsc_0x109ea28dbdea5e6ec126fbc8c33845dfe812a300.sol": "69dc153dbfb5f0f9aa93f222c9b7c992a94b02aafe585286fe1653c19bb67763",
+    "snapshots/with_declarations/contracts/reentrancy/bsc_0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7.sol": "38d5498ce8c795f2f962face41c5835dd10a0eb48dd8b6c6bd8a8158fa5467c0",
+    "snapshots/body_only/contracts/reentrancy/bsc_0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7.sol": "38d5498ce8c795f2f962face41c5835dd10a0eb48dd8b6c6bd8a8158fa5467c0",
+    "contracts/reentrancy/bsc_0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7.sol": "38d5498ce8c795f2f962face41c5835dd10a0eb48dd8b6c6bd8a8158fa5467c0",
+    "snapshots/with_declarations/contracts/access_control/bsc_0x2287c04a15bb11ad1358ba5702c1c95e2d13a5e0.sol": "a6901a06eb9882e7b607b58ddc92d7dcded2e268386ba16140815f97cdaffcd7",
+    "snapshots/with_declarations/contracts/bad_randomness/bsc_0x26f1457f067bf26881f311833391b52ca871a4b5.sol": "fe2cba7da673f65ac22273631dd9ec0924c15fbac56beb7f0fd5c587c7208d40",
+    "snapshots/body_only/contracts/bad_randomness/bsc_0x26f1457f067bf26881f311833391b52ca871a4b5.sol": "fe2cba7da673f65ac22273631dd9ec0924c15fbac56beb7f0fd5c587c7208d40",
+    "contracts/bad_randomness/bsc_0x26f1457f067bf26881f311833391b52ca871a4b5.sol": "fe2cba7da673f65ac22273631dd9ec0924c15fbac56beb7f0fd5c587c7208d40",
+    "snapshots/with_declarations/contracts/access_control/bsc_0x274b3e185c9c8f4ddef79cb9a8dc0d94f73a7675.sol": "65e86cc1aad82b45bbff36adb3d01f5ec1ad6deada70ced46d032ea3c4852810",
+    "snapshots/with_declarations/contracts/arithmetic/bsc_0x32b166e082993af6598a89397e82e123ca44e74e.sol": "364781625b1a7d385e61b9548f1d513babe0d14ae0ec00894ba65b2f9be95f1c",
+    "snapshots/body_only/contracts/arithmetic/bsc_0x32b166e082993af6598a89397e82e123ca44e74e.sol": "364781625b1a7d385e61b9548f1d513babe0d14ae0ec00894ba65b2f9be95f1c",
+    "contracts/arithmetic/bsc_0x32b166e082993af6598a89397e82e123ca44e74e.sol": "364781625b1a7d385e61b9548f1d513babe0d14ae0ec00894ba65b2f9be95f1c",
+    "snapshots/with_declarations/contracts/arithmetic/bsc_0x335ddce3f07b0bdafc03f56c1b30d3b269366666.sol": "f9143c44186cc0964d70826fd3328b227a07676fb021a1da84542000f147672f",
+    "snapshots/body_only/contracts/arithmetic/bsc_0x335ddce3f07b0bdafc03f56c1b30d3b269366666.sol": "f9143c44186cc0964d70826fd3328b227a07676fb021a1da84542000f147672f",
+    "contracts/arithmetic/bsc_0x335ddce3f07b0bdafc03f56c1b30d3b269366666.sol": "f9143c44186cc0964d70826fd3328b227a07676fb021a1da84542000f147672f",
+    "snapshots/with_declarations/contracts/access_control/bsc_0x4e87880a72f6896e7e0a635a5838ffc89b13bd17.sol": "005907ac7bc3d175376b59e92cd46adffe5ffcbbbf3d740a631401ff0dc66f1c",
+    "snapshots/with_declarations/contracts/front_running/bsc_0x5abde8b434133c98c36f4b21476791d95d888bf5.sol": "38fde7957044f77d81ca02a098de44b692c4f1574d46e500689a84fd4baeff7e",
+    "snapshots/body_only/contracts/front_running/bsc_0x5abde8b434133c98c36f4b21476791d95d888bf5.sol": "38fde7957044f77d81ca02a098de44b692c4f1574d46e500689a84fd4baeff7e",
+    "contracts/front_running/bsc_0x5abde8b434133c98c36f4b21476791d95d888bf5.sol": "38fde7957044f77d81ca02a098de44b692c4f1574d46e500689a84fd4baeff7e",
+    "snapshots/with_declarations/contracts/access_control/bsc_0x70678291bddfd95498d1214be368e19e882f7614.sol": "1bff7ff1b462f5effd35cc85051c50f0d92a4b868da23422312af8fb9e681f05",
+    "snapshots/with_declarations/contracts/arithmetic/bsc_0x71e3056aa4985de9f5441f079e6c74454a3c95f0.sol": "9b1dfccc4e089d4e073dbdbdb4f269841239c4f67886226c0251468c5ad00dad",
+    "snapshots/with_declarations/contracts/arithmetic/bsc_0x81ef2bc1e02fee5414e46accc6ae14d833eebba0.sol": "5a368f0d0dec3534844c7405bdcaeb57bc1da8e46acc84a3edeeb356b7715b86",
+    "snapshots/body_only/contracts/arithmetic/bsc_0x81ef2bc1e02fee5414e46accc6ae14d833eebba0.sol": "5a368f0d0dec3534844c7405bdcaeb57bc1da8e46acc84a3edeeb356b7715b86",
+    "contracts/arithmetic/bsc_0x81ef2bc1e02fee5414e46accc6ae14d833eebba0.sol": "5a368f0d0dec3534844c7405bdcaeb57bc1da8e46acc84a3edeeb356b7715b86",
+    "snapshots/with_declarations/contracts/arithmetic/bsc_0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e.sol": "d3fe834541a28f83b917ed10506562b5fd7301f9c97c028b75843d9bde3a5850",
+    "snapshots/body_only/contracts/arithmetic/bsc_0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e.sol": "d3fe834541a28f83b917ed10506562b5fd7301f9c97c028b75843d9bde3a5850",
+    "contracts/arithmetic/bsc_0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e.sol": "d3fe834541a28f83b917ed10506562b5fd7301f9c97c028b75843d9bde3a5850",
+    "snapshots/with_declarations/contracts/arithmetic/bsc_0x8bfaa473a899439d8e07bf86a8c6ce5de42fe54b.sol": "4d71586164241f2ba8c988aef0232b55e2c823777adab2691e99daa01be87465",
+    "snapshots/body_only/contracts/arithmetic/bsc_0x8bfaa473a899439d8e07bf86a8c6ce5de42fe54b.sol": "4d71586164241f2ba8c988aef0232b55e2c823777adab2691e99daa01be87465",
+    "contracts/arithmetic/bsc_0x8bfaa473a899439d8e07bf86a8c6ce5de42fe54b.sol": "4d71586164241f2ba8c988aef0232b55e2c823777adab2691e99daa01be87465",
+    "snapshots/with_declarations/contracts/access_control/bsc_0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6.sol": "23a103b3d262e73bcd4dc8cd0eb8146e13a4b8184b54c01a7bfb65a7eb6f6ee3",
+    "snapshots/body_only/contracts/access_control/bsc_0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6.sol": "23a103b3d262e73bcd4dc8cd0eb8146e13a4b8184b54c01a7bfb65a7eb6f6ee3",
+    "contracts/access_control/bsc_0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6.sol": "23a103b3d262e73bcd4dc8cd0eb8146e13a4b8184b54c01a7bfb65a7eb6f6ee3",
+    "snapshots/with_declarations/contracts/arithmetic/bsc_0x9b9bad4c6513e0ff3fb77c739359d59601c7caff.sol": "f4067e63e0f8155af82f3dca01d8012e277746f6403dbbd549b71e90a5cc115e",
+    "snapshots/body_only/contracts/arithmetic/bsc_0x9b9bad4c6513e0ff3fb77c739359d59601c7caff.sol": "f4067e63e0f8155af82f3dca01d8012e277746f6403dbbd549b71e90a5cc115e",
+    "contracts/arithmetic/bsc_0x9b9bad4c6513e0ff3fb77c739359d59601c7caff.sol": "f4067e63e0f8155af82f3dca01d8012e277746f6403dbbd549b71e90a5cc115e",
+    "snapshots/with_declarations/contracts/access_control/bsc_0xa608985f5b40cdf6862bec775207f84280a91e3a.sol": "655cecf2c4f93a6b3139517200ffd6c617055878f894ea6eac9c514da3aa372b",
+    "snapshots/with_declarations/contracts/arithmetic/bsc_0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9.sol": "ab6246f86524fec5434505f7d4bc6a69a481645bce761ac5d77ccb0b5e4163cb",
+    "snapshots/body_only/contracts/arithmetic/bsc_0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9.sol": "ab6246f86524fec5434505f7d4bc6a69a481645bce761ac5d77ccb0b5e4163cb",
+    "contracts/arithmetic/bsc_0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9.sol": "ab6246f86524fec5434505f7d4bc6a69a481645bce761ac5d77ccb0b5e4163cb",
+    "snapshots/with_declarations/contracts/reentrancy/bsc_0xae191ca19f0f8e21d754c6cab99107ed62b6fe53.sol": "ddf18ff2c18a83a86a205f0bda82fe8405958654a3741cd3b2a3d64df856a8b0",
+    "snapshots/body_only/contracts/reentrancy/bsc_0xae191ca19f0f8e21d754c6cab99107ed62b6fe53.sol": "ddf18ff2c18a83a86a205f0bda82fe8405958654a3741cd3b2a3d64df856a8b0",
+    "contracts/reentrancy/bsc_0xae191ca19f0f8e21d754c6cab99107ed62b6fe53.sol": "ddf18ff2c18a83a86a205f0bda82fe8405958654a3741cd3b2a3d64df856a8b0",
+    "snapshots/with_declarations/contracts/arithmetic/bsc_0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe.sol": "30c775a84db7470657c2135e47b1a3aa8e0d490263c8848e82fedec85046ce68",
+    "snapshots/body_only/contracts/arithmetic/bsc_0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe.sol": "30c775a84db7470657c2135e47b1a3aa8e0d490263c8848e82fedec85046ce68",
+    "contracts/arithmetic/bsc_0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe.sol": "30c775a84db7470657c2135e47b1a3aa8e0d490263c8848e82fedec85046ce68",
+    "snapshots/with_declarations/contracts/access_control/bsc_0xd3d4b46db01c006fb165879f343fc13174a1ceeb.sol": "18b43ae318657f54486f8a3669fdd9095071d3af968a5c86bde336453639b921",
+    "snapshots/with_declarations/contracts/access_control/bsc_0xd55f01b4b51b7f48912cd8ca3cdd8070a1a9dba5.sol": "2a59042a2aa95ee85114b4c18dcf963583defaa7442f832f4e1045385bd06a4a",
+    "snapshots/with_declarations/contracts/reentrancy/bsc_0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21.sol": "ba4a6a95583d919a1fab72947440e2abaa0737e08166bd9dccd45dc259d92f66",
+    "snapshots/body_only/contracts/reentrancy/bsc_0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21.sol": "ba4a6a95583d919a1fab72947440e2abaa0737e08166bd9dccd45dc259d92f66",
+    "contracts/reentrancy/bsc_0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21.sol": "ba4a6a95583d919a1fab72947440e2abaa0737e08166bd9dccd45dc259d92f66",
+    "snapshots/with_declarations/contracts/arithmetic/bsc_0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea.sol": "5198e53bfbc1cfc50b54e727b4351e9f3705722674d166b99ce2380238099eea",
+    "snapshots/body_only/contracts/arithmetic/bsc_0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea.sol": "5198e53bfbc1cfc50b54e727b4351e9f3705722674d166b99ce2380238099eea",
+    "contracts/arithmetic/bsc_0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea.sol": "5198e53bfbc1cfc50b54e727b4351e9f3705722674d166b99ce2380238099eea",
+    "snapshots/with_declarations/contracts/access_control/bsc_0xe9bc03ef08e991a99f1bd095a8590499931dcc30.sol": "4382fa78aebe3823a69a8fd61e2d4e8350f1a3cbdbabd712968eb7480d54a844",
+    "snapshots/with_declarations/contracts/access_control/bsc_0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a.sol": "0caa6dedc7832391f843c5815c58c8aac59f07457bb399ccaaac31ae64c4a213",
+    "snapshots/with_declarations/contracts/access_control/bsc_0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f.sol": "707e3c2c39d7d2a87e89478eb16cdec092e19aed8e6536b93956978b62ad008a",
+    "snapshots/body_only/contracts/access_control/bsc_0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f.sol": "707e3c2c39d7d2a87e89478eb16cdec092e19aed8e6536b93956978b62ad008a",
+    "contracts/access_control/bsc_0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f.sol": "707e3c2c39d7d2a87e89478eb16cdec092e19aed8e6536b93956978b62ad008a",
+    "snapshots/with_declarations/contracts/access_control/bsc_0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508.sol": "42c370836a174b174e4e6a9a75980a5befa924d337fef41bcdd2c2f5dcf61643",
+    "snapshots/body_only/contracts/access_control/bsc_0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508.sol": "42c370836a174b174e4e6a9a75980a5befa924d337fef41bcdd2c2f5dcf61643",
+    "contracts/access_control/bsc_0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508.sol": "42c370836a174b174e4e6a9a75980a5befa924d337fef41bcdd2c2f5dcf61643",
+    "snapshots/with_declarations/contracts/access_control/eth_0x044b75f554b886a065b9567891e45c79542d7357.sol": "4f4036d3223613d35d1531ed63eff41153fa4f619e8735a8d9646493579f8042",
+    "snapshots/with_declarations/contracts/access_control/eth_0x051ebd717311350f1684f89335bed4abd083a2b6.sol": "e28acdf89a473139ce75ea2aa937d50c5b3ed3196898229293231c0e09b5b00d",
+    "snapshots/with_declarations/contracts/access_control/eth_0x354cca2f55dde182d36fe34d673430e226a3cb8c.sol": "d248ae3f45e998bca2c7bd36033ff6f0a5de9ff3f6a76a7fd778cdb1133c4e1a",
+    "snapshots/with_declarations/contracts/front_running/eth_0x35a254223960c18b69c0526c46b013d022e93902.sol": "93c12f4b1f2914cd17ec212f73dea0a83ff631c33fa201062089e935a47f32fe",
+    "snapshots/body_only/contracts/front_running/eth_0x35a254223960c18b69c0526c46b013d022e93902.sol": "93c12f4b1f2914cd17ec212f73dea0a83ff631c33fa201062089e935a47f32fe",
+    "contracts/front_running/eth_0x35a254223960c18b69c0526c46b013d022e93902.sol": "93c12f4b1f2914cd17ec212f73dea0a83ff631c33fa201062089e935a47f32fe",
+    "snapshots/with_declarations/contracts/access_control/eth_0x418c24191ae947a78c99fdc0e45a1f96afb254be.sol": "b64e0af21f703372dfb4410dcf7287aa4fb61a5e8329410bee7e0baa53e8d367",
+    "snapshots/with_declarations/contracts/reentrancy/eth_0x420a50a62b17c18b36c64478784536ba980feac8.sol": "e1613fbd907be5f06e6b90b1c183f203f25121a88a7c42d302198b0fe78d364b",
+    "snapshots/body_only/contracts/reentrancy/eth_0x420a50a62b17c18b36c64478784536ba980feac8.sol": "e1613fbd907be5f06e6b90b1c183f203f25121a88a7c42d302198b0fe78d364b",
+    "contracts/reentrancy/eth_0x420a50a62b17c18b36c64478784536ba980feac8.sol": "e1613fbd907be5f06e6b90b1c183f203f25121a88a7c42d302198b0fe78d364b",
+    "snapshots/with_declarations/contracts/reentrancy/eth_0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929.sol": "a7bf596d16bb3f63ea97ad81a93474415bcda2a946e79de63ff8bcc83dc2b4dc",
+    "snapshots/with_declarations/contracts/front_running/eth_0x4d4d05e1205e3a412ae1469c99e0d954113aa76f.sol": "6135e386649f578c831e6fa278261a617d15c35cbcdd7e530f6c032552fc4214",
+    "snapshots/body_only/contracts/front_running/eth_0x4d4d05e1205e3a412ae1469c99e0d954113aa76f.sol": "6135e386649f578c831e6fa278261a617d15c35cbcdd7e530f6c032552fc4214",
+    "contracts/front_running/eth_0x4d4d05e1205e3a412ae1469c99e0d954113aa76f.sol": "6135e386649f578c831e6fa278261a617d15c35cbcdd7e530f6c032552fc4214",
+    "snapshots/with_declarations/contracts/reentrancy/eth_0x4e21f48add00e579b774cdad1656c6625c280381.sol": "b8176fac924466a7262d86ed85ad6148f31745987d38e4c770401727d15313a0",
+    "snapshots/body_only/contracts/reentrancy/eth_0x4e21f48add00e579b774cdad1656c6625c280381.sol": "b8176fac924466a7262d86ed85ad6148f31745987d38e4c770401727d15313a0",
+    "contracts/reentrancy/eth_0x4e21f48add00e579b774cdad1656c6625c280381.sol": "b8176fac924466a7262d86ed85ad6148f31745987d38e4c770401727d15313a0",
+    "snapshots/with_declarations/contracts/access_control/eth_0x50f5474724e0ee42d9a4e711ccfb275809fd6d4a.sol": "8726884007d69dea1872dcb535a0081c4b11c319a021fcccb7ceadca621f8b95",
+    "snapshots/with_declarations/contracts/access_control/eth_0x5f58058c0ec971492166763c8c22632b583f667f.sol": "6e75058860f68e6743e2db1841ad9db85d7d7c6190e52dc0201e04aa7dc4a908",
+    "snapshots/with_declarations/contracts/access_control/eth_0x863df6bfa4469f3ead0be8f9f2aae51c91a907b4.sol": "714c5421f72cf8cf48ee01c97e83f43b5b216f0ccc79023f7ed6658cdc456457",
+    "snapshots/with_declarations/contracts/arithmetic/eth_0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f.sol": "444b8bc69647a3eca97b07c2711ac63d60724c190e1df70d4ae920b797dc665e",
+    "snapshots/body_only/contracts/arithmetic/eth_0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f.sol": "444b8bc69647a3eca97b07c2711ac63d60724c190e1df70d4ae920b797dc665e",
+    "contracts/arithmetic/eth_0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f.sol": "444b8bc69647a3eca97b07c2711ac63d60724c190e1df70d4ae920b797dc665e",
+    "snapshots/with_declarations/contracts/bad_randomness/eth_0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967.sol": "693c06721b15a52287b10e2cc3603ada84837834f9abb00a4a7527473a5eee0d",
+    "snapshots/body_only/contracts/bad_randomness/eth_0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967.sol": "693c06721b15a52287b10e2cc3603ada84837834f9abb00a4a7527473a5eee0d",
+    "contracts/bad_randomness/eth_0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967.sol": "693c06721b15a52287b10e2cc3603ada84837834f9abb00a4a7527473a5eee0d",
+    "snapshots/with_declarations/contracts/arithmetic/eth_0xb3fb1d01b07a706736ca175f827e4f56021b85de.sol": "a64eac426a5479d80508642f897f04059c999ecb7a76df458f81605a39ed6977",
+    "snapshots/body_only/contracts/arithmetic/eth_0xb3fb1d01b07a706736ca175f827e4f56021b85de.sol": "a64eac426a5479d80508642f897f04059c999ecb7a76df458f81605a39ed6977",
+    "contracts/arithmetic/eth_0xb3fb1d01b07a706736ca175f827e4f56021b85de.sol": "a64eac426a5479d80508642f897f04059c999ecb7a76df458f81605a39ed6977",
+    "snapshots/with_declarations/contracts/access_control/eth_0xb92336759618f55bd0f8313bd843604592e27bd8.sol": "44f335349cd2874b51b889241933b0bf9871a56e674c1b0c33ef0ce9cf0f16b8",
+    "snapshots/body_only/contracts/access_control/eth_0xb92336759618f55bd0f8313bd843604592e27bd8.sol": "44f335349cd2874b51b889241933b0bf9871a56e674c1b0c33ef0ce9cf0f16b8",
+    "contracts/access_control/eth_0xb92336759618f55bd0f8313bd843604592e27bd8.sol": "44f335349cd2874b51b889241933b0bf9871a56e674c1b0c33ef0ce9cf0f16b8",
+    "snapshots/with_declarations/contracts/arithmetic/eth_0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1.sol": "889e41ebd91e1dd82ff95bfb978e810fb155e177642318faffb8ffd17c73726d",
+    "snapshots/body_only/contracts/arithmetic/eth_0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1.sol": "889e41ebd91e1dd82ff95bfb978e810fb155e177642318faffb8ffd17c73726d",
+    "contracts/arithmetic/eth_0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1.sol": "889e41ebd91e1dd82ff95bfb978e810fb155e177642318faffb8ffd17c73726d",
+    "snapshots/with_declarations/contracts/arithmetic/eth_0xc5d105e63711398af9bbff092d4b6769c82f793d.sol": "7508fa81b7d8a8b981ac65dcdce36dad6ea0c797e7078b7868acbc4d65b00ce7",
+    "snapshots/body_only/contracts/arithmetic/eth_0xc5d105e63711398af9bbff092d4b6769c82f793d.sol": "7508fa81b7d8a8b981ac65dcdce36dad6ea0c797e7078b7868acbc4d65b00ce7",
+    "contracts/arithmetic/eth_0xc5d105e63711398af9bbff092d4b6769c82f793d.sol": "7508fa81b7d8a8b981ac65dcdce36dad6ea0c797e7078b7868acbc4d65b00ce7",
+    "snapshots/with_declarations/contracts/reentrancy/eth_0xc9f27a50f82571c1c8423a42970613b8dbda14ef.sol": "97da852350084046bfe78d9858dd929045f7118d5b90d6261f16051490f599d3",
+    "snapshots/body_only/contracts/reentrancy/eth_0xc9f27a50f82571c1c8423a42970613b8dbda14ef.sol": "97da852350084046bfe78d9858dd929045f7118d5b90d6261f16051490f599d3",
+    "contracts/reentrancy/eth_0xc9f27a50f82571c1c8423a42970613b8dbda14ef.sol": "97da852350084046bfe78d9858dd929045f7118d5b90d6261f16051490f599d3",
+    "snapshots/with_declarations/contracts/access_control/eth_0xd2869042e12a3506100af1d192b5b04d65137941.sol": "d7e7c6a876037b7da874efc20778108b801cbbc33bc05da58ec71b7c7df8057d",
+    "snapshots/with_declarations/contracts/reentrancy/eth_0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf.sol": "479e25ea5797c342704433fcd47cc6b89ad2ebabaaab1dfb042a4752eadc1d41",
+    "snapshots/body_only/contracts/reentrancy/eth_0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf.sol": "479e25ea5797c342704433fcd47cc6b89ad2ebabaaab1dfb042a4752eadc1d41",
+    "contracts/reentrancy/eth_0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf.sol": "479e25ea5797c342704433fcd47cc6b89ad2ebabaaab1dfb042a4752eadc1d41",
+    "snapshots/with_declarations/contracts/arithmetic/eth_0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5.sol": "f102d92bcfb70610920219265756bc5785f6ea3522b4cc70a191baec660c4725",
+    "snapshots/body_only/contracts/arithmetic/eth_0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5.sol": "f102d92bcfb70610920219265756bc5785f6ea3522b4cc70a191baec660c4725",
+    "contracts/arithmetic/eth_0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5.sol": "f102d92bcfb70610920219265756bc5785f6ea3522b4cc70a191baec660c4725",
+    "snapshots/with_declarations/contracts/arithmetic/eth_0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf.sol": "5a583ad491b76e7d55c4abb277d850255427fae99c4f39d341cab0cc3aab9826",
+    "snapshots/body_only/contracts/arithmetic/eth_0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf.sol": "5a583ad491b76e7d55c4abb277d850255427fae99c4f39d341cab0cc3aab9826",
+    "contracts/arithmetic/eth_0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf.sol": "5a583ad491b76e7d55c4abb277d850255427fae99c4f39d341cab0cc3aab9826",
+    "snapshots/with_declarations/contracts/access_control/eth_0xf0b7de03134857391d8d43ed48e20edf21461097.sol": "80118f528c58100774280dadbd36bc6ec13be21c38393fde623a58faa577890c",
+    "snapshots/with_declarations/contracts/denial_of_service/eth_0xf42c318dbfbaab0eee040279c6a2588fa01a961d.sol": "db86cce75b1c70624a1eb1cf471e038802d4a30c4a7ff933fa829c2ba77d9063",
+    "snapshots/body_only/contracts/denial_of_service/eth_0xf42c318dbfbaab0eee040279c6a2588fa01a961d.sol": "db86cce75b1c70624a1eb1cf471e038802d4a30c4a7ff933fa829c2ba77d9063",
+    "contracts/denial_of_service/eth_0xf42c318dbfbaab0eee040279c6a2588fa01a961d.sol": "db86cce75b1c70624a1eb1cf471e038802d4a30c4a7ff933fa829c2ba77d9063",
+    "snapshots/with_declarations/contracts/reentrancy/eth_0xff20817765cb7f73d4bde2e66e067e58d11095c2.sol": "2bce26dd5d967a62421ce365bc8142b5a81b5f3fca822ea9c9a3aa219b8af806",
+    "snapshots/body_only/contracts/reentrancy/eth_0xff20817765cb7f73d4bde2e66e067e58d11095c2.sol": "2bce26dd5d967a62421ce365bc8142b5a81b5f3fca822ea9c9a3aa219b8af806",
+    "contracts/reentrancy/eth_0xff20817765cb7f73d4bde2e66e067e58d11095c2.sol": "2bce26dd5d967a62421ce365bc8142b5a81b5f3fca822ea9c9a3aa219b8af806",
+    "snapshots/with_declarations/contracts/reentrancy/gnosis_0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9.sol": "15dcdba8455660f9d5dd4cb2dcc4a23f9acfd4769fa22f4cdf066f36ee3222b7",
+    "snapshots/body_only/contracts/reentrancy/gnosis_0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9.sol": "15dcdba8455660f9d5dd4cb2dcc4a23f9acfd4769fa22f4cdf066f36ee3222b7",
+    "contracts/reentrancy/gnosis_0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9.sol": "15dcdba8455660f9d5dd4cb2dcc4a23f9acfd4769fa22f4cdf066f36ee3222b7",
+    "snapshots/with_declarations/contracts/arithmetic/opt_0x7100cbca885905f922a19006cf7fd5d0e1bbb26c.sol": "0a30b0ee16668f5335315dec0c0287ec8a15f870f811df14e15deb6d4374bcab",
+    "snapshots/body_only/contracts/arithmetic/opt_0x7100cbca885905f922a19006cf7fd5d0e1bbb26c.sol": "0a30b0ee16668f5335315dec0c0287ec8a15f870f811df14e15deb6d4374bcab",
+    "contracts/arithmetic/opt_0x7100cbca885905f922a19006cf7fd5d0e1bbb26c.sol": "0a30b0ee16668f5335315dec0c0287ec8a15f870f811df14e15deb6d4374bcab",
+    "snapshots/with_declarations/contracts/arithmetic/opt_0xe3b81318b1b6776f0877c3770afddff97b9f5fe5.sol": "5049b44c67ba9438dbb581cccfa8fc29a1e8aeeda29bcc0aeae3366d563f7c05",
+    "snapshots/body_only/contracts/arithmetic/opt_0xe3b81318b1b6776f0877c3770afddff97b9f5fe5.sol": "5049b44c67ba9438dbb581cccfa8fc29a1e8aeeda29bcc0aeae3366d563f7c05",
+    "contracts/arithmetic/opt_0xe3b81318b1b6776f0877c3770afddff97b9f5fe5.sol": "5049b44c67ba9438dbb581cccfa8fc29a1e8aeeda29bcc0aeae3366d563f7c05",
+    "snapshots/with_declarations/contracts/arithmetic/poly_0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95.sol": "a626853733d964f9322024052c4cdab36284de71b7d75e913c54787ab90b75c9",
+    "snapshots/body_only/contracts/arithmetic/poly_0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95.sol": "a626853733d964f9322024052c4cdab36284de71b7d75e913c54787ab90b75c9",
+    "contracts/arithmetic/poly_0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95.sol": "a626853733d964f9322024052c4cdab36284de71b7d75e913c54787ab90b75c9"
+  }
+}

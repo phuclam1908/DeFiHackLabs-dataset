@@ -1,0 +1,11 @@
+{
+  "checked_at_utc": "2026-12-04T02:15:26.603131+00:00",
+  "ground_truth_sha256": "65026e099c2d7971f6d41a2d5439ab66e50171a2ede2546bafac36fc541e2269",
+  "report_sha256": "3f7efa22f51dabffc38734dafb6fb2f21f7ee9db51fd59b350d942fbc20c0d0c",
+  "combined_ground_truth_sha256": "ab2a4d66e09ce7f95a9ed6a28edb55677d289cda77c970c4fe2299e4523e81cb",
+  "poc_ground_truth_sha256": "154668c58ee09440bf4cd20a5021f661c4715e8215be4c7ff1f7dd7187e961cc",
+  "uranium_pair_binding_sha256": "5ea7e71f8391e5f88c215cc8a9f4a12b9d2fcc8c4a830243580d36517f0d6e89",
+  "contracts": 71,
+  "solc_ok": 71,
+  "poc_replayed": false
+}

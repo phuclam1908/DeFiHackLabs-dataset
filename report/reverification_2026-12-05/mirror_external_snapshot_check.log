@@ -1,0 +1,1 @@
+OK: 20/20 verified records valid (offline replay passed); counts={'verified_on_saved_source_with_line': 11, 'confirmed_fixed_not_vulnerable': 1, 'wrong_contract_or_impl_saved': 6, 'verified_vulnerable_no_notion_inline_marker': 2}

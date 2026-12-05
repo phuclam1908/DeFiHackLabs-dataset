@@ -1,0 +1,24 @@
+clean_check reused 0
+external_snapshot_check reused 0
+unit_tests reused 0
+mirror_clean_check reused 0
+mirror_external_snapshot_check reused 0
+full_audit reused 0
+Compiling 272 distinct source/settings pairs
+Reused 272 source/settings/compiler-bound results
+{
+  "clean_snapshot_integrity_passed": true,
+  "integrity_errors": [],
+  "compilation": {
+    "clean_combined": {
+      "total": 71,
+      "passed": 71,
+      "attempted": 71
+    },
+    "legacy": {
+      "total": 266,
+      "passed": 222,
+      "attempted": 223
+    }
+  }
+}

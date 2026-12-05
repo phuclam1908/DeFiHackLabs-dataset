@@ -1,0 +1,12 @@
+{
+  "target": "0x9b9bad4c6513e0ff3fb77c739359d59601c7caff",
+  "block": 6920000,
+  "contract": "UraniumPair",
+  "compiler": "0.5.16",
+  "source_file": "/home/camille/Project/swap/uranium/swap-core/contracts/UraniumPair.sol",
+  "source_config_sha256": "02b7619f7f9e6b550d886f01dad7c71ab81e7f97f157d2885888416855f05b7c",
+  "solc_binary_sha256": "a15f01700ec7e02f91bbdfd4b6ff4450b3c2decae173e4f41910a3cfbaf5d3d3",
+  "compiled_runtime_sha256": "4c2c4a8c6cd54a31286b2eaadc737ae3bdc194707f9584fed15f0914d262da5a",
+  "onchain_runtime_sha256": "4c2c4a8c6cd54a31286b2eaadc737ae3bdc194707f9584fed15f0914d262da5a",
+  "exact_match": true
+}

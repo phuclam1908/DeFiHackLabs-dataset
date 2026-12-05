@@ -1,0 +1,317 @@
+[
+  {
+    "name": "bsc_0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3.sol",
+    "project": "GYMNetwork",
+    "date": "20220608",
+    "chain": "bsc",
+    "address": "0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3",
+    "original_path": "dataset/access_control/bsc_0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3.sol",
+    "original_vulnerabilities": [
+      {
+        "lines": [
+          1920
+        ],
+        "category": "access_control",
+        "function_range": [
+          1920,
+          1930
+        ]
+      }
+    ],
+    "original_categories": [
+      "access_control"
+    ],
+    "notion": "https://web3sec.notion.site/a1adc840b441461a8fabe4c6ecd53cd8",
+    "notion_cache_sha256": "e815d61593f1a17ed5fbc4c575d212a46c54c0fe9137d1a1ac88e05ea5b38cce",
+    "notion_type": "ERC20,Access Control",
+    "readme_type": "Accesscontrol",
+    "notion_title": "GYMNetwork",
+    "notion_date": "20220608",
+    "notion_poc_reference": "https://github.com/SunWeb3Sec/DeFiHackLabs#20220608-gymnetwork---access-control",
+    "notion_github_links": [
+      "https://github.com/SunWeb3Sec/DeFiHackLabs#20220608-gymnetwork---access-control"
+    ],
+    "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-06/Gym_2_exp.sol",
+    "poc_sha256": "7f858922b169cb505b7e6dd94e6f46f2b68dac50bf4ae128dbe479eae47da0e1",
+    "poc_git_blob_sha": "340c18e6018850e410b2a9974e15a35729157c06",
+    "poc_tree_blob_matches": true,
+    "address_literal_in_poc": false,
+    "notion_source_links": [
+      "https://bscscan.com/address/0x0288fba0bf19072d30490a0f3c81cd9b0634258a#code#F1#L291",
+      "https://bscscan.com/address/0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3#code#F1#L299"
+    ],
+    "notion_reference_targets": [
+      {
+        "url": "https://bscscan.com/address/0x0288fba0bf19072d30490a0f3c81cd9b0634258a#code#F1#L291",
+        "address": "0x0288fba0bf19072d30490a0f3c81cd9b0634258a",
+        "reported_file_index": 1,
+        "reported_line": 291
+      },
+      {
+        "url": "https://bscscan.com/address/0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3#code#F1#L299",
+        "address": "0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3",
+        "reported_file_index": 1,
+        "reported_line": 299
+      }
+    ],
+    "markers": [
+      {
+        "block_id": "aecca085-6890-4495-98cf-bc20079806a6",
+        "snippet_line": 10,
+        "target_snippet_line": 10,
+        "annotation": "    ) external external {  //vulnerable point",
+        "snippet_code": ") external external {",
+        "function": "depositFromOtherContract",
+        "marker_kind": "inline",
+        "function_snippet_line": 5,
+        "match_status": "marked_code_not_found_in_target",
+        "matches": [],
+        "matches_outside_deployed_contract": []
+      }
+    ],
+    "issues": [
+      "notion_identifies_this_address_as_bug_fixed",
+      "no_unique_marked_statement_in_deployed_contract_or_bases",
+      "unresolved_or_foreign_annotations"
+    ],
+    "notes": [
+      "PoC is an incident reference; this address is not a literal in its saved text. No replay or historical proxy binding is claimed."
+    ],
+    "status": "excluded",
+    "source_address": "0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3",
+    "source_contract_name": "GymSinglePool",
+    "deployment_contract_name": "GymSinglePool",
+    "uses_implementation": false,
+    "config_path": "access_control/bsc@0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3/config.json",
+    "config_sha256": "59b096d8dea05083fa837106b2d538332d7229d317935c71a0102f5a71c46b91",
+    "etherscan_cache_sha256": "d3a2feba5ec577a36493af87a2193c520efa221b764b591ce118a231d451017f",
+    "flatten_sha256": "ca5cd8620604f89bbd4e6ccd76d3e1146ebdf23ef87ca9f02a0f6ddb325533f6",
+    "compiler_version": "v0.8.12+commit.f00d7308",
+    "compiler": {
+      "version": "0.8.12",
+      "optimize": true,
+      "runs": 200,
+      "via_ir": false,
+      "evm": null
+    },
+    "target_and_base_contracts": [
+      "ContextUpgradeable",
+      "GymSinglePool",
+      "Initializable",
+      "OwnableUpgradeable",
+      "ReentrancyGuardUpgradeable"
+    ],
+    "disposition": "excluded_fixed_version"
+  },
+  {
+    "name": "bsc_0x6f50cffecd4e00ecf7e442774c08c089450b62ca.sol",
+    "project": "BYToken",
+    "date": "20260604",
+    "chain": "bsc",
+    "address": "0x6f50cffEcd4e00EcF7E442774C08c089450B62Ca",
+    "original_path": "dataset/access_control/bsc_0x6f50cffecd4e00ecf7e442774c08c089450b62ca.sol",
+    "original_vulnerabilities": [
+      {
+        "lines": [
+          3656
+        ],
+        "category": "access_control",
+        "function_range": [
+          3656,
+          3658
+        ]
+      }
+    ],
+    "original_categories": [
+      "access_control"
+    ],
+    "notion": "https://web3sec.notion.site/383729274113811aa030dabc9e67907f",
+    "notion_cache_sha256": "0e4ba7b527a26cc1e1655e79f307d38479a9cd019a5b57ccae14f60ce6d25db2",
+    "notion_type": "Access Control,Price Manipulation,Dex/AMM,ERC20,Incorrect logic",
+    "readme_type": "Permissionless triggerAutoBurn Reserve Manipulation",
+    "notion_title": "BYToken",
+    "notion_date": "20260604",
+    "notion_poc_reference": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-06/BYToken_exp.sol",
+    "notion_github_links": [
+      "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-06/BYToken_exp.sol"
+    ],
+    "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-06/BYToken_exp.sol",
+    "poc_sha256": "1eb898204ba0d2a22bdf3b2b92384c365f52fd5f33d9724bf47e5365a0a86dcf",
+    "poc_git_blob_sha": "9c8b6da7787b358e531e376cbf2aa35f17dad8d0",
+    "poc_tree_blob_matches": true,
+    "address_literal_in_poc": true,
+    "notion_source_links": [],
+    "notion_reference_targets": [],
+    "markers": [],
+    "issues": [
+      "no_explicit_source_annotation",
+      "no_unique_marked_statement_in_deployed_contract_or_bases"
+    ],
+    "notes": [],
+    "status": "poc_supported",
+    "source_address": "0x6f50cffecd4e00ecf7e442774c08c089450b62ca",
+    "source_contract_name": "BYToken",
+    "deployment_contract_name": "BYToken",
+    "uses_implementation": false,
+    "config_path": "access_control/bsc@0x6f50cffEcd4e00EcF7E442774C08c089450B62Ca/config.json",
+    "config_sha256": "03f16f8c926772e23743cc0c8bcd1cbab1dcdd283d6e207d2667210318f1bcaf",
+    "etherscan_cache_sha256": "13143cf99069a08a10a37ba99966f2402bda89123be221963830495df7475fdf",
+    "flatten_sha256": "2b2ce6929b6a66537d80063ce197dabc4b3118c54cc69573c22b412f4c400a00",
+    "compiler_version": "v0.8.20+commit.a1b79de6",
+    "compiler": {
+      "version": "0.8.20",
+      "optimize": true,
+      "runs": 1,
+      "via_ir": true,
+      "evm": "london"
+    },
+    "target_and_base_contracts": [
+      "AccessControl",
+      "BYToken",
+      "Context",
+      "EIP712",
+      "ERC165",
+      "ERC20",
+      "ERC20Permit",
+      "IAccessControl",
+      "IBYToken",
+      "IERC165",
+      "IERC20",
+      "IERC20Metadata",
+      "IERC20Permit",
+      "IERC5267",
+      "ReentrancyGuard"
+    ],
+    "evidence_origin": "poc_supported_statement",
+    "source": "https://bscscan.com/address/0x6f50cffecd4e00ecf7e442774c08c089450b62ca#code",
+    "clean_lines": [
+      3656
+    ],
+    "external_verification": "bsc_0x6f50cffecd4e00ecf7e442774c08c089450b62ca.sol",
+    "poc_replayed": false,
+    "poc_supported_entry": {
+      "name": "bsc_0x6f50cffecd4e00ecf7e442774c08c089450b62ca.sol",
+      "path": "dataset/access_control/bsc_0x6f50cffecd4e00ecf7e442774c08c089450b62ca.sol",
+      "pragma": "0.8.20",
+      "source": "https://bscscan.com/address/0x6f50cffecd4e00ecf7e442774c08c089450b62ca#code",
+      "vulnerabilities": [
+        {
+          "lines": [
+            3656
+          ],
+          "category": "access_control"
+        }
+      ]
+    },
+    "poc_statement_checks": [
+      {
+        "line": 3656,
+        "expected_substring": "function triggerAutoBurn() external {",
+        "matched": true,
+        "actual": "function triggerAutoBurn() external {"
+      },
+      {
+        "line": 3657,
+        "expected_substring": "_autoBurn(true);",
+        "matched": true,
+        "actual": "_autoBurn(true);"
+      }
+    ]
+  },
+  {
+    "name": "bsc_0xc748673057861a797275cd8a068abb95a902e8de.sol",
+    "project": "BabyDogeCoin02",
+    "date": "20230621",
+    "chain": "bsc",
+    "address": "0xc748673057861a797275CD8A068AbB95A902e8de",
+    "original_path": "dataset/front_running/bsc_0xc748673057861a797275cd8a068abb95a902e8de.sol",
+    "original_vulnerabilities": [
+      {
+        "lines": [
+          1049
+        ],
+        "category": "front_running",
+        "function_range": [
+          1049,
+          1070
+        ]
+      }
+    ],
+    "original_categories": [
+      "front_running"
+    ],
+    "notion": "https://web3sec.notion.site/cd3a13edb39646d4b449cd7a59cd4315",
+    "notion_cache_sha256": "d8cb06c1f268c8712275da76a1513bd3a91c5130ec8c7f7fe48fa35044376bfb",
+    "notion_type": "Flashloans,Price Manipulation",
+    "readme_type": "Lack Slippage Protection",
+    "notion_title": "\nBabyDogeCoin02\n",
+    "notion_date": "\n20230621\n",
+    "notion_poc_reference": "\nhttps://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-06/BabyDogeCoin02_exp.sol\n",
+    "notion_github_links": [],
+    "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-06/BabyDogeCoin02_exp.sol",
+    "poc_sha256": "602aaabbb933e909b4b0fbce89030ddc1c77fd8ed3234a6d4b1d3e52b751f3e4",
+    "poc_git_blob_sha": "3b201b9f3132d2b331cebc5ebbf9705a094d74d3",
+    "poc_tree_blob_matches": true,
+    "address_literal_in_poc": true,
+    "notion_source_links": [],
+    "notion_reference_targets": [],
+    "markers": [],
+    "issues": [
+      "no_explicit_source_annotation",
+      "no_unique_marked_statement_in_deployed_contract_or_bases"
+    ],
+    "notes": [],
+    "status": "poc_supported",
+    "source_address": "0xc748673057861a797275cd8a068abb95a902e8de",
+    "source_contract_name": "CoinToken",
+    "deployment_contract_name": "CoinToken",
+    "uses_implementation": false,
+    "config_path": "front_running/bsc@0xc748673057861a797275CD8A068AbB95A902e8de/config.json",
+    "config_sha256": "c6f1f1dd63ffeef149d5cfc36d2bfd9ba9d65db9771fced0ba3d40afe8392131",
+    "etherscan_cache_sha256": "0ed2fa4bb9043fe128db52548d46cd3f120ea6f6b5f544d74439c443ec3b07a1",
+    "flatten_sha256": "8afcc7980ac6cc51e6f133bc2db6388a7631004e2bb00420fec34f3d36f8b0d3",
+    "compiler_version": "v0.6.12+commit.27d51765",
+    "compiler": {
+      "version": "0.6.12",
+      "optimize": true,
+      "runs": 200,
+      "via_ir": false,
+      "evm": null
+    },
+    "target_and_base_contracts": [
+      "CoinToken",
+      "Context",
+      "IERC20",
+      "Ownable"
+    ],
+    "evidence_origin": "poc_supported_statement",
+    "source": "https://bscscan.com/address/0xc748673057861a797275cd8a068abb95a902e8de#code",
+    "clean_lines": [
+      1061
+    ],
+    "external_verification": "bsc_0xc748673057861a797275cd8a068abb95a902e8de.sol",
+    "poc_replayed": false,
+    "poc_supported_entry": {
+      "name": "bsc_0xc748673057861a797275cd8a068abb95a902e8de.sol",
+      "path": "dataset/front_running/bsc_0xc748673057861a797275cd8a068abb95a902e8de.sol",
+      "pragma": "0.6.12",
+      "source": "https://bscscan.com/address/0xc748673057861a797275cd8a068abb95a902e8de#code",
+      "vulnerabilities": [
+        {
+          "lines": [
+            1061
+          ],
+          "category": "front_running"
+        }
+      ]
+    },
+    "poc_statement_checks": [
+      {
+        "line": 1061,
+        "expected_substring": "swapTokensForEth(half); // <- this breaks the ETH -> HATE swap when swap+liquify is triggered",
+        "matched": true,
+        "actual": "swapTokensForEth(half); // <- this breaks the ETH -> HATE swap when swap+liquify is triggered"
+      }
+    ]
+  }
+]

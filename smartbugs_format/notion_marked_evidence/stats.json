@@ -1,0 +1,20 @@
+{
+  "original_contracts": 72,
+  "accepted_contracts": 69,
+  "excluded_contracts": 3,
+  "vulnerability_groups": 71,
+  "unique_marked_lines": 91,
+  "contracts_with_changed_lines": 53,
+  "categories": {
+    "access_control": 25,
+    "unchecked_low_level_calls": 6,
+    "arithmetic": 21,
+    "bad_randomness": 3,
+    "denial_of_service": 1,
+    "front_running": 3,
+    "reentrancy": 12
+  },
+  "poc_supported_contracts": 2,
+  "combined_contracts": 71,
+  "fixed_versions_excluded": 1
+}

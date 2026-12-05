@@ -1,0 +1,59 @@
+{
+  "checked_at_utc": "2026-12-05T03:28:17.302108+00:00",
+  "packages": {
+    "01_verified": {
+      "snapshot_cases": 63,
+      "ground_truth_counts": {
+        "ground_truth_with_declarations.json": 63,
+        "ground_truth_body_only.json": 40,
+        "final.json": 40
+      },
+      "schema_paths_sources_hashes_workbooks": "passed"
+    },
+    "02_ai_labels_need_verification": {
+      "snapshot_cases": 101,
+      "ground_truth_counts": {
+        "ground_truth_ai_candidates.json": 101
+      },
+      "schema_paths_sources_hashes_workbooks": "passed"
+    },
+    "03_missing_evidence_manual_review": {
+      "snapshot_cases": 101,
+      "ground_truth_counts": {
+        "ground_truth_review_candidates.json": 101
+      },
+      "schema_paths_sources_hashes_workbooks": "passed"
+    },
+    "04_no_ground_truth": {
+      "snapshot_cases": 41,
+      "ground_truth_counts": {
+        "ground_truth.json": 0
+      },
+      "schema_paths_sources_hashes_workbooks": "passed"
+    },
+    "05_excluded_reference": {
+      "snapshot_cases": 7,
+      "ground_truth_counts": {
+        "ground_truth.json": 0
+      },
+      "schema_paths_sources_hashes_workbooks": "passed"
+    }
+  },
+  "sample_ids": 313,
+  "ground_truth_files": 7,
+  "source_urls_corrected_from_poc": 194,
+  "implementation_sources_bound": 20,
+  "fresh_ready_compilation": {
+    "total": 63,
+    "passed": 63,
+    "final_subset_compiled": 40
+  },
+  "label_pair_sets_preserved_in_frozen_exports": true,
+  "copied_source_bytes_preserved": true,
+  "final_source_tree_isolated": true,
+  "source_workbook_sha256": "a07f092bee3bcfb291bb875cdd327964e7dbffab93e6a81e922293966e755b8e",
+  "unit_tests": {
+    "passed": 53,
+    "failed": 0
+  }
+}

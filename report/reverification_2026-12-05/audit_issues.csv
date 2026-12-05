@@ -1,0 +1,39 @@
+﻿level,check,key,detail
+ERROR,solc_loi,arb_0x45df5ea836a15b561937ae8373ab9ee984aea531.sol,Error: Identifier is not a function name or not unique. |     --> smartbugs_format/dataset/access_control/arb_0x45df5ea8
+WARN,gt_file_thua,bsc_0x335ddce3f07b0bdafc03f56c1b30d3b269366666.sol,co file .sol nhung khong co trong vulnerabilities.json
+WARN,gt_file_thua,bsc_0x81ef2bc1e02fee5414e46accc6ae14d833eebba0.sol,co file .sol nhung khong co trong vulnerabilities.json
+WARN,gt_file_thua,bsc_0x9b9bad4c6513e0ff3fb77c739359d59601c7caff.sol,co file .sol nhung khong co trong vulnerabilities.json
+WARN,gt_file_thua,bsc_0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a.sol,co file .sol nhung khong co trong vulnerabilities.json
+WARN,gt_file_thua,eth_0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929.sol,co file .sol nhung khong co trong vulnerabilities.json
+WARN,gt_file_thua,eth_0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf.sol,co file .sol nhung khong co trong vulnerabilities.json
+WARN,slither_loi,arb_0x45df5ea836a15b561937ae8373ab9ee984aea531.sol,
+WARN,slither_loi,eth_0x0d0e364aa7852291883c162b22d6d81f6355428f.sol,Ternary operator are not convertible to SlithIR if tokenAIn then type()(int32).max else type()(int32).min
+WARN,slither_loi,eth_0x70bf6634ee8cb27d04478f184b9b8bb13e5f4710.sol,Ternary operator are not convertible to SlithIR if tokenAIn then type()(int32).max else type()(int32).min
+WARN,slither_loi,eth_0x7259e152103756e1616a77ae982353c3751a6a90.sol,
+INFO,chain_ten_file_trung,arithmetic/bsc@0x5e5e28029ef37fc97ffb763c4ac1f532bbd4c7a2,Comptroller.sol co 2 ban
+INFO,chain_ten_file_trung,arithmetic/eth@0xAaAaAAAaA24eEeb8d57D431224f73832bC34f688,TickMath.sol co 2 ban
+INFO,proxy_khong_co_implementation,access_control/arb@0xf9FF933f51bA180a474634440a406c95DfB27596,impl=0xca9d57cd258731a07c56c01ca353e8b0e2798e25 | Stead | vuln_lines=-
+INFO,proxy_khong_co_implementation,access_control/base@0x61bcd1ed11fc03c958a847a6687b1875f5eacaaf,impl=0x1f08a189be9b14abcf2ad18b7d46af2562e6e7a5 | SliceFundsModule | vuln_lines=-
+INFO,proxy_khong_co_implementation,access_control/base@0x8befc1d90d03011a7d0b35b3a00ec50f8e014802,impl=0x8127d4532d0da08c2db6c36e18160d8343265b93 | Unwarp | vuln_lines=-
+INFO,proxy_khong_co_implementation,access_control/bsc@0x303554d4D8Bd01f18C6fA4A8df3FF57A96071a41,impl=0x312dc37075646c7e0dba21df5bdfe69e76475fdc | Local Trade LCT | vuln_lines=-
+INFO,proxy_khong_co_implementation,access_control/bsc@0xa08a40e0F11090Dcb09967973DF82040bFf63561,impl=0x2deb06785a9392c9f7fdc959d429bb0f5774610f | EAC | vuln_lines=-
+INFO,proxy_khong_co_implementation,access_control/bsc@0xe613c058701c768e0d04d1bf8e6a6dc1a0c6d48a,impl=0x1ae963ca474b80d1f5b16d8ce3a0798590a4ae96 | TrustPad | vuln_lines=-
+INFO,proxy_khong_co_implementation,access_control/bsc@0xf523224c6171f81c54b93f474ed4c78de91241c7,impl=0xc1b6d70397beffd475e16c9ec8fa779ab82ae172 | CashCowCoin | vuln_lines=-
+INFO,proxy_khong_co_implementation,access_control/eth@0x00000000fdac7708d0d360bddc1bc7d097f47439,impl=0xfc736f39579b25bdcccaac9bca34d3528b88f1be | Paraswap | vuln_lines=-
+INFO,proxy_khong_co_implementation,access_control/eth@0x4315990D9eeAFFdFAfD49958b4851F203FA1126f,impl=0x92ecc5deacb14937867686ca8b85dd8a65b74704 | Reddio | vuln_lines=-
+INFO,proxy_khong_co_implementation,access_control/eth@0x54cd23460df45559fd5feeaada7ba25f89c13525,impl=0xbc4b1d58b28c497b7afda6fb90fe1471fa0672cc | Unverified | vuln_lines=-
+INFO,proxy_khong_co_implementation,access_control/eth@0x9c05a05893Ada984FC20D0DA0c046De5Cc0e8273,impl=0x68399ed8aa33c5b43f863ee6782de492006a5546 | MakerDAOFlipKeeper | vuln_lines=-
+INFO,proxy_khong_co_implementation,access_control/eth@0xf169bd68ed72b2fdc3c9234833197171aa000580,impl=0x78bd317a87d2eab65b666e9402182a949ab4eeb9 | CIVNFT | vuln_lines=-
+INFO,proxy_khong_co_implementation,arithmetic/arb@0xf4b1486dd74d07706052a33d31d7c0aafd0659e1,impl=0x3d4c56cdb97355807157f5c7d4f54957f0e9af44 | RadiantCapital | vuln_lines=-
+INFO,proxy_khong_co_implementation,arithmetic/bsc@0x0dfb6ac3a8ea88d058be219066931db2bee9a581,impl=0xb1c4605f08d90a2af06a0f85348d50b499629aa8 | MBUToken | vuln_lines=-
+INFO,proxy_khong_co_implementation,arithmetic/bsc@0x37177ccc66ef919894cef37596bbebd76e7a40b2,impl=0xcbb47a57808346c565220950149a9c1ec0336d12 | CCV | vuln_lines=-
+INFO,proxy_khong_co_implementation,arithmetic/bsc@0x95e92b09b89cf31fa9f1eca4109a85f88eb08531,impl=0x5713291f3f487dc5d7b187e3f924d224a031725b | MBUToken | vuln_lines=-
+INFO,proxy_khong_co_implementation,arithmetic/bsc@0xa45d4359246dbd523ab690bef01da06b07450030,impl=0xa7b6330207085cc6a747e73d58eacea607e92696 | BigBangSwap | vuln_lines=-
+INFO,proxy_khong_co_implementation,arithmetic/eth@0x48afbbd342f64ef8a9ab1c143719b63c2ad81710,impl=0x56c517308ec9dcbe1db9d38e8b42bc7a948f7ffa | MetaPool | vuln_lines=-
+INFO,proxy_khong_co_implementation,arithmetic/eth@0x764C64b2A09b09Acb100B80d8c505Aa6a0302EF2,impl=0xc186e6f0163e21be057e95aa135edd52508d14d3 | Truebit | vuln_lines=-
+INFO,proxy_khong_co_implementation,reentrancy/avax@0xa481b139a1a654ca19d2074f174f17d7534e8cec,impl=0x44c383235a71ee4bc68501bfff10bb3c29f995b9 | StarsArena | vuln_lines=-
+INFO,vuln_ten_file_trung,arithmetic/bsc@0x5e5e28029ef37fc97ffb763c4ac1f532bbd4c7a2,Comptroller.sol co 2 ban
+INFO,vuln_ten_file_trung,arithmetic/bsc@0x5e5e28029ef37fc97ffb763c4ac1f532bbd4c7a2,Comptroller.sol co 2 ban
+INFO,vuln_ten_file_trung,arithmetic/bsc@0x5e5e28029ef37fc97ffb763c4ac1f532bbd4c7a2,Comptroller.sol co 2 ban
+INFO,vuln_ten_file_trung,arithmetic/bsc@0x5e5e28029ef37fc97ffb763c4ac1f532bbd4c7a2,Comptroller.sol co 2 ban
+INFO,vuln_ten_file_trung,reentrancy/arb@0x62cf82fb0484af382714cd09296260edc1dc0c6c,Bytes32EnumerableMap.sol co 2 ban

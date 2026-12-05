@@ -1,98 +1,111 @@
-# DeFiHackLabs-dataset
+# DeFi vulnerability dataset
 
-Smart-contract vulnerability dataset built from **real DeFi exploits**, labelled with the 9 DASP categories used by
-[SmartBugs-curated](https://github.com/smartbugs/smartbugs-curated), plus a ground truth in the SmartBugs
-`vulnerabilities.json` format for evaluating analysis tools and LLMs.
+Source smart contract đã verify từ Etherscan, phân tích Notion DeFi Hacks Analysis và PoC của SunWeb3Sec/DeFiHackLabs. Dữ liệu gốc có 325 dòng, 307 contract duy nhất thuộc 283 vụ; 187 dòng bị bỏ qua tương ứng 166 vụ. Lọc theo 9 loại lỗi; `short_addresses` chưa có mẫu.
 
-Sources:
-- [DeFiHackLabs](https://github.com/SunWeb3Sec/DeFiHackLabs) — incident list (README) and Foundry PoCs (`src/test/`).
-- [DeFi Hacks Analysis – Root Cause Analysis](https://web3sec.notion.site/c582b99cd7a84be48d972ca2126a2a1f) (Notion, by SunSec et al.) — vulnerability type, root cause, and often the marked vulnerable line.
-- Verified source code from Etherscan API V2 (multi-chain).
+## Tình trạng hiện tại — 2026-12-05
 
-Snapshot: 2026-11-23.
+**Bộ đã clean đạt kiểm tra toàn vẹn và tái lập snapshot. Category DASP còn cần review trước khi dùng làm ground truth để chấm theo loại lỗi.**
 
-## Contents
-
-| | Count |
+| Hạng mục | Kết quả verify gần nhất |
 |---|---|
-| Incidents in DeFiHackLabs ∪ Notion | 994 |
-| Incidents in the 9 DASP categories | 450 |
-| Incidents with verified source in this dataset | 283 |
-| Contracts (category × address) | 325 |
-| Contracts with a labelled vulnerable function/line | 281 |
+| Mapping, đường dẫn, dòng nhãn và hash | Đạt; bộ Notion 69 contract / 91 vị trí, bộ gộp 71 contract / 93 vị trí |
+| Unit test | 45/45 đạt |
+| Compile bộ gộp | 71/71 đạt bằng compiler và flags đã ghi trong bằng chứng |
+| Hồ sơ xác minh lịch sử | Replay offline 20/20 hồ sơ; runtime UraniumPair khớp nguyên vẹn với bytecode lịch sử đã lưu |
+| Cache nguồn | 71 trang Notion, 71 PoC và 77 cặp config/response Etherscan khớp snapshot |
+| Compile legacy trong lần này | 222 đạt / 223 đã thử; Premia lỗi; 43/266 mẫu chưa thử vì thiếu 19 phiên bản compiler, tải bổ sung bị lỗi DNS |
 
-| Category | Contracts |
-|---|---|
-| access_control | 113 |
-| arithmetic | 91 |
-| reentrancy | 57 |
-| unchecked_low_level_calls | 38 |
-| front_running | 17 |
-| bad_randomness | 7 |
-| denial_of_service | 1 |
-| time_manipulation | 1 |
-| short_addresses | 0 |
+Các điểm còn mở:
 
-## Layout
+- **P1 — Category:** ít nhất 4/6 mẫu mang nhãn `unchecked_low_level_calls` (Auctus, Dexible, Rico, Dough Finance) có kiểm tra kết quả call ngay tại vị trí được gán nhãn. Pipeline đang gộp `Call/Delegatecall` và `Arbitrary call` vào category này. Cần review cả 6 mẫu theo root cause; chưa đổi category tự động.
+- **P2 — Độ chi tiết của nhãn:** 24/91 vị trí Notion nằm ở khai báo hoặc tham số hàm; 67 vị trí nằm trong thân hàm. Bộ gộp tương ứng 25/93 và 68/93. Cần chốt cách chấm trước khi đánh giá định vị câu lệnh.
+- **Legacy:** Premia vẫn lỗi flatten/compile; 43 mẫu thiếu compiler chưa có kết luận compile mới. Bốn cảnh báo Slither là từ report cũ; lần này chưa chạy lại Slither.
+- **Độ phủ và giới hạn:** bộ đã clean có 7/9 category, chưa có `time_manipulation` và `short_addresses`; chưa replay exploit PoC và chưa truy vấn RPC/explorer mới.
 
+Hồ sơ lần rà soát: [kết luận và bằng chứng nhãn](report/reverification_2026-12-05/review.json), [kết quả kiểm tra](report/reverification_2026-12-05/summary.json), [compile](report/reverification_2026-12-05/compile_report.csv), [việc còn mở](report/reverification_2026-12-05/findings.csv), [từng vị trí Notion](report/reverification_2026-12-05/notion_locations.csv). Các report khóa snapshot trước lần cập nhật tài liệu này; source, nhãn và bằng chứng cũ giữ nguyên. Kết quả chạy tại workspace, kèm kiểm tra `--check` trên bản repository và đối chiếu hash các file chung giữa hai bản.
+
+## Các bộ đóng gói riêng từ thống kê địa chỉ
+
+Các bộ mới nằm trong [dataset_bundles_2026-12-05](dataset_bundles_2026-12-05/README.txt); dữ liệu cũ giữ nguyên. File tích lũy để dùng và cập nhật dần là [final.json](dataset_bundles_2026-12-05/01_verified/final.json), khởi tạo với **40 contract** chỉ có nhãn trong thân hàm và không có cờ category đang mở trong review hiện tại. Hai snapshot riêng giữ **40 mẫu body-only** và **63 mẫu gồm cả khai báo/tham số hàm**, đều loại cả 6 mẫu cần review `unchecked_low_level_calls`.
+
+| Thư mục | ID mẫu | Nội dung |
+|---|---:|---|
+| `01_verified/` | 63 | Hai ground truth 40/63 và `final.json` ban đầu 40; mỗi bản có cây source riêng |
+| `02_ai_labels_need_verification/` | 101 | Nhãn AI giữ nguyên vị trí/category, cần verified |
+| `03_missing_evidence_manual_review/` | 101 | 93 nhãn từ mô tả, 2 PoC bổ sung và 6 mẫu cần review category; có `missing_evidence.xlsx` |
+| `04_no_ground_truth/` | 41 | Source/config hiện có, Excel lý do thiếu GT và sheet 187 dòng skipped; GT là `[]` |
+| `05_excluded_reference/` | 7 | 6 target cũ đã thay và 1 bản GYM đã vá; GT là `[]` |
+
+Mỗi GT dùng đúng schema SmartBugs; `path` tính từ JSON và trỏ file `.sol`, `source` trỏ explorer của đúng source/implementation. Source copy nguyên bytes; PoC và metadata compiler nằm riêng trong provenance/Excel/manifest. Các bộ AI/review là nhãn ứng viên; `[]` không được hiểu là mẫu an toàn. Các số 40/63/final là các góc nhìn có phần giao nhau, không cộng thành các contract mới.
+
+Trong `01_verified`, chạy `python3 verify.py --compile --gt final.json`. Bổ sung sau review bằng `promote_final.py` và mẫu `review_receipt.example.json`; công cụ kiểm tra source hash, dòng trong thân hàm, category được reviewer xác nhận và compile, đồng thời lưu backup của final. Hai snapshot không bị ghi đè. Mức xác minh hiện tại vẫn là snapshot tĩnh; exploit chưa replay và category chưa phân loại lại toàn bộ.
+
+## Bộ Notion marked đã clean
+
+Đã xử lý toàn bộ 72 mẫu theo chỉ đạo founder ngày 2026-12-04. Giữ nguyên 52 mẫu strict, khôi phục 11 mẫu đã xác minh mapping và thay đúng target/source lịch sử cho 6 mẫu. Không thêm category hoặc suy nhãn từ tên hàm.
+
+File ground truth chính để sử dụng là [vulnerabilities_notion_marked.json](smartbugs_format/vulnerabilities_notion_marked.json), gồm **69 mẫu** đã đối chiếu annotation, source, target và dòng theo hồ sơ review. Chưa chạy lại exploit; hai mẫu PoC bổ sung nằm trong file riêng dưới đây.
+
+| Bộ dữ liệu | Contract | Vị trí | Nhóm category | Nguồn nhãn |
+|---|---:|---:|---:|---|
+| [Notion marked](smartbugs_format/vulnerabilities_notion_marked.json) | 69 | 91 | 71 | Annotation Notion, gồm các bản sửa có review và bằng chứng ngoài |
+| [PoC bổ sung](smartbugs_format/vulnerabilities_poc_supported.json) | 2 | 2 | 2 | BYToken, BabyDogeCoin02; thiếu inline marker Notion |
+| [Bộ gộp](smartbugs_format/vulnerabilities_verified_combined.json) | 71 | 93 | 73 | Hai nguồn nhãn trên; nguồn bằng chứng ghi trong provenance |
+
+GYM `0xb131…` là bản đã vá, bị loại khỏi ba bộ xuất mới ở trên. Hai bộ legacy giữ nguyên để đối chiếu, không phải bộ đã clean. [Chi tiết 17 bản sửa và 3 mẫu còn lại](smartbugs_format/notion_marked_evidence/RESTORATION.md).
+
+- [Ground truth](smartbugs_format/vulnerabilities_notion_marked.json): chỉ `name`, `path`, `pragma`, `source`, `vulnerabilities[{lines, category}]`.
+- [Báo cáo 72 mẫu](smartbugs_format/notion_marked_evidence/REPORT.md): bảng dòng cũ/mới, file gốc, mẫu bị tách.
+- [Provenance](smartbugs_format/notion_marked_evidence/provenance.json): Notion, PoC, block ID, annotation, dòng gốc/flatten, contract chứa code, compiler và hash.
+- [Ba mẫu ngoài bộ Notion](smartbugs_format/notion_marked_evidence/excluded.json): hai mẫu PoC bổ sung và một bản GYM đã vá.
+- [Chỉ mục các bản sửa](smartbugs_format/notion_marked_evidence/restoration.json), [source/compiler lịch sử](smartbugs_format/notion_marked_evidence/restoration_sources.json.gz).
+- [Xác minh 20 mẫu ban đầu](smartbugs_format/notion_marked_evidence/EXTERNAL_VERIFICATION_20.md): replay offline 58 cặp request/response trên [snapshot loại ban đầu](smartbugs_format/notion_marked_evidence/excluded_initial_20.json).
+- [Đầu vào gốc](smartbugs_format/notion_marked_evidence/original.json) và [snapshot để tái lập offline](smartbugs_format/notion_marked_evidence/inputs.json).
+- [Kết quả compile lần clean](smartbugs_format/notion_marked_evidence/compile_report.csv), kèm hash ở [compile_run.json](smartbugs_format/notion_marked_evidence/compile_run.json).
+
+`source` là link explorer của địa chỉ có source, không phải link PoC. `path` tính **từ thư mục chứa JSON**. `lines` là số dòng **1-based trong đúng file ở `path`**, sau flatten. `pragma` là phiên bản compiler cụ thể từ metadata verified. Đường dẫn source gốc trong provenance tính từ repository root. Sáu mẫu sửa target có tên/path chứa đúng địa chỉ source mới và compiler của phiên bản lịch sử.
+
+Ví dụ SATX: nhãn cũ chọn các khai báo `_transfer` ở dòng gốc 448 và 967. Annotation thật nằm ở `super._transfer(from, _tokenOwner, amount);`, dòng gốc **985**, tương ứng dòng flatten **986**. NGFS vẫn giữ dòng gốc 521 → flatten 1165 vì Notion đánh dấu ngay khai báo hàm; không suy thêm câu lệnh bên trong hàm.
+
+Matcher strict chỉ bỏ qua whitespace/comment. Mười bảy ngoại lệ đã review được ghi riêng trong `restoration.json` và `mapping_reason`, gồm typo, liên kết library/facet và source lịch sử; source/snippet gốc không bị sửa. PancakeBunny có mapping ngữ nghĩa từ công thức LP cũ sang source lịch sử và được ghi rõ. MixedSwapRouter chỉ xuất hai marker duy nhất; fragment `data.` mơ hồ không được gán tùy ý.
+
+Comment có sẵn trong source không được dùng làm annotation Notion. BabyDogeCoin02 chỉ có nhãn PoC bổ sung: `// <- this breaks...` vốn có ở `CoinToken.sol:1060` không được coi là dấu đánh thêm. BYToken cũng xuất riêng vì không có inline marker trong thân source.
+
+Giới hạn: **chưa replay exploit PoC** và chưa phân loại lại category. Hồ sơ 20 mẫu bổ sung có truy vấn archive tại block được ghi trong bằng chứng; các mẫu strict còn lại vẫn là kiểm tra snapshot. PoC khớp Git blob trong cây GitHub đã cache. Nhãn PoC bổ sung là vị trí hỗ trợ bởi source/PoC tĩnh, không phải annotation Notion hay kết quả exploit đã chạy. Tập không khẳng định đã liệt kê mọi lỗi của contract.
+
+## Chạy lại và kiểm tra
+
+Công cụ mapping và test chỉ cần Python 3.10+, dùng thư viện chuẩn. Không cần API key hoặc truy cập mạng để clean lại từ snapshot.
+
+```sh
+python3 _tools/clean_notion_marked.py --check
+python3 _tools/verify_excluded_external.py --check
+python3 -m unittest discover -s tests -v
+python3 _tools/clean_notion_marked.py
+# Lệnh cũ cũng chuyển sang pipeline mới:
+python3 _tools/build_smartbugs_gt.py --only-notion-marked
 ```
-<category>/<chain>@<address>/      original verified source files from Etherscan (+ implementation/ for proxies)
-    config.json                    raw Etherscan getsourcecode result (compiler, optimizer, ABI, ...)
-<category>/summary.csv             contracts of that category
-summary.csv                        all contracts (one row per category × contract)
-skipped.csv                        incidents/addresses not included, with the reason
-report/                            skipped items by reason (unverified, no_address, no_poc, unsupported_chain, infra_filtered),
-                                   coverage_audit.csv, audit_*.csv
-labels/manual_labels.csv           manual labels for contracts the automatic pipeline could not label (status, confidence, reason)
-labels/address_overrides.csv       manual corrections of the vulnerable-contract address
-smartbugs_format/                  ground truth in SmartBugs-curated format (see below)
+
+Để compile cả 71 mẫu, cài `solc-select` và các phiên bản ghi trong provenance (các bản cần thêm sau khôi phục: `0.8.12`, `0.8.14`, `0.8.17`). Công cụ không tự tải compiler. Lệnh này cũng kiểm tra runtime bytecode UraniumPair khớp nguyên vẹn tại block hack:
+
+```sh
+python3 _tools/check_notion_compile.py -j 3
+python3 _tools/audit_dataset.py
 ```
 
-### `summary.csv` columns (main ones)
+Audit toàn dataset vẫn có thể báo lỗi Premia và Slither của các bộ legacy; xem báo cáo compile riêng để kiểm tra bộ Notion đã clean.
 
-| Column | Meaning |
+## Các dữ liệu khác
+
+| Thành phần | Nội dung |
 |---|---|
-| `contract_name`, `chain`, `address`, `folder` | the vulnerable contract |
-| `vuln_type` | DASP category |
-| `root_cause`, `root_cause_detail` | from Notion, otherwise DeFiHackLabs README / PoC description |
-| `vuln_function`, `vuln_lines`, `vuln_files` | vulnerable function(s); line = line of the `function` declaration in the original file |
-| `attack_chain_functions`, `attack_chain_lines`, `attack_chain_files` | other functions used in the attack (Notion snippet / analysis + functions the PoC calls) |
-| `line_source` | where the vulnerable line comes from: `notion_marked` (Notion marks `<-- vulnerable point`) > `root_cause_text` > `poc_description` > empty |
-| `address_source` | where the address comes from: `poc_header` (`// Vulnerable Contract` in the PoC) > `notion_code_link` > `manual_override` > `poc_header_other` > `poc_body_name_match` |
-| `poc_url`, `notion_url`, `date`, `lost`, `compiler`, `proxy`, `implementation` | metadata |
+| `summary.csv`, `<category>/summary.csv` | Bảng gốc; `vuln_lines` vẫn là dòng khai báo hàm theo pipeline cũ |
+| `<category>/<chain>@<address>/` | Source gốc và `config.json`; proxy có thể có `implementation/` |
+| `smartbugs_format/vulnerabilities.json` | Legacy: 266 contract / 421 nhãn; nhãn ở cấp hàm, `source` vẫn là PoC |
+| `smartbugs_format/vulnerabilities_high_confidence.json` | Legacy: 148 contract / 182 nhãn; có nhãn AI, chưa được clean theo pipeline mới |
+| `skipped.csv`, `report/` | Các trường hợp bỏ qua và audit toàn dataset |
+| `labels/` | Nhãn tay/override của pipeline cũ; không được dùng để tạo nhãn trong bộ Notion mới |
 
-Contracts whose `vuln_lines` is empty may still have a manual label in `labels/manual_labels.csv`.
+Các file `.sol` cũ, summary và hai bộ legacy được giữ để đối chiếu; source lịch sử thêm ở đường dẫn mới. Cả ba file JSON đều có bản export ở root với prefix `smartbugs_format/` trong `path` để đường dẫn vẫn đúng từ vị trí đó. Các bản export có thể khác hash vì khác base path.
 
-## Ground truth (`smartbugs_format/`)
-
-Each contract is flattened into one `.sol` file (`dataset/<category>/<chain>_<address>.sol`) and the vulnerable
-lines are remapped to that file. Line = declaration line of the vulnerable function.
-
-| File | Files | Labels | What is included |
-|---|---|---|---|
-| `vulnerabilities_high_confidence.json` | 148 | 182 | Notion-marked lines + manual labels with confidence `high`. **Exactly the SmartBugs-curated format.** Recommended for reported results. |
-| `vulnerabilities.json` | 266 | 421 | Every label (Notion-marked, root-cause text, PoC description, manual high + medium). Extra keys: `function_range`, `project`, `address`, `line_source`, `compiler`, ... |
-| `vulnerabilities_notion_marked.json` | 72 | 87 | Only lines marked in Notion (no manual labels). |
-
-Notes:
-- SmartBugs-curated labels the vulnerable *statement*; here the label is the *function declaration*. A line-tolerance
-  metric (±1) will under-count; use `function_range` (start–end line of the vulnerable function) for function-level matching.
-- `compile_report.csv`: 265/266 flattened files compile with the original solc version and settings. Exception:
-  `access_control/arb_0x45df5ea836a15b561937ae8373ab9ee984aea531.sol` (Premia) — PRB-Math's overloaded free functions
-  used with `using {...} for T global` cannot be flattened into one source unit; exclude it when running compiler-based tools.
-
-## Not included (see `report/`)
-
-- 108 addresses whose source is not verified on Etherscan (bytecode only).
-- 42 incidents whose vulnerable-contract address could not be determined.
-- 28 incidents without a PoC (mostly non-EVM chains or no PoC in DeFiHackLabs).
-- 5 addresses on chains not supported by Etherscan V2 (Fantom, Blast).
-- 4 infrastructure contracts (pairs/pools) filtered out.
-- 24 contracts in `summary.csv` are proxies whose implementation is unverified (only proxy code available).
-
-## Tiếng Việt (tóm tắt)
-
-Dataset lỗ hổng smart contract từ các vụ hack DeFi thật (DeFiHackLabs + Notion RCA), phân theo 9 loại DASP như
-SmartBugs-curated. Thư mục `<loại>/<chain>@<address>/` chứa source gốc từ Etherscan; `smartbugs_format/` chứa ground truth
-định dạng SmartBugs (file `.sol` đã gộp + `vulnerabilities*.json`). Nên dùng `vulnerabilities_high_confidence.json` cho kết
-quả chính. Số dòng lỗi là dòng khai báo hàm lỗi; dùng `function_range` khi chấm ở mức hàm.
+Kết quả bàn giao ngày 2026-12-04: **45/45 unit test, compile 71/71** ở cả workspace và `DeFiHackLabs-dataset/`; replay 20/20 hồ sơ xác minh offline và runtime bytecode UraniumPair đạt. Peer-review lần bàn giao: agy approve #34, Codex approve #35. Các vấn đề category và độ chi tiết nhãn ghi nhận ngày 2026-12-05 nằm trong mục tình trạng hiện tại ở đầu tài liệu. Chưa replay exploit PoC.

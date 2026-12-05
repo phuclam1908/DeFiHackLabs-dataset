@@ -1,0 +1,696 @@
+clean_check exit 0
+external_snapshot_check exit 0
+unit_tests exit 0
+mirror_clean_check exit 0
+mirror_external_snapshot_check exit 0
+full_audit exit 0
+Compiling 272 distinct source/settings pairs
+Compiled 25 / 272
+Compiled 50 / 272
+Compiled 75 / 272
+COMPILE FAIL bsc_0x42981d0bfbaf196529376ee702f2a9eb9092fcb5.sol Missing compiler
+COMPILE FAIL bsc_0x0fdfcfc398ccc90124a0a41d920d6e2d0bd8ccf5.sol Missing compiler
+COMPILE FAIL eth_0x00000000fdac7708d0d360bddc1bc7d097f47439.sol Missing compiler
+COMPILE FAIL eth_0xe3a0bc3483ae5a04db7ef2954315133a6f7d228e.sol Missing compiler
+COMPILE FAIL bsc_0x061944c0f3c2d7dabafb50813efb05c4e0c952e1.sol Missing compiler
+COMPILE FAIL opt_0xd9b45e2c389b6ad55dd3631abc1de6f2d2229847.sol Missing compiler
+Compiled 100 / 272
+COMPILE FAIL bsc_0xa7e92345ddf541aa5cf60fee2a0e721c50ca1adb.sol Missing compiler
+COMPILE FAIL bsc_0x3612e4cb34617bcac849add27366d8d85c102efd.sol Missing compiler
+COMPILE FAIL eth_0xffb512b9176d527c5d32189c3e310ed4ab2bb9ec.sol Missing compiler
+COMPILE FAIL arb_0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6.sol Missing compiler
+COMPILE FAIL eth_0xf4a21ac7e51d17a0e1c8b59f7a98bb7a97806f14.sol Missing compiler
+COMPILE FAIL bsc_0x8c7f34436c0037742aecf047e06fd4b27ad01117.sol Missing compiler
+COMPILE FAIL eth_0x1f1d37a3bf840e35c6a860c7c2da71fe555123ca.sol Missing compiler
+Compiled 125 / 272
+COMPILE FAIL eth_0xd45884b592e316eb816199615a95c182f75dea07.sol Missing compiler
+COMPILE FAIL eth_0xb647a1d7633c6c4d434e22ee9756b36f2b219525.sol Missing compiler
+COMPILE FAIL poly_0x048e88311ca84876aea086125825492e2af2e5a0.sol Missing compiler
+COMPILE FAIL bsc_0x412c7bd213d4fea88b582a8a0e5b80e2f2d10993.sol Missing compiler
+COMPILE FAIL eth_0x79f35a33fe2813414851c4ae8daeacd14d822a46.sol Missing compiler
+COMPILE FAIL arb_0x45df5ea836a15b561937ae8373ab9ee984aea531.sol Error: Identifier is not a function name or not unique. |     --> smartbugs_format/dataset/access_control/arb_0x45df5ea836a15b561937ae8373ab9ee984aea531.sol:1424:5:
+COMPILE FAIL eth_0x55f93985431fc9304077687a35a1ba103dc1e081.sol Missing compiler
+COMPILE FAIL bsc_0x0025b42bfc22cbba6c02d23d4ec2abfcf6e014d4.sol Missing compiler
+Compiled 150 / 272
+COMPILE FAIL eth_0x80cb73074a6965f60df59bf8fa3ce398ffa2702c.sol Missing compiler
+COMPILE FAIL eth_0x9210f1204b5a24742eba12f710636d76240df3d0.sol Missing compiler
+COMPILE FAIL eth_0x84524baa1951247b3a2617a843e6ece915bb9674.sol Missing compiler
+COMPILE FAIL eth_0xf5140fc35c6f94d02d7466f793feb0216082d7e5.sol Missing compiler
+COMPILE FAIL bsc_0x42e2773508e2ae8ff9434bea599812e28449e2cd.sol Missing compiler
+COMPILE FAIL bsc_0x16d0a151297a0393915239373897bcc955882110.sol Missing compiler
+Compiled 175 / 272
+COMPILE FAIL bsc_0xadefb902cab716b8043c5231ae9a50b8b4ee7c4e.sol Missing compiler
+COMPILE FAIL bsc_0x21ab8943380b752306abf4d49c203b011a89266b.sol Missing compiler
+COMPILE FAIL bsc_0xd4524be41cd452576ab9ff7b68a0b89af8498a91.sol Missing compiler
+COMPILE FAIL eth_0x2257aaac34bcb27900291f7b84ee2565a6cbac57.sol Missing compiler
+COMPILE FAIL bsc_0xe9c4d4f095c7943a9ef5ec01afd1385d011855a1.sol Missing compiler
+Compiled 200 / 272
+COMPILE FAIL bsc_0xd309f0fd5c3b90ecfb7024ede7d329d9582492c5.sol Missing compiler
+Compiled 225 / 272
+COMPILE FAIL eth_0x863e572b215fd67c855d973f870266cf827aea5e.sol Missing compiler
+COMPILE FAIL eth_0x52d69c67536f55efefe02941868e5e762538dbd6.sol Missing compiler
+COMPILE FAIL base_0xd6a7cfa86a41b8f40b8dfeb987582a479eb10693.sol Missing compiler
+COMPILE FAIL bsc_0xef0f12d08d66e76e1866e60f30a0daa578e00c04.sol Missing compiler
+COMPILE FAIL bsc_0xe3342358e7ccbaebdd1139ad0274c53c5b3ef822.sol Missing compiler
+Compiled 250 / 272
+COMPILE FAIL eth_0x4622aff8e521a444c9301da0efd05f6b482221b8.sol Missing compiler
+COMPILE FAIL eth_0xb91ae2c8365fd45030aba84a4666c4db074e53e7.sol Missing compiler
+COMPILE FAIL eth_0xcbee4617abf667830fe3ee7dc8d6f46380829df9.sol Missing compiler
+COMPILE FAIL base_0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6.sol Missing compiler
+COMPILE FAIL eth_0x4b356dc596dd508836bd9e8fe5acad81f8cf9019.sol Missing compiler
+COMPILE FAIL bsc_0xad6cea45f98444a922a2b4fe96b8c90f0862d2f4.sol Missing compiler
+Compiled 272 / 272
+{
+  "clean_snapshot_passed": false,
+  "integrity_errors": [
+    {
+      "check": "source_address_mismatch",
+      "detail": "arb_0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b.sol"
+    },
+    {
+      "check": "source_address_mismatch",
+      "detail": "arb_0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b.sol"
+    },
+    {
+      "check": "mirror_extra_data",
+      "detail": "['access_control/bsc@0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3/contracts/interfaces/.IGymMLM.sol.1DBNsi']"
+    },
+    {
+      "check": "missing_compiler",
+      "detail": "0.4.18"
+    },
+    {
+      "check": "missing_compiler",
+      "detail": "0.5.12"
+    },
+    {
+      "check": "missing_compiler",
+      "detail": "0.5.7"
+    },
+    {
+      "check": "missing_compiler",
+      "detail": "0.6.8"
+    },
+    {
+      "check": "missing_compiler",
+      "detail": "0.7.1"
+    },
+    {
+      "check": "missing_compiler",
+      "detail": "0.7.3"
+    },
+    {
+      "check": "missing_compiler",
+      "detail": "0.8.11"
+    },
+    {
+      "check": "missing_compiler",
+      "detail": "0.8.2"
+    },
+    {
+      "check": "missing_compiler",
+      "detail": "0.8.21"
+    },
+    {
+      "check": "missing_compiler",
+      "detail": "0.8.22"
+    },
+    {
+      "check": "missing_compiler",
+      "detail": "0.8.23"
+    },
+    {
+      "check": "missing_compiler",
+      "detail": "0.8.26"
+    },
+    {
+      "check": "missing_compiler",
+      "detail": "0.8.27"
+    },
+    {
+      "check": "missing_compiler",
+      "detail": "0.8.28"
+    },
+    {
+      "check": "missing_compiler",
+      "detail": "0.8.29"
+    },
+    {
+      "check": "missing_compiler",
+      "detail": "0.8.3"
+    },
+    {
+      "check": "missing_compiler",
+      "detail": "0.8.30"
+    },
+    {
+      "check": "missing_compiler",
+      "detail": "0.8.31"
+    },
+    {
+      "check": "missing_compiler",
+      "detail": "0.8.34"
+    }
+  ],
+  "compilation": {
+    "clean_combined": {
+      "total": 71,
+      "passed": 71,
+      "failures": []
+    },
+    "legacy": {
+      "total": 266,
+      "passed": 222,
+      "failures": [
+        {
+          "name": "arb_0x45df5ea836a15b561937ae8373ab9ee984aea531.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.19",
+          "path": "dataset/access_control/arb_0x45df5ea836a15b561937ae8373ab9ee984aea531.sol",
+          "compiler_flags": "--optimize --optimize-runs 200",
+          "source_sha256": "3871b5be4718b1ba2feb39b19859a5349921065ffa13374bfa68fda78df09868",
+          "solc_binary_sha256": "7a5c1d3dc9a8eba62bb2ec37192c9178ae5fe8a54a56e5573fd3c9c17cd9eb48",
+          "solc_ok": 0,
+          "solc_error": "Error: Identifier is not a function name or not unique. |     --> smartbugs_format/dataset/access_control/arb_0x45df5ea836a15b561937ae8373ab9ee984aea531.sol:1424:5:",
+          "duration_seconds": 0.047
+        },
+        {
+          "name": "arb_0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.27",
+          "path": "dataset/access_control/arb_0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6.sol",
+          "compiler_flags": "--optimize --optimize-runs 1239 --via-ir --evm-version paris",
+          "source_sha256": "0d79fcf4ef51bee884fa952f1104bdd5196eae4f74c5c639516e8f8f29c5590c",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "base_0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.27",
+          "path": "dataset/unchecked_low_level_calls/base_0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6.sol",
+          "compiler_flags": "--optimize --optimize-runs 1239 --via-ir --evm-version paris",
+          "source_sha256": "0d79fcf4ef51bee884fa952f1104bdd5196eae4f74c5c639516e8f8f29c5590c",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "base_0xd6a7cfa86a41b8f40b8dfeb987582a479eb10693.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.26",
+          "path": "dataset/reentrancy/base_0xd6a7cfa86a41b8f40b8dfeb987582a479eb10693.sol",
+          "compiler_flags": "--optimize --optimize-runs 200 --via-ir --evm-version paris",
+          "source_sha256": "3d0dee99b4a0a7dce9f222a0fd1184c7cc8b4e22ebe7ee622357013b183c2a91",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "bsc_0x0025b42bfc22cbba6c02d23d4ec2abfcf6e014d4.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.2",
+          "path": "dataset/arithmetic/bsc_0x0025b42bfc22cbba6c02d23d4ec2abfcf6e014d4.sol",
+          "compiler_flags": "--optimize --optimize-runs 200",
+          "source_sha256": "b69a050eb653c4700405d5db1415b865b547aa99d595d16bb7f4d54a041510fb",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "bsc_0x061944c0f3c2d7dabafb50813efb05c4e0c952e1.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.26",
+          "path": "dataset/access_control/bsc_0x061944c0f3c2d7dabafb50813efb05c4e0c952e1.sol",
+          "compiler_flags": "--optimize --optimize-runs 200",
+          "source_sha256": "acf4ec14a5dfaaf4f3b3cb08516c7b6b1f9bc87eecd4da1353422a2d9d99ddd6",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "bsc_0x0fdfcfc398ccc90124a0a41d920d6e2d0bd8ccf5.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.3",
+          "path": "dataset/access_control/bsc_0x0fdfcfc398ccc90124a0a41d920d6e2d0bd8ccf5.sol",
+          "compiler_flags": "--optimize --optimize-runs 200",
+          "source_sha256": "b8ac49eae9989cac79cd4c5bbee4a2cf7773c80fb0b2b1daf85b5c802ff24f2a",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "bsc_0x16d0a151297a0393915239373897bcc955882110.sol",
+          "scopes": "legacy",
+          "pragma": "0.6.8",
+          "path": "dataset/arithmetic/bsc_0x16d0a151297a0393915239373897bcc955882110.sol",
+          "compiler_flags": "",
+          "source_sha256": "400ee9035d4127c49c0cb07ab92d854b21ae32218ffec7ad07fa695400a0a572",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "bsc_0x21ab8943380b752306abf4d49c203b011a89266b.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.30",
+          "path": "dataset/arithmetic/bsc_0x21ab8943380b752306abf4d49c203b011a89266b.sol",
+          "compiler_flags": "--optimize --optimize-runs 200",
+          "source_sha256": "3990e732911a919b95486dc77c7d9b260a7d42fa7688bf854cddb2c544e1d7de",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "bsc_0x3612e4cb34617bcac849add27366d8d85c102efd.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.28",
+          "path": "dataset/access_control/bsc_0x3612e4cb34617bcac849add27366d8d85c102efd.sol",
+          "compiler_flags": "--optimize --optimize-runs 200 --evm-version paris",
+          "source_sha256": "1b8fd63649621ae4712bbfb3920f220ee7dbfccbddc48ad37bf5ff92808973ff",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "bsc_0x412c7bd213d4fea88b582a8a0e5b80e2f2d10993.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.34",
+          "path": "dataset/access_control/bsc_0x412c7bd213d4fea88b582a8a0e5b80e2f2d10993.sol",
+          "compiler_flags": "--optimize --optimize-runs 1",
+          "source_sha256": "f75a14ec6c4f2f06e76162a1904f788c443fc78ada83f0051f49991598f1ff71",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "bsc_0x42981d0bfbaf196529376ee702f2a9eb9092fcb5.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.11",
+          "path": "dataset/access_control/bsc_0x42981d0bfbaf196529376ee702f2a9eb9092fcb5.sol",
+          "compiler_flags": "--optimize --optimize-runs 200",
+          "source_sha256": "6e0ac6ee9bee8185ba6714cd10eb34080c9fbfa05ea8a1f329c7bf463619c958",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "bsc_0x42e2773508e2ae8ff9434bea599812e28449e2cd.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.26",
+          "path": "dataset/arithmetic/bsc_0x42e2773508e2ae8ff9434bea599812e28449e2cd.sol",
+          "compiler_flags": "--optimize --optimize-runs 200 --evm-version paris",
+          "source_sha256": "735ca4c654400a596dff4fcc0847d2211dd71babfe92bdd8cbdac6173d9db7a2",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "bsc_0x8c7f34436c0037742aecf047e06fd4b27ad01117.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.29",
+          "path": "dataset/access_control/bsc_0x8c7f34436c0037742aecf047e06fd4b27ad01117.sol",
+          "compiler_flags": "--via-ir --evm-version prague",
+          "source_sha256": "b35ce9476afac6c1e052cca0b655d1fb47000805606364af6a76ac0f578c4690",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "bsc_0xa7e92345ddf541aa5cf60fee2a0e721c50ca1adb.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.27",
+          "path": "dataset/access_control/bsc_0xa7e92345ddf541aa5cf60fee2a0e721c50ca1adb.sol",
+          "compiler_flags": "--evm-version paris",
+          "source_sha256": "3fddb327160145c5bb4c7503020d0fb875287e698ffc74905da6b12f9ba115f5",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "bsc_0xad6cea45f98444a922a2b4fe96b8c90f0862d2f4.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.23",
+          "path": "dataset/unchecked_low_level_calls/bsc_0xad6cea45f98444a922a2b4fe96b8c90f0862d2f4.sol",
+          "compiler_flags": "--optimize --optimize-runs 99999 --via-ir --evm-version paris",
+          "source_sha256": "42c7814fa084d52fa53a0dc44d369c5896c0f48f1dcab48fd6f1f2eecb4daea9",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "bsc_0xadefb902cab716b8043c5231ae9a50b8b4ee7c4e.sol",
+          "scopes": "legacy",
+          "pragma": "0.6.8",
+          "path": "dataset/arithmetic/bsc_0xadefb902cab716b8043c5231ae9a50b8b4ee7c4e.sol",
+          "compiler_flags": "",
+          "source_sha256": "400ee9035d4127c49c0cb07ab92d854b21ae32218ffec7ad07fa695400a0a572",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "bsc_0xd309f0fd5c3b90ecfb7024ede7d329d9582492c5.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.22",
+          "path": "dataset/front_running/bsc_0xd309f0fd5c3b90ecfb7024ede7d329d9582492c5.sol",
+          "compiler_flags": "--optimize --optimize-runs 200 --evm-version paris",
+          "source_sha256": "fc552a23e848623e6fed2114c8d3af9560a921c94d62d9d39832f23fb9453294",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "bsc_0xd4524be41cd452576ab9ff7b68a0b89af8498a91.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.31",
+          "path": "dataset/arithmetic/bsc_0xd4524be41cd452576ab9ff7b68a0b89af8498a91.sol",
+          "compiler_flags": "--optimize --optimize-runs 200",
+          "source_sha256": "ad64ef48ba99363988eefe651f2f180bc5a1c9035a777e154517d53989d5969b",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "bsc_0xe3342358e7ccbaebdd1139ad0274c53c5b3ef822.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.22",
+          "path": "dataset/reentrancy/bsc_0xe3342358e7ccbaebdd1139ad0274c53c5b3ef822.sol",
+          "compiler_flags": "--optimize --optimize-runs 1 --via-ir --evm-version paris",
+          "source_sha256": "67b07e9b314a9445f8f8e87d70c2d4a3d8ff97a0a054495522762891a9b28d5c",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "bsc_0xe9c4d4f095c7943a9ef5ec01afd1385d011855a1.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.29",
+          "path": "dataset/bad_randomness/bsc_0xe9c4d4f095c7943a9ef5ec01afd1385d011855a1.sol",
+          "compiler_flags": "--optimize --optimize-runs 200",
+          "source_sha256": "fabfdb9c40aa622ba967c1dd064934838a8a03a3283c3e84ee11354d652bc841",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "bsc_0xef0f12d08d66e76e1866e60f30a0daa578e00c04.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.28",
+          "path": "dataset/reentrancy/bsc_0xef0f12d08d66e76e1866e60f30a0daa578e00c04.sol",
+          "compiler_flags": "--optimize --optimize-runs 200 --via-ir --evm-version cancun",
+          "source_sha256": "59868b7522a601ab1ad1d77d99e7e8bab4dd322ea669c2ed2414a6afda14256d",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "eth_0x00000000fdac7708d0d360bddc1bc7d097f47439.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.22",
+          "path": "dataset/access_control/eth_0x00000000fdac7708d0d360bddc1bc7d097f47439.sol",
+          "compiler_flags": "--optimize --optimize-runs 1000000 --via-ir --evm-version shanghai",
+          "source_sha256": "ad603dbbc6ec7cfc8b087d719e1d0d98d37c547cfda7d133c73f9ef3c2f4b596",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "eth_0x1f1d37a3bf840e35c6a860c7c2da71fe555123ca.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.30",
+          "path": "dataset/access_control/eth_0x1f1d37a3bf840e35c6a860c7c2da71fe555123ca.sol",
+          "compiler_flags": "--optimize --optimize-runs 200 --evm-version paris",
+          "source_sha256": "be0de9b2ad40327fbe2f5ffff2aaa534471079a954529712cbab2b065e40a53e",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "eth_0x2257aaac34bcb27900291f7b84ee2565a6cbac57.sol",
+          "scopes": "legacy",
+          "pragma": "0.5.12",
+          "path": "dataset/arithmetic/eth_0x2257aaac34bcb27900291f7b84ee2565a6cbac57.sol",
+          "compiler_flags": "--optimize --optimize-runs 2000",
+          "source_sha256": "a08ae3e805298a02e5a578f4099d7e9baa7a85bfd2907ca8e32848931c503377",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "eth_0x4622aff8e521a444c9301da0efd05f6b482221b8.sol",
+          "scopes": "legacy",
+          "pragma": "0.7.3",
+          "path": "dataset/unchecked_low_level_calls/eth_0x4622aff8e521a444c9301da0efd05f6b482221b8.sol",
+          "compiler_flags": "--optimize --optimize-runs 200",
+          "source_sha256": "e04e3b1d57baac51886e81ae483cd191e383b7a64f6a7906c45627971cf409b8",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "eth_0x4b356dc596dd508836bd9e8fe5acad81f8cf9019.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.23",
+          "path": "dataset/unchecked_low_level_calls/eth_0x4b356dc596dd508836bd9e8fe5acad81f8cf9019.sol",
+          "compiler_flags": "--optimize --optimize-runs 200 --evm-version shanghai",
+          "source_sha256": "4adf8c5b8d7c3c8062f33d97774bf41a8fd94938e5b275a2e19cedefbfda329c",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "eth_0x52d69c67536f55efefe02941868e5e762538dbd6.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.23",
+          "path": "dataset/reentrancy/eth_0x52d69c67536f55efefe02941868e5e762538dbd6.sol",
+          "compiler_flags": "--optimize --optimize-runs 200 --evm-version paris",
+          "source_sha256": "618529f3098c51948809e0565084dc527ae9ca7700cc72bd8022b8e74f556b77",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "eth_0x55f93985431fc9304077687a35a1ba103dc1e081.sol",
+          "scopes": "legacy",
+          "pragma": "0.4.18",
+          "path": "dataset/arithmetic/eth_0x55f93985431fc9304077687a35a1ba103dc1e081.sol",
+          "compiler_flags": "",
+          "source_sha256": "b7e5e722d49c2da6258fffb1f06b78b2864d8cf29d3244dca1ceaa96eb360a27",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "eth_0x79f35a33fe2813414851c4ae8daeacd14d822a46.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.28",
+          "path": "dataset/access_control/eth_0x79f35a33fe2813414851c4ae8daeacd14d822a46.sol",
+          "compiler_flags": "--optimize --optimize-runs 200 --evm-version cancun",
+          "source_sha256": "eaaf0cb677ced823375eceacfb916eb69df83e40290cf85867802a26fdf636f6",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "eth_0x80cb73074a6965f60df59bf8fa3ce398ffa2702c.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.3",
+          "path": "dataset/arithmetic/eth_0x80cb73074a6965f60df59bf8fa3ce398ffa2702c.sol",
+          "compiler_flags": "--optimize --optimize-runs 200",
+          "source_sha256": "417d3806c108fc1290ecd4f6de7ba614892d97a2b746af365db69f91f2e01996",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "eth_0x84524baa1951247b3a2617a843e6ece915bb9674.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.21",
+          "path": "dataset/arithmetic/eth_0x84524baa1951247b3a2617a843e6ece915bb9674.sol",
+          "compiler_flags": "--optimize --optimize-runs 200",
+          "source_sha256": "508a2369d5fce63001695bfc8ea0010d528f0cdffd80de71b43ec45119a82e39",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "eth_0x863e572b215fd67c855d973f870266cf827aea5e.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.3",
+          "path": "dataset/reentrancy/eth_0x863e572b215fd67c855d973f870266cf827aea5e.sol",
+          "compiler_flags": "--optimize --optimize-runs 200",
+          "source_sha256": "10b196c142291a0ce0369b6e300b041afb5f19fa4b75551cb06a99bc6af7f819",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "eth_0x9210f1204b5a24742eba12f710636d76240df3d0.sol",
+          "scopes": "legacy",
+          "pragma": "0.7.1",
+          "path": "dataset/arithmetic/eth_0x9210f1204b5a24742eba12f710636d76240df3d0.sol",
+          "compiler_flags": "--optimize --optimize-runs 9999",
+          "source_sha256": "db317ce028f94fa0a428800c133961a260348069785cc4857bf206fc6799fac3",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "eth_0xb647a1d7633c6c4d434e22ee9756b36f2b219525.sol",
+          "scopes": "legacy",
+          "pragma": "0.5.7",
+          "path": "dataset/access_control/eth_0xb647a1d7633c6c4d434e22ee9756b36f2b219525.sol",
+          "compiler_flags": "--optimize --optimize-runs 200 --evm-version byzantium",
+          "source_sha256": "0676e67a27fe986ae7c55783eaa7aba731724d59d4fbe1050b80bf7020bb0632",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "eth_0xb91ae2c8365fd45030aba84a4666c4db074e53e7.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.28",
+          "path": "dataset/unchecked_low_level_calls/eth_0xb91ae2c8365fd45030aba84a4666c4db074e53e7.sol",
+          "compiler_flags": "--optimize --optimize-runs 20000 --evm-version cancun",
+          "source_sha256": "4d01a2b13baa7c5f4fd5d5f7a96b30c7fdf55ac6bc8723809a1ee1a3eab505b6",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "eth_0xcbee4617abf667830fe3ee7dc8d6f46380829df9.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.28",
+          "path": "dataset/unchecked_low_level_calls/eth_0xcbee4617abf667830fe3ee7dc8d6f46380829df9.sol",
+          "compiler_flags": "--optimize --optimize-runs 200 --evm-version cancun",
+          "source_sha256": "60b3c9a8260c5ebd50a205e03f69e080b1e8e17ae30d0b1da9092a879264b053",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "eth_0xd45884b592e316eb816199615a95c182f75dea07.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.21",
+          "path": "dataset/access_control/eth_0xd45884b592e316eb816199615a95c182f75dea07.sol",
+          "compiler_flags": "--optimize --optimize-runs 200 --evm-version shanghai",
+          "source_sha256": "bd01dce40664b4ff37791888d28f41217d7634dfc49cfef1b32ca200fb7e55b7",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "eth_0xe3a0bc3483ae5a04db7ef2954315133a6f7d228e.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.26",
+          "path": "dataset/access_control/eth_0xe3a0bc3483ae5a04db7ef2954315133a6f7d228e.sol",
+          "compiler_flags": "--optimize --optimize-runs 200 --evm-version paris",
+          "source_sha256": "d7d1d62aa7af123192f08da33207e161bf88d2ff20f65eaf3acc981bd0052352",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "eth_0xf4a21ac7e51d17a0e1c8b59f7a98bb7a97806f14.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.23",
+          "path": "dataset/access_control/eth_0xf4a21ac7e51d17a0e1c8b59f7a98bb7a97806f14.sol",
+          "compiler_flags": "--optimize --optimize-runs 200 --evm-version shanghai",
+          "source_sha256": "d24bbb7258fa64762f4cca7ef1368578750c965341b4604a104fbfa67db4afae",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "eth_0xf5140fc35c6f94d02d7466f793feb0216082d7e5.sol",
+          "scopes": "legacy",
+          "pragma": "0.5.12",
+          "path": "dataset/arithmetic/eth_0xf5140fc35c6f94d02d7466f793feb0216082d7e5.sol",
+          "compiler_flags": "--optimize --optimize-runs 200",
+          "source_sha256": "1dc387e284767576571bf08b7b511954dea4269908ce174d7c51dc2a49e5e5de",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "eth_0xffb512b9176d527c5d32189c3e310ed4ab2bb9ec.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.28",
+          "path": "dataset/access_control/eth_0xffb512b9176d527c5d32189c3e310ed4ab2bb9ec.sol",
+          "compiler_flags": "--evm-version cancun",
+          "source_sha256": "7445ca22c430abbe1bdb95d1ee1da165bc731d8d009a25a0a50a749f7c746b2f",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "opt_0xd9b45e2c389b6ad55dd3631abc1de6f2d2229847.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.27",
+          "path": "dataset/access_control/opt_0xd9b45e2c389b6ad55dd3631abc1de6f2d2229847.sol",
+          "compiler_flags": "--evm-version paris",
+          "source_sha256": "64e7ed6c9d217baa318b3b6f07a0efd0d4f42a33753801efb59bc0617bdae1bc",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "poly_0x048e88311ca84876aea086125825492e2af2e5a0.sol",
+          "scopes": "legacy",
+          "pragma": "0.8.30",
+          "path": "dataset/access_control/poly_0x048e88311ca84876aea086125825492e2af2e5a0.sol",
+          "compiler_flags": "--optimize --optimize-runs 200 --evm-version berlin",
+          "source_sha256": "30355fbefd2fd964ea3b2e0dbcf37563b615be0e8097a198c974df0abccbf4f9",
+          "solc_binary_sha256": "",
+          "solc_ok": 0,
+          "solc_error": "Missing compiler",
+          "duration_seconds": 0.0
+        }
+      ]
+    }
+  }
+}

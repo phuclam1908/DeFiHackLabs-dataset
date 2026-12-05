@@ -1,0 +1,214 @@
+{
+  "verdict_vi": "Đạt kiểm tra toàn vẹn và tái lập snapshot; cần review category trước khi coi đây là ground truth DASP đã xác minh toàn bộ.",
+  "verification_summary": {
+    "notion_contracts": 69,
+    "notion_locations": 91,
+    "poc_supplement_contracts": 2,
+    "combined_contracts": 71,
+    "combined_locations": 93,
+    "unit_tests": {
+      "count": 45,
+      "passed": true
+    },
+    "clean_compilation": {
+      "total": 71,
+      "passed": 71
+    },
+    "clean_snapshot_integrity_passed": true,
+    "uranium_exact_cached_runtime_match": true,
+    "raw_data": {
+      "rows": 325,
+      "chain_address_contracts": 307,
+      "projects_by_date_name": 283,
+      "category_counts": {
+        "access_control": 113,
+        "arithmetic": 91,
+        "bad_randomness": 7,
+        "denial_of_service": 1,
+        "front_running": 17,
+        "reentrancy": 57,
+        "time_manipulation": 1,
+        "unchecked_low_level_calls": 38
+      },
+      "rows_without_vuln_lines": 148,
+      "source_files_checked": 4895,
+      "configs_checked": 363,
+      "skipped_rows": 187
+    },
+    "cache_checks": {
+      "notion_pages": 71,
+      "pocs": 71,
+      "etherscan_configs": 77
+    },
+    "input_files_unchanged": 5686
+  },
+  "findings": [
+    {
+      "priority": "P1",
+      "kind": "label_semantics",
+      "id": "arbitrary_call_vs_unchecked_return",
+      "affected_count": 4,
+      "finding": "At least four of the six unchecked_low_level_calls labels point at calls whose success is explicitly checked.",
+      "impact": "These locations do not substantiate unchecked-return-value labels; category scoring can penalize correct detector output.",
+      "cause": "crawl.py maps both Call/Delegatecall and Arbitrary call tags to unchecked_low_level_calls; clean exports inherit these categories.",
+      "action": "Review the category policy and all six labels against incident root causes before DASP category evaluation. No automatic relabeling was applied.",
+      "reference": "https://swcregistry.io/docs/SWC-104/"
+    },
+    {
+      "priority": "P2",
+      "kind": "annotation_granularity",
+      "id": "function_headers_in_line_labels",
+      "affected_count": 24,
+      "finding": "24 of 91 Notion label locations are in function headers, including multiline parameters/modifiers.",
+      "impact": "Annotation matching is valid, but these labels do not all identify individual faulty statements; strict line-level scoring needs a declared policy.",
+      "action": "Use notion_locations.csv to distinguish function-header locations from body locations; preserve source annotations."
+    },
+    {
+      "priority": "P2",
+      "kind": "legacy_compile",
+      "id": "premia_flatten_compile_error",
+      "affected_count": 1,
+      "finding": "The legacy Premia flattened contract fails compilation: Identifier is not a function name or not unique.",
+      "impact": "This sample cannot be used directly by compiler-dependent tools; it is outside the cleaned 71-contract set.",
+      "action": "Fix the flattening/import alias handling or explicitly exclude this legacy sample from compiler-dependent evaluation."
+    },
+    {
+      "priority": "INFO",
+      "kind": "environment",
+      "id": "legacy_compilers_unavailable",
+      "affected_count": 43,
+      "finding": "43 legacy samples require 19 solc versions absent from this environment; downloading was blocked by DNS resolution.",
+      "impact": "This run newly compiled 223 of 266 legacy samples: 222 passed and Premia failed. The other 43 remain unverified by compilation in this run.",
+      "action": "Install the exact missing compiler versions in an authorized environment and rerun the verification; see summary.json."
+    },
+    {
+      "priority": "INFO",
+      "kind": "coverage",
+      "id": "clean_set_covers_seven_categories",
+      "affected_count": 2,
+      "finding": "The cleaned exports cover seven of the nine requested categories; time_manipulation and short_addresses have no clean examples.",
+      "impact": "Coverage of all nine categories cannot be claimed for the clean set.",
+      "action": "Report category counts explicitly when evaluating tools."
+    }
+  ],
+  "category_review_evidence": [
+    {
+      "project": "Auctus",
+      "name": "eth_0xe7597f774fd0a15a617894dc39d45a28b97afa4f.sol",
+      "path_from_root": "smartbugs_format/dataset/unchecked_low_level_calls/eth_0xe7597f774fd0a15a617894dc39d45a28b97afa4f.sol",
+      "source_sha256": "a319820e9d31fe429d1bf2858ed5359360a9ecb327bd091e72c9f460ba7fa90e",
+      "category": "unchecked_low_level_calls",
+      "annotated_lines": [
+        270
+      ],
+      "return_value_handling": [
+        {
+          "line": 270,
+          "code": "(bool success,) = _exchange.call{value: address(this).balance}(exchangeData);"
+        },
+        {
+          "line": 271,
+          "code": "require(success, \"ACOWriter::_sellACOTokens: Error on call the exchange\");"
+        }
+      ]
+    },
+    {
+      "project": "Dexible",
+      "name": "eth_0x33e690aea97e4ef25f0d140f1bf044d663091daf.sol",
+      "path_from_root": "smartbugs_format/dataset/unchecked_low_level_calls/eth_0x33e690aea97e4ef25f0d140f1bf044d663091daf.sol",
+      "source_sha256": "dd3bffb14471a1b7db596354fdbe3acec8eb4267dac8a9f5df1f4b35e464772c",
+      "category": "unchecked_low_level_calls",
+      "annotated_lines": [
+        3806
+      ],
+      "return_value_handling": [
+        {
+          "line": 3806,
+          "code": "(bool s, ) = rr.router.call(rr.routerData);"
+        },
+        {
+          "line": 3808,
+          "code": "if(!s) {"
+        },
+        {
+          "line": 3809,
+          "code": "revert(\"Failed to swap\");"
+        }
+      ]
+    },
+    {
+      "project": "Rico",
+      "name": "arb_0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b.sol",
+      "path_from_root": "smartbugs_format/dataset/unchecked_low_level_calls/arb_0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b.sol",
+      "source_sha256": "a24384ea6d136a02419ea859be40072987f0ca21e986821743704cb7a6909cdc",
+      "category": "unchecked_low_level_calls",
+      "annotated_lines": [
+        1038
+      ],
+      "return_value_handling": [
+        {
+          "line": 1038,
+          "code": "(ok, result) = code.call(data);"
+        },
+        {
+          "line": 1039,
+          "code": "if (!ok) bubble(result);"
+        },
+        {
+          "line": 671,
+          "code": "function bubble(bytes memory data) internal pure {"
+        },
+        {
+          "line": 674,
+          "code": "revert(add(32, data), size)"
+        }
+      ]
+    },
+    {
+      "project": "Dough Finance",
+      "name": "eth_0x9f54e8eaa9658316bb8006e03fff1cb191aafbe6.sol",
+      "path_from_root": "smartbugs_format/dataset/unchecked_low_level_calls/eth_0x9f54e8eaa9658316bb8006e03fff1cb191aafbe6.sol",
+      "source_sha256": "a59b256ed2583594b43c82eb02540ea39ab02e744d4b1dcf06c3075aa0e2466d",
+      "category": "unchecked_low_level_calls",
+      "annotated_lines": [
+        2830
+      ],
+      "return_value_handling": [
+        {
+          "line": 2830,
+          "code": "(flashloanVars.sent, ) = flashloanVars.paraSwapContract.call(flashloanVars.paraswapCallData);"
+        },
+        {
+          "line": 2831,
+          "code": "if (!flashloanVars.sent) revert CustomError(\"ParaSwap deloop failed\");"
+        }
+      ]
+    }
+  ],
+  "legacy_audit_interpretation": {
+    "six_extra_flatten_warnings_are_expected_restored_sources": [
+      "bsc_0x335ddce3f07b0bdafc03f56c1b30d3b269366666.sol",
+      "bsc_0x81ef2bc1e02fee5414e46accc6ae14d833eebba0.sol",
+      "bsc_0x9b9bad4c6513e0ff3fb77c739359d59601c7caff.sol",
+      "bsc_0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a.sol",
+      "eth_0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929.sol",
+      "eth_0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf.sol"
+    ],
+    "slither_warning_count_from_old_report_only": 4,
+    "slither_rerun": false,
+    "mirror_extra_ignored_file": [
+      "access_control/bsc@0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3/contracts/interfaces/.IGymMLM.sol.1DBNsi"
+    ]
+  },
+  "scope_limits": [
+    "No exploit PoC execution; historical RPC evidence is replayed from saved responses.",
+    "DASP categories are inherited; this run does not independently reclassify vulnerabilities.",
+    "Declaration annotations remain declaration annotations; do not assume every label is a statement.",
+    "Legacy compilation and legacy labels are reported separately from the clean subset."
+  ],
+  "dataset_sources_labels_and_old_evidence_modified": false,
+  "reproduce": [
+    "python3 report/reverification_2026-12-05/verify.py --root .",
+    "python3 report/reverification_2026-12-05/review_labels.py"
+  ]
+}

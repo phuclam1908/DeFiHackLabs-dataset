@@ -1,0 +1,374 @@
+{
+  "scope": "Target cũ hoặc phiên bản đã vá; lưu đối chiếu, không dùng làm mẫu lỗi",
+  "cases": {
+    "bsc_0x42981d0bfbaf196529376ee702f2a9eb9092fcb5.sol": {
+      "project": "SafeMoon",
+      "chain": "bsc",
+      "address": "0x42981d0bfbaf196529376ee702f2a9eb9092fcb5",
+      "bucket": "05_excluded_reference",
+      "prior_workbook_status": "Target cũ đã được thay thế",
+      "category_review": "Chưa được review trong đợt này",
+      "label_origin": "notion_marked",
+      "label_verified": false,
+      "label_verification_scope": "Target cũ hoặc phiên bản đã vá; lưu đối chiếu, không dùng làm mẫu lỗi",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0x42981d0bfbaf196529376ee702f2a9eb9092fcb5#code",
+      "source_address": "0x42981d0bfbaf196529376ee702f2a9eb9092fcb5",
+      "source_sha256": "6e0ac6ee9bee8185ba6714cd10eb34080c9fbfa05ea8a1f329c7bf463619c958",
+      "compiler": {
+        "version": "0.8.11",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "source_binding_scope": "excluded source retained as reference only",
+      "contract_path": "contracts/access_control/bsc_0x42981d0bfbaf196529376ee702f2a9eb9092fcb5.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/access_control/bsc_0x42981d0bfbaf196529376ee702f2a9eb9092fcb5.sol",
+      "input_label_pairs": [
+        [
+          "access_control",
+          1763
+        ]
+      ],
+      "source_files": [
+        "contracts/access_control/bsc_0x42981d0bfbaf196529376ee702f2a9eb9092fcb5.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-03/safeMoon_exp.sol",
+      "notion": "https://web3sec.notion.site/fa3c3cffd3254c0181ae3f9cd640890b"
+    },
+    "bsc_0x4bbfae575dd47bcfd5770ab4bc54eb83db088888.sol": {
+      "project": "RL Token",
+      "chain": "bsc",
+      "address": "0x4bbfae575dd47bcfd5770ab4bc54eb83db088888",
+      "bucket": "05_excluded_reference",
+      "prior_workbook_status": "Target cũ đã được thay thế",
+      "category_review": "Chưa được review trong đợt này",
+      "label_origin": "notion_marked",
+      "label_verified": false,
+      "label_verification_scope": "Target cũ hoặc phiên bản đã vá; lưu đối chiếu, không dùng làm mẫu lỗi",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0x4bbfae575dd47bcfd5770ab4bc54eb83db088888#code",
+      "source_address": "0x4bbfae575dd47bcfd5770ab4bc54eb83db088888",
+      "source_sha256": "55d371277dfc4117048f5c04e9955e5f4d7306c68da20da8f531cc24071ccbab",
+      "compiler": {
+        "version": "0.8.4",
+        "optimize": false,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "source_binding_scope": "excluded source retained as reference only",
+      "contract_path": "contracts/arithmetic/bsc_0x4bbfae575dd47bcfd5770ab4bc54eb83db088888.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/bsc_0x4bbfae575dd47bcfd5770ab4bc54eb83db088888.sol",
+      "input_label_pairs": [
+        [
+          "arithmetic",
+          1107
+        ],
+        [
+          "arithmetic",
+          1123
+        ]
+      ],
+      "source_files": [
+        "contracts/arithmetic/bsc_0x4bbfae575dd47bcfd5770ab4bc54eb83db088888.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-10/RL_exp.sol",
+      "notion": "https://web3sec.notion.site/123fea6439714bc48bbc42c585f2cb2b"
+    },
+    "bsc_0x819eea71d3f93bb604816f1797d4828c90219b5d.sol": {
+      "project": "PancakeBunny",
+      "chain": "bsc",
+      "address": "0x819eea71d3f93bb604816f1797d4828c90219b5d",
+      "bucket": "05_excluded_reference",
+      "prior_workbook_status": "Target cũ đã được thay thế",
+      "category_review": "Chưa được review trong đợt này",
+      "label_origin": "notion_marked",
+      "label_verified": false,
+      "label_verification_scope": "Target cũ hoặc phiên bản đã vá; lưu đối chiếu, không dùng làm mẫu lỗi",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0x819eea71d3f93bb604816f1797d4828c90219b5d#code",
+      "source_address": "0x819eea71d3f93bb604816f1797d4828c90219b5d",
+      "source_sha256": "6a9e2486b1efab08d6d8fc2a43b4f35614e612e99ba99377bd802716dec80e9d",
+      "compiler": {
+        "version": "0.6.12",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": "istanbul"
+      },
+      "source_binding_scope": "excluded source retained as reference only",
+      "contract_path": "contracts/arithmetic/bsc_0x819eea71d3f93bb604816f1797d4828c90219b5d.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/bsc_0x819eea71d3f93bb604816f1797d4828c90219b5d.sol",
+      "input_label_pairs": [
+        [
+          "arithmetic",
+          1605
+        ]
+      ],
+      "source_files": [
+        "contracts/arithmetic/bsc_0x819eea71d3f93bb604816f1797d4828c90219b5d.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-05/PancakeBunny_exp.sol",
+      "notion": "https://web3sec.notion.site/b83b7861e5e0468298b5e3396c70547f"
+    },
+    "bsc_0xa943ea143cd7e79806d670f4a7cf08f8922a454f.sol": {
+      "project": "Uranium",
+      "chain": "bsc",
+      "address": "0xa943ea143cd7e79806d670f4a7cf08f8922a454f",
+      "bucket": "05_excluded_reference",
+      "prior_workbook_status": "Target cũ đã được thay thế",
+      "category_review": "Chưa được review trong đợt này",
+      "label_origin": "notion_marked",
+      "label_verified": false,
+      "label_verification_scope": "Target cũ hoặc phiên bản đã vá; lưu đối chiếu, không dùng làm mẫu lỗi",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0xa943ea143cd7e79806d670f4a7cf08f8922a454f#code",
+      "source_address": "0xa943ea143cd7e79806d670f4a7cf08f8922a454f",
+      "source_sha256": "96403dbac64af15e4bd77c498e8dde1b95aa9bda84f4d99401c249cf73c7fd69",
+      "compiler": {
+        "version": "0.5.16",
+        "optimize": true,
+        "runs": 999999,
+        "via_ir": false,
+        "evm": "istanbul"
+      },
+      "source_binding_scope": "excluded source retained as reference only",
+      "contract_path": "contracts/arithmetic/bsc_0xa943ea143cd7e79806d670f4a7cf08f8922a454f.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/arithmetic/bsc_0xa943ea143cd7e79806d670f4a7cf08f8922a454f.sol",
+      "input_label_pairs": [
+        [
+          "arithmetic",
+          450
+        ]
+      ],
+      "source_files": [
+        "contracts/arithmetic/bsc_0xa943ea143cd7e79806d670f4a7cf08f8922a454f.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-04/Uranium_exp.sol",
+      "notion": "https://web3sec.notion.site/5382319195184d1d85ab70b193b7d444"
+    },
+    "bsc_0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3.sol": {
+      "project": "GYMNetwork",
+      "chain": "bsc",
+      "address": "0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3",
+      "bucket": "05_excluded_reference",
+      "prior_workbook_status": "Loại: phiên bản đã vá",
+      "category_review": "Chưa được review trong đợt này",
+      "label_origin": "notion_marked",
+      "label_verified": false,
+      "label_verification_scope": "Target cũ hoặc phiên bản đã vá; lưu đối chiếu, không dùng làm mẫu lỗi",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://bscscan.com/address/0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3#code",
+      "source_address": "0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3",
+      "source_sha256": "ca5cd8620604f89bbd4e6ccd76d3e1146ebdf23ef87ca9f02a0f6ddb325533f6",
+      "compiler": {
+        "version": "0.8.12",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "source_binding_scope": "excluded source retained as reference only",
+      "contract_path": "contracts/access_control/bsc_0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/access_control/bsc_0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3.sol",
+      "input_label_pairs": [
+        [
+          "access_control",
+          1920
+        ]
+      ],
+      "source_files": [
+        "contracts/access_control/bsc_0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-06/Gym_2_exp.sol",
+      "notion": "https://web3sec.notion.site/a1adc840b441461a8fabe4c6ecd53cd8"
+    },
+    "eth_0x0c6c80d2061afa35e160f3799411d83bdeea0a5a.sol": {
+      "project": "GoodDollar",
+      "chain": "eth",
+      "address": "0x0c6c80d2061afa35e160f3799411d83bdeea0a5a",
+      "bucket": "05_excluded_reference",
+      "prior_workbook_status": "Target cũ đã được thay thế",
+      "category_review": "Chưa được review trong đợt này",
+      "label_origin": "notion_marked",
+      "label_verified": false,
+      "label_verification_scope": "Target cũ hoặc phiên bản đã vá; lưu đối chiếu, không dùng làm mẫu lỗi",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://etherscan.io/address/0x0c6c80d2061afa35e160f3799411d83bdeea0a5a#code",
+      "source_address": "0x0c6c80d2061afa35e160f3799411d83bdeea0a5a",
+      "source_sha256": "acbb7b79494f7c455de724161ac1afa7d5828a84ae78f6c8b05f23e8029f2175",
+      "compiler": {
+        "version": "0.8.19",
+        "optimize": true,
+        "runs": 0,
+        "via_ir": false,
+        "evm": null
+      },
+      "source_binding_scope": "excluded source retained as reference only",
+      "contract_path": "contracts/reentrancy/eth_0x0c6c80d2061afa35e160f3799411d83bdeea0a5a.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/reentrancy/eth_0x0c6c80d2061afa35e160f3799411d83bdeea0a5a.sol",
+      "input_label_pairs": [
+        [
+          "reentrancy",
+          8753
+        ]
+      ],
+      "source_files": [
+        "contracts/reentrancy/eth_0x0c6c80d2061afa35e160f3799411d83bdeea0a5a.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-12/GoodDollar_exp.sol",
+      "notion": "https://web3sec.notion.site/e6a56f740c554977af4f9b3a67ba8619"
+    },
+    "eth_0xe16db319d9da7ce40b666dd2e365a4b8b3c18217.sol": {
+      "project": "Rari Capital",
+      "chain": "eth",
+      "address": "0xe16db319d9da7ce40b666dd2e365a4b8b3c18217",
+      "bucket": "05_excluded_reference",
+      "prior_workbook_status": "Target cũ đã được thay thế",
+      "category_review": "Chưa được review trong đợt này",
+      "label_origin": "notion_marked",
+      "label_verified": false,
+      "label_verification_scope": "Target cũ hoặc phiên bản đã vá; lưu đối chiếu, không dùng làm mẫu lỗi",
+      "exploit_replayed": false,
+      "categories_independently_reclassified": false,
+      "expected_source": "https://etherscan.io/address/0xe16db319d9da7ce40b666dd2e365a4b8b3c18217#code",
+      "source_address": "0xe16db319d9da7ce40b666dd2e365a4b8b3c18217",
+      "source_sha256": "5c140ed60458e2591100fdcef79194eb5693c72956b11f12e1bf8bbc7e145e73",
+      "compiler": {
+        "version": "0.5.17",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "source_binding_scope": "excluded source retained as reference only",
+      "contract_path": "contracts/reentrancy/eth_0xe16db319d9da7ce40b666dd2e365a4b8b3c18217.sol",
+      "input_ground_truth_path": "smartbugs_format/dataset/reentrancy/eth_0xe16db319d9da7ce40b666dd2e365a4b8b3c18217.sol",
+      "input_label_pairs": [
+        [
+          "reentrancy",
+          2278
+        ]
+      ],
+      "source_files": [
+        "contracts/reentrancy/eth_0xe16db319d9da7ce40b666dd2e365a4b8b3c18217.sol"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-04/Rari_exp.sol",
+      "notion": "https://web3sec.notion.site/9f8f506388c54105abec2af9e6018628"
+    }
+  },
+  "original_clean_records": [
+    {
+      "name": "bsc_0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3.sol",
+      "project": "GYMNetwork",
+      "date": "20220608",
+      "chain": "bsc",
+      "address": "0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3",
+      "original_path": "dataset/access_control/bsc_0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3.sol",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1920
+          ],
+          "category": "access_control",
+          "function_range": [
+            1920,
+            1930
+          ]
+        }
+      ],
+      "original_categories": [
+        "access_control"
+      ],
+      "notion": "https://web3sec.notion.site/a1adc840b441461a8fabe4c6ecd53cd8",
+      "notion_cache_sha256": "e815d61593f1a17ed5fbc4c575d212a46c54c0fe9137d1a1ac88e05ea5b38cce",
+      "notion_type": "ERC20,Access Control",
+      "readme_type": "Accesscontrol",
+      "notion_title": "GYMNetwork",
+      "notion_date": "20220608",
+      "notion_poc_reference": "https://github.com/SunWeb3Sec/DeFiHackLabs#20220608-gymnetwork---access-control",
+      "notion_github_links": [
+        "https://github.com/SunWeb3Sec/DeFiHackLabs#20220608-gymnetwork---access-control"
+      ],
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-06/Gym_2_exp.sol",
+      "poc_sha256": "7f858922b169cb505b7e6dd94e6f46f2b68dac50bf4ae128dbe479eae47da0e1",
+      "poc_git_blob_sha": "340c18e6018850e410b2a9974e15a35729157c06",
+      "poc_tree_blob_matches": true,
+      "address_literal_in_poc": false,
+      "notion_source_links": [
+        "https://bscscan.com/address/0x0288fba0bf19072d30490a0f3c81cd9b0634258a#code#F1#L291",
+        "https://bscscan.com/address/0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3#code#F1#L299"
+      ],
+      "notion_reference_targets": [
+        {
+          "url": "https://bscscan.com/address/0x0288fba0bf19072d30490a0f3c81cd9b0634258a#code#F1#L291",
+          "address": "0x0288fba0bf19072d30490a0f3c81cd9b0634258a",
+          "reported_file_index": 1,
+          "reported_line": 291
+        },
+        {
+          "url": "https://bscscan.com/address/0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3#code#F1#L299",
+          "address": "0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3",
+          "reported_file_index": 1,
+          "reported_line": 299
+        }
+      ],
+      "markers": [
+        {
+          "block_id": "aecca085-6890-4495-98cf-bc20079806a6",
+          "snippet_line": 10,
+          "target_snippet_line": 10,
+          "annotation": "    ) external external {  //vulnerable point",
+          "snippet_code": ") external external {",
+          "function": "depositFromOtherContract",
+          "marker_kind": "inline",
+          "function_snippet_line": 5,
+          "match_status": "marked_code_not_found_in_target",
+          "matches": [],
+          "matches_outside_deployed_contract": []
+        }
+      ],
+      "issues": [
+        "notion_identifies_this_address_as_bug_fixed",
+        "no_unique_marked_statement_in_deployed_contract_or_bases",
+        "unresolved_or_foreign_annotations"
+      ],
+      "notes": [
+        "PoC is an incident reference; this address is not a literal in its saved text. No replay or historical proxy binding is claimed."
+      ],
+      "status": "excluded",
+      "source_address": "0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3",
+      "source_contract_name": "GymSinglePool",
+      "deployment_contract_name": "GymSinglePool",
+      "uses_implementation": false,
+      "config_path": "access_control/bsc@0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3/config.json",
+      "config_sha256": "59b096d8dea05083fa837106b2d538332d7229d317935c71a0102f5a71c46b91",
+      "etherscan_cache_sha256": "d3a2feba5ec577a36493af87a2193c520efa221b764b591ce118a231d451017f",
+      "flatten_sha256": "ca5cd8620604f89bbd4e6ccd76d3e1146ebdf23ef87ca9f02a0f6ddb325533f6",
+      "compiler_version": "v0.8.12+commit.f00d7308",
+      "compiler": {
+        "version": "0.8.12",
+        "optimize": true,
+        "runs": 200,
+        "via_ir": false,
+        "evm": null
+      },
+      "target_and_base_contracts": [
+        "ContextUpgradeable",
+        "GymSinglePool",
+        "Initializable",
+        "OwnableUpgradeable",
+        "ReentrancyGuardUpgradeable"
+      ],
+      "disposition": "excluded_fixed_version"
+    }
+  ]
+}

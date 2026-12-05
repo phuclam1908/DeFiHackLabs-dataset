@@ -1,0 +1,136 @@
+"""Regression checks for invalid exports and accidental promotion of unverified labels."""
+import copy
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "_tools"))
+import bundle_runtime as runtime
+import promote_final
+
+
+class PortableBundleTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(prefix="defi-bundle-tests-")
+        self.root = Path(self.temp.name)
+        self.name = "eth_0x" + "2" * 40 + ".sol"
+        self.new_name = "eth_0x" + "3" * 40 + ".sol"
+        self.source = "pragma solidity ^0.8.20;\ncontract Example {\nfunction run() public pure returns (uint) {\nreturn 42;\n}\n}\n"
+        self.settings = {"version": "0.8.20", "optimize": False, "runs": 200, "via_ir": False, "evm": None}
+        self.entry = {"name": self.name, "path": "contracts/access_control/" + self.name,
+                      "pragma": "0.8.20", "source": "https://etherscan.io/address/0x" + "2" * 40 + "#code",
+                      "vulnerabilities": [{"lines": [4], "category": "access_control"}]}
+        path = self.root / self.entry["path"]
+        path.parent.mkdir(parents=True)
+        path.write_text(self.source)
+        self.metadata = {"source_sha256": runtime.sha(path.read_bytes()), "expected_source": self.entry["source"],
+                         "compiler": self.settings}
+        specs = []
+        for filename in ["ground_truth_body_only.json", "ground_truth_with_declarations.json", "final.json"]:
+            self.dump(filename, [self.entry])
+            specs.append({"path": filename, "count": 1, "sha256": runtime.sha((self.root / filename).read_bytes()),
+                          "mutable": filename == "final.json", "body_only": filename != "ground_truth_with_declarations.json"})
+        self.dump("manifest.json", {"role": "test fixture", "ground_truth_files": specs,
+                                  "cases": {self.name: self.metadata}, "source_files": {self.entry["path"]: self.metadata["source_sha256"]}})
+        self.dump("final_reviews.json", {"contracts": {self.name: {"source_sha256": self.metadata["source_sha256"],
+                                                                  "label_sha256": runtime.label_hash(self.entry)}}})
+        self.dump("excluded_ids.json", [])
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def dump(self, filename, value):
+        (self.root / filename).write_text(json.dumps(value, indent=2) + "\n")
+
+    def receipt(self):
+        source = self.root / "reviewed.sol"
+        source.write_text(self.source)
+        entry = {**copy.deepcopy(self.entry), "name": self.new_name,
+                 "source": "https://etherscan.io/address/0x" + "3" * 40 + "#code"}
+        return {"entry": entry, "source_file": str(source), "source_sha256": runtime.sha(source.read_bytes()),
+                "source_address": "0x" + "3" * 40, "compiler": self.settings,
+                "reviewer": "automated synthetic fixture", "evidence": ["synthetic test only"],
+                "checks": {"source_verified": True, "target_binding_verified": True,
+                           "statement_lines_verified": True, "category_verified": True}}
+
+    def test_valid_package_and_header_classification(self):
+        _, entries, counts = runtime.validate(self.root)
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(counts["final.json"], 1)
+        self.assertIn(3, runtime.header_lines(self.source))
+        self.assertNotIn(4, runtime.header_lines(self.source))
+
+    def test_folder_absolute_and_escape_paths_are_rejected(self):
+        for path in ["contracts", str(self.root / self.entry["path"]), "contracts/../reviewed.sol"]:
+            with self.subTest(path=path):
+                with self.assertRaises(ValueError):
+                    runtime.validate_entry(self.root, {**self.entry, "path": path}, self.metadata)
+
+    def test_poc_url_and_wrong_implementation_source_are_rejected(self):
+        for source in ["https://github.com/example/poc.sol", "https://etherscan.io/address/0x" + "4" * 40 + "#code"]:
+            with self.subTest(source=source):
+                with self.assertRaises(ValueError):
+                    runtime.validate_entry(self.root, {**self.entry, "source": source}, self.metadata)
+
+    def test_invalid_line_positions_and_source_changes_are_rejected(self):
+        for line in [0, 9999, True]:
+            entry = {**self.entry, "vulnerabilities": [{"category": "access_control", "lines": [line]}]}
+            with self.assertRaises(ValueError):
+                runtime.validate_entry(self.root, entry, self.metadata)
+        (self.root / self.entry["path"]).write_text("// modified source\n")
+        with self.assertRaises(ValueError):
+            runtime.validate(self.root)
+
+    def test_missing_review_checks_cannot_change_final(self):
+        receipt = self.receipt()
+        receipt["checks"]["category_verified"] = False
+        self.dump("review.json", receipt)
+        before = (self.root / "final.json").read_bytes()
+        with self.assertRaises(ValueError):
+            promote_final.promote(self.root, self.root / "review.json")
+        self.assertEqual((self.root / "final.json").read_bytes(), before)
+        self.assertFalse((self.root / "history").exists())
+
+    def test_headers_and_excluded_targets_cannot_be_promoted(self):
+        receipt = self.receipt()
+        receipt["entry"]["vulnerabilities"][0]["lines"] = [3]
+        self.dump("review.json", receipt)
+        with self.assertRaisesRegex(ValueError, "header"):
+            promote_final.promote(self.root, self.root / "review.json")
+        self.dump("excluded_ids.json", [self.new_name])
+        with self.assertRaisesRegex(ValueError, "excluded"):
+            promote_final.promote(self.root, self.root / "review.json")
+
+    def test_missing_compiler_cannot_publish_a_reviewed_candidate(self):
+        receipt = self.receipt()
+        receipt["entry"]["pragma"] = "0.9.99"
+        receipt["compiler"] = {**self.settings, "version": "0.9.99"}
+        self.dump("review.json", receipt)
+        before = (self.root / "final.json").read_bytes()
+        with self.assertRaisesRegex(ValueError, "compile"):
+            promote_final.promote(self.root, self.root / "review.json")
+        self.assertEqual((self.root / "final.json").read_bytes(), before)
+
+    @unittest.skipUnless(runtime.solc_path("0.8.20"), "local solc 0.8.20 required")
+    def test_successful_promotion_preserves_old_entries_and_both_snapshots(self):
+        self.dump("review.json", self.receipt())
+        snapshots = {f: (self.root / f).read_bytes() for f in ["final.json", "ground_truth_body_only.json", "ground_truth_with_declarations.json"]}
+        result = promote_final.promote(self.root, self.root / "review.json", dry_run=True)
+        self.assertEqual(result["final_count_after"], 2)
+        self.assertEqual((self.root / "final.json").read_bytes(), snapshots["final.json"])
+        result = promote_final.promote(self.root, self.root / "review.json")
+        self.assertEqual(result["final_count"], 2)
+        self.assertEqual(next(e for e in runtime.load(self.root / "final.json") if e["name"] == self.name), self.entry)
+        for filename in ["ground_truth_body_only.json", "ground_truth_with_declarations.json"]:
+            self.assertEqual((self.root / filename).read_bytes(), snapshots[filename])
+        self.assertTrue((Path(result["backup"]) / "final.json").is_file())
+        runtime.validate(self.root)
+        with self.assertRaisesRegex(ValueError, "already final"):
+            promote_final.promote(self.root, self.root / "review.json")
+
+
+if __name__ == "__main__":
+    unittest.main()

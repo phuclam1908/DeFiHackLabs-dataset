@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "external_report_sha256": "2469eb3646ba00771ba19711d5c50479ffb219ce3a1fb5be809f90c1f547cacf",
+  "source_cache_sha256": "d583b750f36a00c7a5de122c97f1c8f5aa3265e34ccaa5301e7af01f3ab23f6b",
+  "strict_baseline_contracts": 52,
+  "notion_contracts": 69,
+  "poc_supported_contracts": 2,
+  "combined_contracts": 71,
+  "poc_replayed": false,
+  "corrections": [
+    {
+      "original_name": "bsc_0x0288fba0bf19072d30490a0f3c81cd9b0634258a.sol",
+      "name": "bsc_0x0288fba0bf19072d30490a0f3c81cd9b0634258a.sol",
+      "project": "GYMNetwork",
+      "source_address": "0x0288fba0bf19072d30490a0f3c81cd9b0634258a",
+      "source": "https://bscscan.com/address/0x0288fba0bf19072d30490a0f3c81cd9b0634258a#code",
+      "clean_lines": [
+        1866
+      ],
+      "historical_block": 18501049,
+      "strict_issues": [
+        "no_unique_marked_statement_in_deployed_contract_or_bases",
+        "unresolved_or_foreign_annotations"
+      ]
+    },
+    {
+      "original_name": "eth_0xd2869042e12a3506100af1d192b5b04d65137941.sol",
+      "name": "eth_0xd2869042e12a3506100af1d192b5b04d65137941.sol",
+      "project": "Templedao",
+      "source_address": "0xd2869042e12a3506100af1d192b5b04d65137941",
+      "source": "https://etherscan.io/address/0xd2869042e12a3506100af1d192b5b04d65137941#code",
+      "clean_lines": [
+        1170
+      ],
+      "historical_block": 15725066,
+      "strict_issues": [
+        "no_unique_marked_statement_in_deployed_contract_or_bases",
+        "unresolved_or_foreign_annotations"
+      ]
+    },
+    {
+      "original_name": "bsc_0x4e87880a72f6896e7e0a635a5838ffc89b13bd17.sol",
+      "name": "bsc_0x4e87880a72f6896e7e0a635a5838ffc89b13bd17.sol",
+      "project": "MBC",
+      "source_address": "0x4e87880a72f6896e7e0a635a5838ffc89b13bd17",
+      "source": "https://bscscan.com/address/0x4e87880a72f6896e7e0a635a5838ffc89b13bd17#code",
+      "clean_lines": [
+        1260
+      ],
+      "historical_block": 23474460,
+      "strict_issues": [
+        "no_unique_marked_statement_in_deployed_contract_or_bases",
+        "unresolved_or_foreign_annotations"
+      ]
+    },
+    {
+      "original_name": "bsc_0x42981d0bfbaf196529376ee702f2a9eb9092fcb5.sol",
+      "name": "bsc_0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a.sol",
+      "project": "SafeMoon",
+      "source_address": "0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a",
+      "source": "https://bscscan.com/address/0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a#code",
+      "clean_lines": [
+        1734
+      ],
+      "historical_block": 26864889,
+      "strict_issues": [
+        "implementation_not_bound_to_notion_source_link",
+        "no_unique_marked_statement_in_deployed_contract_or_bases",
+        "unresolved_or_foreign_annotations"
+      ]
+    },
+    {
+      "original_name": "bsc_0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6.sol",
+      "name": "bsc_0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6.sol",
+      "project": "LegendaryMoneyMonNft",
+      "source_address": "0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6",
+      "source": "https://bscscan.com/address/0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6#code",
+      "clean_lines": [
+        943
+      ],
+      "historical_block": 100937038,
+      "strict_issues": [
+        "no_unique_marked_statement_in_deployed_contract_or_bases",
+        "unresolved_or_foreign_annotations"
+      ]
+    },
+    {
+      "original_name": "bsc_0xa943ea143cd7e79806d670f4a7cf08f8922a454f.sol",
+      "name": "bsc_0x9b9bad4c6513e0ff3fb77c739359d59601c7caff.sol",
+      "project": "Uranium",
+      "source_address": "0x9b9bad4c6513e0ff3fb77c739359d59601c7caff",
+      "source": "https://bscscan.com/address/0x9b9bad4c6513e0ff3fb77c739359d59601c7caff#code",
+      "clean_lines": [
+        471,
+        472,
+        473
+      ],
+      "historical_block": 6920000,
+      "strict_issues": [
+        "no_unique_marked_statement_in_deployed_contract_or_bases",
+        "unresolved_or_foreign_annotations"
+      ]
+    },
+    {
+      "original_name": "bsc_0x819eea71d3f93bb604816f1797d4828c90219b5d.sol",
+      "name": "bsc_0x81ef2bc1e02fee5414e46accc6ae14d833eebba0.sol",
+      "project": "PancakeBunny",
+      "source_address": "0x81ef2bc1e02fee5414e46accc6ae14d833eebba0",
+      "source": "https://bscscan.com/address/0x81ef2bc1e02fee5414e46accc6ae14d833eebba0#code",
+      "clean_lines": [
+        888
+      ],
+      "historical_block": 7556330,
+      "strict_issues": [
+        "no_unique_marked_statement_in_deployed_contract_or_bases",
+        "unresolved_or_foreign_annotations"
+      ]
+    },
+    {
+      "original_name": "bsc_0x4bbfae575dd47bcfd5770ab4bc54eb83db088888.sol",
+      "name": "bsc_0x335ddce3f07b0bdafc03f56c1b30d3b269366666.sol",
+      "project": "RL Token",
+      "source_address": "0x335ddce3f07b0bdafc03f56c1b30d3b269366666",
+      "source": "https://bscscan.com/address/0x335ddce3f07b0bdafc03f56c1b30d3b269366666#code",
+      "clean_lines": [
+        243,
+        263
+      ],
+      "historical_block": 21794289,
+      "strict_issues": [
+        "no_unique_marked_statement_in_deployed_contract_or_bases",
+        "unresolved_or_foreign_annotations"
+      ]
+    },
+    {
+      "original_name": "bsc_0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9.sol",
+      "name": "bsc_0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9.sol",
+      "project": "DYNA",
+      "source_address": "0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9",
+      "source": "https://bscscan.com/address/0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9#code",
+      "clean_lines": [
+        519
+      ],
+      "historical_block": 25879486,
+      "strict_issues": [
+        "no_unique_marked_statement_in_deployed_contract_or_bases",
+        "unresolved_or_foreign_annotations"
+      ]
+    },
+    {
+      "original_name": "opt_0x7100cbca885905f922a19006cf7fd5d0e1bbb26c.sol",
+      "name": "opt_0x7100cbca885905f922a19006cf7fd5d0e1bbb26c.sol",
+      "project": "HundredFinance",
+      "source_address": "0x7100cbca885905f922a19006cf7fd5d0e1bbb26c",
+      "source": "https://optimistic.etherscan.io/address/0x7100cbca885905f922a19006cf7fd5d0e1bbb26c#code",
+      "clean_lines": [
+        1869
+      ],
+      "historical_block": 90760765,
+      "strict_issues": [
+        "no_unique_marked_statement_in_deployed_contract_or_bases",
+        "unresolved_or_foreign_annotations"
+      ]
+    },
+    {
+      "original_name": "eth_0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f.sol",
+      "name": "eth_0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f.sol",
+      "project": "Swapos V2",
+      "source_address": "0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f",
+      "source": "https://etherscan.io/address/0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f#code",
+      "clean_lines": [
+        470
+      ],
+      "historical_block": 17057419,
+      "strict_issues": [
+        "no_unique_marked_statement_in_deployed_contract_or_bases",
+        "unresolved_or_foreign_annotations"
+      ]
+    },
+    {
+      "original_name": "eth_0xe16db319d9da7ce40b666dd2e365a4b8b3c18217.sol",
+      "name": "eth_0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf.sol",
+      "project": "Rari Capital",
+      "source_address": "0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf",
+      "source": "https://etherscan.io/address/0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf#code",
+      "clean_lines": [
+        2335
+      ],
+      "historical_block": 14684813,
+      "strict_issues": [
+        "no_unique_marked_statement_in_deployed_contract_or_bases",
+        "unresolved_or_foreign_annotations"
+      ]
+    },
+    {
+      "original_name": "eth_0x0c6c80d2061afa35e160f3799411d83bdeea0a5a.sol",
+      "name": "eth_0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929.sol",
+      "project": "GoodDollar",
+      "source_address": "0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929",
+      "source": "https://etherscan.io/address/0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929#code",
+      "clean_lines": [
+        8556
+      ],
+      "historical_block": 18802014,
+      "strict_issues": [
+        "implementation_not_bound_to_notion_source_link",
+        "no_unique_marked_statement_in_deployed_contract_or_bases",
+        "unresolved_or_foreign_annotations"
+      ]
+    },
+    {
+      "original_name": "arb_0x7b8b944ab2f24c829504a7a6d70fce5298f2147c.sol",
+      "name": "arb_0x7b8b944ab2f24c829504a7a6d70fce5298f2147c.sol",
+      "project": "PredyFinance",
+      "source_address": "0x7b8b944ab2f24c829504a7a6d70fce5298f2147c",
+      "source": "https://arbiscan.io/address/0x7b8b944ab2f24c829504a7a6d70fce5298f2147c#code",
+      "clean_lines": [
+        7175,
+        7194,
+        7217
+      ],
+      "historical_block": 211107441,
+      "strict_issues": [
+        "no_unique_marked_statement_in_deployed_contract_or_bases",
+        "unresolved_or_foreign_annotations"
+      ]
+    },
+    {
+      "original_name": "eth_0x33e690aea97e4ef25f0d140f1bf044d663091daf.sol",
+      "name": "eth_0x33e690aea97e4ef25f0d140f1bf044d663091daf.sol",
+      "project": "Dexible",
+      "source_address": "0x33e690aea97e4ef25f0d140f1bf044d663091daf",
+      "source": "https://etherscan.io/address/0x33e690aea97e4ef25f0d140f1bf044d663091daf#code",
+      "clean_lines": [
+        3806
+      ],
+      "historical_block": 16646022,
+      "strict_issues": [
+        "no_unique_marked_statement_in_deployed_contract_or_bases",
+        "unresolved_or_foreign_annotations"
+      ]
+    },
+    {
+      "original_name": "arb_0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b.sol",
+      "name": "arb_0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b.sol",
+      "project": "Rico",
+      "source_address": "0xc6d7b37fe18a3dd007f9b1c3b339b8c6043b3ccf",
+      "source": "https://arbiscan.io/address/0xc6d7b37fe18a3dd007f9b1c3b339b8c6043b3ccf#code",
+      "clean_lines": [
+        1038
+      ],
+      "historical_block": 202973712,
+      "strict_issues": [
+        "implementation_not_bound_to_notion_source_link"
+      ]
+    },
+    {
+      "original_name": "arb_0x58637aaac44e2a2f190d9e1976e236d86d691542.sol",
+      "name": "arb_0x58637aaac44e2a2f190d9e1976e236d86d691542.sol",
+      "project": "MixedSwapRouter",
+      "source_address": "0x58637aaac44e2a2f190d9e1976e236d86d691542",
+      "source": "https://arbiscan.io/address/0x58637aaac44e2a2f190d9e1976e236d86d691542#code",
+      "clean_lines": [
+        2474,
+        2620
+      ],
+      "historical_block": 216881055,
+      "strict_issues": [
+        "unresolved_or_foreign_annotations"
+      ]
+    }
+  ],
+  "poc_supported": [
+    {
+      "name": "bsc_0x6f50cffecd4e00ecf7e442774c08c089450b62ca.sol",
+      "project": "BYToken",
+      "evidence_origin": "poc_supported_statement",
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-06/BYToken_exp.sol",
+      "source": "https://bscscan.com/address/0x6f50cffecd4e00ecf7e442774c08c089450b62ca#code",
+      "clean_lines": [
+        3656
+      ],
+      "poc_statement_checks": [
+        {
+          "line": 3656,
+          "expected_substring": "function triggerAutoBurn() external {",
+          "matched": true,
+          "actual": "function triggerAutoBurn() external {"
+        },
+        {
+          "line": 3657,
+          "expected_substring": "_autoBurn(true);",
+          "matched": true,
+          "actual": "_autoBurn(true);"
+        }
+      ]
+    },
+    {
+      "name": "bsc_0xc748673057861a797275cd8a068abb95a902e8de.sol",
+      "project": "BabyDogeCoin02",
+      "evidence_origin": "poc_supported_statement",
+      "poc": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-06/BabyDogeCoin02_exp.sol",
+      "source": "https://bscscan.com/address/0xc748673057861a797275cd8a068abb95a902e8de#code",
+      "clean_lines": [
+        1061
+      ],
+      "poc_statement_checks": [
+        {
+          "line": 1061,
+          "expected_substring": "swapTokensForEth(half); // <- this breaks the ETH -> HATE swap when swap+liquify is triggered",
+          "matched": true,
+          "actual": "swapTokensForEth(half); // <- this breaks the ETH -> HATE swap when swap+liquify is triggered"
+        }
+      ]
+    }
+  ],
+  "excluded_fixed": [
+    "bsc_0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3.sol"
+  ]
+}

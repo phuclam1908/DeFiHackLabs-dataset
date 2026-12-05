@@ -3,2526 +3,1000 @@
     "name": "eth_0x863df6bfa4469f3ead0be8f9f2aae51c91a907b4.sol",
     "path": "dataset/access_control/eth_0x863df6bfa4469f3ead0be8f9f2aae51c91a907b4.sol",
     "pragma": "0.4.10",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2017-11/Parity_kill_exp.sol",
+    "source": "https://etherscan.io/address/0x863df6bfa4469f3ead0be8f9f2aae51c91a907b4#code",
     "vulnerabilities": [
       {
         "lines": [
           220
         ],
-        "category": "access_control",
-        "function_range": [
-          220,
-          223
-        ]
+        "category": "access_control"
       }
-    ],
-    "project": "Parity",
-    "date": "20171106",
-    "contract_name": "WalletLibrary",
-    "chain": "eth",
-    "address": "0x863df6bfa4469f3ead0be8f9f2aae51c91a907b4",
-    "functions": "initWallet",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "eth_0x5f58058c0ec971492166763c8c22632b583f667f.sol",
     "path": "dataset/access_control/eth_0x5f58058c0ec971492166763c8c22632b583f667f.sol",
     "pragma": "0.4.26",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2020-06/Bancor_exp.sol",
+    "source": "https://etherscan.io/address/0x5f58058c0ec971492166763c8c22632b583f667f#code",
     "vulnerabilities": [
       {
         "lines": [
           548
         ],
-        "category": "access_control",
-        "function_range": [
-          548,
-          550
-        ]
+        "category": "access_control"
       }
-    ],
-    "project": "Bancor Protocol",
-    "date": "20200618",
-    "contract_name": "BancorNetwork",
-    "chain": "eth",
-    "address": "0x5f58058c0ec971492166763c8c22632b583f667f",
-    "functions": "safeTransferFrom",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "eth_0x051ebd717311350f1684f89335bed4abd083a2b6.sol",
     "path": "dataset/access_control/eth_0x051ebd717311350f1684f89335bed4abd083a2b6.sol",
     "pragma": "0.6.9",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-03/dodo_flashloan_exp.sol",
+    "source": "https://etherscan.io/address/0x051ebd717311350f1684f89335bed4abd083a2b6#code",
     "vulnerabilities": [
       {
         "lines": [
-          1416
+          1425
         ],
-        "category": "access_control",
-        "function_range": [
-          1416,
-          1466
-        ]
+        "category": "access_control"
       }
-    ],
-    "project": "DODO",
-    "date": "20210308",
-    "contract_name": "DVM",
-    "chain": "eth",
-    "address": "0x051ebd717311350f1684f89335bed4abd083a2b6",
-    "functions": "init",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "eth_0xf0b7de03134857391d8d43ed48e20edf21461097.sol",
     "path": "dataset/access_control/eth_0xf0b7de03134857391d8d43ed48e20edf21461097.sol",
     "pragma": "0.5.17",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-06/88mph_exp.sol",
+    "source": "https://etherscan.io/address/0xf0b7de03134857391d8d43ed48e20edf21461097#code",
     "vulnerabilities": [
       {
         "lines": [
           1092
         ],
-        "category": "access_control",
-        "function_range": [
-          1092,
-          1110
-        ]
+        "category": "access_control"
       }
-    ],
-    "project": "88mph",
-    "date": "20210607",
-    "contract_name": "NFT",
-    "chain": "eth",
-    "address": "0xF0b7DE03134857391d8D43Ed48e20EDF21461097",
-    "functions": "init",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "eth_0x50f5474724e0ee42d9a4e711ccfb275809fd6d4a.sol",
     "path": "dataset/access_control/eth_0x50f5474724e0ee42d9a4e711ccfb275809fd6d4a.sol",
     "pragma": "0.5.9",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-02/Sandbox_exp.sol",
+    "source": "https://etherscan.io/address/0x50f5474724e0ee42d9a4e711ccfb275809fd6d4a#code",
     "vulnerabilities": [
       {
         "lines": [
           545
         ],
-        "category": "access_control",
-        "function_range": [
-          545,
-          550
-        ]
+        "category": "access_control"
       }
-    ],
-    "project": "Sandbox LAND",
-    "date": "20220208",
-    "contract_name": "Land",
-    "chain": "eth",
-    "address": "0x50f5474724e0ee42d9a4e711ccfb275809fd6d4a",
-    "functions": "_burn",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 2000,
-      "via_ir": false,
-      "evm": "petersburg"
-    }
+    ]
   },
   {
     "name": "bsc_0xd55f01b4b51b7f48912cd8ca3cdd8070a1a9dba5.sol",
     "path": "dataset/access_control/bsc_0xd55f01b4b51b7f48912cd8ca3cdd8070a1a9dba5.sol",
     "pragma": "0.5.16",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-04/Rikkei_exp.sol",
+    "source": "https://bscscan.com/address/0xd55f01b4b51b7f48912cd8ca3cdd8070a1a9dba5#code",
     "vulnerabilities": [
       {
         "lines": [
           2916
         ],
-        "category": "access_control",
-        "function_range": [
-          2916,
-          2918
-        ]
+        "category": "access_control"
       }
-    ],
-    "project": "Rikkei Finance",
-    "date": "20220415",
-    "contract_name": "SimplePriceOracle",
-    "chain": "bsc",
-    "address": "0xd55f01b4b51b7f48912cd8ca3cdd8070a1a9dba5",
-    "functions": "setOracleData",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "bsc_0x0288fba0bf19072d30490a0f3c81cd9b0634258a.sol",
     "path": "dataset/access_control/bsc_0x0288fba0bf19072d30490a0f3c81cd9b0634258a.sol",
     "pragma": "0.8.12",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-06/Gym_2_exp.sol",
+    "source": "https://bscscan.com/address/0x0288fba0bf19072d30490a0f3c81cd9b0634258a#code",
     "vulnerabilities": [
       {
         "lines": [
-          1861
+          1866
         ],
-        "category": "access_control",
-        "function_range": [
-          1861,
-          1869
-        ]
+        "category": "access_control"
       }
-    ],
-    "project": "GYMNetwork",
-    "date": "20220608",
-    "contract_name": "GymSinglePool",
-    "chain": "bsc",
-    "address": "0x0288fba0bf19072d30490a0f3c81cd9b0634258a",
-    "functions": "depositFromOtherContract",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
-  },
-  {
-    "name": "bsc_0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3.sol",
-    "path": "dataset/access_control/bsc_0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3.sol",
-    "pragma": "0.8.12",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-06/Gym_2_exp.sol",
-    "vulnerabilities": [
-      {
-        "lines": [
-          1920
-        ],
-        "category": "access_control",
-        "function_range": [
-          1920,
-          1930
-        ]
-      }
-    ],
-    "project": "GYMNetwork",
-    "date": "20220608",
-    "contract_name": "GymSinglePool",
-    "chain": "bsc",
-    "address": "0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3",
-    "functions": "depositFromOtherContract",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "bsc_0x2287c04a15bb11ad1358ba5702c1c95e2d13a5e0.sol",
     "path": "dataset/access_control/bsc_0x2287c04a15bb11ad1358ba5702c1c95e2d13a5e0.sol",
     "pragma": "0.8.7",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-07/SpaceGodzilla_exp.sol",
+    "source": "https://bscscan.com/address/0x2287c04a15bb11ad1358ba5702c1c95e2d13a5e0#code",
     "vulnerabilities": [
       {
         "lines": [
           1230
         ],
-        "category": "access_control",
-        "function_range": [
-          1230,
-          1234
-        ]
+        "category": "access_control"
       }
-    ],
-    "project": "SpaceGodzilla",
-    "date": "20220713",
-    "contract_name": "SpaceGodzilla",
-    "chain": "bsc",
-    "address": "0x2287c04a15bb11ad1358ba5702c1c95e2d13a5e0",
-    "functions": "swapAndLiquifyStepv1",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": false,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "eth_0xb92336759618f55bd0f8313bd843604592e27bd8.sol",
     "path": "dataset/access_control/eth_0xb92336759618f55bd0f8313bd843604592e27bd8.sol",
     "pragma": "0.7.6",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-08/NomadBridge_exp.sol",
+    "source": "https://etherscan.io/address/0xb92336759618f55bd0f8313bd843604592e27bd8#code",
     "vulnerabilities": [
       {
         "lines": [
-          2050
+          2056
         ],
-        "category": "access_control",
-        "function_range": [
-          2050,
-          2075
-        ]
+        "category": "access_control"
       }
-    ],
-    "project": "Nomad Bridge",
-    "date": "20220802",
-    "contract_name": "Replica",
-    "chain": "eth",
-    "address": "0xb92336759618f55bd0f8313bd843604592e27bd8",
-    "functions": "process",
-    "line_source": "notion_marked",
-    "address_source": "poc_header",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 999999,
-      "via_ir": false,
-      "evm": "istanbul"
-    }
+    ]
   },
   {
     "name": "bsc_0xcff086ead392ccb39c49ecda8c974ad5238452ac.sol",
     "path": "dataset/access_control/bsc_0xcff086ead392ccb39c49ecda8c974ad5238452ac.sol",
     "pragma": "0.8.6",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-10/Carrot_exp.sol",
+    "source": "https://bscscan.com/address/0xcff086ead392ccb39c49ecda8c974ad5238452ac#code",
     "vulnerabilities": [
       {
         "lines": [
-          1403
+          1404
         ],
-        "category": "access_control",
-        "function_range": [
-          1403,
-          1405
-        ]
+        "category": "access_control"
       },
       {
         "lines": [
-          1403
+          1404
         ],
-        "category": "unchecked_low_level_calls",
-        "function_range": [
-          1403,
-          1405
-        ]
+        "category": "unchecked_low_level_calls"
       }
-    ],
-    "project": "Carrot",
-    "date": "20221010",
-    "contract_name": "token",
-    "chain": "bsc",
-    "address": "0xcFF086EaD392CcB39C49eCda8C974ad5238452aC",
-    "functions": "transReward",
-    "line_source": "notion_marked",
-    "address_source": "poc_header",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": false,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "eth_0xd2869042e12a3506100af1d192b5b04d65137941.sol",
     "path": "dataset/access_control/eth_0xd2869042e12a3506100af1d192b5b04d65137941.sol",
     "pragma": "0.8.4",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-10/Templedao_exp.sol",
+    "source": "https://etherscan.io/address/0xd2869042e12a3506100af1d192b5b04d65137941#code",
     "vulnerabilities": [
       {
         "lines": [
           1170
         ],
-        "category": "access_control",
-        "function_range": [
-          1170,
-          1173
-        ]
+        "category": "access_control"
       }
-    ],
-    "project": "Templedao",
-    "date": "20221011",
-    "contract_name": "StaxLPStaking",
-    "chain": "eth",
-    "address": "0xd2869042e12a3506100af1d192b5b04d65137941",
-    "functions": "migrateStake",
-    "line_source": "notion_marked",
-    "address_source": "poc_header",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 999999,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "eth_0x418c24191ae947a78c99fdc0e45a1f96afb254be.sol",
     "path": "dataset/access_control/eth_0x418c24191ae947a78c99fdc0e45a1f96afb254be.sol",
     "pragma": "0.8.7",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-10/Uerii_exp.sol",
+    "source": "https://etherscan.io/address/0x418c24191ae947a78c99fdc0e45a1f96afb254be#code",
     "vulnerabilities": [
       {
         "lines": [
           490
         ],
-        "category": "access_control",
-        "function_range": [
-          490,
-          493
-        ]
+        "category": "access_control"
       }
-    ],
-    "project": "Uerii",
-    "date": "20221017",
-    "contract_name": "Token",
-    "chain": "eth",
-    "address": "0x418c24191ae947a78c99fdc0e45a1f96afb254be",
-    "functions": "mint",
-    "line_source": "notion_marked",
-    "address_source": "poc_header",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": false,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "bsc_0xe9bc03ef08e991a99f1bd095a8590499931dcc30.sol",
     "path": "dataset/access_control/bsc_0xe9bc03ef08e991a99f1bd095a8590499931dcc30.sol",
     "pragma": "0.8.9",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-10/HPAY_exp.sol",
+    "source": "https://bscscan.com/address/0xe9bc03ef08e991a99f1bd095a8590499931dcc30#code",
     "vulnerabilities": [
       {
         "lines": [
           3749
         ],
-        "category": "access_control",
-        "function_range": [
-          3749,
-          3752
-        ]
+        "category": "access_control"
       }
-    ],
-    "project": "HPAY",
-    "date": "20221018",
-    "contract_name": "MintableAutoCompundRelockBonus",
-    "chain": "bsc",
-    "address": "0xe9bc03ef08e991a99f1bd095a8590499931dcc30",
-    "functions": "setToken",
-    "line_source": "notion_marked",
-    "address_source": "poc_header",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "bsc_0x70678291bddfd95498d1214be368e19e882f7614.sol",
     "path": "dataset/access_control/bsc_0x70678291bddfd95498d1214be368e19e882f7614.sol",
     "pragma": "0.8.13",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-11/AUR_exp.sol",
+    "source": "https://bscscan.com/address/0x70678291bddfd95498d1214be368e19e882f7614#code",
     "vulnerabilities": [
       {
         "lines": [
           575
         ],
-        "category": "access_control",
-        "function_range": [
-          575,
-          577
-        ]
+        "category": "access_control"
       }
-    ],
-    "project": "AurumNodePool (AUR)",
-    "date": "20221122",
-    "contract_name": "AurumNodePool",
-    "chain": "bsc",
-    "address": "0x70678291bDDfd95498d1214BE368e19e882f7614",
-    "functions": "changeRewardPerNode",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "bsc_0x4e87880a72f6896e7e0a635a5838ffc89b13bd17.sol",
     "path": "dataset/access_control/bsc_0x4e87880a72f6896e7e0a635a5838ffc89b13bd17.sol",
     "pragma": "0.8.15",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-11/MBC_ZZSH_exp.sol",
+    "source": "https://bscscan.com/address/0x4e87880a72f6896e7e0a635a5838ffc89b13bd17#code",
     "vulnerabilities": [
       {
         "lines": [
           1260
         ],
-        "category": "access_control",
-        "function_range": [
-          1260,
-          1264
-        ]
+        "category": "access_control"
       }
-    ],
-    "project": "MBC",
-    "date": "20221129",
-    "contract_name": "MBC",
-    "chain": "bsc",
-    "address": "0x4e87880a72f6896e7e0a635a5838ffc89b13bd17",
-    "functions": "swapAndLiquifyStepv1",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "bsc_0xd3d4b46db01c006fb165879f343fc13174a1ceeb.sol",
     "path": "dataset/access_control/bsc_0xd3d4b46db01c006fb165879f343fc13174a1ceeb.sol",
     "pragma": "0.8.7",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-03/BIGFI_exp.sol",
+    "source": "https://bscscan.com/address/0xd3d4b46db01c006fb165879f343fc13174a1ceeb#code",
     "vulnerabilities": [
       {
         "lines": [
           830
         ],
-        "category": "access_control",
-        "function_range": [
-          830,
-          832
-        ]
+        "category": "access_control"
       }
-    ],
-    "project": "BIGFI",
-    "date": "20230322",
-    "contract_name": "DxBurnToken",
-    "chain": "bsc",
-    "address": "0xd3d4B46Db01C006Fb165879f343fc13174a1cEeB",
-    "functions": "burn",
-    "line_source": "notion_marked",
-    "address_source": "poc_body_name_match",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
-    "name": "bsc_0x42981d0bfbaf196529376ee702f2a9eb9092fcb5.sol",
-    "path": "dataset/access_control/bsc_0x42981d0bfbaf196529376ee702f2a9eb9092fcb5.sol",
-    "pragma": "0.8.11",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-03/safeMoon_exp.sol",
+    "name": "bsc_0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a.sol",
+    "path": "dataset/access_control/bsc_0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a.sol",
+    "pragma": "0.6.12",
+    "source": "https://bscscan.com/address/0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a#code",
     "vulnerabilities": [
       {
         "lines": [
-          1763
+          1734
         ],
-        "category": "access_control",
-        "function_range": [
-          1763,
-          1768
-        ]
+        "category": "access_control"
       }
-    ],
-    "project": "SafeMoon",
-    "date": "20230328",
-    "contract_name": "TransparentUpgradeableProxy",
-    "chain": "bsc",
-    "address": "0x42981d0bfbAf196529376EE702F2a9Eb9092fcB5",
-    "functions": "burn",
-    "line_source": "notion_marked",
-    "address_source": "poc_body_name_match",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "eth_0x044b75f554b886a065b9567891e45c79542d7357.sol",
     "path": "dataset/access_control/eth_0x044b75f554b886a065b9567891e45c79542d7357.sol",
     "pragma": "0.8.10",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-04/Sushi_Router_exp.sol",
+    "source": "https://etherscan.io/address/0x044b75f554b886a065b9567891e45c79542d7357#code",
     "vulnerabilities": [
       {
         "lines": [
-          947
+          953
         ],
-        "category": "access_control",
-        "function_range": [
-          947,
-          956
-        ]
+        "category": "access_control"
       }
-    ],
-    "project": "SushiSwap",
-    "date": "20230409",
-    "contract_name": "RouteProcessor2",
-    "chain": "eth",
-    "address": "0x044b75f554b886A065b9567891e45c79542d7357",
-    "functions": "processRoute",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 10000000,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "bsc_0x274b3e185c9c8f4ddef79cb9a8dc0d94f73a7675.sol",
     "path": "dataset/access_control/bsc_0x274b3e185c9c8f4ddef79cb9a8dc0d94f73a7675.sol",
     "pragma": "0.8.4",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-05/SELLC_exp.sol",
+    "source": "https://bscscan.com/address/0x274b3e185c9c8f4ddef79cb9a8dc0d94f73a7675#code",
     "vulnerabilities": [
       {
         "lines": [
-          547
-        ],
-        "category": "access_control",
-        "function_range": [
           547,
-          564
-        ]
+          562
+        ],
+        "category": "access_control"
       }
-    ],
-    "project": "SellToken01",
-    "date": "20230511",
-    "contract_name": "StakingRewards",
-    "chain": "bsc",
-    "address": "0x274b3e185c9c8f4ddef79cb9a8dc0d94f73a7675",
-    "functions": "addLiquidity",
-    "line_source": "notion_marked",
-    "address_source": "poc_header",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "bsc_0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508.sol",
     "path": "dataset/access_control/bsc_0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508.sol",
     "pragma": "0.8.18",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-04/SATX_exp.sol",
+    "source": "https://bscscan.com/address/0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508#code",
     "vulnerabilities": [
       {
         "lines": [
-          449
+          986
         ],
-        "category": "access_control",
-        "function_range": [
-          449,
-          459
-        ]
-      },
-      {
-        "lines": [
-          968
-        ],
-        "category": "access_control",
-        "function_range": [
-          968,
-          1026
-        ]
+        "category": "access_control"
       }
-    ],
-    "project": "SATX",
-    "date": "20240416",
-    "contract_name": "SATX",
-    "chain": "bsc",
-    "address": "0xFd80a436dA2F4f4C42a5dBFA397064CfEB7D9508",
-    "functions": "_transfer",
-    "line_source": "notion_marked",
-    "address_source": "poc_header",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "eth_0x354cca2f55dde182d36fe34d673430e226a3cb8c.sol",
     "path": "dataset/access_control/eth_0x354cca2f55dde182d36fe34d673430e226a3cb8c.sol",
     "pragma": "0.8.20",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-04/XBridge_exp.sol",
+    "source": "https://etherscan.io/address/0x354cca2f55dde182d36fe34d673430e226a3cb8c#code",
     "vulnerabilities": [
       {
         "lines": [
           1298
         ],
-        "category": "access_control",
-        "function_range": [
-          1298,
-          1338
-        ]
+        "category": "access_control"
       }
-    ],
-    "project": "XBridge",
-    "date": "20240424",
-    "contract_name": "XBridge",
-    "chain": "eth",
-    "address": "0x354cca2f55dde182d36fe34d673430e226a3cb8c",
-    "functions": "listToken",
-    "line_source": "notion_marked",
-    "address_source": "poc_header",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": true,
-      "evm": "paris"
-    }
+    ]
   },
   {
     "name": "bsc_0xa608985f5b40cdf6862bec775207f84280a91e3a.sol",
     "path": "dataset/access_control/bsc_0xa608985f5b40cdf6862bec775207f84280a91e3a.sol",
     "pragma": "0.8.24",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-04/NGFS_exp.sol",
+    "source": "https://bscscan.com/address/0xa608985f5b40cdf6862bec775207f84280a91e3a#code",
     "vulnerabilities": [
       {
         "lines": [
           1165
         ],
-        "category": "access_control",
-        "function_range": [
-          1165,
-          1171
-        ]
+        "category": "access_control"
       }
-    ],
-    "project": "NGFS",
-    "date": "20240425",
-    "contract_name": "NGFSToken",
-    "chain": "bsc",
-    "address": "0xa608985f5b40cdf6862bec775207f84280a91e3a",
-    "functions": "reserveMultiSync",
-    "line_source": "notion_marked",
-    "address_source": "poc_header",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "base_0x75ac62ea5d058a7f88f0c3a5f8f73195277c93da.sol",
     "path": "dataset/access_control/base_0x75ac62ea5d058a7f88f0c3a5f8f73195277c93da.sol",
     "pragma": "0.8.25",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-05/TSURU_exp.sol",
+    "source": "https://basescan.org/address/0x75ac62ea5d058a7f88f0c3a5f8f73195277c93da#code",
     "vulnerabilities": [
       {
         "lines": [
           1845
         ],
-        "category": "access_control",
-        "function_range": [
-          1845,
-          1860
-        ]
+        "category": "access_control"
       }
-    ],
-    "project": "TSURU",
-    "date": "20240510",
-    "contract_name": "TSURUWrapper",
-    "chain": "base",
-    "address": "0x75Ac62EA5D058A7F88f0C3a5F8f73195277c93dA",
-    "functions": "onERC1155Received",
-    "line_source": "notion_marked",
-    "address_source": "poc_header",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": false,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "bsc_0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f.sol",
     "path": "dataset/access_control/bsc_0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f.sol",
     "pragma": "0.8.24",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-05/MetaDragon_exp.sol",
+    "source": "https://bscscan.com/address/0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f#code",
     "vulnerabilities": [
       {
         "lines": [
-          968
+          978
         ],
-        "category": "access_control",
-        "function_range": [
-          968,
-          997
-        ]
+        "category": "access_control"
       }
-    ],
-    "project": "MetaDragon",
-    "date": "20240529",
-    "contract_name": "P404Token",
-    "chain": "bsc",
-    "address": "0xEF1f39d8391cdDcaee62b8b383cB992F46a6ce4f",
-    "functions": "_update",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "bsc_0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6.sol",
     "path": "dataset/access_control/bsc_0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6.sol",
     "pragma": "0.8.14",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-05/LegendaryMoneyMonNft_exp.sol",
+    "source": "https://bscscan.com/address/0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6#code",
     "vulnerabilities": [
       {
         "lines": [
-          936
+          943
         ],
-        "category": "access_control",
-        "function_range": [
-          936,
-          944
-        ]
+        "category": "access_control"
       }
-    ],
-    "project": "LegendaryMoneyMonNft",
-    "date": "20260528",
-    "contract_name": "LegendaryMoneyMonNft",
-    "chain": "bsc",
-    "address": "0x92D60629FF5d53a0098B51E9b1D59546D1D8e5B6",
-    "functions": "recoverSigner",
-    "line_source": "notion_marked",
-    "address_source": "poc_header",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
-  },
-  {
-    "name": "bsc_0x6f50cffecd4e00ecf7e442774c08c089450b62ca.sol",
-    "path": "dataset/access_control/bsc_0x6f50cffecd4e00ecf7e442774c08c089450b62ca.sol",
-    "pragma": "0.8.20",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-06/BYToken_exp.sol",
-    "vulnerabilities": [
-      {
-        "lines": [
-          3656
-        ],
-        "category": "access_control",
-        "function_range": [
-          3656,
-          3658
-        ]
-      }
-    ],
-    "project": "BYToken",
-    "date": "20260604",
-    "contract_name": "BYToken",
-    "chain": "bsc",
-    "address": "0x6f50cffEcd4e00EcF7E442774C08c089450B62Ca",
-    "functions": "triggerAutoBurn",
-    "line_source": "notion_marked",
-    "address_source": "poc_header",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 1,
-      "via_ir": true,
-      "evm": "london"
-    }
+    ]
   },
   {
     "name": "eth_0xc5d105e63711398af9bbff092d4b6769c82f793d.sol",
     "path": "dataset/arithmetic/eth_0xc5d105e63711398af9bbff092d4b6769c82f793d.sol",
     "pragma": "0.4.19",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2018-04/BEC_exp.sol",
+    "source": "https://etherscan.io/address/0xc5d105e63711398af9bbff092d4b6769c82f793d#code",
     "vulnerabilities": [
       {
         "lines": [
-          256
+          258
         ],
-        "category": "arithmetic",
-        "function_range": [
-          256,
-          268
-        ]
+        "category": "arithmetic"
       }
-    ],
-    "project": "Beauty Chain",
-    "date": "20180422",
-    "contract_name": "BecToken",
-    "chain": "eth",
-    "address": "0xc5d105e63711398af9bbff092d4b6769c82f793d",
-    "functions": "batchTransfer",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": false,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "eth_0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5.sol",
     "path": "dataset/arithmetic/eth_0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5.sol",
     "pragma": "0.7.4",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2020-12/Cover_exp.sol",
+    "source": "https://etherscan.io/address/0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5#code",
     "vulnerabilities": [
       {
         "lines": [
-          693
+          696,
+          703,
+          704,
+          716,
+          728,
+          729
         ],
-        "category": "arithmetic",
-        "function_range": [
-          693,
-          705
-        ]
-      },
-      {
-        "lines": [
-          713
-        ],
-        "category": "arithmetic",
-        "function_range": [
-          713,
-          733
-        ]
+        "category": "arithmetic"
       }
-    ],
-    "project": "Cover Protocol",
-    "date": "20201229",
-    "contract_name": "Blacksmith",
-    "chain": "eth",
-    "address": "0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5",
-    "functions": "deposit;claimRewards",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
-    "name": "bsc_0xa943ea143cd7e79806d670f4a7cf08f8922a454f.sol",
-    "path": "dataset/arithmetic/bsc_0xa943ea143cd7e79806d670f4a7cf08f8922a454f.sol",
+    "name": "bsc_0x9b9bad4c6513e0ff3fb77c739359d59601c7caff.sol",
+    "path": "dataset/arithmetic/bsc_0x9b9bad4c6513e0ff3fb77c739359d59601c7caff.sol",
     "pragma": "0.5.16",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-04/Uranium_exp.sol",
+    "source": "https://bscscan.com/address/0x9b9bad4c6513e0ff3fb77c739359d59601c7caff#code",
     "vulnerabilities": [
       {
         "lines": [
-          450
+          471,
+          472,
+          473
         ],
-        "category": "arithmetic",
-        "function_range": [
-          450,
-          478
-        ]
+        "category": "arithmetic"
       }
-    ],
-    "project": "Uranium",
-    "date": "20210428",
-    "contract_name": "UraniumFactory",
-    "chain": "bsc",
-    "address": "0xA943eA143cd7E79806d670f4a7cf08F8922a454F",
-    "functions": "swap",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 999999,
-      "via_ir": false,
-      "evm": "istanbul"
-    }
+    ]
   },
   {
-    "name": "bsc_0x819eea71d3f93bb604816f1797d4828c90219b5d.sol",
-    "path": "dataset/arithmetic/bsc_0x819eea71d3f93bb604816f1797d4828c90219b5d.sol",
+    "name": "bsc_0x81ef2bc1e02fee5414e46accc6ae14d833eebba0.sol",
+    "path": "dataset/arithmetic/bsc_0x81ef2bc1e02fee5414e46accc6ae14d833eebba0.sol",
     "pragma": "0.6.12",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-05/PancakeBunny_exp.sol",
+    "source": "https://bscscan.com/address/0x81ef2bc1e02fee5414e46accc6ae14d833eebba0#code",
     "vulnerabilities": [
       {
         "lines": [
-          1605
+          888
         ],
-        "category": "arithmetic",
-        "function_range": [
-          1605,
-          1636
-        ]
+        "category": "arithmetic"
       }
-    ],
-    "project": "PancakeBunny",
-    "date": "20210519",
-    "contract_name": "BunnyMinterV2",
-    "chain": "bsc",
-    "address": "0x819eea71d3f93bb604816f1797d4828c90219b5d",
-    "functions": "valueOfAsset",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": "istanbul"
-    }
+    ]
   },
   {
     "name": "bsc_0x109ea28dbdea5e6ec126fbc8c33845dfe812a300.sol",
     "path": "dataset/arithmetic/bsc_0x109ea28dbdea5e6ec126fbc8c33845dfe812a300.sol",
     "pragma": "0.6.12",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-06/PancakeHunny_exp.sol",
+    "source": "https://bscscan.com/address/0x109ea28dbdea5e6ec126fbc8c33845dfe812a300#code",
     "vulnerabilities": [
       {
         "lines": [
-          2966
+          2970
         ],
-        "category": "arithmetic",
-        "function_range": [
-          2966,
-          2982
-        ]
+        "category": "arithmetic"
       }
-    ],
-    "project": "PancakeHunny",
-    "date": "20210603",
-    "contract_name": "HunnyMinter",
-    "chain": "bsc",
-    "address": "0x109Ea28dbDea5E6ec126FbC8c33845DFe812a300",
-    "functions": "mintFor",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "poly_0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95.sol",
     "path": "dataset/arithmetic/poly_0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95.sol",
     "pragma": "0.6.12",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-06/SafeDollar_exp.sol",
+    "source": "https://polygonscan.com/address/0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95#code",
     "vulnerabilities": [
       {
         "lines": [
-          1567
+          1958
         ],
-        "category": "arithmetic",
-        "function_range": [
-          1567,
-          1583
-        ]
-      },
-      {
-        "lines": [
-          1910
-        ],
-        "category": "arithmetic",
-        "function_range": [
-          1910,
-          1969
-        ]
+        "category": "arithmetic"
       }
-    ],
-    "project": "SafeDollar",
-    "date": "20210628",
-    "contract_name": "MTokenERC777",
-    "chain": "poly",
-    "address": "0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95",
-    "functions": "_move",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 9999,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "eth_0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1.sol",
     "path": "dataset/arithmetic/eth_0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1.sol",
     "pragma": "0.8.0",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-09/Nimbus_exp.sol",
+    "source": "https://etherscan.io/address/0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1#code",
     "vulnerabilities": [
       {
         "lines": [
-          366
+          406,
+          407,
+          408
         ],
-        "category": "arithmetic",
-        "function_range": [
-          366,
-          413
-        ]
+        "category": "arithmetic"
       }
-    ],
-    "project": "Nimbus Platform",
-    "date": "20210915",
-    "contract_name": "NimbusPair",
-    "chain": "eth",
-    "address": "0xc0A6B8c534FaD86dF8FA1AbB17084A70F86EDDc1",
-    "functions": "swap",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 999999,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "eth_0xb3fb1d01b07a706736ca175f827e4f56021b85de.sol",
     "path": "dataset/arithmetic/eth_0xb3fb1d01b07a706736ca175f827e4f56021b85de.sol",
     "pragma": "0.7.5",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-03/Umbrella_exp.sol",
+    "source": "https://etherscan.io/address/0xb3fb1d01b07a706736ca175f827e4f56021b85de#code",
     "vulnerabilities": [
       {
         "lines": [
-          1536
+          1541
         ],
-        "category": "arithmetic",
-        "function_range": [
-          1536,
-          1546
-        ]
+        "category": "arithmetic"
       }
-    ],
-    "project": "Umbrella Network",
-    "date": "20220320",
-    "contract_name": "StakingRewards",
-    "chain": "eth",
-    "address": "0xb3fb1d01b07a706736ca175f827e4f56021b85de",
-    "functions": "_withdraw",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": false,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "bsc_0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea.sol",
     "path": "dataset/arithmetic/bsc_0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea.sol",
     "pragma": "0.6.12",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-04/Zeed_exp.sol",
+    "source": "https://bscscan.com/address/0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea#code",
     "vulnerabilities": [
       {
         "lines": [
-          854
+          863,
+          866,
+          869
         ],
-        "category": "arithmetic",
-        "function_range": [
-          854,
-          871
-        ]
+        "category": "arithmetic"
       }
-    ],
-    "project": "Zeed Finance",
-    "date": "20220421",
-    "contract_name": "YEED",
-    "chain": "bsc",
-    "address": "0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea",
-    "functions": "_takeReward",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": false,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "eth_0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf.sol",
     "path": "dataset/arithmetic/eth_0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf.sol",
     "pragma": "0.8.15",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-06/Snood_exp.sol",
+    "source": "https://etherscan.io/address/0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf#code",
     "vulnerabilities": [
       {
         "lines": [
-          2182
+          2183
         ],
-        "category": "arithmetic",
-        "function_range": [
-          2182,
-          2184
-        ]
+        "category": "arithmetic"
       }
-    ],
-    "project": "SNOOD",
-    "date": "20220618",
-    "contract_name": "SchnoodleV9",
-    "chain": "eth",
-    "address": "0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf",
-    "functions": "_spendAllowance",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": "london"
-    }
+    ]
   },
   {
     "name": "bsc_0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe.sol",
     "path": "dataset/arithmetic/bsc_0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe.sol",
     "pragma": "0.8.7",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-09/DPC_exp.sol",
+    "source": "https://bscscan.com/address/0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe#code",
     "vulnerabilities": [
       {
         "lines": [
-          1229
+          1235,
+          1276
         ],
-        "category": "arithmetic",
-        "function_range": [
-          1229,
-          1244
-        ]
-      },
-      {
-        "lines": [
-          1247
-        ],
-        "category": "arithmetic",
-        "function_range": [
-          1247,
-          1280
-        ]
+        "category": "arithmetic"
       }
-    ],
-    "project": "DPC",
-    "date": "20220910",
-    "contract_name": "DPC",
-    "chain": "bsc",
-    "address": "0xB75cA3C3e99747d0e2F6e75A9fBD17F5Ac03cebE",
-    "functions": "claimStakeLp;getClaimQuota",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
-    "name": "bsc_0x4bbfae575dd47bcfd5770ab4bc54eb83db088888.sol",
-    "path": "dataset/arithmetic/bsc_0x4bbfae575dd47bcfd5770ab4bc54eb83db088888.sol",
+    "name": "bsc_0x335ddce3f07b0bdafc03f56c1b30d3b269366666.sol",
+    "path": "dataset/arithmetic/bsc_0x335ddce3f07b0bdafc03f56c1b30d3b269366666.sol",
     "pragma": "0.8.4",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-10/RL_exp.sol",
+    "source": "https://bscscan.com/address/0x335ddce3f07b0bdafc03f56c1b30d3b269366666#code",
     "vulnerabilities": [
       {
         "lines": [
-          1107
+          243,
+          263
         ],
-        "category": "arithmetic",
-        "function_range": [
-          1107,
-          1121
-        ]
-      },
-      {
-        "lines": [
-          1123
-        ],
-        "category": "arithmetic",
-        "function_range": [
-          1123,
-          1134
-        ]
+        "category": "arithmetic"
       }
-    ],
-    "project": "RL Token",
-    "date": "20221001",
-    "contract_name": "RLToken",
-    "chain": "bsc",
-    "address": "0x4bbfae575dd47bcfd5770ab4bc54eb83db088888",
-    "functions": "distributeAirdrop;getUserUnclaimedRewards",
-    "line_source": "notion_marked",
-    "address_source": "poc_header",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": false,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "bsc_0x32b166e082993af6598a89397e82e123ca44e74e.sol",
     "path": "dataset/arithmetic/bsc_0x32b166e082993af6598a89397e82e123ca44e74e.sol",
     "pragma": "0.6.12",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-10/HEALTH_exp.sol",
+    "source": "https://bscscan.com/address/0x32b166e082993af6598a89397e82e123ca44e74e#code",
     "vulnerabilities": [
       {
         "lines": [
-          777
+          796,
+          797,
+          798
         ],
-        "category": "arithmetic",
-        "function_range": [
-          777,
-          817
-        ]
+        "category": "arithmetic"
       }
-    ],
-    "project": "HEALTH",
-    "date": "20221020",
-    "contract_name": "token",
-    "chain": "bsc",
-    "address": "0x32B166e082993Af6598a89397E82e123ca44e74E",
-    "functions": "_transfer",
-    "line_source": "notion_marked",
-    "address_source": "poc_header",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "avax_0xc007f27b757a782c833c568f5851ae1dfe0e6ec7.sol",
     "path": "dataset/arithmetic/avax_0xc007f27b757a782c833c568f5851ae1dfe0e6ec7.sol",
     "pragma": "0.8.15",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-02/Platypus_exp.sol",
+    "source": "https://snowtrace.io/address/0xc007f27b757a782c833c568f5851ae1dfe0e6ec7#code",
     "vulnerabilities": [
       {
         "lines": [
-          2092
+          2097
         ],
-        "category": "arithmetic",
-        "function_range": [
-          2092,
-          2118
-        ]
+        "category": "arithmetic"
       }
-    ],
-    "project": "Platypusdefi",
-    "date": "20230217",
-    "contract_name": "MasterPlatypusV4",
-    "chain": "avax",
-    "address": "0xc007f27b757a782c833c568f5851ae1dfe0e6ec7",
-    "functions": "emergencyWithdraw",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": true,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "bsc_0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9.sol",
     "path": "dataset/arithmetic/bsc_0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9.sol",
     "pragma": "0.8.13",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-02/DYNA_exp.sol",
+    "source": "https://bscscan.com/address/0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9#code",
     "vulnerabilities": [
       {
         "lines": [
-          504
+          519
         ],
-        "category": "arithmetic",
-        "function_range": [
-          504,
-          523
-        ]
+        "category": "arithmetic"
       }
-    ],
-    "project": "DYNA",
-    "date": "20230222",
-    "contract_name": "StakingDYNA",
-    "chain": "bsc",
-    "address": "0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9",
-    "functions": "deposit",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "bsc_0x8bfaa473a899439d8e07bf86a8c6ce5de42fe54b.sol",
     "path": "dataset/arithmetic/bsc_0x8bfaa473a899439d8e07bf86a8c6ce5de42fe54b.sol",
     "pragma": "0.6.12",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-03/poolz_exp.sol",
+    "source": "https://bscscan.com/address/0x8bfaa473a899439d8e07bf86a8c6ce5de42fe54b#code",
     "vulnerabilities": [
       {
         "lines": [
-          1150
+          1158
         ],
-        "category": "arithmetic",
-        "function_range": [
-          1150,
-          1165
-        ]
+        "category": "arithmetic"
       }
-    ],
-    "project": "Poolz",
-    "date": "20230315",
-    "contract_name": "LockedDeal",
-    "chain": "bsc",
-    "address": "0x8BfAA473a899439d8E07BF86a8C6cE5De42fE54B",
-    "functions": "CreateMassPools",
-    "line_source": "notion_marked",
-    "address_source": "poc_body_name_match",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": "byzantium"
-    }
+    ]
   },
   {
     "name": "opt_0x7100cbca885905f922a19006cf7fd5d0e1bbb26c.sol",
     "path": "dataset/arithmetic/opt_0x7100cbca885905f922a19006cf7fd5d0e1bbb26c.sol",
     "pragma": "0.5.16",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-04/HundredFinance_2_exp.sol",
+    "source": "https://optimistic.etherscan.io/address/0x7100cbca885905f922a19006cf7fd5d0e1bbb26c#code",
     "vulnerabilities": [
       {
         "lines": [
-          1838
+          1869
         ],
-        "category": "arithmetic",
-        "function_range": [
-          1838,
-          1929
-        ]
+        "category": "arithmetic"
       }
-    ],
-    "project": "HundredFinance",
-    "date": "20230415",
-    "contract_name": "CErc20Delegate",
-    "chain": "opt",
-    "address": "0x7100cbca885905f922a19006cf7fd5d0e1bbb26c",
-    "functions": "redeemFresh",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "eth_0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f.sol",
     "path": "dataset/arithmetic/eth_0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f.sol",
     "pragma": "0.5.16",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-04/Swapos_exp.sol",
+    "source": "https://etherscan.io/address/0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f#code",
     "vulnerabilities": [
       {
         "lines": [
-          447
+          470
         ],
-        "category": "arithmetic",
-        "function_range": [
-          447,
-          475
-        ]
+        "category": "arithmetic"
       }
-    ],
-    "project": "Swapos V2",
-    "date": "20230416",
-    "contract_name": "SwaposV2Pair",
-    "chain": "eth",
-    "address": "0x8ce2F9286F50FbE2464BFd881FAb8eFFc8Dc584f",
-    "functions": "swap",
-    "line_source": "notion_marked",
-    "address_source": "manual_override",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": false,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "bsc_0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e.sol",
     "path": "dataset/arithmetic/bsc_0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e.sol",
     "pragma": "0.8.18",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-05/CS_exp.sol",
+    "source": "https://bscscan.com/address/0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e#code",
     "vulnerabilities": [
       {
         "lines": [
-          662
+          708,
+          740
         ],
-        "category": "arithmetic",
-        "function_range": [
-          662,
-          731
-        ]
-      },
-      {
-        "lines": [
-          736
-        ],
-        "category": "arithmetic",
-        "function_range": [
-          736,
-          753
-        ]
+        "category": "arithmetic"
       }
-    ],
-    "project": "CS Token",
-    "date": "20230524",
-    "contract_name": "CS",
-    "chain": "bsc",
-    "address": "0x8BC6Ce23E5e2c4f0A96429E3C9d482d74171215e",
-    "functions": "_transfer;sync",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 500,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "opt_0xe3b81318b1b6776f0877c3770afddff97b9f5fe5.sol",
     "path": "dataset/arithmetic/opt_0xe3b81318b1b6776f0877c3770afddff97b9f5fe5.sol",
     "pragma": "0.8.10",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-05/Sonne_exp.sol",
+    "source": "https://optimistic.etherscan.io/address/0xe3b81318b1b6776f0877c3770afddff97b9f5fe5#code",
     "vulnerabilities": [
       {
         "lines": [
-          1224
+          1247
         ],
-        "category": "arithmetic",
-        "function_range": [
-          1224,
-          1251
-        ]
+        "category": "arithmetic"
       }
-    ],
-    "project": "Sonne Finance",
-    "date": "20240514",
-    "contract_name": "CErc20Immutable",
-    "chain": "opt",
-    "address": "0xe3b81318b1b6776f0877c3770afddff97b9f5fe5",
-    "functions": "exchangeRateStoredInternal",
-    "line_source": "notion_marked",
-    "address_source": "poc_header",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": "london"
-    }
+    ]
   },
   {
     "name": "bsc_0x71e3056aa4985de9f5441f079e6c74454a3c95f0.sol",
     "path": "dataset/arithmetic/bsc_0x71e3056aa4985de9f5441f079e6c74454a3c95f0.sol",
     "pragma": "0.8.19",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-05/RedKeysCoin_exp.sol",
+    "source": "https://bscscan.com/address/0x71e3056aa4985de9f5441f079e6c74454a3c95f0#code",
     "vulnerabilities": [
       {
         "lines": [
           211
         ],
-        "category": "arithmetic",
-        "function_range": [
-          211,
-          230
-        ]
+        "category": "arithmetic"
       },
       {
         "lines": [
           211
         ],
-        "category": "bad_randomness",
-        "function_range": [
-          211,
-          230
-        ]
+        "category": "bad_randomness"
       }
-    ],
-    "project": "RedKeysCoin",
-    "date": "20240527",
-    "contract_name": "RedKeysGame",
-    "chain": "bsc",
-    "address": "0x71e3056aa4985de9f5441f079e6c74454a3c95f0",
-    "functions": "randomNumber",
-    "line_source": "notion_marked",
-    "address_source": "poc_header",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "eth_0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967.sol",
     "path": "dataset/bad_randomness/eth_0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967.sol",
     "pragma": "0.8.16",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-08/LuckyTiger_exp.sol",
+    "source": "https://etherscan.io/address/0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967#code",
     "vulnerabilities": [
       {
         "lines": [
-          1437
+          1438
         ],
-        "category": "bad_randomness",
-        "function_range": [
-          1437,
-          1442
-        ]
+        "category": "bad_randomness"
       }
-    ],
-    "project": "LuckeyTiger",
-    "date": "20220824",
-    "contract_name": "luckytiger",
-    "chain": "eth",
-    "address": "0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967",
-    "functions": "_getRandom",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": false,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "bsc_0x26f1457f067bf26881f311833391b52ca871a4b5.sol",
     "path": "dataset/bad_randomness/bsc_0x26f1457f067bf26881f311833391b52ca871a4b5.sol",
     "pragma": "0.8.16",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-12/RFB_exp.sol",
+    "source": "https://bscscan.com/address/0x26f1457f067bf26881f311833391b52ca871a4b5#code",
     "vulnerabilities": [
       {
         "lines": [
-          414
+          416
         ],
-        "category": "bad_randomness",
-        "function_range": [
-          414,
-          442
-        ]
+        "category": "bad_randomness"
       }
-    ],
-    "project": "RFB",
-    "date": "20221205",
-    "contract_name": "RFB",
-    "chain": "bsc",
-    "address": "0x26f1457f067bF26881F311833391b52cA871a4b5",
-    "functions": "randMod",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "eth_0xf42c318dbfbaab0eee040279c6a2588fa01a961d.sol",
     "path": "dataset/denial_of_service/eth_0xf42c318dbfbaab0eee040279c6a2588fa01a961d.sol",
     "pragma": "0.8.13",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-04/AkutarNFT_exp.sol",
+    "source": "https://etherscan.io/address/0xf42c318dbfbaab0eee040279c6a2588fa01a961d#code",
     "vulnerabilities": [
       {
         "lines": [
-          615
+          617
         ],
-        "category": "denial_of_service",
-        "function_range": [
-          615,
-          622
-        ]
+        "category": "denial_of_service"
       }
-    ],
-    "project": "Akutar NFT",
-    "date": "20220423",
-    "contract_name": "AkuAuction",
-    "chain": "eth",
-    "address": "0xf42c318dbfbaab0eee040279c6a2588fa01a961d",
-    "functions": "claimProjectFunds",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "eth_0x35a254223960c18b69c0526c46b013d022e93902.sol",
     "path": "dataset/front_running/eth_0x35a254223960c18b69c0526c46b013d022e93902.sol",
     "pragma": "0.6.0",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-01/Upswing_exp.sol",
+    "source": "https://etherscan.io/address/0x35a254223960c18b69c0526c46b013d022e93902#code",
     "vulnerabilities": [
       {
         "lines": [
-          588
+          597
         ],
-        "category": "front_running",
-        "function_range": [
-          588,
-          612
-        ]
+        "category": "front_running"
       }
-    ],
-    "project": "UPS",
-    "date": "20230118",
-    "contract_name": "UpSwing",
-    "chain": "eth",
-    "address": "0x35a254223960c18B69C0526c46B013D022E93902",
-    "functions": "releasePressure",
-    "line_source": "notion_marked",
-    "address_source": "poc_header",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": false,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "bsc_0x5abde8b434133c98c36f4b21476791d95d888bf5.sol",
     "path": "dataset/front_running/bsc_0x5abde8b434133c98c36f4b21476791d95d888bf5.sol",
     "pragma": "0.8.18",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-05/NeverFall_exp.sol",
+    "source": "https://bscscan.com/address/0x5abde8b434133c98c36f4b21476791d95d888bf5#code",
     "vulnerabilities": [
       {
         "lines": [
-          1139
+          1144
         ],
-        "category": "front_running",
-        "function_range": [
-          1139,
-          1156
-        ]
+        "category": "front_running"
       }
-    ],
-    "project": "NeverFall",
-    "date": "20230503",
-    "contract_name": "NeverFallToken",
-    "chain": "bsc",
-    "address": "0x5ABDe8B434133C98c36F4B21476791D95D888bF5",
-    "functions": "sell",
-    "line_source": "notion_marked",
-    "address_source": "poc_body_name_match",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
-  },
-  {
-    "name": "bsc_0xc748673057861a797275cd8a068abb95a902e8de.sol",
-    "path": "dataset/front_running/bsc_0xc748673057861a797275cd8a068abb95a902e8de.sol",
-    "pragma": "0.6.12",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-06/BabyDogeCoin02_exp.sol",
-    "vulnerabilities": [
-      {
-        "lines": [
-          1049
-        ],
-        "category": "front_running",
-        "function_range": [
-          1049,
-          1070
-        ]
-      }
-    ],
-    "project": "BabyDogeCoin02",
-    "date": "20230621",
-    "contract_name": "CoinToken",
-    "chain": "bsc",
-    "address": "0xc748673057861a797275CD8A068AbB95A902e8de",
-    "functions": "swapAndLiquify",
-    "line_source": "notion_marked",
-    "address_source": "poc_header",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "eth_0x4d4d05e1205e3a412ae1469c99e0d954113aa76f.sol",
     "path": "dataset/front_running/eth_0x4d4d05e1205e3a412ae1469c99e0d954113aa76f.sol",
     "pragma": "0.5.17",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-05/Burner_exp.sol",
+    "source": "https://etherscan.io/address/0x4d4d05e1205e3a412ae1469c99e0d954113aa76f#code",
     "vulnerabilities": [
       {
         "lines": [
-          1341
+          1347
         ],
-        "category": "front_running",
-        "function_range": [
-          1341,
-          1357
-        ]
+        "category": "front_running"
       }
-    ],
-    "project": "Burner",
-    "date": "20240522",
-    "contract_name": "Burner",
-    "chain": "eth",
-    "address": "0x4d4d05e1205e3A412ae1469C99e0d954113aa76F",
-    "functions": "_convert",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "bsc_0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21.sol",
     "path": "dataset/reentrancy/bsc_0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21.sol",
     "pragma": "0.8.5",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-08/XSURGE_exp.sol",
+    "source": "https://bscscan.com/address/0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21#code",
     "vulnerabilities": [
       {
         "lines": [
-          578
+          592,
+          597
         ],
-        "category": "reentrancy",
-        "function_range": [
-          578,
-          603
-        ]
+        "category": "reentrancy"
       }
-    ],
-    "project": "XSURGE",
-    "date": "20210817",
-    "contract_name": "SurgeToken",
-    "chain": "bsc",
-    "address": "0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21",
-    "functions": "sell",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": false,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "eth_0xff20817765cb7f73d4bde2e66e067e58d11095c2.sol",
     "path": "dataset/reentrancy/eth_0xff20817765cb7f73d4bde2e66e067e58d11095c2.sol",
     "pragma": "0.6.10",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-08/Cream_exp.sol",
+    "source": "https://etherscan.io/address/0xff20817765cb7f73d4bde2e66e067e58d11095c2#code",
     "vulnerabilities": [
       {
         "lines": [
-          1635
+          1668
         ],
-        "category": "reentrancy",
-        "function_range": [
-          1635,
-          1716
-        ]
+        "category": "reentrancy"
       }
-    ],
-    "project": "Cream Finance",
-    "date": "20210830",
-    "contract_name": "Amp",
-    "chain": "eth",
-    "address": "0xfF20817765cB7f73d4bde2e66e067E58D11095C2",
-    "functions": "_transferByPartition",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "eth_0xc9f27a50f82571c1c8423a42970613b8dbda14ef.sol",
     "path": "dataset/reentrancy/eth_0xc9f27a50f82571c1c8423a42970613b8dbda14ef.sol",
     "pragma": "0.7.6",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-12/Visor_exp.sol",
+    "source": "https://etherscan.io/address/0xc9f27a50f82571c1c8423a42970613b8dbda14ef#code",
     "vulnerabilities": [
       {
         "lines": [
-          1704
+          1720
         ],
-        "category": "reentrancy",
-        "function_range": [
-          1704,
-          1728
-        ]
+        "category": "reentrancy"
       }
-    ],
-    "project": "Visor Finance",
-    "date": "20211221",
-    "contract_name": "RewardsHypervisor",
-    "chain": "eth",
-    "address": "0xc9f27a50f82571c1c8423a42970613b8dbda14ef",
-    "functions": "deposit",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 800,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "gnosis_0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9.sol",
     "path": "dataset/reentrancy/gnosis_0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9.sol",
     "pragma": "0.4.24",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-03/HundredFinance_exp.sol",
+    "source": "https://gnosisscan.io/address/0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9#code",
     "vulnerabilities": [
       {
         "lines": [
-          105
+          724,
+          730
         ],
-        "category": "reentrancy",
-        "function_range": [
-          105,
-          113
-        ]
-      },
-      {
-        "lines": [
-          210
-        ],
-        "category": "reentrancy",
-        "function_range": [
-          210,
-          227
-        ]
-      },
-      {
-        "lines": [
-          722
-        ],
-        "category": "reentrancy",
-        "function_range": [
-          722,
-          726
-        ]
-      },
-      {
-        "lines": [
-          728
-        ],
-        "category": "reentrancy",
-        "function_range": [
-          728,
-          732
-        ]
-      },
-      {
-        "lines": [
-          831
-        ],
-        "category": "reentrancy",
-        "function_range": [
-          831,
-          859
-        ]
+        "category": "reentrancy"
       }
-    ],
-    "project": "Hundred Finance",
-    "date": "20220313",
-    "contract_name": "PermittableToken",
-    "chain": "gnosis",
-    "address": "0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9",
-    "functions": "transfer;transferFrom",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
-    "name": "eth_0xe16db319d9da7ce40b666dd2e365a4b8b3c18217.sol",
-    "path": "dataset/reentrancy/eth_0xe16db319d9da7ce40b666dd2e365a4b8b3c18217.sol",
+    "name": "eth_0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf.sol",
+    "path": "dataset/reentrancy/eth_0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf.sol",
     "pragma": "0.5.17",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-04/Rari_exp.sol",
+    "source": "https://etherscan.io/address/0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf#code",
     "vulnerabilities": [
       {
         "lines": [
-          2278
+          2335
         ],
-        "category": "reentrancy",
-        "function_range": [
-          2278,
-          2350
-        ]
+        "category": "reentrancy"
       }
-    ],
-    "project": "Rari Capital",
-    "date": "20220430",
-    "contract_name": "Comptroller",
-    "chain": "eth",
-    "address": "0xe16db319d9da7ce40b666dd2e365a4b8b3c18217",
-    "functions": "borrowFresh",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "eth_0x4e21f48add00e579b774cdad1656c6625c280381.sol",
     "path": "dataset/reentrancy/eth_0x4e21f48add00e579b774cdad1656c6625c280381.sol",
     "pragma": "0.8.10",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-07/Omni_exp.sol",
+    "source": "https://etherscan.io/address/0x4e21f48add00e579b774cdad1656c6625c280381#code",
     "vulnerabilities": [
       {
         "lines": [
-          5019
+          5029
         ],
-        "category": "reentrancy",
-        "function_range": [
-          5019,
-          5038
-        ]
+        "category": "reentrancy"
       }
-    ],
-    "project": "Omni NFT",
-    "date": "20220710",
-    "contract_name": "NToken",
-    "chain": "eth",
-    "address": "0x4e21f48add00e579b774cdad1656c6625c280381",
-    "functions": "burn",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 100000,
-      "via_ir": false,
-      "evm": "london"
-    }
+    ]
   },
   {
     "name": "bsc_0xae191ca19f0f8e21d754c6cab99107ed62b6fe53.sol",
     "path": "dataset/reentrancy/bsc_0xae191ca19f0f8e21d754c6cab99107ed62b6fe53.sol",
     "pragma": "0.8.7",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-09/THB_exp.sol",
+    "source": "https://bscscan.com/address/0xae191ca19f0f8e21d754c6cab99107ed62b6fe53#code",
     "vulnerabilities": [
       {
         "lines": [
-          249
+          265
         ],
-        "category": "reentrancy",
-        "function_range": [
-          249,
-          275
-        ]
+        "category": "reentrancy"
       }
-    ],
-    "project": "Thunder Brawl",
-    "date": "20221001",
-    "contract_name": "House_Wallet",
-    "chain": "bsc",
-    "address": "0xae191Ca19F0f8E21d754c6CAb99107eD62B6fe53",
-    "functions": "claimReward",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "bsc_0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7.sol",
     "path": "dataset/reentrancy/bsc_0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7.sol",
     "pragma": "0.8.10",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-01/Midas_exp.sol",
+    "source": "https://bscscan.com/address/0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7#code",
     "vulnerabilities": [
       {
         "lines": [
-          2507
+          2551
         ],
-        "category": "reentrancy",
-        "function_range": [
-          2507,
-          2623
-        ]
+        "category": "reentrancy"
       }
-    ],
-    "project": "MidasCapital",
-    "date": "20230116",
-    "contract_name": "CErc20PluginRewardsDelegate",
-    "chain": "bsc",
-    "address": "0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7",
-    "functions": "redeemFresh",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "eth_0x420a50a62b17c18b36c64478784536ba980feac8.sol",
     "path": "dataset/reentrancy/eth_0x420a50a62b17c18b36c64478784536ba980feac8.sol",
     "pragma": "0.7.4",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-02/Orion_exp.sol",
+    "source": "https://etherscan.io/address/0x420a50a62b17c18b36c64478784536ba980feac8#code",
     "vulnerabilities": [
       {
         "lines": [
-          1323
+          1351
         ],
-        "category": "reentrancy",
-        "function_range": [
-          1323,
-          1374
-        ]
+        "category": "reentrancy"
       }
-    ],
-    "project": "Orion Protocol",
-    "date": "20230203",
-    "contract_name": "PoolFunctionality",
-    "chain": "eth",
-    "address": "0x420a50a62b17c18b36c64478784536ba980feac8",
-    "functions": "doSwapThroughOrionPool",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "base_0x26fe408bbd7a490feb056da8e2d1e007938e5685.sol",
     "path": "dataset/reentrancy/base_0x26fe408bbd7a490feb056da8e2d1e007938e5685.sol",
     "pragma": "0.8.18",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-11/CAROLProtocol_exp.sol",
+    "source": "https://basescan.org/address/0x26fe408bbd7a490feb056da8e2d1e007938e5685#code",
     "vulnerabilities": [
       {
         "lines": [
-          956
+          973
         ],
-        "category": "reentrancy",
-        "function_range": [
-          956,
-          1020
-        ]
+        "category": "reentrancy"
       }
-    ],
-    "project": "CAROLProtocol",
-    "date": "20231130",
-    "contract_name": "CAROLProtocol",
-    "chain": "base",
-    "address": "0x26fe408bbd7a490feb056da8e2d1e007938e5685",
-    "functions": "sell",
-    "line_source": "notion_marked",
-    "address_source": "poc_header",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
-    "name": "eth_0x0c6c80d2061afa35e160f3799411d83bdeea0a5a.sol",
-    "path": "dataset/reentrancy/eth_0x0c6c80d2061afa35e160f3799411d83bdeea0a5a.sol",
-    "pragma": "0.8.19",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-12/GoodDollar_exp.sol",
+    "name": "eth_0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929.sol",
+    "path": "dataset/reentrancy/eth_0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929.sol",
+    "pragma": "0.8.16",
+    "source": "https://etherscan.io/address/0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929#code",
     "vulnerabilities": [
       {
         "lines": [
-          8753
+          8556
         ],
-        "category": "reentrancy",
-        "function_range": [
-          8753,
-          8840
-        ]
+        "category": "reentrancy"
       }
-    ],
-    "project": "GoodDollar",
-    "date": "20231216",
-    "contract_name": "ERC1967Proxy",
-    "chain": "eth",
-    "address": "0x0c6c80d2061afa35e160f3799411d83bdeea0a5a",
-    "functions": "collectInterest",
-    "line_source": "notion_marked",
-    "address_source": "poc_header",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 0,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "arb_0x7b8b944ab2f24c829504a7a6d70fce5298f2147c.sol",
     "path": "dataset/reentrancy/arb_0x7b8b944ab2f24c829504a7a6d70fce5298f2147c.sol",
     "pragma": "0.8.19",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-05/PredyFinance_exp.sol",
+    "source": "https://arbiscan.io/address/0x7b8b944ab2f24c829504a7a6d70fce5298f2147c#code",
     "vulnerabilities": [
       {
         "lines": [
-          7210
+          7175,
+          7194,
+          7217
         ],
-        "category": "reentrancy",
-        "function_range": [
-          7210,
-          7228
-        ]
-      },
-      {
-        "lines": [
-          7555
-        ],
-        "category": "reentrancy",
-        "function_range": [
-          7555,
-          7568
-        ]
+        "category": "reentrancy"
       }
-    ],
-    "project": "PredyFinance",
-    "date": "20240514",
-    "contract_name": "PredyPool",
-    "chain": "arb",
-    "address": "0x7b8b944ab2f24c829504a7a6d70fce5298f2147c",
-    "functions": "trade;callTradeAfterCallback",
-    "line_source": "notion_marked",
-    "address_source": "poc_header",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "eth_0xe7597f774fd0a15a617894dc39d45a28b97afa4f.sol",
     "path": "dataset/unchecked_low_level_calls/eth_0xe7597f774fd0a15a617894dc39d45a28b97afa4f.sol",
     "pragma": "0.6.6",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-03/Auctus_exp.sol",
+    "source": "https://etherscan.io/address/0xe7597f774fd0a15a617894dc39d45a28b97afa4f#code",
     "vulnerabilities": [
       {
         "lines": [
-          267
+          270
         ],
-        "category": "unchecked_low_level_calls",
-        "function_range": [
-          267,
-          286
-        ]
+        "category": "unchecked_low_level_calls"
       }
-    ],
-    "project": "Auctus",
-    "date": "20220326",
-    "contract_name": "ACOWriter",
-    "chain": "eth",
-    "address": "0xE7597F774fD0a15A617894dc39d45A28B97AFa4f",
-    "functions": "_sellACOTokens",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "eth_0x33e690aea97e4ef25f0d140f1bf044d663091daf.sol",
     "path": "dataset/unchecked_low_level_calls/eth_0x33e690aea97e4ef25f0d140f1bf044d663091daf.sol",
     "pragma": "0.8.17",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-02/Dexible_exp.sol",
+    "source": "https://etherscan.io/address/0x33e690aea97e4ef25f0d140f1bf044d663091daf#code",
     "vulnerabilities": [
       {
         "lines": [
-          3798
+          3806
         ],
-        "category": "unchecked_low_level_calls",
-        "function_range": [
-          3798,
-          3823
-        ]
+        "category": "unchecked_low_level_calls"
       }
-    ],
-    "project": "Dexible",
-    "date": "20230217",
-    "contract_name": "Dexible",
-    "chain": "eth",
-    "address": "0x33e690aea97e4ef25f0d140f1bf044d663091daf",
-    "functions": "fill",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 100,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "arb_0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b.sol",
     "path": "dataset/unchecked_low_level_calls/arb_0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b.sol",
     "pragma": "0.8.19",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-04/Rico_exp.sol",
+    "source": "https://arbiscan.io/address/0xc6d7b37fe18a3dd007f9b1c3b339b8c6043b3ccf#code",
     "vulnerabilities": [
       {
         "lines": [
-          1029
+          1038
         ],
-        "category": "unchecked_low_level_calls",
-        "function_range": [
-          1029,
-          1043
-        ]
+        "category": "unchecked_low_level_calls"
       }
-    ],
-    "project": "Rico",
-    "date": "20240420",
-    "contract_name": "BankDiamond",
-    "chain": "arb",
-    "address": "0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b",
-    "functions": "flash",
-    "line_source": "notion_marked",
-    "address_source": "poc_header",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 10000,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "arb_0x58637aaac44e2a2f190d9e1976e236d86d691542.sol",
     "path": "dataset/unchecked_low_level_calls/arb_0x58637aaac44e2a2f190d9e1976e236d86d691542.sol",
     "pragma": "0.8.12",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-05/MixedSwapRouter_exp.sol",
+    "source": "https://arbiscan.io/address/0x58637aaac44e2a2f190d9e1976e236d86d691542#code",
     "vulnerabilities": [
       {
         "lines": [
-          2471
+          2474,
+          2620
         ],
-        "category": "unchecked_low_level_calls",
-        "function_range": [
-          2471,
-          2477
-        ]
-      },
-      {
-        "lines": [
-          2479
-        ],
-        "category": "unchecked_low_level_calls",
-        "function_range": [
-          2479,
-          2516
-        ]
-      },
-      {
-        "lines": [
-          2602
-        ],
-        "category": "unchecked_low_level_calls",
-        "function_range": [
-          2602,
-          2637
-        ]
+        "category": "unchecked_low_level_calls"
       }
-    ],
-    "project": "MixedSwapRouter",
-    "date": "20240531",
-    "contract_name": "MixedSwapRouter",
-    "chain": "arb",
-    "address": "0x58637aaac44e2a2f190d9e1976e236d86d691542",
-    "functions": "algebraSwapCallback;_processV3Callback;_exactOutputInternalV3",
-    "line_source": "notion_marked",
-    "address_source": "poc_header",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": null
-    }
+    ]
   },
   {
     "name": "eth_0x9f54e8eaa9658316bb8006e03fff1cb191aafbe6.sol",
     "path": "dataset/unchecked_low_level_calls/eth_0x9f54e8eaa9658316bb8006e03fff1cb191aafbe6.sol",
     "pragma": "0.8.24",
-    "source": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-07/DoughFina_exp.sol",
+    "source": "https://etherscan.io/address/0x9f54e8eaa9658316bb8006e03fff1cb191aafbe6#code",
     "vulnerabilities": [
       {
         "lines": [
-          2821
+          2830
         ],
-        "category": "unchecked_low_level_calls",
-        "function_range": [
-          2821,
-          2835
-        ]
+        "category": "unchecked_low_level_calls"
       }
-    ],
-    "project": "Dough Finance",
-    "date": "20240712",
-    "contract_name": "ConnectorDeleverageParaswap",
-    "chain": "eth",
-    "address": "0x9f54e8eAa9658316Bb8006E03FFF1cb191AafBE6",
-    "functions": "deloopAllCollaterals",
-    "line_source": "notion_marked",
-    "address_source": "notion_code_link",
-    "flatten_conflict": [],
-    "compiler": {
-      "optimize": true,
-      "runs": 200,
-      "via_ir": false,
-      "evm": "paris"
-    }
+    ]
   }
 ]

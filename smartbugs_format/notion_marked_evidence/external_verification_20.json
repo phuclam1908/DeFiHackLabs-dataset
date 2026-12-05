@@ -1,0 +1,2626 @@
+{
+  "schema_version": 3,
+  "verified_at_utc": "2026-12-03T19:36:25Z",
+  "excluded_sha256": "be0c2be51ace7578d1bea630f09f7c801773d71db8a49fcfe8284604bbe763f4",
+  "inputs_sha256": "4e460091be49b0f869a4970a8d761939af0f32f3be62a148ed70ba293240b614",
+  "responses_cache_path": "external_verification_20_responses.json.gz",
+  "responses_cache_sha256": "f1ce6ffb0c6ddcbdc091dab7941130a733922df1f40a2569f646b77d6c12a6ee",
+  "total": 20,
+  "counts": {
+    "verified_on_saved_source_with_line": 11,
+    "confirmed_fixed_not_vulnerable": 1,
+    "wrong_contract_or_impl_saved": 6,
+    "verified_vulnerable_no_notion_inline_marker": 2
+  },
+  "records": [
+    {
+      "name": "bsc_0x0288fba0bf19072d30490a0f3c81cd9b0634258a.sol",
+      "project": "GYMNetwork",
+      "chain": "bsc",
+      "address": "0x0288fba0bf19072d30490a0f3c81cd9b0634258a",
+      "source_address": "0x0288fba0bf19072d30490a0f3c81cd9b0634258a",
+      "original_path": "dataset/access_control/bsc_0x0288fba0bf19072d30490a0f3c81cd9b0634258a.sol",
+      "flatten_sha256": "c084cd38fe65f8f40e7be360cb8a37f96bfa0d353237922d9e1884d2818b8147",
+      "verdict": "verified_on_saved_source_with_line",
+      "verdict_label": "Xác minh đúng lỗi trên file .sol đang lưu (có số dòng chính xác)",
+      "verified_flatten_lines": [
+        1866
+      ],
+      "recommended_target_address": "0x0288fba0bf19072d30490a0f3c81cd9b0634258a",
+      "summary": "Tại block PoC `18501049`, EIP-1967 slot của proxy `0xA8987285E100A8b557F06A7889F79E0064b359f2` trỏ đúng về `0x0288…` (hiện đã nâng cấp lên bản vá `0xb131…`). File `.sol` dòng 1866 là `) external  {` (Notion chép dư từ `external`).",
+      "recommended_action": "Có thể khôi phục về dòng 1866 nếu chấp nhận override typo `external external` -> `external`.",
+      "evidence_scope": {
+        "historical_block": 18501049,
+        "proven_onchain_at_block": "Tại block PoC `18501049`, proxy `0xA8987285E100A8b557F06A7889F79E0064b359f2` trỏ tới `0x0288fba0bf19072d30490a0f3c81cd9b0634258a` và target có `16534` bytes bytecode.",
+        "proven_from_static_or_notion": "Dòng `1866` trong file `.sol` đang lưu là `) external  {`, khớp snippet Notion (Notion gõ dư từ `external`)."
+      },
+      "verification_checks": {
+        "all_external_queries_succeeded": true,
+        "all_local_flatten_checks_matched": true,
+        "proxy_impl_at_fork_matches_target": true,
+        "target_code_nonempty_at_fork": true,
+        "proxy_latest_upgraded_to_fixed": true
+      },
+      "external_queries": [
+        {
+          "label": "proxy_impl_at_fork",
+          "kind": "rpc",
+          "chain": "bsc",
+          "url": "https://bsc-mainnet.public.blastapi.io",
+          "method": "POST",
+          "rpc_method": "eth_getStorageAt",
+          "params": [
+            "0xA8987285E100A8b557F06A7889F79E0064b359f2",
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "0x11a4db9"
+          ],
+          "block_tag": "0x11a4db9",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "13e70658073b969b0d9119720a501cffc4dc887924542b559677d7b76d821f7b",
+          "response_sha256": "8bd7c5346f59c5ed1d9ba8a10227b399b96200d8c655009728b79bc4588e5d51"
+        },
+        {
+          "label": "proxy_impl_latest",
+          "kind": "rpc",
+          "chain": "bsc",
+          "url": "https://bsc-rpc.publicnode.com",
+          "method": "POST",
+          "rpc_method": "eth_getStorageAt",
+          "params": [
+            "0xA8987285E100A8b557F06A7889F79E0064b359f2",
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "latest"
+          ],
+          "block_tag": "latest",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "2d2c0639f0ad59021203e5553bb586de02e48507093e7c440310ca51f85320eb",
+          "response_sha256": "1ae3d3e09728f9e4c192581568556d86ec52121fb7ef69aa0d3f8ca1064c384e"
+        },
+        {
+          "label": "target_code_at_fork",
+          "kind": "rpc",
+          "chain": "bsc",
+          "url": "https://bsc-mainnet.public.blastapi.io",
+          "method": "POST",
+          "rpc_method": "eth_getCode",
+          "params": [
+            "0x0288fba0bf19072d30490a0f3c81cd9b0634258a",
+            "0x11a4db9"
+          ],
+          "block_tag": "0x11a4db9",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "2a4dfa9a432ffb0b7b3ca94524582e8ddd1a5ac423d54a21e96b3752401f7887",
+          "response_sha256": "66b7b6b2623fc7bac73c4e365c3afccdfbacd501149fb5e01718cc4f249d08f7"
+        }
+      ],
+      "poc_evidence": {
+        "poc_key": "src/test/2022-06/Gym_2_exp.sol",
+        "poc_sha256": "7f858922b169cb505b7e6dd94e6f46f2b68dac50bf4ae128dbe479eae47da0e1",
+        "poc_length": 940,
+        "target_in_poc": false,
+        "fork_calls": [
+          "createSelectFork(\"bsc\", 18_501_049)"
+        ],
+        "tx_hashes_in_poc": [],
+        "unique_addresses_count": 4,
+        "addresses_sample": [
+          "0x7109709ECfa91a80626fF3989D68f67F5b1DD12D",
+          "0x6CD71A07E72C514f5d511651F6808c6395353968",
+          "0x3a0d9d7764FAE860A659eb96A500F1323b411e68",
+          "0xA8987285E100A8b557F06A7889F79E0064b359f2"
+        ]
+      },
+      "onchain_evidence": {
+        "proxy_from_poc": "0xA8987285E100A8b557F06A7889F79E0064b359f2",
+        "fork_block": 18501049,
+        "proxy_impl_at_fork": "0x0288fba0bf19072d30490a0f3c81cd9b0634258a",
+        "proxy_latest_impl": "0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3",
+        "target_code_bytes_at_fork": 16534
+      },
+      "explorer_evidence": {},
+      "local_flatten_checks": [
+        {
+          "line": 1866,
+          "expected_substring": ") external  {",
+          "matched": true,
+          "actual": ") external  {"
+        }
+      ]
+    },
+    {
+      "name": "bsc_0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3.sol",
+      "project": "GYMNetwork",
+      "chain": "bsc",
+      "address": "0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3",
+      "source_address": "0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3",
+      "original_path": "dataset/access_control/bsc_0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3.sol",
+      "flatten_sha256": "ca5cd8620604f89bbd4e6ccd76d3e1146ebdf23ef87ca9f02a0f6ddb325533f6",
+      "verdict": "confirmed_fixed_not_vulnerable",
+      "verdict_label": "Xác nhận là bản đã vá lỗi (không vulnerable)",
+      "verified_flatten_lines": [],
+      "recommended_target_address": null,
+      "summary": "Xác nhận là bản đã vá lỗi: tại block PoC `18501049`, proxy `0xA8987285E100A8b557F06A7889F79E0064b359f2` vẫn trỏ bản lỗi `0x0288…`; sau đó mới nâng cấp lên `0xb131…` (Notion ghi 'Bug fixed', dòng 1925 có `onlyBank`).",
+      "recommended_action": "Loại vĩnh viễn khỏi tập vulnerable (không phải mẫu lỗi).",
+      "evidence_scope": {
+        "historical_block": 18501049,
+        "proven_onchain_at_block": "Tại block PoC `18501049`, proxy `0xA8987285E100A8b557F06A7889F79E0064b359f2` đang dùng `0x0288fba0bf19072d30490a0f3c81cd9b0634258a` (KHÔNG phải `0xb131…`); sau vụ hack mới nâng cấp lên `0xb131…`.",
+        "proven_from_static_or_notion": "Notion gắn nhãn `0xb131…` là 'Bug fixed', và dòng `1925` có modifier `onlyBank`."
+      },
+      "verification_checks": {
+        "all_external_queries_succeeded": true,
+        "all_local_flatten_checks_matched": true,
+        "notion_marks_address_bug_fixed": true,
+        "proxy_impl_at_fork_was_old_vuln": true,
+        "proxy_latest_impl_matches_fixed_target": true,
+        "target_code_nonempty": true
+      },
+      "external_queries": [
+        {
+          "label": "proxy_impl_at_fork",
+          "kind": "rpc",
+          "chain": "bsc",
+          "url": "https://bsc-mainnet.public.blastapi.io",
+          "method": "POST",
+          "rpc_method": "eth_getStorageAt",
+          "params": [
+            "0xA8987285E100A8b557F06A7889F79E0064b359f2",
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "0x11a4db9"
+          ],
+          "block_tag": "0x11a4db9",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "13e70658073b969b0d9119720a501cffc4dc887924542b559677d7b76d821f7b",
+          "response_sha256": "8bd7c5346f59c5ed1d9ba8a10227b399b96200d8c655009728b79bc4588e5d51"
+        },
+        {
+          "label": "proxy_impl_latest",
+          "kind": "rpc",
+          "chain": "bsc",
+          "url": "https://bsc-rpc.publicnode.com",
+          "method": "POST",
+          "rpc_method": "eth_getStorageAt",
+          "params": [
+            "0xA8987285E100A8b557F06A7889F79E0064b359f2",
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "latest"
+          ],
+          "block_tag": "latest",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "2d2c0639f0ad59021203e5553bb586de02e48507093e7c440310ca51f85320eb",
+          "response_sha256": "1ae3d3e09728f9e4c192581568556d86ec52121fb7ef69aa0d3f8ca1064c384e"
+        },
+        {
+          "label": "target_code_latest",
+          "kind": "rpc",
+          "chain": "bsc",
+          "url": "https://bsc-rpc.publicnode.com",
+          "method": "POST",
+          "rpc_method": "eth_getCode",
+          "params": [
+            "0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3",
+            "latest"
+          ],
+          "block_tag": "latest",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "b538fc8b2a97bd687d23d642dc30f7f25fd1297790b0fe67cb884fef7fa6d292",
+          "response_sha256": "523e8835f52ddd615f3d14955d3ba11e5717ce3051e659273d9ab2388eb70f36"
+        }
+      ],
+      "poc_evidence": {
+        "poc_key": "src/test/2022-06/Gym_2_exp.sol",
+        "poc_sha256": "7f858922b169cb505b7e6dd94e6f46f2b68dac50bf4ae128dbe479eae47da0e1",
+        "poc_length": 940,
+        "target_in_poc": false,
+        "fork_calls": [
+          "createSelectFork(\"bsc\", 18_501_049)"
+        ],
+        "tx_hashes_in_poc": [],
+        "unique_addresses_count": 4,
+        "addresses_sample": [
+          "0x7109709ECfa91a80626fF3989D68f67F5b1DD12D",
+          "0x6CD71A07E72C514f5d511651F6808c6395353968",
+          "0x3a0d9d7764FAE860A659eb96A500F1323b411e68",
+          "0xA8987285E100A8b557F06A7889F79E0064b359f2"
+        ]
+      },
+      "onchain_evidence": {
+        "proxy_from_poc": "0xA8987285E100A8b557F06A7889F79E0064b359f2",
+        "fork_block": 18501049,
+        "proxy_impl_at_fork": "0x0288fba0bf19072d30490a0f3c81cd9b0634258a",
+        "proxy_latest_impl": "0xb131c1cc89d209fb5c7250f68d31eff0fb5640d3",
+        "target_code_bytes_latest": 18191
+      },
+      "explorer_evidence": {},
+      "local_flatten_checks": [
+        {
+          "line": 1925,
+          "expected_substring": ") external onlyBank {",
+          "matched": true,
+          "actual": ") external onlyBank {"
+        }
+      ]
+    },
+    {
+      "name": "eth_0xd2869042e12a3506100af1d192b5b04d65137941.sol",
+      "project": "Templedao",
+      "chain": "eth",
+      "address": "0xd2869042e12a3506100af1d192b5b04d65137941",
+      "source_address": "0xd2869042e12a3506100af1d192b5b04d65137941",
+      "original_path": "dataset/access_control/eth_0xd2869042e12a3506100af1d192b5b04d65137941.sol",
+      "flatten_sha256": "d7e7c6a876037b7da874efc20778108b801cbbc33bc05da58ec71b7c7df8057d",
+      "verdict": "verified_on_saved_source_with_line",
+      "verdict_label": "Xác minh đúng lỗi trên file .sol đang lưu (có số dòng chính xác)",
+      "verified_flatten_lines": [
+        1170
+      ],
+      "recommended_target_address": "0xd2869042e12a3506100af1d192b5b04d65137941",
+      "summary": "PoC gọi trực tiếp `0xd286…` (đã xác minh bytecode tại block `15725066`); Blockscout và file `.sol` dòng 1170 đều là `function migrateStake(address oldStaking, uint256 amount) external {` (Notion chỉ thừa dấu `.`).",
+      "recommended_action": "Có thể khôi phục về dòng 1170 nếu chấp nhận override typo dấu chấm `.`.",
+      "evidence_scope": {
+        "historical_block": 15725066,
+        "proven_onchain_at_block": "Tại block PoC `15725066`, contract `0xd2869042e12a3506100af1d192b5b04d65137941` tồn tại trực tiếp on-chain với `10524` bytes bytecode.",
+        "proven_from_static_or_notion": "Blockscout xác nhận contract `StaxLPStaking` và file `.sol` dòng `1170` chứa chính xác chữ ký hàm (Notion chỉ thừa dấu `.`)."
+      },
+      "verification_checks": {
+        "all_external_queries_succeeded": true,
+        "all_local_flatten_checks_matched": true,
+        "target_in_poc": true,
+        "target_code_nonempty_at_fork": true,
+        "blockscout_contract_name_matches": true,
+        "blockscout_line_hit_present": true
+      },
+      "external_queries": [
+        {
+          "label": "target_code_at_fork",
+          "kind": "rpc",
+          "chain": "eth",
+          "url": "https://eth.drpc.org",
+          "method": "POST",
+          "rpc_method": "eth_getCode",
+          "params": [
+            "0xd2869042e12a3506100af1d192b5b04d65137941",
+            "0xeff20a"
+          ],
+          "block_tag": "0xeff20a",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "af437e088ecaae0ef2d613c31ad6a918c65f2c6417a6c24912d0dfb8c86a2f28",
+          "response_sha256": "f133081ab9de5736bfc1999b4f04c368b8c662ca91276540385c0570a53173ba"
+        },
+        {
+          "label": "blockscout_target",
+          "kind": "blockscout_contract",
+          "chain": "eth",
+          "url": "https://eth.blockscout.com/api/v2/smart-contracts/0xd2869042e12a3506100af1d192b5b04d65137941",
+          "method": "GET",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "c03526ac20f1f30956736c34ccb949d86a7e4037eb4486290a256c85ddf5bece",
+          "response_sha256": "9a8671a5ccdffe42b11eed2ef21786022ac011927d96def481be0bea1ea031b8"
+        }
+      ],
+      "poc_evidence": {
+        "poc_key": "src/test/2022-10/Templedao_exp.sol",
+        "poc_sha256": "3a459dd07a7fd3562e78c67ddce4d80988c5decd472e9031ee2d6c62ffe5d069",
+        "poc_length": 2406,
+        "target_in_poc": true,
+        "fork_calls": [
+          "createSelectFork(\"mainnet\", 15_725_066)"
+        ],
+        "tx_hashes_in_poc": [
+          "0x8c3f442fc6d640a6ff3ea0b12be64f1d4609ea94edd2966f42c01cd9bdcf04b5"
+        ],
+        "unique_addresses_count": 5,
+        "addresses_sample": [
+          "0x9c9fb3100a2a521985f0c47de3b4598dafd25b01",
+          "0x2df9c154fe24d081cfe568645fb4075d725431e0",
+          "0xd2869042e12a3506100af1d192b5b04d65137941",
+          "0x8c3f442fc6d640a6ff3ea0b12be64f1d4609ea94",
+          "0xBcB8b7FC9197fEDa75C101fA69d3211b5a30dCD9"
+        ]
+      },
+      "onchain_evidence": {
+        "fork_block": 15725066,
+        "target_code_bytes_at_fork": 10524
+      },
+      "explorer_evidence": {
+        "blockscout_name": "StaxLPStaking",
+        "blockscout_hits": [
+          {
+            "file": "contracts/StaxLPStaking.sol",
+            "line": 241,
+            "needle": "function migrateStake(address oldStaking, uint256 amount) external {",
+            "text": "function migrateStake(address oldStaking, uint256 amount) external {"
+          }
+        ]
+      },
+      "local_flatten_checks": [
+        {
+          "line": 1170,
+          "expected_substring": "function migrateStake(address oldStaking, uint256 amount) external {",
+          "matched": true,
+          "actual": "function migrateStake(address oldStaking, uint256 amount) external {"
+        }
+      ]
+    },
+    {
+      "name": "bsc_0x4e87880a72f6896e7e0a635a5838ffc89b13bd17.sol",
+      "project": "MBC",
+      "chain": "bsc",
+      "address": "0x4e87880a72f6896e7e0a635a5838ffc89b13bd17",
+      "source_address": "0x4e87880a72f6896e7e0a635a5838ffc89b13bd17",
+      "original_path": "dataset/access_control/bsc_0x4e87880a72f6896e7e0a635a5838ffc89b13bd17.sol",
+      "flatten_sha256": "005907ac7bc3d175376b59e92cd46adffe5ffcbbbf3d740a631401ff0dc66f1c",
+      "verdict": "verified_on_saved_source_with_line",
+      "verdict_label": "Xác minh đúng lỗi trên file .sol đang lưu (có số dòng chính xác)",
+      "verified_flatten_lines": [
+        1260
+      ],
+      "recommended_target_address": "0x4e87880a72f6896e7e0a635a5838ffc89b13bd17",
+      "summary": "PoC gọi trực tiếp `IMBC(0x4E87880A…)` (xác minh bytecode tại block `23474460`); file `.sol` dòng 1260 là `function swapAndLiquifyStepv1() public {` (Notion chỉ thừa dấu `.`).",
+      "recommended_action": "Có thể khôi phục về dòng 1260 nếu chấp nhận override typo dấu chấm `.`.",
+      "evidence_scope": {
+        "historical_block": 23474460,
+        "proven_onchain_at_block": "Tại block PoC `23474460`, contract `0x4e87880a72f6896e7e0a635a5838ffc89b13bd17` tồn tại on-chain với `9303` bytes bytecode.",
+        "proven_from_static_or_notion": "PoC gọi trực tiếp địa chỉ này; file `.sol` dòng `1260` khớp chữ ký hàm (Notion chỉ thừa dấu `.`)."
+      },
+      "verification_checks": {
+        "all_external_queries_succeeded": true,
+        "all_local_flatten_checks_matched": true,
+        "target_in_poc": true,
+        "target_code_nonempty_at_fork": true
+      },
+      "external_queries": [
+        {
+          "label": "target_code_at_fork",
+          "kind": "rpc",
+          "chain": "bsc",
+          "url": "https://bsc-mainnet.public.blastapi.io",
+          "method": "POST",
+          "rpc_method": "eth_getCode",
+          "params": [
+            "0x4e87880a72f6896e7e0a635a5838ffc89b13bd17",
+            "0x166311c"
+          ],
+          "block_tag": "0x166311c",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "7d5a6f511d03bc5e78da98c3feff7865a558bd755c7095f1b27b5a3f90af32ba",
+          "response_sha256": "e531fc7bcbd76e6e9e5335d156b6597f60b178c5f90b6456369eaefa659d6dd7"
+        }
+      ],
+      "poc_evidence": {
+        "poc_key": "src/test/2022-11/MBC_ZZSH_exp.sol",
+        "poc_sha256": "6080b5b6c578786848e7694c8582f67420c817394c611fd1f3785c311660f1d8",
+        "poc_length": 3920,
+        "target_in_poc": true,
+        "fork_calls": [
+          "createSelectFork(\"bsc\", 23_474_460)"
+        ],
+        "tx_hashes_in_poc": [
+          "0xdc53a6b5bf8e2962cf0e0eada6451f10956f4c0845a3ce134ddb050365f15c86"
+        ],
+        "unique_addresses_count": 10,
+        "addresses_sample": [
+          "0xdc53a6b5bf8e2962cf0e0eada6451f10956f4c08",
+          "0x55d398326f99059fF775485246999027B3197955",
+          "0x2170Ed0880ac9A755fd29B2688956BD959F933F8",
+          "0x4E87880A72f6896E7e0a635A5838fFc89b13bd17",
+          "0xeE04a3f9795897fd74b7F04Bb299Ba25521606e6",
+          "0x9ad32e3054268B849b84a8dBcC7c8f7c52E4e69A",
+          "0x10ED43C718714eb63d5aA57B78B54704E256024E",
+          "0x5b1Bf836fba1836Ca7ffCE26f155c75dBFa4aDF1",
+          "0x33CCA0E0CFf617a2aef1397113E779E42a06a74A",
+          "0x7109709ECfa91a80626fF3989D68f67F5b1DD12D"
+        ]
+      },
+      "onchain_evidence": {
+        "fork_block": 23474460,
+        "target_code_bytes_at_fork": 9303
+      },
+      "explorer_evidence": {},
+      "local_flatten_checks": [
+        {
+          "line": 1260,
+          "expected_substring": "function swapAndLiquifyStepv1() public {",
+          "matched": true,
+          "actual": "function swapAndLiquifyStepv1() public {"
+        }
+      ]
+    },
+    {
+      "name": "bsc_0x42981d0bfbaf196529376ee702f2a9eb9092fcb5.sol",
+      "project": "SafeMoon",
+      "chain": "bsc",
+      "address": "0x42981d0bfbAf196529376EE702F2a9Eb9092fcB5",
+      "source_address": "0xa35aae8d40da30bd4b524ae105c27430340b3618",
+      "original_path": "dataset/access_control/bsc_0x42981d0bfbaf196529376ee702f2a9eb9092fcb5.sol",
+      "flatten_sha256": "6e0ac6ee9bee8185ba6714cd10eb34080c9fbfa05ea8a1f329c7bf463619c958",
+      "verdict": "wrong_contract_or_impl_saved",
+      "verdict_label": "Lỗi có thật nhưng repo lưu sai contract / sai phiên bản implementation",
+      "verified_flatten_lines": [],
+      "recommended_target_address": "0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a",
+      "summary": "Archive RPC chứng minh tại block hack `testBurn` `26864889`, proxy `0x4298…` trỏ implementation `0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a` (Sourcify `Safemoon.sol:1733` có `burn(address,uint256)` công khai); repo lưu nhầm bản vá sau này `0xa35aae…`.",
+      "recommended_action": "Thay source của proxy `0x4298…` bằng source implementation lịch sử `0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a`.",
+      "evidence_scope": {
+        "historical_block": 26864889,
+        "proven_onchain_at_block": "Tại `testMint` block `26854757`, proxy trỏ `0x8e7877fe…`; tại `testBurn` block `26864889` (vụ hack public burn), proxy trỏ đúng `0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a`.",
+        "proven_from_static_or_notion": "Sourcify xác nhận `0xeb11a0…` chứa `function burn(address from, uint256 amount) public {` (`Safemoon.sol:1733`); repo đang lưu bản vá sau này `0xa35aae…` (`onlyWhitelistMint` ở dòng `1763`)."
+      },
+      "verification_checks": {
+        "all_external_queries_succeeded": true,
+        "all_local_flatten_checks_matched": true,
+        "target_in_poc": true,
+        "proxy_impl_at_testMint_block_26854757_matches": true,
+        "proxy_impl_at_testBurn_block_26864889_matches_notion": true,
+        "saved_source_is_different_later_impl": true,
+        "sourcify_historical_burn_impl_verified": true
+      },
+      "external_queries": [
+        {
+          "label": "proxy_impl_at_testMint",
+          "kind": "rpc",
+          "chain": "bsc",
+          "url": "https://bsc-mainnet.public.blastapi.io",
+          "method": "POST",
+          "rpc_method": "eth_getStorageAt",
+          "params": [
+            "0x42981d0bfbAf196529376EE702F2a9Eb9092fcB5",
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "0x199c565"
+          ],
+          "block_tag": "0x199c565",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "c7f885c813749a5705aa7852daaa68351188f2353af69d3a62e0a8e84fd4bb41",
+          "response_sha256": "63b5493c4ab78fba54a3aa70c5cac217d7c0037288e9c941a44a1ec9665cd7d0"
+        },
+        {
+          "label": "proxy_impl_at_testBurn",
+          "kind": "rpc",
+          "chain": "bsc",
+          "url": "https://bsc-mainnet.public.blastapi.io",
+          "method": "POST",
+          "rpc_method": "eth_getStorageAt",
+          "params": [
+            "0x42981d0bfbAf196529376EE702F2a9Eb9092fcB5",
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "0x199ecf9"
+          ],
+          "block_tag": "0x199ecf9",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "32e7cb483aaf80b9ad639c8f8278a4b5d1462bcde759304480fb62f46b394bc9",
+          "response_sha256": "0ff9c132b5a5ab8bbef873dfcd151a6b455de27d2f5a0f237c4f13436f704a1d"
+        },
+        {
+          "label": "proxy_impl_latest",
+          "kind": "rpc",
+          "chain": "bsc",
+          "url": "https://bsc-rpc.publicnode.com",
+          "method": "POST",
+          "rpc_method": "eth_getStorageAt",
+          "params": [
+            "0x42981d0bfbAf196529376EE702F2a9Eb9092fcB5",
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "latest"
+          ],
+          "block_tag": "latest",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "0b9cbabd77428e88799b22d5c82d53205d1e0301d5b9ee12fa8af176630fe8cb",
+          "response_sha256": "15424a7e30afe63d6659c05fe516b0e05a8d8c660f98334e6d40f96f0ffbceb4"
+        },
+        {
+          "label": "sourcify_vuln_burn_impl",
+          "kind": "sourcify",
+          "chain": "bsc",
+          "url": "https://sourcify.dev/server/v2/contract/56/0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a?fields=sources",
+          "method": "GET",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "4f21dbed5bac487c0e10d52a90776503214e8010aa76b6ff42cf52ad62a65e78",
+          "response_sha256": "13b15877c47ec381a8ded4db2ba4d468753f809eca7e97941a0618a9544f6f92"
+        }
+      ],
+      "poc_evidence": {
+        "poc_key": "src/test/2023-03/safeMoon_exp.sol",
+        "poc_sha256": "0aa30c52a964fa9c01de0ff0e15a49aae0faab8b6cb5ae27c49441ed735f2ed0",
+        "poc_length": 5422,
+        "target_in_poc": true,
+        "fork_calls": [
+          "createSelectFork(\"bsc\", 26_854_757)"
+        ],
+        "tx_hashes_in_poc": [],
+        "unique_addresses_count": 2,
+        "addresses_sample": [
+          "0x42981d0bfbAf196529376EE702F2a9Eb9092fcB5",
+          "0x1CEa83EC5E48D9157fCAe27a19807BeF79195Ce1"
+        ]
+      },
+      "onchain_evidence": {
+        "fork_block_mint": 26854757,
+        "fork_block_burn": 26864889,
+        "proxy_impl_at_fork_mint": "0x8e7877fe58bc2a979692862df9e84e1bf7ec94ae",
+        "proxy_impl_at_fork_burn": "0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a",
+        "proxy_latest_impl": "0xa35aae8d40da30bd4b524ae105c27430340b3618",
+        "saved_source_address": "0xa35aae8d40da30bd4b524ae105c27430340b3618",
+        "notion_vulnerable_impl": "0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a"
+      },
+      "explorer_evidence": {
+        "sourcify_match": "match",
+        "sourcify_hits": [
+          {
+            "file": "Safemoon.sol",
+            "line": 1733,
+            "needle": "function burn(address from, uint256 amount) public {",
+            "text": "function burn(address from, uint256 amount) public {"
+          }
+        ]
+      },
+      "local_flatten_checks": [
+        {
+          "line": 1763,
+          "expected_substring": "function burn(uint256 amount) public whenNotPaused onlyWhitelistMint {",
+          "matched": true,
+          "actual": "function burn(uint256 amount) public whenNotPaused onlyWhitelistMint {"
+        }
+      ]
+    },
+    {
+      "name": "bsc_0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6.sol",
+      "project": "LegendaryMoneyMonNft",
+      "chain": "bsc",
+      "address": "0x92D60629FF5d53a0098B51E9b1D59546D1D8e5B6",
+      "source_address": "0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6",
+      "original_path": "dataset/access_control/bsc_0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6.sol",
+      "flatten_sha256": "23a103b3d262e73bcd4dc8cd0eb8146e13a4b8184b54c01a7bfb65a7eb6f6ee3",
+      "verdict": "verified_on_saved_source_with_line",
+      "verdict_label": "Xác minh đúng lỗi trên file .sol đang lưu (có số dòng chính xác)",
+      "verified_flatten_lines": [
+        943
+      ],
+      "recommended_target_address": "0x92D60629FF5d53a0098B51E9b1D59546D1D8e5B6",
+      "summary": "PoC gọi trực tiếp `0x92D60629…` (xác minh bytecode tại block `100937038`); file `.sol` dòng 943 là `return ecrecover(_ethSignedMessageHash, v, r, s);` (Notion viết rút gọn tên biến thành `hash`).",
+      "recommended_action": "Có thể khôi phục về dòng 943 nếu chấp nhận override tên biến `hash` -> `_ethSignedMessageHash`.",
+      "evidence_scope": {
+        "historical_block": 100937038,
+        "proven_onchain_at_block": "Tại block PoC `100937038`, contract `0x92D60629FF5d53a0098B51E9b1D59546D1D8e5B6` tồn tại on-chain với `19739` bytes bytecode.",
+        "proven_from_static_or_notion": "PoC gọi trực tiếp địa chỉ này; file `.sol` dòng `943` khớp logic `ecrecover`, chỉ khác tên biến `hash` vs `_ethSignedMessageHash`."
+      },
+      "verification_checks": {
+        "all_external_queries_succeeded": true,
+        "all_local_flatten_checks_matched": true,
+        "target_in_poc": true,
+        "target_code_nonempty_at_fork": true
+      },
+      "external_queries": [
+        {
+          "label": "target_code_at_fork",
+          "kind": "rpc",
+          "chain": "bsc",
+          "url": "https://bsc-mainnet.public.blastapi.io",
+          "method": "POST",
+          "rpc_method": "eth_getCode",
+          "params": [
+            "0x92D60629FF5d53a0098B51E9b1D59546D1D8e5B6",
+            "0x6042d4e"
+          ],
+          "block_tag": "0x6042d4e",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "5eb56352ce37fcc63d8cb392273afc38923b89f93bd57cbacd77b5746f757174",
+          "response_sha256": "cce04a1cfc935e8efa70403ef0a54b184fe450f74463772debd3afa981d866e8"
+        }
+      ],
+      "poc_evidence": {
+        "poc_key": "src/test/2026-05/LegendaryMoneyMonNft_exp.sol",
+        "poc_sha256": "33fb54ba0ab44f5d5d540e4e57053a2792ae813ef1ea3a0533b108890c295892",
+        "poc_length": 6688,
+        "target_in_poc": true,
+        "fork_calls": [
+          "createSelectFork(\"bsc\", ATTACK_BLOCK - 1)"
+        ],
+        "tx_hashes_in_poc": [
+          "0x15c835c070672948b3487d35254bce96831bec9f5212f78b04e683fed74bf4a2"
+        ],
+        "unique_addresses_count": 8,
+        "addresses_sample": [
+          "0xE1582248C593Df4B367e131922438Fec9D76E787",
+          "0x157ba211f05dd2c83006be949e12b2f0f0a0c1d9",
+          "0x92D60629FF5d53a0098B51E9b1D59546D1D8e5B6",
+          "0xA1C1A7341a1713F174D59926E49E4A1228924100",
+          "0x15c835c070672948b3487d35254bce96831bec9f",
+          "0x55d398326f99059fF775485246999027B3197955",
+          "0x13f4EA83D0bd40E75C8222255bc855a974568Dd4",
+          "0x20bDcd1387feE20e42c3B4d328c9D3ad2DEa9e1D"
+        ]
+      },
+      "onchain_evidence": {
+        "fork_block": 100937038,
+        "target_code_bytes_at_fork": 19739
+      },
+      "explorer_evidence": {},
+      "local_flatten_checks": [
+        {
+          "line": 936,
+          "expected_substring": "function recoverSigner(bytes32 _ethSignedMessageHash, bytes memory _signature)",
+          "matched": true,
+          "actual": "function recoverSigner(bytes32 _ethSignedMessageHash, bytes memory _signature)"
+        },
+        {
+          "line": 943,
+          "expected_substring": "return ecrecover(_ethSignedMessageHash, v, r, s);",
+          "matched": true,
+          "actual": "return ecrecover(_ethSignedMessageHash, v, r, s);"
+        }
+      ]
+    },
+    {
+      "name": "bsc_0x6f50cffecd4e00ecf7e442774c08c089450b62ca.sol",
+      "project": "BYToken",
+      "chain": "bsc",
+      "address": "0x6f50cffEcd4e00EcF7E442774C08c089450B62Ca",
+      "source_address": "0x6f50cffecd4e00ecf7e442774c08c089450b62ca",
+      "original_path": "dataset/access_control/bsc_0x6f50cffecd4e00ecf7e442774c08c089450b62ca.sol",
+      "flatten_sha256": "2b2ce6929b6a66537d80063ce197dabc4b3118c54cc69573c22b412f4c400a00",
+      "verdict": "verified_vulnerable_no_notion_inline_marker",
+      "verdict_label": "Xác minh lỗi có thật qua PoC, nhưng Notion không gắn marker vào dòng trong thân hàm",
+      "verified_flatten_lines": [
+        3656
+      ],
+      "recommended_target_address": "0x6f50cffEcd4e00EcF7E442774C08c089450B62Ca",
+      "summary": "PoC và bytecode tại block `102329718` xác nhận `BYToken(0x6f50…).triggerAutoBurn()` (dòng 3656–3658), nhưng block code trên Notion chỉ viết interface + kịch bản gọi hàm chứ không gắn dấu annotation vào thân source.",
+      "recommended_action": "Lỗi có thật trên đúng contract; muốn đưa vào tập Notion-marked cần tự quy ước gán dòng 3656 (hoặc tách làm tập PoC-verified).",
+      "evidence_scope": {
+        "historical_block": 102329718,
+        "proven_onchain_at_block": "Tại block PoC `102329718`, contract `0x6f50cffEcd4e00EcF7E442774C08c089450B62Ca` tồn tại on-chain với `16760` bytes bytecode.",
+        "proven_from_static_or_notion": "PoC khai thác `triggerAutoBurn()` (dòng `3656–3658`), nhưng snapshot Notion không có annotation trong thân source."
+      },
+      "verification_checks": {
+        "all_external_queries_succeeded": true,
+        "all_local_flatten_checks_matched": true,
+        "target_in_poc": true,
+        "target_code_nonempty_at_fork": true,
+        "no_explicit_notion_source_marker": true
+      },
+      "external_queries": [
+        {
+          "label": "target_code_at_fork",
+          "kind": "rpc",
+          "chain": "bsc",
+          "url": "https://bsc-mainnet.public.blastapi.io",
+          "method": "POST",
+          "rpc_method": "eth_getCode",
+          "params": [
+            "0x6f50cffEcd4e00EcF7E442774C08c089450B62Ca",
+            "0x6196d76"
+          ],
+          "block_tag": "0x6196d76",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "6ff52b72245731d494c9f46c793f5dd89e67821ea4d83aad0347f93978e84044",
+          "response_sha256": "0abe859b838b12a06aaf2a072c2440e9dddfc36b0094b42db679ba3c487da643"
+        }
+      ],
+      "poc_evidence": {
+        "poc_key": "src/test/2026-06/BYToken_exp.sol",
+        "poc_sha256": "1eb898204ba0d2a22bdf3b2b92384c365f52fd5f33d9724bf47e5365a0a86dcf",
+        "poc_length": 4521,
+        "target_in_poc": true,
+        "fork_calls": [
+          "createSelectFork(\"bsc\", ATTACK_BLOCK - 1)"
+        ],
+        "tx_hashes_in_poc": [
+          "0xe31c681eee764fb94b1b6bda3bbb0e4f25acb129c19040b9f58ad30541980979"
+        ],
+        "unique_addresses_count": 7,
+        "addresses_sample": [
+          "0x047547A4fa4a67C1032d249B49EC1a79c0460BAD",
+          "0xc08106a36BfA9CFad264F0d64fC45B93543485Ec",
+          "0x6f50cffEcd4e00EcF7E442774C08c089450B62Ca",
+          "0x1F358e18e0DB68FF33C2319C8DaD328eDF9B7059",
+          "0xe31c681eee764fb94b1b6bda3bbb0e4f25acb129",
+          "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
+          "0x10ED43C718714eb63d5aA57B78B54704E256024E"
+        ]
+      },
+      "onchain_evidence": {
+        "fork_block": 102329718,
+        "target_code_bytes_at_fork": 16760
+      },
+      "explorer_evidence": {},
+      "local_flatten_checks": [
+        {
+          "line": 3656,
+          "expected_substring": "function triggerAutoBurn() external {",
+          "matched": true,
+          "actual": "function triggerAutoBurn() external {"
+        },
+        {
+          "line": 3657,
+          "expected_substring": "_autoBurn(true);",
+          "matched": true,
+          "actual": "_autoBurn(true);"
+        }
+      ]
+    },
+    {
+      "name": "bsc_0xa943ea143cd7e79806d670f4a7cf08f8922a454f.sol",
+      "project": "Uranium",
+      "chain": "bsc",
+      "address": "0xA943eA143cd7E79806d670f4a7cf08F8922a454F",
+      "source_address": "0xa943ea143cd7e79806d670f4a7cf08f8922a454f",
+      "original_path": "dataset/arithmetic/bsc_0xa943ea143cd7e79806d670f4a7cf08f8922a454f.sol",
+      "flatten_sha256": "96403dbac64af15e4bd77c498e8dde1b95aa9bda84f4d99401c249cf73c7fd69",
+      "verdict": "wrong_contract_or_impl_saved",
+      "verdict_label": "Lỗi có thật nhưng repo lưu sai contract / sai phiên bản implementation",
+      "verified_flatten_lines": [
+        471,
+        472,
+        473
+      ],
+      "recommended_target_address": "0x9b9bad4c6513e0ff3fb77c739359d59601c7caff",
+      "summary": "Địa chỉ dataset `0xA943…` là `UraniumFactory`, nhưng 3 dòng lỗi thuộc `UraniumPair.swap` (có sẵn trong file flatten tại dòng 471–473). Gọi on-chain `getPair(WBNB,BUSD)` tại block `6920000` ra đúng Pair `0x9b9bad4c6513e0ff3fb77c739359d59601c7caff`.",
+      "recommended_action": "Đổi target sang `UraniumPair` (`0x9b9bad4c6513e0ff3fb77c739359d59601c7caff`) hoặc tách rõ contract bị khai thác là `UraniumPair` (dòng 471–473).",
+      "evidence_scope": {
+        "historical_block": 6920000,
+        "proven_onchain_at_block": "Tại block PoC `6920000`, `UraniumFactory.getPair(WBNB,BUSD)` trả `0x9b9bad4c6513e0ff3fb77c739359d59601c7caff` với `11454` bytes bytecode.",
+        "proven_from_static_or_notion": "3 dòng lỗi Notion đánh dấu thuộc `UraniumPair.swap` (dòng `471–473` trong file flatten của Factory)."
+      },
+      "verification_checks": {
+        "all_external_queries_succeeded": true,
+        "all_local_flatten_checks_matched": true,
+        "factory_getPair_non_zero_at_fork": true,
+        "pair_code_nonempty_at_fork": true
+      },
+      "external_queries": [
+        {
+          "label": "factory_getPair_at_fork",
+          "kind": "rpc",
+          "chain": "bsc",
+          "url": "https://bsc-mainnet.public.blastapi.io",
+          "method": "POST",
+          "rpc_method": "eth_call",
+          "params": [
+            {
+              "to": "0xA943eA143cd7E79806d670f4a7cf08F8922a454F",
+              "data": "0xe6a43905000000000000000000000000bb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c000000000000000000000000e9e7cea3dedca5984780bafc599bd69add087d56"
+            },
+            "0x699740"
+          ],
+          "block_tag": "0x699740",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "4cd2c0007ac0b9c456c4463f01f4617146f41c9d1a90d9902338ef2f37d62458",
+          "response_sha256": "024ef8c440b624b029e54e5f57befb528a14e4a3f20ca4aa6297eba52b9511f7"
+        },
+        {
+          "label": "pair_code_at_fork",
+          "kind": "rpc",
+          "chain": "bsc",
+          "url": "https://bsc-mainnet.public.blastapi.io",
+          "method": "POST",
+          "rpc_method": "eth_getCode",
+          "params": [
+            "0x9b9bad4c6513e0ff3fb77c739359d59601c7caff",
+            "0x699740"
+          ],
+          "block_tag": "0x699740",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "09f68c392542179b49b836e390b8b2237b014218a983812be85496ea27c86105",
+          "response_sha256": "b3635f824f9b01bee4493ffc7f1a15dc61ee6b4da9884a3c9d5a106a84b754e3"
+        }
+      ],
+      "poc_evidence": {
+        "poc_key": "src/test/2021-04/Uranium_exp.sol",
+        "poc_sha256": "d3c7d96485eafc8aaf71397dae163bd31cac7866e5c6b11aa14ec7a255b11963",
+        "poc_length": 2768,
+        "target_in_poc": true,
+        "fork_calls": [
+          "createSelectFork(\"bsc\", 6_920_000)"
+        ],
+        "tx_hashes_in_poc": [
+          "0x5a504fe72ef7fc76dfeb4d979e533af4e23fe37e90b5516186d5787893c37991"
+        ],
+        "unique_addresses_count": 7,
+        "addresses_sample": [
+          "0xc47bdd0a852a88a019385ea3ff57cf8de79f019d",
+          "0x2b528a28451e9853f51616f3b0f6d82af8bea6ae",
+          "0x5a504fe72ef7fc76dfeb4d979e533af4e23fe37e",
+          "0x7109709ECfa91a80626fF3989D68f67F5b1DD12D",
+          "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
+          "0xe9e7CEA3DedcA5984780Bafc599bD69ADd087D56",
+          "0xA943eA143cd7E79806d670f4a7cf08F8922a454F"
+        ]
+      },
+      "onchain_evidence": {
+        "fork_block": 6920000,
+        "factory_address": "0xA943eA143cd7E79806d670f4a7cf08F8922a454F",
+        "getPair_WBNB_BUSD_at_fork": "0x9b9bad4c6513e0ff3fb77c739359d59601c7caff",
+        "pair_code_bytes_at_fork": 11454
+      },
+      "explorer_evidence": {},
+      "local_flatten_checks": [
+        {
+          "line": 471,
+          "expected_substring": "uint balance0Adjusted = balance0.mul(10000).sub(amount0In.mul(16));",
+          "matched": true,
+          "actual": "uint balance0Adjusted = balance0.mul(10000).sub(amount0In.mul(16));"
+        },
+        {
+          "line": 472,
+          "expected_substring": "uint balance1Adjusted = balance1.mul(10000).sub(amount1In.mul(16));",
+          "matched": true,
+          "actual": "uint balance1Adjusted = balance1.mul(10000).sub(amount1In.mul(16));"
+        },
+        {
+          "line": 473,
+          "expected_substring": "require(balance0Adjusted.mul(balance1Adjusted) >= uint(_reserve0).mul(_reserve1).mul(1000**2), 'UraniumSwap: K');",
+          "matched": true,
+          "actual": "require(balance0Adjusted.mul(balance1Adjusted) >= uint(_reserve0).mul(_reserve1).mul(1000**2), 'UraniumSwap: K');"
+        }
+      ]
+    },
+    {
+      "name": "bsc_0x819eea71d3f93bb604816f1797d4828c90219b5d.sol",
+      "project": "PancakeBunny",
+      "chain": "bsc",
+      "address": "0x819eea71d3f93bb604816f1797d4828c90219b5d",
+      "source_address": "0x819eea71d3f93bb604816f1797d4828c90219b5d",
+      "original_path": "dataset/arithmetic/bsc_0x819eea71d3f93bb604816f1797d4828c90219b5d.sol",
+      "flatten_sha256": "6a9e2486b1efab08d6d8fc2a43b4f35614e612e99ba99377bd802716dec80e9d",
+      "verdict": "wrong_contract_or_impl_saved",
+      "verdict_label": "Lỗi có thật nhưng repo lưu sai contract / sai phiên bản implementation",
+      "verified_flatten_lines": [],
+      "recommended_target_address": "0x81ef2bc1e02fee5414e46accc6ae14d833eebba0",
+      "summary": "Archive RPC tại block `7556330` xác nhận `0x819e…` là implementation của `BunnyMinterV2` nhưng proxy oracle `0x542c06…` thực tế lúc đó trỏ tới `PriceCalculatorBSCV1` (`0x81ef2bc1e02fee5414e46accc6ae14d833eebba0`, dùng `reserve0`/`reserve1` trên Sourcify), còn dòng 1614 trong file `.sol` đang lưu chỉ là file cũ `PriceCalculatorBSC.sol` được import trong bundle.",
+      "recommended_action": "Tách rõ contract target: lỗi price oracle thuộc `PriceCalculatorBSCV1` (`0x81ef2bc1e02fee5414e46accc6ae14d833eebba0` qua proxy `0x542c06a5…`), không phải `BunnyMinterV2` `0x819e…`.",
+      "evidence_scope": {
+        "historical_block": 7556330,
+        "proven_onchain_at_block": "Tại block `7556330`, `VaultFlipToFlip.minter()` trỏ proxy `0x8cb887…` -> impl `BunnyMinterV2` (`0x819e…`); còn proxy `PriceCalculatorBSC` (`0x542c06…`) đã trỏ impl `0x81ef2bc1e02fee5414e46accc6ae14d833eebba0` (`PriceCalculatorBSCV1`).",
+        "proven_from_static_or_notion": "Sourcify xác nhận `0x81ef2bc1…` dùng `reserve0`/`reserve1` (`PriceCalculatorBSCV1.sol:111`), trong khi `BunnyMinterV2` bundle chỉ import file cũ `PriceCalculatorBSC.sol` (dòng `1614` dùng `WBNB.balanceOf(asset)`)."
+      },
+      "verification_checks": {
+        "all_external_queries_succeeded": true,
+        "all_local_flatten_checks_matched": true,
+        "vault_minter_at_fork_matches_proxy": true,
+        "minter_proxy_impl_at_fork_matches_saved_bunny_minter": true,
+        "price_calc_impl_at_fork_matches_v1": true,
+        "sourcify_vault_and_calc_v1_verified": true
+      },
+      "external_queries": [
+        {
+          "label": "vault_minter_at_fork",
+          "kind": "rpc",
+          "chain": "bsc",
+          "url": "https://bsc-mainnet.public.blastapi.io",
+          "method": "POST",
+          "rpc_method": "eth_call",
+          "params": [
+            {
+              "to": "0x633e538EcF0bee1a18c2EDFE10C4Da0d6E71e77B",
+              "data": "0x07546172"
+            },
+            "0x734cea"
+          ],
+          "block_tag": "0x734cea",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "c966761eda9beccfb74e4dfda836dab7c246fb9630d04ba358d6e8d9834cbbbc",
+          "response_sha256": "fa7c79a57ad32ef0097e5ae3a2f76231bb28f5d2beff503b60d89e91b16a16aa"
+        },
+        {
+          "label": "minter_proxy_impl_at_fork",
+          "kind": "rpc",
+          "chain": "bsc",
+          "url": "https://bsc-mainnet.public.blastapi.io",
+          "method": "POST",
+          "rpc_method": "eth_getStorageAt",
+          "params": [
+            "0x8cb88701790f650f273c8bb2cc4c5f439cd65219",
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "0x734cea"
+          ],
+          "block_tag": "0x734cea",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "c475324f887c4b632d18c5f7713ea21358028b526c8c2c3372da861c8bfa177e",
+          "response_sha256": "afca601855abdced51a128003605b36a2ba1ef0b15b76bb0e31998404898bdbe"
+        },
+        {
+          "label": "price_calc_impl_at_fork",
+          "kind": "rpc",
+          "chain": "bsc",
+          "url": "https://bsc-mainnet.public.blastapi.io",
+          "method": "POST",
+          "rpc_method": "eth_getStorageAt",
+          "params": [
+            "0x542c06a5dc3f27e0fbDc9FB7BC6748f26d54dDb0",
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "0x734cea"
+          ],
+          "block_tag": "0x734cea",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "ed59c8bf26da4630e3a4cf7edd71a4c3fc7f37c09cd0301bec4f54acd7786f91",
+          "response_sha256": "77a445727a0d200accbbe4e21617a2b72add8471494ab4814d00aae9f5ffd779"
+        },
+        {
+          "label": "sourcify_notion_vault",
+          "kind": "sourcify",
+          "chain": "bsc",
+          "url": "https://sourcify.dev/server/v2/contract/56/0xed1443def66e4e8901377467d449499eaba1559a?fields=sources",
+          "method": "GET",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "eebfb5c008d384d5a7e15e5d77aa3024e2ee60140ff57dc9765f8eecdd4f9b66",
+          "response_sha256": "cbdfc2f1f83c7fb268f9768932d370ad7aa0606ad853c79e6938daa35e88867e"
+        },
+        {
+          "label": "sourcify_price_calc_hist_impl",
+          "kind": "sourcify",
+          "chain": "bsc",
+          "url": "https://sourcify.dev/server/v2/contract/56/0x81ef2bc1e02fee5414e46accc6ae14d833eebba0?fields=sources",
+          "method": "GET",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "b1e9158cde0d69b0de43928983c94179e147e51f55f834b39eb96f730a149caa",
+          "response_sha256": "bcd61e6206ad0a57c58e8f53ce1fc5f6889074167caf8874f148b417e9fadf9d"
+        }
+      ],
+      "poc_evidence": {
+        "poc_key": "src/test/2021-05/PancakeBunny_exp.sol",
+        "poc_sha256": "17527a36b6a4efc3128073faf89fc83d4b6bf377e23fd6be58df837559d4f51e",
+        "poc_length": 9799,
+        "target_in_poc": false,
+        "fork_calls": [
+          "createSelectFork(\"bsc\", 7_556_330)"
+        ],
+        "tx_hashes_in_poc": [
+          "0x88fcffc3256faac76cde4bbd0df6ea3603b1438a5a0409b2e2b91e7c2ba3371a",
+          "0x897c2de73dd55d7701e1b69ffb3a17b0f4801ced88b0c75fe1551c5fcce6a979",
+          "0x9c48fd13d65f5f951882282444a45a7b84c4f673891bbdcc48af68ed305950bb"
+        ],
+        "unique_addresses_count": 22,
+        "addresses_sample": [
+          "0x88fcffc3256faac76cde4bbd0df6ea3603b1438a",
+          "0x9c48fd13d65f5f951882282444a45a7b84c4f673",
+          "0x897c2de73dd55d7701e1b69ffb3a17b0f4801ced",
+          "0x7109709ECfa91a80626fF3989D68f67F5b1DD12D",
+          "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
+          "0x55d398326f99059fF775485246999027B3197955",
+          "0xC9849E6fdB743d08fAeE3E34dd2D1bc69EA11a51",
+          "0x633e538EcF0bee1a18c2EDFE10C4Da0d6E71e77B",
+          "0xdC2bBB0D33E0e7Dea9F5b98F46EDBaC823586a0C",
+          "0x05fF2B0DB69458A0750badebc4f9e13aDd608C7F",
+          "0x20bCC3b8a0091dDac2d0BC30F68E6CBb97de59Cd",
+          "0x16b9a82891338f9bA80E2D6970FddA79D1eb0daE"
+        ]
+      },
+      "onchain_evidence": {
+        "fork_block": 7556330,
+        "saved_addr_contract": "BunnyMinterV2",
+        "poc_vault": "0x633e538EcF0bee1a18c2EDFE10C4Da0d6E71e77B",
+        "vault_minter_at_fork": "0x8cb88701790f650f273c8bb2cc4c5f439cd65219",
+        "minter_proxy_impl_at_fork": "0x819eea71d3f93bb604816f1797d4828c90219b5d",
+        "price_calc_proxy_from_source": "0x542c06a5dc3f27e0fbDc9FB7BC6748f26d54dDb0",
+        "price_calc_proxy_impl_at_fork": "0x81ef2bc1e02fee5414e46accc6ae14d833eebba0"
+      },
+      "explorer_evidence": {
+        "notion_link_0xed1443_sourcify_match": "exact_match",
+        "notion_link_0xed1443_is_vault": true,
+        "price_calc_hist_impl_sourcify": "match",
+        "price_calc_hist_impl_hits": [
+          {
+            "file": "contracts/dashboard/calculator/PriceCalculatorBSCV1.sol",
+            "line": 101,
+            "needle": "function valueOfAsset(address asset, uint amount)",
+            "text": "function valueOfAsset(address asset, uint amount) public view override returns (uint valueInBNB, uint valueInUSD) {"
+          },
+          {
+            "file": "contracts/dashboard/calculator/PriceCalculatorBSCV1.sol",
+            "line": 111,
+            "needle": "valueInBNB = amount.mul(reserve0)",
+            "text": "valueInBNB = amount.mul(reserve0).mul(2).div(IPancakePair(asset).totalSupply());"
+          }
+        ]
+      },
+      "local_flatten_checks": [
+        {
+          "line": 1614,
+          "expected_substring": "valueInBNB = amount.mul(IBEP20(WBNB).balanceOf(address(asset))).mul(2).div(IPancakePair(asset).totalSupply());",
+          "matched": true,
+          "actual": "valueInBNB = amount.mul(IBEP20(WBNB).balanceOf(address(asset))).mul(2).div(IPancakePair(asset).totalSupply());"
+        },
+        {
+          "line": 2172,
+          "expected_substring": "PriceCalculatorBSC public constant priceCalculator = PriceCalculatorBSC(0x542c06a5dc3f27e0fbDc9FB7BC6748f26d54dDb0);",
+          "matched": true,
+          "actual": "PriceCalculatorBSC public constant priceCalculator = PriceCalculatorBSC(0x542c06a5dc3f27e0fbDc9FB7BC6748f26d54dDb0); // should be V1 address"
+        }
+      ]
+    },
+    {
+      "name": "bsc_0x4bbfae575dd47bcfd5770ab4bc54eb83db088888.sol",
+      "project": "RL Token",
+      "chain": "bsc",
+      "address": "0x4bbfae575dd47bcfd5770ab4bc54eb83db088888",
+      "source_address": "0x4bbfae575dd47bcfd5770ab4bc54eb83db088888",
+      "original_path": "dataset/arithmetic/bsc_0x4bbfae575dd47bcfd5770ab4bc54eb83db088888.sol",
+      "flatten_sha256": "55d371277dfc4117048f5c04e9955e5f4d7306c68da20da8f531cc24071ccbab",
+      "verdict": "wrong_contract_or_impl_saved",
+      "verdict_label": "Lỗi có thật nhưng repo lưu sai contract / sai phiên bản implementation",
+      "verified_flatten_lines": [
+        1112,
+        1132
+      ],
+      "recommended_target_address": "0x335ddce3f07b0bdafc03f56c1b30d3b269366666",
+      "summary": "Địa chỉ dataset `0x4bbf…` là `RLToken`, nhưng tại block `21794289` PoC và Sourcify v2 (`exact_match`) xác nhận 2 dòng lỗi nằm ở `LpIncentive` (`0x335ddc…`, trùng dòng 1112 và 1132 file flatten).",
+      "recommended_action": "Đổi target sang `LpIncentive` (`0x335ddce3f07b0bdafc03f56c1b30d3b269366666`) và map 2 dòng 1112, 1132.",
+      "evidence_scope": {
+        "historical_block": 21794289,
+        "proven_onchain_at_block": "Tại block PoC `21794289`, `LpIncentive` `0x335ddce3f07b0bdafc03f56c1b30d3b269366666` tồn tại on-chain với `4489` bytes bytecode.",
+        "proven_from_static_or_notion": "Sourcify `exact_match` xác nhận cả 2 dòng lỗi thuộc `RLLpIncentive.sol` (khớp dòng `1112, 1132` trong bundle của `RLToken` `0x4bbf…`)."
+      },
+      "verification_checks": {
+        "all_external_queries_succeeded": true,
+        "all_local_flatten_checks_matched": true,
+        "lp_incentive_code_nonempty_at_fork": true,
+        "sourcify_exact_match_and_both_hits": true
+      },
+      "external_queries": [
+        {
+          "label": "lpincentive_code_at_fork",
+          "kind": "rpc",
+          "chain": "bsc",
+          "url": "https://bsc-mainnet.public.blastapi.io",
+          "method": "POST",
+          "rpc_method": "eth_getCode",
+          "params": [
+            "0x335ddce3f07b0bdafc03f56c1b30d3b269366666",
+            "0x14c8df1"
+          ],
+          "block_tag": "0x14c8df1",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "5ba31da154d264b477da74b0c50d6bdbdda20d952c8fc1720a5c4947ff97968c",
+          "response_sha256": "adb85c2bb48f9b2144033c71a3bd4a6081fbc0bf16dc14876b58ee7b7cc2b4cd"
+        },
+        {
+          "label": "sourcify_lpincentive",
+          "kind": "sourcify",
+          "chain": "bsc",
+          "url": "https://sourcify.dev/server/v2/contract/56/0x335ddce3f07b0bdafc03f56c1b30d3b269366666?fields=sources",
+          "method": "GET",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "9e93cfd4985305bb84e5f1bcbdb4c7720f76fe88df55763cacb51f98c4a57464",
+          "response_sha256": "64ddd9b354407931a828df11ca1d8d7b0f69d0cba6fd3e17dce0d3f3ebc728c0"
+        }
+      ],
+      "poc_evidence": {
+        "poc_key": "src/test/2022-10/RL_exp.sol",
+        "poc_sha256": "12e7f7e95046e55a04492ff10b0aa4c3939fba311a27a686995138e5dc7aaa4d",
+        "poc_length": 4674,
+        "target_in_poc": true,
+        "fork_calls": [
+          "createSelectFork(\"bsc\", 21_794_289)"
+        ],
+        "tx_hashes_in_poc": [
+          "0xe15d261403612571edf8ea8be78458b88989cf1877f0b51af9159a76b74cb466"
+        ],
+        "unique_addresses_count": 10,
+        "addresses_sample": [
+          "0x08e08f4b701d33c253ad846868424c1f3c9a4db3",
+          "0x5EfD021Ab403B5b6bBD30fd2E3C26f83f03163d4",
+          "0x4bbfae575dd47bcfd5770ab4bc54eb83db088888",
+          "0xe15d261403612571edf8ea8be78458b88989cf18",
+          "0x335ddcE3f07b0bdaFc03F56c1b30D3b269366666",
+          "0xD9578d4009D9CC284B32D19fE58FfE5113c04A5e",
+          "0x55d398326f99059fF775485246999027B3197955",
+          "0xD7B7218D778338Ea05f5Ecce82f86D365E25dBCE",
+          "0x10ED43C718714eb63d5aA57B78B54704E256024E",
+          "0x7109709ECfa91a80626fF3989D68f67F5b1DD12D"
+        ]
+      },
+      "onchain_evidence": {
+        "fork_block": 21794289,
+        "lpincentive_code_bytes_at_fork": 4489
+      },
+      "explorer_evidence": {
+        "sourcify_lpincentive_addr": "0x335ddce3f07b0bdafc03f56c1b30d3b269366666",
+        "sourcify_match": "exact_match",
+        "sourcify_hits": [
+          {
+            "file": "contracts/demo/RLLpIncentive.sol",
+            "line": 54,
+            "needle": "uint256 rewards = getUserUnclaimedRewards(user);",
+            "text": "uint256 rewards = getUserUnclaimedRewards(user);"
+          },
+          {
+            "file": "contracts/demo/RLLpIncentive.sol",
+            "line": 74,
+            "needle": "return userUnclaimedRewards[user] + (newIndex - userIndex) * lpToken.balanceOf(user) / PRECISION;",
+            "text": "return userUnclaimedRewards[user] + (newIndex - userIndex) * lpToken.balanceOf(user) / PRECISION;"
+          }
+        ]
+      },
+      "local_flatten_checks": [
+        {
+          "line": 1112,
+          "expected_substring": "uint256 rewards = getUserUnclaimedRewards(user);",
+          "matched": true,
+          "actual": "uint256 rewards = getUserUnclaimedRewards(user);"
+        },
+        {
+          "line": 1132,
+          "expected_substring": "return userUnclaimedRewards[user] + (newIndex - userIndex) * lpToken.balanceOf(user) / PRECISION;",
+          "matched": true,
+          "actual": "return userUnclaimedRewards[user] + (newIndex - userIndex) * lpToken.balanceOf(user) / PRECISION;"
+        }
+      ]
+    },
+    {
+      "name": "bsc_0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9.sol",
+      "project": "DYNA",
+      "chain": "bsc",
+      "address": "0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9",
+      "source_address": "0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9",
+      "original_path": "dataset/arithmetic/bsc_0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9.sol",
+      "flatten_sha256": "ab6246f86524fec5434505f7d4bc6a69a481645bce761ac5d77ccb0b5e4163cb",
+      "verdict": "verified_on_saved_source_with_line",
+      "verdict_label": "Xác minh đúng lỗi trên file .sol đang lưu (có số dòng chính xác)",
+      "verified_flatten_lines": [
+        519
+      ],
+      "recommended_target_address": "0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9",
+      "summary": "PoC gọi trực tiếp `IStakingDYNA(0xa7B5…)` (xác minh bytecode tại block `25879486`). Trong `deposit`, nhánh `else` dòng 519 (`stakeDetail.principal = ...`) đúng là nhánh bỏ sót `lastProcessAt` (Notion gõ `StakeDetail`).",
+      "recommended_action": "Có thể khôi phục chính xác về dòng 519 bằng override thủ công.",
+      "evidence_scope": {
+        "historical_block": 25879486,
+        "proven_onchain_at_block": "Tại block PoC `25879486`, `StakingDYNA` `0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9` tồn tại trực tiếp với `2844` bytes bytecode.",
+        "proven_from_static_or_notion": "Dòng `519` trong `deposit` đúng là nhánh `else` không cập nhật `lastProcessAt` (Notion gõ hoa chữ `S` ở `StakeDetail`)."
+      },
+      "verification_checks": {
+        "all_external_queries_succeeded": true,
+        "all_local_flatten_checks_matched": true,
+        "target_in_poc": true,
+        "target_code_nonempty_at_fork": true
+      },
+      "external_queries": [
+        {
+          "label": "target_code_at_fork",
+          "kind": "rpc",
+          "chain": "bsc",
+          "url": "https://bsc-mainnet.public.blastapi.io",
+          "method": "POST",
+          "rpc_method": "eth_getCode",
+          "params": [
+            "0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9",
+            "0x18ae3be"
+          ],
+          "block_tag": "0x18ae3be",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "770ee47f5ce5b7f14765bc59f9f644d0fa0adf2f9288867433199759005b04d7",
+          "response_sha256": "0e174a99909f7c03d5a79cbe09e394303fc1b392a23942be7497c690c5194a99"
+        }
+      ],
+      "poc_evidence": {
+        "poc_key": "src/test/2023-02/DYNA_exp.sol",
+        "poc_sha256": "975825a075331b43900a0b17383b2d7b73b7f871258f8c220acdb467f120ed79",
+        "poc_length": 4605,
+        "target_in_poc": true,
+        "fork_calls": [
+          "createSelectFork(\"bsc\", 25_879_486)"
+        ],
+        "tx_hashes_in_poc": [
+          "0x06bbe093d9b84783b8ca92abab5eb8590cb2321285660f9b2a529d665d3f18e4",
+          "0xc09678fec49c643a30fc8e4dec36d0507dae7e9123c270e1f073d335deab6cf0"
+        ],
+        "unique_addresses_count": 9,
+        "addresses_sample": [
+          "0x06bbe093d9b84783b8ca92abab5eb8590cb23212",
+          "0xc09678fec49c643a30fc8e4dec36d0507dae7e91",
+          "0x5c0d0111ffc638802c9EfCcF55934D5C63aB3f79",
+          "0xa7B5eabC3Ee82c585f5F4ccC26b81c3Bd62Ff3a9",
+          "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
+          "0x10ED43C718714eb63d5aA57B78B54704E256024E",
+          "0xb6148c6fA6Ebdd6e22eF5150c5C3ceE78b24a3a0",
+          "0xA8Ff6C807654c5B2B55f188e9a7Ce31C8d192353",
+          "0x7109709ECfa91a80626fF3989D68f67F5b1DD12D"
+        ]
+      },
+      "onchain_evidence": {
+        "fork_block": 25879486,
+        "target_code_bytes_at_fork": 2844
+      },
+      "explorer_evidence": {},
+      "local_flatten_checks": [
+        {
+          "line": 513,
+          "expected_substring": "stakeDetail.principal = stakeDetail.principal.add(_stakeAmount);",
+          "matched": true,
+          "actual": "stakeDetail.principal = stakeDetail.principal.add(_stakeAmount);"
+        },
+        {
+          "line": 517,
+          "expected_substring": "stakeDetail.lastProcessAt = block.timestamp;",
+          "matched": true,
+          "actual": "stakeDetail.lastProcessAt = block.timestamp;"
+        },
+        {
+          "line": 519,
+          "expected_substring": "stakeDetail.principal = stakeDetail.principal.add(_stakeAmount);",
+          "matched": true,
+          "actual": "stakeDetail.principal = stakeDetail.principal.add(_stakeAmount);"
+        }
+      ]
+    },
+    {
+      "name": "opt_0x7100cbca885905f922a19006cf7fd5d0e1bbb26c.sol",
+      "project": "HundredFinance",
+      "chain": "opt",
+      "address": "0x7100cbca885905f922a19006cf7fd5d0e1bbb26c",
+      "source_address": "0x7100cbca885905f922a19006cf7fd5d0e1bbb26c",
+      "original_path": "dataset/arithmetic/opt_0x7100cbca885905f922a19006cf7fd5d0e1bbb26c.sol",
+      "flatten_sha256": "0a30b0ee16668f5335315dec0c0287ec8a15f870f811df14e15deb6d4374bcab",
+      "verdict": "verified_on_saved_source_with_line",
+      "verdict_label": "Xác minh đúng lỗi trên file .sol đang lưu (có số dòng chính xác)",
+      "verified_flatten_lines": [
+        1869
+      ],
+      "recommended_target_address": "0x7100cbca885905f922a19006cf7fd5d0e1bbb26c",
+      "summary": "Tại block PoC `90760765`, on-chain `hWBTC.implementation()` trả về chính xác `0x7100cbca…`; Blockscout và file `.sol` dòng 1869 đều là `Exp({mantissa: vars.exchangeRateMantissa})` (Notion viết tắt `Exp(...)`).",
+      "recommended_action": "Có thể khôi phục chính xác về dòng 1869 bằng override cú pháp.",
+      "evidence_scope": {
+        "historical_block": 90760765,
+        "proven_onchain_at_block": "Tại block PoC `90760765`, `hWBTC(0x35594E4992DFefcB0C20EC487d7af22a30bDec60).implementation()` trả về chính xác `0x7100cbca885905f922a19006cf7fd5d0e1bbb26c`.",
+        "proven_from_static_or_notion": "Blockscout và file `.sol` dòng `1869` dùng `Exp({mantissa: vars.exchangeRateMantissa})` (Notion viết tắt `Exp(...)`)."
+      },
+      "verification_checks": {
+        "all_external_queries_succeeded": true,
+        "all_local_flatten_checks_matched": true,
+        "hwbtc_impl_at_fork_matches_target": true,
+        "blockscout_contract_name_matches": true,
+        "blockscout_line_hit_present": true
+      },
+      "external_queries": [
+        {
+          "label": "hwbtc_impl_at_fork",
+          "kind": "rpc",
+          "chain": "opt",
+          "url": "https://mainnet.optimism.io",
+          "method": "POST",
+          "rpc_method": "eth_call",
+          "params": [
+            {
+              "to": "0x35594E4992DFefcB0C20EC487d7af22a30bDec60",
+              "data": "0x5c60da1b"
+            },
+            "0x568e63d"
+          ],
+          "block_tag": "0x568e63d",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "1db47bf22c8e8ca5933f518f7370c08a718a6d645a3d0a67c07eb906a6190664",
+          "response_sha256": "be7e17c46bbee8166dc3d3652c5ccc53db3a346522fea15f68a68eda76cb591c"
+        },
+        {
+          "label": "blockscout_target",
+          "kind": "blockscout_contract",
+          "chain": "opt",
+          "url": "https://optimism.blockscout.com/api/v2/smart-contracts/0x7100cbca885905f922a19006cf7fd5d0e1bbb26c",
+          "method": "GET",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "95df90c135bacd760ede6221495a3265b94f85e536f953f787e734deab47f28a",
+          "response_sha256": "87819396eae454bf53ac54bfcf74d96ea03441fa1e2f928cc06b46d64f9dd907"
+        }
+      ],
+      "poc_evidence": {
+        "poc_key": "src/test/2023-04/HundredFinance_2_exp.sol",
+        "poc_sha256": "8b9068a3b9474214880a128ccc8f3729e8ebbf7d4d88a42f0706ed8ccae8ea90",
+        "poc_length": 14906,
+        "target_in_poc": false,
+        "fork_calls": [
+          "createSelectFork(\"optimism\", 90_760_765)"
+        ],
+        "tx_hashes_in_poc": [
+          "0x6e9ebcdebbabda04fa9f2e3bc21ea8b2e4fb4bf4f4670cb8483e2f0b2604f451"
+        ],
+        "unique_addresses_count": 20,
+        "addresses_sample": [
+          "0x6e9ebcdebbabda04fa9f2e3bc21ea8b2e4fb4bf4",
+          "0x68f180fcCe6836688e9084f035309E29Bf0A2095",
+          "0x7F5c764cBc14f9669B88837ca1490cCa17c31607",
+          "0x8700dAec35aF8Ff88c16BdF0418774CB3D7599B4",
+          "0x8c6f28f2F1A3C87F0f938b96d27520d9751ec8d9",
+          "0x94b008aA00579c1307B0EF2c499aD98a8ce58e58",
+          "0xDA10009cBd5D07dd0CeCc66161FC93D7c9000da1",
+          "0x35594E4992DFefcB0C20EC487d7af22a30bDec60",
+          "0x1A61A72F5Cf5e857f15ee502210b81f8B3a66263",
+          "0x371cb7683bA0639A21f31E0B20F705e45bC18896",
+          "0x10E08556D6FdD62A9CE5B3a5b07B0d8b0D093164",
+          "0x0145BE461a112c60c12c34d5Bc538d10670E99Ab"
+        ]
+      },
+      "onchain_evidence": {
+        "fork_block": 90760765,
+        "hWBTC_from_poc": "0x35594E4992DFefcB0C20EC487d7af22a30bDec60",
+        "hWBTC_impl_at_fork": "0x7100cbca885905f922a19006cf7fd5d0e1bbb26c"
+      },
+      "explorer_evidence": {
+        "blockscout_name": "CErc20Delegate",
+        "blockscout_hits": [
+          {
+            "file": "contracts/protocol/token/CToken.sol",
+            "line": 655,
+            "needle": "(vars.mathErr, vars.redeemTokens) = divScalarByExpTruncate(redeemAmountIn, Exp({mantissa: vars.exchangeRateMantissa}));",
+            "text": "(vars.mathErr, vars.redeemTokens) = divScalarByExpTruncate(redeemAmountIn, Exp({mantissa: vars.exchangeRateMantissa}));"
+          }
+        ]
+      },
+      "local_flatten_checks": [
+        {
+          "line": 1869,
+          "expected_substring": "(vars.mathErr, vars.redeemTokens) = divScalarByExpTruncate(redeemAmountIn, Exp({mantissa: vars.exchangeRateMantissa}));",
+          "matched": true,
+          "actual": "(vars.mathErr, vars.redeemTokens) = divScalarByExpTruncate(redeemAmountIn, Exp({mantissa: vars.exchangeRateMantissa}));"
+        }
+      ]
+    },
+    {
+      "name": "eth_0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f.sol",
+      "project": "Swapos V2",
+      "chain": "eth",
+      "address": "0x8ce2F9286F50FbE2464BFd881FAb8eFFc8Dc584f",
+      "source_address": "0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f",
+      "original_path": "dataset/arithmetic/eth_0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f.sol",
+      "flatten_sha256": "444b8bc69647a3eca97b07c2711ac63d60724c190e1df70d4ae920b797dc665e",
+      "verdict": "verified_on_saved_source_with_line",
+      "verdict_label": "Xác minh đúng lỗi trên file .sol đang lưu (có số dòng chính xác)",
+      "verified_flatten_lines": [
+        470
+      ],
+      "recommended_target_address": "0x8ce2F9286F50FbE2464BFd881FAb8eFFc8Dc584f",
+      "summary": "PoC gọi trực tiếp `0x8ce2F928…` (xác minh bytecode tại block `17057419`); Blockscout và file `.sol` dòng 470 đều là `'SwaposV2: K'` (Notion để nhầm chuỗi `'UniswapV2: K'`).",
+      "recommended_action": "Có thể khôi phục chính xác về dòng 470 bằng override string literal.",
+      "evidence_scope": {
+        "historical_block": 17057419,
+        "proven_onchain_at_block": "Tại block PoC `17057419`, cả pair `0x8ce2F9286F50FbE2464BFd881FAb8eFFc8Dc584f` và contract link trên Notion `0x2df07c054138bf29348f35a12a22550230bd1405` đều có bytecode on-chain.",
+        "proven_from_static_or_notion": "Blockscout và file `.sol` dòng `470` đều ghi `'SwaposV2: K'` (Notion gõ nhầm `'UniswapV2: K'`)."
+      },
+      "verification_checks": {
+        "all_external_queries_succeeded": true,
+        "all_local_flatten_checks_matched": true,
+        "target_in_poc": true,
+        "target_code_nonempty_at_fork": true,
+        "notion_linked_contract_nonempty_at_fork": true,
+        "blockscout_contract_name_matches": true,
+        "blockscout_line_hit_present": true
+      },
+      "external_queries": [
+        {
+          "label": "poc_pair_code_at_fork",
+          "kind": "rpc",
+          "chain": "eth",
+          "url": "https://eth.drpc.org",
+          "method": "POST",
+          "rpc_method": "eth_getCode",
+          "params": [
+            "0x8ce2F9286F50FbE2464BFd881FAb8eFFc8Dc584f",
+            "0x104468b"
+          ],
+          "block_tag": "0x104468b",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "b9d212410bf2d89174482a1f7160e67529dfade7284cdbacf3a73dfe253fc1f2",
+          "response_sha256": "807261761ef6a2b798493297ffe5c7fcbe98c8bdec013880fad3d60acea35636"
+        },
+        {
+          "label": "notion_ref_code_at_fork",
+          "kind": "rpc",
+          "chain": "eth",
+          "url": "https://eth.drpc.org",
+          "method": "POST",
+          "rpc_method": "eth_getCode",
+          "params": [
+            "0x2df07c054138bf29348f35a12a22550230bd1405",
+            "0x104468b"
+          ],
+          "block_tag": "0x104468b",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "1c594392366cb638c50e276894acf8944f4155ed32a5f658839fa66e40fe3bf8",
+          "response_sha256": "866c4d30831c0266503207a7ce24d45c36ed035901c0db88b5eb6d0c5b9caf0e"
+        },
+        {
+          "label": "blockscout_target",
+          "kind": "blockscout_contract",
+          "chain": "eth",
+          "url": "https://eth.blockscout.com/api/v2/smart-contracts/0x8ce2F9286F50FbE2464BFd881FAb8eFFc8Dc584f",
+          "method": "GET",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "cc78de06e94bee09b38c070546e6ee525f76a8d67d685b6e1d5811c3c1276c52",
+          "response_sha256": "dc670362cbd1723c7c7cdd2ad2fe7492a6f93107c97a9e01b1e7e452812ed52d"
+        }
+      ],
+      "poc_evidence": {
+        "poc_key": "src/test/2023-04/Swapos_exp.sol",
+        "poc_sha256": "6ece621f489c6a74efa9eefe121e6b79dd22fdb1c661d11032577b1c8e3d1cb4",
+        "poc_length": 1742,
+        "target_in_poc": true,
+        "fork_calls": [
+          "createSelectFork(\"mainnet\", 17_057_419)"
+        ],
+        "tx_hashes_in_poc": [],
+        "unique_addresses_count": 5,
+        "addresses_sample": [
+          "0x2df07c054138bf29348f35a12a22550230bd1405",
+          "0x09176F68003c06F190ECdF40890E3324a9589557",
+          "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "0x8ce2F9286F50FbE2464BFd881FAb8eFFc8Dc584f",
+          "0x7109709ECfa91a80626fF3989D68f67F5b1DD12D"
+        ]
+      },
+      "onchain_evidence": {
+        "fork_block": 17057419,
+        "poc_pair_code_bytes_at_fork": 14946,
+        "notion_link_0x2df0_code_bytes_at_fork": 3856
+      },
+      "explorer_evidence": {
+        "blockscout_name": "SwaposV2Pair",
+        "blockscout_hits": [
+          {
+            "file": "contracts/SwaposV2Pair.sol",
+            "line": 182,
+            "needle": "require(balance0Adjusted.mul(balance1Adjusted) >= uint(_reserve0).mul(_reserve1).mul(1000**2), 'SwaposV2: K');",
+            "text": "require(balance0Adjusted.mul(balance1Adjusted) >= uint(_reserve0).mul(_reserve1).mul(1000**2), 'SwaposV2: K');"
+          }
+        ]
+      },
+      "local_flatten_checks": [
+        {
+          "line": 470,
+          "expected_substring": "require(balance0Adjusted.mul(balance1Adjusted) >= uint(_reserve0).mul(_reserve1).mul(1000**2), 'SwaposV2: K');",
+          "matched": true,
+          "actual": "require(balance0Adjusted.mul(balance1Adjusted) >= uint(_reserve0).mul(_reserve1).mul(1000**2), 'SwaposV2: K');"
+        }
+      ]
+    },
+    {
+      "name": "bsc_0xc748673057861a797275cd8a068abb95a902e8de.sol",
+      "project": "BabyDogeCoin02",
+      "chain": "bsc",
+      "address": "0xc748673057861a797275CD8A068AbB95A902e8de",
+      "source_address": "0xc748673057861a797275cd8a068abb95a902e8de",
+      "original_path": "dataset/front_running/bsc_0xc748673057861a797275cd8a068abb95a902e8de.sol",
+      "flatten_sha256": "8afcc7980ac6cc51e6f133bc2db6388a7631004e2bb00420fec34f3d36f8b0d3",
+      "verdict": "verified_vulnerable_no_notion_inline_marker",
+      "verdict_label": "Xác minh lỗi có thật qua PoC, nhưng Notion không gắn marker vào dòng trong thân hàm",
+      "verified_flatten_lines": [
+        1061
+      ],
+      "recommended_target_address": "0xc748673057861a797275CD8A068AbB95A902e8de",
+      "summary": "PoC và bytecode tại block `29295010` xác nhận `0xc748…` bị khai thác; tuy nhiên comment `// <- this breaks...` tại dòng 1061 là comment gốc của dev trong `CoinToken.sol:1060`, không phải dấu đánh dấu mới do Notion thêm.",
+      "recommended_action": "Giữ loại khỏi tập Notion-marked (không có marker mới trên Notion); nếu thu thập nhãn dựa trên PoC thì lỗi tại `swapAndLiquify` (dòng 1049–1070).",
+      "evidence_scope": {
+        "historical_block": 29295010,
+        "proven_onchain_at_block": "Tại block PoC `29295010`, `CoinToken` `0xc748673057861a797275CD8A068AbB95A902e8de` tồn tại on-chain với `11178` bytes bytecode.",
+        "proven_from_static_or_notion": "Comment `// <- this breaks...` ở dòng `1061` là comment gốc của dev (`CoinToken.sol:1060`), Notion không thêm annotation mới."
+      },
+      "verification_checks": {
+        "all_external_queries_succeeded": true,
+        "all_local_flatten_checks_matched": true,
+        "target_in_poc": true,
+        "target_code_nonempty_at_fork": true,
+        "no_explicit_notion_source_marker": true
+      },
+      "external_queries": [
+        {
+          "label": "target_code_at_fork",
+          "kind": "rpc",
+          "chain": "bsc",
+          "url": "https://bsc-mainnet.public.blastapi.io",
+          "method": "POST",
+          "rpc_method": "eth_getCode",
+          "params": [
+            "0xc748673057861a797275CD8A068AbB95A902e8de",
+            "0x1bf01a2"
+          ],
+          "block_tag": "0x1bf01a2",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "6139ef3e1aa8cf54dcd0163ed7434db419b3abe71796338b05ff490124a10f77",
+          "response_sha256": "84682ce89e1b4d660fc8b2bcb6910c61ff0b1c1201530f851d4e4c3154d516f3"
+        }
+      ],
+      "poc_evidence": {
+        "poc_key": "src/test/2023-06/BabyDogeCoin02_exp.sol",
+        "poc_sha256": "602aaabbb933e909b4b0fbce89030ddc1c77fd8ed3234a6d4b1d3e52b751f3e4",
+        "poc_length": 10210,
+        "target_in_poc": true,
+        "fork_calls": [
+          "createSelectFork(\"bsc\", 29_295_010)"
+        ],
+        "tx_hashes_in_poc": [
+          "0xbaf3e4841614eca5480c63662b41cd058ee5c85dc69198b29e7ab63b84bc866c"
+        ],
+        "unique_addresses_count": 18,
+        "addresses_sample": [
+          "0xee6764ac7aa45ed52482e4320906fd75615ba1d1",
+          "0x9a6b926281b0c7bc4f775e81f42b13eda9c1c98e",
+          "0xc748673057861a797275CD8A068AbB95A902e8de",
+          "0xbaf3e4841614eca5480c63662b41cd058ee5c85d",
+          "0xe9e7CEA3DedcA5984780Bafc599bD69ADd087D56",
+          "0x55d398326f99059fF775485246999027B3197955",
+          "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
+          "0x4f3126d5DE26413AbDCF6948943FB9D0847d9818",
+          "0xfD5840Cd36d94D7229439859C0112a4185BC0255",
+          "0x95c78222B3D6e262426483D42CfA53685A67Ab9D",
+          "0xA07c5b74C9B40447a954e1466938b865b6BBea36",
+          "0xC9a0F685F39d05D835c369036251ee3aEaaF3c47"
+        ]
+      },
+      "onchain_evidence": {
+        "fork_block": 29295010,
+        "target_code_bytes_at_fork": 11178
+      },
+      "explorer_evidence": {},
+      "local_flatten_checks": [
+        {
+          "line": 1061,
+          "expected_substring": "swapTokensForEth(half); // <- this breaks the ETH -> HATE swap when swap+liquify is triggered",
+          "matched": true,
+          "actual": "swapTokensForEth(half); // <- this breaks the ETH -> HATE swap when swap+liquify is triggered"
+        }
+      ]
+    },
+    {
+      "name": "eth_0xe16db319d9da7ce40b666dd2e365a4b8b3c18217.sol",
+      "project": "Rari Capital",
+      "chain": "eth",
+      "address": "0xe16db319d9da7ce40b666dd2e365a4b8b3c18217",
+      "source_address": "0xe16db319d9da7ce40b666dd2e365a4b8b3c18217",
+      "original_path": "dataset/reentrancy/eth_0xe16db319d9da7ce40b666dd2e365a4b8b3c18217.sol",
+      "flatten_sha256": "5c140ed60458e2591100fdcef79194eb5693c72956b11f12e1bf8bbc7e145e73",
+      "verdict": "wrong_contract_or_impl_saved",
+      "verdict_label": "Lỗi có thật nhưng repo lưu sai contract / sai phiên bản implementation",
+      "verified_flatten_lines": [
+        2335
+      ],
+      "recommended_target_address": "0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf",
+      "summary": "Địa chỉ dataset `0xe16d…` là `Comptroller`, nhưng archive RPC tại block `14684813` chứng minh PoC tấn công `fETH_127` (impl `CEtherDelegate` `0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf`) và `fusdc_127` (`0x67db14e73c2dce786b5bbbfa4d010deab4bbfcf9`). Blockscout xác nhận `CToken.sol:812` của `0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf` chứa dòng lỗi `2335`.",
+      "recommended_action": "Đổi target sang cToken/implementation lịch sử bị khai thác (`fETH_127` impl `0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf` hoặc `fusdc_127` impl `0x67db14e73c2dce786b5bbbfa4d010deab4bbfcf9`).",
+      "evidence_scope": {
+        "historical_block": 14684813,
+        "proven_onchain_at_block": "Tại block `14684813`, `fETH_127` trỏ `CEtherDelegate` `0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf` (hiện đã nâng cấp lên `0xbdaddc6a1321ed458b53ab9e51dc0de8dba78d43`), còn `fusdc_127` trỏ `0x67db14e73c2dce786b5bbbfa4d010deab4bbfcf9`.",
+        "proven_from_static_or_notion": "Blockscout xác nhận `0xe16d…` là `Comptroller`, còn `CToken.sol:812` trong `0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf` chứa `doTransferOut(borrower, borrowAmount);` (khớp dòng `2335` bundle)."
+      },
+      "verification_checks": {
+        "all_external_queries_succeeded": true,
+        "all_local_flatten_checks_matched": true,
+        "saved_addr_is_comptroller": true,
+        "feth_impl_at_fork_matches_cether_delegate": true,
+        "fusdc_impl_at_fork_matches_cerc20_delegate": true,
+        "blockscout_hist_feth_impl_hits_present": true
+      },
+      "external_queries": [
+        {
+          "label": "feth_impl_at_fork",
+          "kind": "rpc",
+          "chain": "eth",
+          "url": "https://eth.drpc.org",
+          "method": "POST",
+          "rpc_method": "eth_call",
+          "params": [
+            {
+              "to": "0x26267e41CeCa7C8E0f143554Af707336f27Fa051",
+              "data": "0x5c60da1b"
+            },
+            "0xe0128d"
+          ],
+          "block_tag": "0xe0128d",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "c555850fcb13c3554b3dc8343c935dd5f92369671fa5783edcc9a6236dc6db81",
+          "response_sha256": "77a915904dfd6fb9704a29093f4c6f785f9d7e5712cfb4230a4dc956e8e039b6"
+        },
+        {
+          "label": "fusdc_impl_at_fork",
+          "kind": "rpc",
+          "chain": "eth",
+          "url": "https://eth.drpc.org",
+          "method": "POST",
+          "rpc_method": "eth_call",
+          "params": [
+            {
+              "to": "0xEbE0d1cb6A0b8569929e062d67bfbC07608f0A47",
+              "data": "0x5c60da1b"
+            },
+            "0xe0128d"
+          ],
+          "block_tag": "0xe0128d",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "9219801d2640fc17a1a88282040dc10782df0af675dd468905fb068957dbf368",
+          "response_sha256": "48f592cc853cf8a9137adee91b935aa32736ac6040f209d32e2d4609ac2905fc"
+        },
+        {
+          "label": "feth_impl_latest",
+          "kind": "rpc",
+          "chain": "eth",
+          "url": "https://ethereum-rpc.publicnode.com",
+          "method": "POST",
+          "rpc_method": "eth_call",
+          "params": [
+            {
+              "to": "0x26267e41CeCa7C8E0f143554Af707336f27Fa051",
+              "data": "0x5c60da1b"
+            },
+            "latest"
+          ],
+          "block_tag": "latest",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "a11640a7f10b0ecbe74d0649e271e42a20377112d94f2eb21812bfd04dc372dc",
+          "response_sha256": "a596a981dabf21b865e307491d26a3f3f0f381befc29dd8700f062086fd815d1"
+        },
+        {
+          "label": "blockscout_comptroller",
+          "kind": "blockscout_contract",
+          "chain": "eth",
+          "url": "https://eth.blockscout.com/api/v2/smart-contracts/0xe16db319d9da7ce40b666dd2e365a4b8b3c18217",
+          "method": "GET",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "b9b46736054ab972586ff63cdc081b9130312e252a2fee0a0d7b8664ee7f2897",
+          "response_sha256": "5875afa68649791ce133f3672d293b208282cd7812c73e2bbb3959682775a389"
+        },
+        {
+          "label": "blockscout_feth_hist_impl",
+          "kind": "blockscout_contract",
+          "chain": "eth",
+          "url": "https://eth.blockscout.com/api/v2/smart-contracts/0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf",
+          "method": "GET",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "32d4ff4d7b2f1b7754437c81f20c28c5722138c19f429f4e4fdad9efbf22463b",
+          "response_sha256": "2f787da81cd1b7211716ac29cd4982976b5fc5a90e5cdfa6ab26e1d4a7576530"
+        }
+      ],
+      "poc_evidence": {
+        "poc_key": "src/test/2022-04/Rari_exp.sol",
+        "poc_sha256": "7ffa961e45cb89fd5144f62f49b8a583e25ab376ea46664620af37bcf819747e",
+        "poc_length": 3237,
+        "target_in_poc": false,
+        "fork_calls": [
+          "createSelectFork(\"mainnet\", 14_684_813)"
+        ],
+        "tx_hashes_in_poc": [],
+        "unique_addresses_count": 6,
+        "addresses_sample": [
+          "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "0x26267e41CeCa7C8E0f143554Af707336f27Fa051",
+          "0xEbE0d1cb6A0b8569929e062d67bfbC07608f0A47",
+          "0x3f2D1BC6D02522dbcdb216b2e75eDDdAFE04B16F",
+          "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+          "0x7109709ECfa91a80626fF3989D68f67F5b1DD12D"
+        ]
+      },
+      "onchain_evidence": {
+        "fork_block": 14684813,
+        "saved_addr_contract": "Comptroller",
+        "poc_fETH_127": "0x26267e41CeCa7C8E0f143554Af707336f27Fa051",
+        "poc_fETH_127_impl_at_fork": "0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf",
+        "poc_fETH_127_impl_latest": "0xbdaddc6a1321ed458b53ab9e51dc0de8dba78d43",
+        "poc_fusdc_127": "0xEbE0d1cb6A0b8569929e062d67bfbC07608f0A47",
+        "poc_fusdc_127_impl_at_fork": "0x67db14e73c2dce786b5bbbfa4d010deab4bbfcf9"
+      },
+      "explorer_evidence": {
+        "saved_addr_name": "Comptroller",
+        "feth_hist_impl_name": "CEtherDelegate",
+        "feth_hist_impl_hits": [
+          {
+            "file": "CToken.sol",
+            "line": 812,
+            "needle": "doTransferOut(borrower, borrowAmount);",
+            "text": "doTransferOut(borrower, borrowAmount);"
+          }
+        ]
+      },
+      "local_flatten_checks": [
+        {
+          "line": 2335,
+          "expected_substring": "doTransferOut(borrower, borrowAmount);",
+          "matched": true,
+          "actual": "doTransferOut(borrower, borrowAmount);"
+        }
+      ]
+    },
+    {
+      "name": "eth_0x0c6c80d2061afa35e160f3799411d83bdeea0a5a.sol",
+      "project": "GoodDollar",
+      "chain": "eth",
+      "address": "0x0c6c80d2061afa35e160f3799411d83bdeea0a5a",
+      "source_address": "0xaacbaab8571cbeceb46ba85b5981efdb8928545e",
+      "original_path": "dataset/reentrancy/eth_0x0c6c80d2061afa35e160f3799411d83bdeea0a5a.sol",
+      "flatten_sha256": "acbb7b79494f7c455de724161ac1afa7d5828a84ae78f6c8b05f23e8029f2175",
+      "verdict": "wrong_contract_or_impl_saved",
+      "verdict_label": "Lỗi có thật nhưng repo lưu sai contract / sai phiên bản implementation",
+      "verified_flatten_lines": [],
+      "recommended_target_address": "0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929",
+      "summary": "Archive RPC tại block hack `18802014` và log `Upgraded` chứng minh proxy `0x0c6c…` đang dùng implementation `0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929` (không có `nonReentrant`), đến block `22,165,594` mới nâng cấp lên `0xaacbaab8571cbeceb46ba85b5981efdb8928545e` (bản có `nonReentrant` đang lưu).",
+      "recommended_action": "Thay source trong repo bằng source implementation lịch sử `0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929` từ Blockscout.",
+      "evidence_scope": {
+        "historical_block": 18802014,
+        "proven_onchain_at_block": "Archive RPC tại block `18802014` + log `Upgraded` chứng minh proxy `0x0c6c80d2061afa35e160f3799411d83bdeea0a5a` đang trỏ `0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929` (nâng cấp từ block `18,190,480`), đến block `22,165,594` mới lên bản repo đang lưu.",
+        "proven_from_static_or_notion": "Blockscout của `0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929` dòng `221–224` là `) external {` (không có `nonReentrant`), đối lập bản repo dòng `8756` (`) external nonReentrant {`)."
+      },
+      "verification_checks": {
+        "all_external_queries_succeeded": true,
+        "all_local_flatten_checks_matched": true,
+        "proxy_impl_at_fork_matches_hist_vuln": true,
+        "upgrade_logs_confirm_before_and_after_hack": true,
+        "saved_source_differs_from_hist_impl": true,
+        "hist_source_lacks_nonReentrant": true
+      },
+      "external_queries": [
+        {
+          "label": "proxy_impl_at_fork",
+          "kind": "rpc",
+          "chain": "eth",
+          "url": "https://eth.drpc.org",
+          "method": "POST",
+          "rpc_method": "eth_getStorageAt",
+          "params": [
+            "0x0c6c80d2061afa35e160f3799411d83bdeea0a5a",
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "0x11ee55e"
+          ],
+          "block_tag": "0x11ee55e",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "097a7ef17d478fb4648d4836cffc07e2bb3a5bf68c0b9acca7c770758be74af5",
+          "response_sha256": "02b9c57cd1f3647c7a72c839ae863eb54b823f650cb39fd4344b5f8ddac82c9b"
+        },
+        {
+          "label": "proxy_impl_latest",
+          "kind": "rpc",
+          "chain": "eth",
+          "url": "https://ethereum-rpc.publicnode.com",
+          "method": "POST",
+          "rpc_method": "eth_getStorageAt",
+          "params": [
+            "0x0c6c80d2061afa35e160f3799411d83bdeea0a5a",
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "latest"
+          ],
+          "block_tag": "latest",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "4eef6989a95c3d9c49494d5fe9ac1b9e631950d208fba9183d49caa4f7e11a81",
+          "response_sha256": "5488e030939cd052b94dcf5b27ca877a6812d6db14e9226f0e88d4fcc180eb02"
+        },
+        {
+          "label": "gooddollar_upgrades_page_1",
+          "kind": "blockscout_logs",
+          "chain": "eth",
+          "url": "https://eth.blockscout.com/api/v2/addresses/0x0c6c80d2061afa35e160f3799411d83bdeea0a5a/logs",
+          "method": "GET",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "93242d9d8764592b05188ea9af651e8916d6b328e79d3fe3f293a629ce9c1797",
+          "response_sha256": "9ca7a9e2fc39dae9362223e0bc7faf3b1c894305ab8838b0a958de6fd4eafc36"
+        },
+        {
+          "label": "gooddollar_upgrades_page_2",
+          "kind": "blockscout_logs",
+          "chain": "eth",
+          "url": "https://eth.blockscout.com/api/v2/addresses/0x0c6c80d2061afa35e160f3799411d83bdeea0a5a/logs?index=49&block_number=16608961",
+          "method": "GET",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "df4244d7398fe620806b2aaf910a23f2c00f0a797adf4c95c151551259ba111c",
+          "response_sha256": "f11f01e6e56068e161e1df1d22046e5432aa2b095ded75525e537ad23e7a171a"
+        },
+        {
+          "label": "gooddollar_upgrades_page_3",
+          "kind": "blockscout_logs",
+          "chain": "eth",
+          "url": "https://eth.blockscout.com/api/v2/addresses/0x0c6c80d2061afa35e160f3799411d83bdeea0a5a/logs?index=91&block_number=15553169",
+          "method": "GET",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "427098ec10d971974f384fd3e803e09313cb1b9521ba13b2c2c4ccc611b536ba",
+          "response_sha256": "6339f53871d94a212c6546e6e56cc2821feee19a83ecb60386fbdfe092e55777"
+        },
+        {
+          "label": "blockscout_hist_impl",
+          "kind": "blockscout_contract",
+          "chain": "eth",
+          "url": "https://eth.blockscout.com/api/v2/smart-contracts/0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929",
+          "method": "GET",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "581e9e01624d4938056eaeecc81bacd5c1776a667a7e7157d1605bebf73a025b",
+          "response_sha256": "bfa83917b6d47032e363d5f5dffc6f1e5cfe8369ad90ab422e7029811c0915a1"
+        }
+      ],
+      "poc_evidence": {
+        "poc_key": "src/test/2023-12/GoodDollar_exp.sol",
+        "poc_sha256": "2ddcd07ca2e68e35b77917276938b2a28a9203045951d3050ecdb310b0efacba",
+        "poc_length": 7834,
+        "target_in_poc": true,
+        "fork_calls": [
+          "createSelectFork(\"mainnet\", 18_802_014)"
+        ],
+        "tx_hashes_in_poc": [
+          "0x726459a46839c915ee2fb3d8de7f986e3c7391c605b7a622112161a84c7384d0"
+        ],
+        "unique_addresses_count": 13,
+        "addresses_sample": [
+          "0x6738fa889ff31f82d9fe8862ec025dbe318f3fde",
+          "0xf06ab383528f51da67e2b2407327731770156ed6",
+          "0x0c6c80d2061afa35e160f3799411d83bdeea0a5a",
+          "0x726459a46839c915ee2fb3d8de7f986e3c7391c6",
+          "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+          "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "0x67C5870b4A41D4Ebef24d2456547A03F1f3e094B",
+          "0x4Ddc2D193948926D02f9B1fE9e1daa0718270ED5",
+          "0x5d3a536E4D6DbD6114cc1Ead35777bAB948E3643",
+          "0x3d9819210A31b4961b30EF54bE2aeD79B9c9Cd3B",
+          "0xa150a825d425B36329D8294eeF8bD0fE68f8F6E0"
+        ]
+      },
+      "onchain_evidence": {
+        "fork_block": 18802014,
+        "proxy_impl_at_fork": "0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929",
+        "proxy_latest_impl": "0xaacbaab8571cbeceb46ba85b5981efdb8928545e",
+        "saved_source_address": "0xaacbaab8571cbeceb46ba85b5981efdb8928545e",
+        "upgrade_history": [
+          {
+            "block_number": 22165594,
+            "implementation": "0xaacbaab8571cbeceb46ba85b5981efdb8928545e"
+          },
+          {
+            "block_number": 18190480,
+            "implementation": "0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929"
+          },
+          {
+            "block_number": 16240765,
+            "implementation": "0x53b3c6b18a03a9a0c3487cf1230eea1eb9a38a0a"
+          },
+          {
+            "block_number": 14338654,
+            "implementation": "0x4a10354b8e1928c38cc6a738cd2748fa1c818cea"
+          }
+        ],
+        "historical_impl_at_block_18802014": "0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929"
+      },
+      "explorer_evidence": {
+        "historical_impl_name": "GoodFundManager",
+        "historical_impl_hits": [
+          {
+            "file": "project:/contracts/staking/GoodFundManager.sol",
+            "line": 222,
+            "needle": "address[] calldata _stakingContracts,",
+            "text": "address[] calldata _stakingContracts,"
+          }
+        ],
+        "historical_collectInterest_lines_221_224": [
+          "221: \tfunction collectInterest(",
+          "222: \t\taddress[] calldata _stakingContracts,",
+          "223: \t\tbool _forceAndWaiverRewards",
+          "224: \t) external {"
+        ]
+      },
+      "local_flatten_checks": [
+        {
+          "line": 8754,
+          "expected_substring": "address[] calldata _stakingContracts,",
+          "matched": true,
+          "actual": "address[] calldata _stakingContracts,"
+        },
+        {
+          "line": 8756,
+          "expected_substring": ") external nonReentrant {",
+          "matched": true,
+          "actual": ") external nonReentrant {"
+        }
+      ]
+    },
+    {
+      "name": "arb_0x7b8b944ab2f24c829504a7a6d70fce5298f2147c.sol",
+      "project": "PredyFinance",
+      "chain": "arb",
+      "address": "0x7b8b944ab2f24c829504a7a6d70fce5298f2147c",
+      "source_address": "0x7b8b944ab2f24c829504a7a6d70fce5298f2147c",
+      "original_path": "dataset/reentrancy/arb_0x7b8b944ab2f24c829504a7a6d70fce5298f2147c.sol",
+      "flatten_sha256": "d5365be434940efc428a4b42be4486846c9c4d5513263502910c48d6828bd046",
+      "verdict": "verified_on_saved_source_with_line",
+      "verdict_label": "Xác minh đúng lỗi trên file .sol đang lưu (có số dòng chính xác)",
+      "verified_flatten_lines": [
+        7175,
+        7194,
+        7217
+      ],
+      "recommended_target_address": "0x7b8b944ab2f24c829504a7a6d70fce5298f2147c",
+      "summary": "Tại block `211107441`, proxy PoC `0x9215748657319B17fecb2b5D086A3147BFBC8613` trỏ đúng `PredyPool` (`0x7b8b…`) và bytecode on-chain lúc đó link cứng library `TradeLogic` (`0xde12aa19734dacbd34cedde14f8290a70a85537f`, khớp Sourcify `stdJsonInput`). Cả 3 marker khớp dòng 7175, 7194, 7217.",
+      "recommended_action": "Có thể khôi phục bằng chứng liên kết library `TradeLogic` để chấp nhận dòng 7175, 7194, 7217 cho `PredyPool`.",
+      "evidence_scope": {
+        "historical_block": 211107441,
+        "proven_onchain_at_block": "Tại block PoC `211107441`, proxy `0x9215748657319B17fecb2b5D086A3147BFBC8613` trỏ đúng `0x7b8b944ab2f24c829504a7a6d70fce5298f2147c` (sau này mới nâng cấp lên `0x818074b77cd95215df23a8402f5e4fdca0ac4d17`), và bytecode `0x7b8b944ab2f24c829504a7a6d70fce5298f2147c` lúc đó link cứng `TradeLogic` `0xde12aa19734dacbd34cedde14f8290a70a85537f`.",
+        "proven_from_static_or_notion": "Sourcify `stdJsonInput.settings.libraries` xác nhận địa chỉ `TradeLogic`; 3 dòng Notion khớp `7175, 7194, 7217` trong `TradeLogic.sol`."
+      },
+      "verification_checks": {
+        "all_external_queries_succeeded": true,
+        "all_local_flatten_checks_matched": true,
+        "poc_proxy_impl_at_fork_matches_target": true,
+        "target_code_nonempty_at_fork": true,
+        "tradelogic_linked_in_bytecode_at_fork": true,
+        "sourcify_libraries_present": true
+      },
+      "external_queries": [
+        {
+          "label": "sourcify_predy_pool",
+          "kind": "sourcify",
+          "chain": "arb",
+          "url": "https://sourcify.dev/server/v2/contract/42161/0x7b8b944ab2f24c829504a7a6d70fce5298f2147c?fields=all",
+          "method": "GET",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "902ed3b7419e59ca598dac10689fbd4c5e9566ff036da9271233e254dfbf5cc1",
+          "response_sha256": "c398492d574b9de752bbfedd0d0670cfe0e4cf031ebdcf675053faa274d08aea"
+        },
+        {
+          "label": "target_code_at_fork",
+          "kind": "rpc",
+          "chain": "arb",
+          "url": "https://arb-pokt.nodies.app",
+          "method": "POST",
+          "rpc_method": "eth_getCode",
+          "params": [
+            "0x7b8b944ab2f24c829504a7a6d70fce5298f2147c",
+            "0xc953e71"
+          ],
+          "block_tag": "0xc953e71",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "2fb66dc0be5dec6bfa3c49b00c89b5029030bec1185f69da0121702ab6865ca0",
+          "response_sha256": "12ce0a653048064521e9d51fa70864f1f4abf27d0c1dac24d5e3037ed0f60c6b"
+        },
+        {
+          "label": "poc_proxy_impl_at_fork",
+          "kind": "rpc",
+          "chain": "arb",
+          "url": "https://arb-pokt.nodies.app",
+          "method": "POST",
+          "rpc_method": "eth_getStorageAt",
+          "params": [
+            "0x9215748657319B17fecb2b5D086A3147BFBC8613",
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "0xc953e71"
+          ],
+          "block_tag": "0xc953e71",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "180a758467919c1dc6be4a5ee8072da7f4ab387dba5494254c485c000e3aacaf",
+          "response_sha256": "2d323cefc7be2789e934a0c13064e3f1b69ba1659fb5e692d41c6ed740a63c93"
+        },
+        {
+          "label": "poc_proxy_impl_latest",
+          "kind": "rpc",
+          "chain": "arb",
+          "url": "https://arbitrum-one-rpc.publicnode.com",
+          "method": "POST",
+          "rpc_method": "eth_getStorageAt",
+          "params": [
+            "0x9215748657319B17fecb2b5D086A3147BFBC8613",
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "latest"
+          ],
+          "block_tag": "latest",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "703831fd16cd7096a49670f670c335da5c7f99229eaaa3c3c2c9707e58a29f2d",
+          "response_sha256": "7d13d2439904b008c26dfd0c098e569bf32d2c61817d668e4a435b3cc2225e26"
+        }
+      ],
+      "poc_evidence": {
+        "poc_key": "src/test/2024-05/PredyFinance_exp.sol",
+        "poc_sha256": "bdbb450f4647d99bca59f8e5dfd83e7ff5db47c084680f179bda3c5987529ade",
+        "poc_length": 6384,
+        "target_in_poc": true,
+        "fork_calls": [
+          "createSelectFork(\"arbitrum\", blocknumToForkFrom)"
+        ],
+        "tx_hashes_in_poc": [
+          "0xbe163f651d23f0c9e4d4a443c0cc163134a31a1c2761b60188adcfd33178f50f"
+        ],
+        "unique_addresses_count": 8,
+        "addresses_sample": [
+          "0x76b02ab483482740248e2ab38b5a879a31c6d008",
+          "0xb79714634895f52a4f6a75eceb58c96246370149",
+          "0x7b8b944ab2f24c829504a7a6d70fce5298f2147c",
+          "0xbe163f651d23f0c9e4d4a443c0cc163134a31a1c",
+          "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "0x82aF49447D8a07e3bd95BD0d56f35241523fBab1",
+          "0x9215748657319B17fecb2b5D086A3147BFBC8613",
+          "0xC6962004f452bE9203591991D15f6b388e09E8D0"
+        ]
+      },
+      "onchain_evidence": {
+        "fork_block": 211107441,
+        "poc_proxy": "0x9215748657319B17fecb2b5D086A3147BFBC8613",
+        "poc_proxy_impl_at_fork": "0x7b8b944ab2f24c829504a7a6d70fce5298f2147c",
+        "poc_proxy_latest_impl": "0x818074b77cd95215df23a8402f5e4fdca0ac4d17",
+        "target_code_bytes_at_fork": 18586,
+        "tradelogic_linked_in_bytecode_at_fork": true
+      },
+      "explorer_evidence": {
+        "sourcify_match": "match",
+        "linked_libraries": {
+          "src/libraries/logic/TradeLogic.sol": {
+            "TradeLogic": "0xde12aa19734dacbd34cedde14f8290a70a85537f"
+          },
+          "src/libraries/logic/ReaderLogic.sol": {
+            "ReaderLogic": "0x2140f617e8cedb9e7f1b4f2c3f79cd064c7c088a"
+          },
+          "src/libraries/logic/SupplyLogic.sol": {
+            "SupplyLogic": "0x5e8d28bd2abe77e9d3e9dd8ccc1727eda616ace0"
+          },
+          "src/libraries/logic/AddPairLogic.sol": {
+            "AddPairLogic": "0x2d756f7912b5c61f35ca3e5b310c7c133a90977c"
+          },
+          "src/libraries/logic/LiquidationLogic.sol": {
+            "LiquidationLogic": "0x0493a63109f37f08376fd0c321b012c34f946ca7"
+          },
+          "src/libraries/logic/ReallocationLogic.sol": {
+            "ReallocationLogic": "0xe64ccc2549ed5e51417f30cc57b0830759a30e25"
+          }
+        }
+      },
+      "local_flatten_checks": [
+        {
+          "line": 7175,
+          "expected_substring": ") external returns (IPredyPool.TradeResult memory tradeResult) {",
+          "matched": true,
+          "actual": ") external returns (IPredyPool.TradeResult memory tradeResult) {"
+        },
+        {
+          "line": 7194,
+          "expected_substring": "callTradeAfterCallback(globalData, tradeParams, tradeResult);",
+          "matched": true,
+          "actual": "callTradeAfterCallback(globalData, tradeParams, tradeResult);"
+        },
+        {
+          "line": 7217,
+          "expected_substring": "IHooks(msg.sender).predyTradeAfterCallback(tradeParams, tradeResult);",
+          "matched": true,
+          "actual": "IHooks(msg.sender).predyTradeAfterCallback(tradeParams, tradeResult);"
+        }
+      ]
+    },
+    {
+      "name": "eth_0x33e690aea97e4ef25f0d140f1bf044d663091daf.sol",
+      "project": "Dexible",
+      "chain": "eth",
+      "address": "0x33e690aea97e4ef25f0d140f1bf044d663091daf",
+      "source_address": "0x33e690aea97e4ef25f0d140f1bf044d663091daf",
+      "original_path": "dataset/unchecked_low_level_calls/eth_0x33e690aea97e4ef25f0d140f1bf044d663091daf.sol",
+      "flatten_sha256": "dd3bffb14471a1b7db596354fdbe3acec8eb4267dac8a9f5df1f4b35e464772c",
+      "verdict": "verified_on_saved_source_with_line",
+      "verdict_label": "Xác minh đúng lỗi trên file .sol đang lưu (có số dòng chính xác)",
+      "verified_flatten_lines": [
+        3806
+      ],
+      "recommended_target_address": "0x33e690aea97e4ef25f0d140f1bf044d663091daf",
+      "summary": "Tại block `16646022`, `DexibleProxy.logic()` trả đúng `0x33e690aea97e4ef25f0d140f1bf044d663091daf`, và trace giao dịch hack `0x138daa4cbeaa3db42eefcec26e234fc2c89a4aa17d6b1870fc460b2856fd11a6` (block `16,646,023`) ghi nhận trực tiếp `delegatecall` từ `DexibleProxy` sang `Dexible` tại `[3, 0]`, `[3, 0, 0, 0]`. Dòng 3806 khớp (Notion gõ nhầm `call.(routerData)`).",
+      "recommended_action": "Có thể khôi phục chính xác về dòng 3806 nếu chấp nhận override typo `call.(routerData)` -> `call(rr.routerData)`.",
+      "evidence_scope": {
+        "historical_block": 16646022,
+        "proven_onchain_at_block": "Tại block `16646022`, `DexibleProxy.logic()` trả `0x33e690aea97e4ef25f0d140f1bf044d663091daf`; và raw-trace giao dịch hack `0x138daa4cbeaa3db42eefcec26e234fc2c89a4aa17d6b1870fc460b2856fd11a6` (block `16,646,023`, `status=ok`) chứng minh `delegatecall` từ proxy `0xDE62E1b0edAa55aAc5ffBE21984D321706418024` tới `0x33e690aea97e4ef25f0d140f1bf044d663091daf` tại `traceAddress` `[3, 0]` và `[3, 0, 0, 0]`.",
+        "proven_from_static_or_notion": "Blockscout `Dexible` và file `.sol` dòng `3806` đều là `(bool s, ) = rr.router.call(rr.routerData);` (Notion gõ nhầm `call.(routerData)`)."
+      },
+      "verification_checks": {
+        "all_external_queries_succeeded": true,
+        "all_local_flatten_checks_matched": true,
+        "proxy_logic_at_fork_matches_target": true,
+        "attack_tx_confirmed_block_16646023": true,
+        "attack_tx_raw_trace_has_proxy_to_logic_delegatecall": true,
+        "blockscout_logic_hits_present": true
+      },
+      "external_queries": [
+        {
+          "label": "proxy_logic_at_fork",
+          "kind": "rpc",
+          "chain": "eth",
+          "url": "https://eth.drpc.org",
+          "method": "POST",
+          "rpc_method": "eth_call",
+          "params": [
+            {
+              "to": "0xDE62E1b0edAa55aAc5ffBE21984D321706418024",
+              "data": "0xd7dfa0dd"
+            },
+            "0xfdff86"
+          ],
+          "block_tag": "0xfdff86",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "472dfa926e9733c8825896df90f516834eaabdff7d601f489d2546535c2a3116",
+          "response_sha256": "01452d8b1db5282af0fd0c3903719cb5f7e256095d0e0ae8c0b6abb3bd6df8b0"
+        },
+        {
+          "label": "blockscout_logic",
+          "kind": "blockscout_contract",
+          "chain": "eth",
+          "url": "https://eth.blockscout.com/api/v2/smart-contracts/0x33e690aea97e4ef25f0d140f1bf044d663091daf",
+          "method": "GET",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "e5bccd41433ade2804770d34d5ec211ca479145ef67c38b0ee6511d61dd4cb60",
+          "response_sha256": "6c215681132ab2a777601c941b90eefb90d63c01d66b3a80d6a4132df6f5940d"
+        },
+        {
+          "label": "blockscout_proxy",
+          "kind": "blockscout_contract",
+          "chain": "eth",
+          "url": "https://eth.blockscout.com/api/v2/smart-contracts/0xDE62E1b0edAa55aAc5ffBE21984D321706418024",
+          "method": "GET",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "7d49a6e5f66f808443ea8184d138ad36b199cb7ad431424c6cc8be3d74be6ee8",
+          "response_sha256": "c18f6993bed574be67bea761468037e030fb70624fe80ca1a4e28c598468460d"
+        },
+        {
+          "label": "blockscout_attack_tx",
+          "kind": "blockscout_tx",
+          "chain": "eth",
+          "url": "https://eth.blockscout.com/api/v2/transactions/0x138daa4cbeaa3db42eefcec26e234fc2c89a4aa17d6b1870fc460b2856fd11a6",
+          "method": "GET",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "96251882b2a11cd39e93148c33c24174527b6408c2cafad838264725b9f83e64",
+          "response_sha256": "13449f1e6a6a667e9f40b5c4cbc2d720306bd903643c5fb644cf4378545e3485"
+        },
+        {
+          "label": "blockscout_attack_raw_trace",
+          "kind": "blockscout_raw_trace",
+          "chain": "eth",
+          "url": "https://eth.blockscout.com/api/v2/transactions/0x138daa4cbeaa3db42eefcec26e234fc2c89a4aa17d6b1870fc460b2856fd11a6/raw-trace",
+          "method": "GET",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "33c8034e724cc3c214b5a95e022ec5694cb691fefc958650a0192c240e3ddca0",
+          "response_sha256": "6d24e595d5b9a2fbe5a0468f3d74465748f3ddeaaf6001df1b95fd34f9919fb7"
+        }
+      ],
+      "poc_evidence": {
+        "poc_key": "src/test/2023-02/Dexible_exp.sol",
+        "poc_sha256": "a03d546e9b624a284569a9e4d6408d8cb5d9ab391926d8ee708504d0ef599a0e",
+        "poc_length": 2996,
+        "target_in_poc": false,
+        "fork_calls": [
+          "createSelectFork(\"mainnet\", 16_646_022)"
+        ],
+        "tx_hashes_in_poc": [
+          "0x138daa4cbeaa3db42eefcec26e234fc2c89a4aa17d6b1870fc460b2856fd11a6"
+        ],
+        "unique_addresses_count": 6,
+        "addresses_sample": [
+          "0x138daa4cbeaa3db42eefcec26e234fc2c89a4aa1",
+          "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "0x4C19596f5aAfF459fA38B0f7eD92F11AE6543784",
+          "0xDE62E1b0edAa55aAc5ffBE21984D321706418024",
+          "0x58f5F0684C381fCFC203D77B2BbA468eBb29B098",
+          "0x7109709ECfa91a80626fF3989D68f67F5b1DD12D"
+        ]
+      },
+      "onchain_evidence": {
+        "fork_block": 16646022,
+        "poc_calls_proxy": "0xDE62E1b0edAa55aAc5ffBE21984D321706418024",
+        "proxy_logic_at_fork": "0x33e690aea97e4ef25f0d140f1bf044d663091daf",
+        "attack_tx_hash": "0x138daa4cbeaa3db42eefcec26e234fc2c89a4aa17d6b1870fc460b2856fd11a6",
+        "attack_tx_block": 16646023,
+        "attack_tx_status": "ok",
+        "attack_tx_raw_trace_count": 38,
+        "attack_tx_raw_trace_sha256": "6d24e595d5b9a2fbe5a0468f3d74465748f3ddeaaf6001df1b95fd34f9919fb7",
+        "attack_tx_proxy_delegatecall_trace_addresses": [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "explorer_evidence": {
+        "logic_blockscout_name": "Dexible",
+        "proxy_blockscout_name": "DexibleProxy",
+        "logic_hits": [
+          {
+            "file": "contracts/dexible/baseContracts/SwapHandler.sol",
+            "line": 46,
+            "needle": "(bool s, ) = rr.router.call(rr.routerData);",
+            "text": "(bool s, ) = rr.router.call(rr.routerData);"
+          }
+        ]
+      },
+      "local_flatten_checks": [
+        {
+          "line": 3806,
+          "expected_substring": "(bool s, ) = rr.router.call(rr.routerData);",
+          "matched": true,
+          "actual": "(bool s, ) = rr.router.call(rr.routerData);"
+        }
+      ]
+    },
+    {
+      "name": "arb_0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b.sol",
+      "project": "Rico",
+      "chain": "arb",
+      "address": "0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b",
+      "source_address": "0xc6d7b37fe18a3dd007f9b1c3b339b8c6043b3ccf",
+      "original_path": "dataset/unchecked_low_level_calls/arb_0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b.sol",
+      "flatten_sha256": "a24384ea6d136a02419ea859be40072987f0ca21e986821743704cb7a6909cdc",
+      "verdict": "verified_on_saved_source_with_line",
+      "verdict_label": "Xác minh đúng lỗi trên file .sol đang lưu (có số dòng chính xác)",
+      "verified_flatten_lines": [
+        1038
+      ],
+      "recommended_target_address": "0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b",
+      "summary": "Archive RPC tại block PoC `202973712` chứng minh `BankDiamond.facetAddress(0xa0a7930a)` và `facets()` đều định tuyến `flash(address,bytes)` tới đúng `Vat` (`0xc6d7b37fe18a3dd007f9b1c3b339b8c6043b3ccf`), cùng receipt giao dịch hack block `202973713` (`status=0x1`). Dòng lỗi 1038 khớp chính xác.",
+      "recommended_action": "Có thể khôi phục chính xác về dòng 1038 nhờ bằng chứng định tuyến Diamond <-> Facet tại block vụ hack.",
+      "evidence_scope": {
+        "historical_block": 202973712,
+        "proven_onchain_at_block": "Archive RPC tại block PoC `202973712` chứng minh `BankDiamond.facetAddress(0xa0a7930a)` và `facets()` đều định tuyến trực tiếp `flash` tới `Vat` `0xc6d7b37fe18a3dd007f9b1c3b339b8c6043b3ccf` (sau hack đã gỡ về `0x0`), và receipt tx `0x5d2a94785d95a740ec5f778e79ff014c880bcefec70d1a7c2440e611f84713d6` thành công tại block `202973713`.",
+        "proven_from_static_or_notion": "File `.sol` của `Vat` dòng `1038` khớp chính xác annotation Notion `(ok, result) = code.call(data);`."
+      },
+      "verification_checks": {
+        "all_external_queries_succeeded": true,
+        "all_local_flatten_checks_matched": true,
+        "diamond_facetAddress_flash_at_fork_matches_vat": true,
+        "diamond_facets_at_fork_routes_flash_to_vat": true,
+        "attack_tx_receipt_succeeded": true,
+        "vat_bytecode_at_fork_contains_flash_selector": true
+      },
+      "external_queries": [
+        {
+          "label": "diamond_facetAddress_flash_at_fork",
+          "kind": "rpc",
+          "chain": "arb",
+          "url": "https://arb-pokt.nodies.app",
+          "method": "POST",
+          "rpc_method": "eth_call",
+          "params": [
+            {
+              "to": "0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b",
+              "data": "0xcdffacc6a0a7930a00000000000000000000000000000000000000000000000000000000"
+            },
+            "0xc192210"
+          ],
+          "block_tag": "0xc192210",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "dc1564b43fda727890eccf3c5422f2cc9ef7b221a55a6acd4f74c4422fe8d8ef",
+          "response_sha256": "e057fb7bbf5e04cf2db4e7ec2087443bd2c0e1fcda8d77ad202bb83a2b9201f9"
+        },
+        {
+          "label": "diamond_facets_at_fork",
+          "kind": "rpc",
+          "chain": "arb",
+          "url": "https://arb-pokt.nodies.app",
+          "method": "POST",
+          "rpc_method": "eth_call",
+          "params": [
+            {
+              "to": "0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b",
+              "data": "0x7a0ed627"
+            },
+            "0xc192210"
+          ],
+          "block_tag": "0xc192210",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "9f78b6c87e367793a41b700f3e636c48efb309ffe1abfc1c36aee514db4417f8",
+          "response_sha256": "908eda59bcbfdd001554ca345f3a712e1be9e4bbe990db48398e52c2bed40966"
+        },
+        {
+          "label": "diamond_facetAddress_flash_latest",
+          "kind": "rpc",
+          "chain": "arb",
+          "url": "https://arbitrum-one-rpc.publicnode.com",
+          "method": "POST",
+          "rpc_method": "eth_call",
+          "params": [
+            {
+              "to": "0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b",
+              "data": "0xcdffacc6a0a7930a00000000000000000000000000000000000000000000000000000000"
+            },
+            "latest"
+          ],
+          "block_tag": "latest",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "3cff47b09ba1295656f81fdd21e688e01514a4c169e8c5508dc211786cfbcf18",
+          "response_sha256": "03eeba832ea35e4ad5f8f6f5ee499c42ca9440322d561dfea607806e95cb508f"
+        },
+        {
+          "label": "vat_code_at_fork",
+          "kind": "rpc",
+          "chain": "arb",
+          "url": "https://arb-pokt.nodies.app",
+          "method": "POST",
+          "rpc_method": "eth_getCode",
+          "params": [
+            "0xc6d7b37fe18a3dd007f9b1c3b339b8c6043b3ccf",
+            "0xc192210"
+          ],
+          "block_tag": "0xc192210",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "6a102bbcca91a8e0ab7d178d7ec0ed2401e11f3874a913859c58c6f15a15ece4",
+          "response_sha256": "bf22f93ccea35305bd626181d5262f898979e6823af52ea3713ef87d4f4ad321"
+        },
+        {
+          "label": "rico_attack_tx_receipt",
+          "kind": "rpc",
+          "chain": "arb",
+          "url": "https://arb-pokt.nodies.app",
+          "method": "POST",
+          "rpc_method": "eth_getTransactionReceipt",
+          "params": [
+            "0x5d2a94785d95a740ec5f778e79ff014c880bcefec70d1a7c2440e611f84713d6"
+          ],
+          "block_tag": "receipt",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "cf8456764337d9f6ea7a2fb5311188d728ae1d12f67ed32e6cdb452f2b3a8608",
+          "response_sha256": "bcf84c7d171b5e65310633c4fa5a1b963941c855e3e05646d26a7dda28acf14b"
+        }
+      ],
+      "poc_evidence": {
+        "poc_key": "src/test/2024-04/Rico_exp.sol",
+        "poc_sha256": "91e171d0d885f40925edef2dd40532ec80f67aeec37f79ca59b7e1dc1cdd934e",
+        "poc_length": 4588,
+        "target_in_poc": true,
+        "fork_calls": [
+          "createSelectFork(\"arbitrum\", blocknumToForkFrom)"
+        ],
+        "tx_hashes_in_poc": [
+          "0x5d2a94785d95a740ec5f778e79ff014c880bcefec70d1a7c2440e611f84713d6"
+        ],
+        "unique_addresses_count": 14,
+        "addresses_sample": [
+          "0xc91cb089084f0126458a1938b794aa73b9f9189d",
+          "0x68d843d31de072390d41bff30b0076bef0482d8f",
+          "0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b",
+          "0x5d2a94785d95a740ec5f778e79ff014c880bcefe",
+          "0xE592427A0AEce92De3Edee1F18E0157C05861564",
+          "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "0x912CE59144191C1204E64559FE8253a0e49E6548",
+          "0xf97f4df75117a78c1A5a0DBb814Af92458539FB4",
+          "0x5979D7b546E38E414F7E9822514be443A4800529",
+          "0x82aF49447D8a07e3bd95BD0d56f35241523fBab1",
+          "0xFF970A61A04b1cA14834A43f5dE4533eBDDB5CC8",
+          "0x512E07A093aAA20Ba288392EaDF03838C7a4e522"
+        ]
+      },
+      "onchain_evidence": {
+        "fork_block": 202973712,
+        "vat_facet": "0xc6d7b37fe18a3dd007f9b1c3b339b8c6043b3ccf",
+        "facetAddress_for_flash_at_fork": "0xc6d7b37fe18a3dd007f9b1c3b339b8c6043b3ccf",
+        "diamond_facets_count_at_fork": 5,
+        "vat_facet_selector_count_at_fork": 21,
+        "vat_facet_has_flash_at_fork": true,
+        "facetAddress_for_flash_latest": null,
+        "vat_bytecode_at_fork_contains_flash": true,
+        "attack_tx_hash": "0x5d2a94785d95a740ec5f778e79ff014c880bcefec70d1a7c2440e611f84713d6",
+        "attack_tx_receipt_status": "0x1",
+        "attack_tx_receipt_block": 202973713
+      },
+      "explorer_evidence": {},
+      "local_flatten_checks": [
+        {
+          "line": 1038,
+          "expected_substring": "(ok, result) = code.call(data);",
+          "matched": true,
+          "actual": "(ok, result) = code.call(data);"
+        }
+      ]
+    },
+    {
+      "name": "arb_0x58637aaac44e2a2f190d9e1976e236d86d691542.sol",
+      "project": "MixedSwapRouter",
+      "chain": "arb",
+      "address": "0x58637aaac44e2a2f190d9e1976e236d86d691542",
+      "source_address": "0x58637aaac44e2a2f190d9e1976e236d86d691542",
+      "original_path": "dataset/unchecked_low_level_calls/arb_0x58637aaac44e2a2f190d9e1976e236d86d691542.sol",
+      "flatten_sha256": "d7696ac3ef161962b8677cb9862b2af238cb0817629e3d67c276afa7f32f09a0",
+      "verdict": "verified_on_saved_source_with_line",
+      "verdict_label": "Xác minh đúng lỗi trên file .sol đang lưu (có số dòng chính xác)",
+      "verified_flatten_lines": [
+        2474,
+        2620
+      ],
+      "recommended_target_address": "0x58637aaac44e2a2f190d9e1976e236d86d691542",
+      "summary": "Tại block PoC `216881055` (và `latest`), proxy `0xE3E98241CB99AF7a452e94B9cf219aAa766e0869` trỏ đúng về `0x5863…`. Hai marker chính (`2474`, `2620`) khớp duy nhất; marker thứ 2 (`data.`) chỉ bị ngắn nên khớp 8 chỗ trong `_processV3Callback`.",
+      "recommended_action": "Có thể khôi phục dòng 2474 & 2620 (và làm rõ dòng 2487/2492 trong `_processV3Callback`).",
+      "evidence_scope": {
+        "historical_block": 216881055,
+        "proven_onchain_at_block": "Tại block PoC `216881055` (và hiện tại), EIP-1967 slot của proxy `0xE3E98241CB99AF7a452e94B9cf219aAa766e0869` trỏ đúng về `0x58637aaac44e2a2f190d9e1976e236d86d691542`.",
+        "proven_from_static_or_notion": "2 marker chính (`2474`, `2620`) khớp duy nhất; marker thứ 2 (`data.`) ngắn nên khớp 8 chỗ trong `_processV3Callback`."
+      },
+      "verification_checks": {
+        "all_external_queries_succeeded": true,
+        "all_local_flatten_checks_matched": true,
+        "poc_proxy_impl_at_fork_matches_target": true,
+        "poc_proxy_latest_impl_matches_target": true
+      },
+      "external_queries": [
+        {
+          "label": "poc_proxy_impl_at_fork",
+          "kind": "rpc",
+          "chain": "arb",
+          "url": "https://arb-pokt.nodies.app",
+          "method": "POST",
+          "rpc_method": "eth_getStorageAt",
+          "params": [
+            "0xE3E98241CB99AF7a452e94B9cf219aAa766e0869",
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "0xced579f"
+          ],
+          "block_tag": "0xced579f",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "cdf801df54ca86aeca4ce3d741327d250aa8cdd8fcbc0065d65d29f2caa994dd",
+          "response_sha256": "e0fc991c4452e1529d5fff93cda3600409044054a816b16443bbeb880cd8c11e"
+        },
+        {
+          "label": "poc_proxy_impl_latest",
+          "kind": "rpc",
+          "chain": "arb",
+          "url": "https://arbitrum-one-rpc.publicnode.com",
+          "method": "POST",
+          "rpc_method": "eth_getStorageAt",
+          "params": [
+            "0xE3E98241CB99AF7a452e94B9cf219aAa766e0869",
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "latest"
+          ],
+          "block_tag": "latest",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "request_sha256": "3769d0902af1b7ec7c8fc4b420904725ef0da36290a5a26f3dbe3486a6d4ec18",
+          "response_sha256": "e0fc991c4452e1529d5fff93cda3600409044054a816b16443bbeb880cd8c11e"
+        }
+      ],
+      "poc_evidence": {
+        "poc_key": "src/test/2024-05/MixedSwapRouter_exp.sol",
+        "poc_sha256": "2269ea33e2814e6dc5ff60a61df8cd193030858d342670932e0f7688a861efa2",
+        "poc_length": 6493,
+        "target_in_poc": true,
+        "fork_calls": [
+          "createSelectFork(\"arbitrum\", 216_881_055)"
+        ],
+        "tx_hashes_in_poc": [
+          "0xf57f041cb6d8a10e11edab50b84e49b59ff834c7d114d1e049cedd654c36194d"
+        ],
+        "unique_addresses_count": 9,
+        "addresses_sample": [
+          "0xf57f041cb6d8a10e11edab50b84e49b59ff834c7",
+          "0xfeef112831cc8f790abe71b4b196c220ee26ecf3",
+          "0x4fba400b95cd9e3d7e4073ad6e6bbaf41e640cdf",
+          "0x58637aaac44e2a2f190d9e1976e236d86d691542",
+          "0x7109709ECfa91a80626fF3989D68f67F5b1DD12D",
+          "0xD77B108d4f6cefaa0Cae9506A934e825BEccA46E",
+          "0xb6d566c4d645ab640fc6Ac362f233dCFB5621f7C",
+          "0xE3E98241CB99AF7a452e94B9cf219aAa766e0869",
+          "0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496"
+        ]
+      },
+      "onchain_evidence": {
+        "fork_block": 216881055,
+        "poc_proxy": "0xE3E98241CB99AF7a452e94B9cf219aAa766e0869",
+        "poc_proxy_impl_at_fork": "0x58637aaac44e2a2f190d9e1976e236d86d691542",
+        "poc_proxy_latest_impl": "0x58637aaac44e2a2f190d9e1976e236d86d691542"
+      },
+      "explorer_evidence": {},
+      "local_flatten_checks": [
+        {
+          "line": 2474,
+          "expected_substring": "bytes calldata data",
+          "matched": true,
+          "actual": "bytes calldata data"
+        },
+        {
+          "line": 2487,
+          "expected_substring": "require(msg.sender == data.pool, \"Invalid caller\");",
+          "matched": true,
+          "actual": "require(msg.sender == data.pool, \"Invalid caller\");"
+        },
+        {
+          "line": 2620,
+          "expected_substring": "(int256 amount0Delta, int256 amount1Delta) = IUniswap(data.pool).swap(",
+          "matched": true,
+          "actual": "(int256 amount0Delta, int256 amount1Delta) = IUniswap(data.pool).swap("
+        }
+      ]
+    }
+  ]
+}
