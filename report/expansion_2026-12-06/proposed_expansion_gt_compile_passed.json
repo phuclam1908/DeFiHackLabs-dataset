@@ -1,0 +1,1213 @@
+[
+  {
+    "name": "BeefyZapRouter.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/unchecked_low_level_calls/arb/0xf49f7bb6f4f50d272a0914a671895c4384696e5a/BeefyZapRouter.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.19",
+    "vulnerabilities": [
+      {
+        "lines": [
+          1814
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "Rebalancer.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/reentrancy/base/0x6a0b87d6b74f7d5c92722f6a11714dbeda9f3895/Rebalancer.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.25",
+    "vulnerabilities": [
+      {
+        "lines": [
+          4019,
+          4024,
+          4025
+        ],
+        "category": "reentrancy"
+      }
+    ]
+  },
+  {
+    "name": "OdosLimitOrderRouter.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/unchecked_low_level_calls/base/0xb6333e994fd02a9255e794c177efbdeb1fe779c7/OdosLimitOrderRouter.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.19",
+    "vulnerabilities": [
+      {
+        "lines": [
+          2046
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "AccountLiquidator.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/access_control/base/0xeab948ec7ce3f403b63787ba3884aaf43d07ca9c/AccountLiquidator.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.17",
+    "vulnerabilities": [
+      {
+        "lines": [
+          1532,
+          1545
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "TokenERC20.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/arithmetic/bsc/0x0dabdc92af35615443412a336344c591faed3f90/TokenERC20.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.12",
+    "vulnerabilities": [
+      {
+        "lines": [
+          1159,
+          4965
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "BTNFT.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/access_control/bsc/0x0fc91b6fea2e7a827a8c99c91101ed36c638521b/BTNFT.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.20",
+    "vulnerabilities": [
+      {
+        "lines": [
+          3918,
+          3919
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "BlindBoxV2.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/bad_randomness/bsc/0x1f8336aef584795e282fece8de356babd7734c59/BlindBoxV2.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.19",
+    "vulnerabilities": [
+      {
+        "lines": [
+          157
+        ],
+        "category": "bad_randomness"
+      }
+    ]
+  },
+  {
+    "name": "MatezStakingProgram.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/arithmetic/bsc/0x326fb70ef9e70f8f4c38cfbfaf39f960a5c252fa/MatezStakingProgram.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.7.6",
+    "vulnerabilities": [
+      {
+        "lines": [
+          1305,
+          1307,
+          1314
+        ],
+        "category": "arithmetic"
+      }
+    ]
+  },
+  {
+    "name": "MulticallWithETH.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/access_control/bsc/0x3da0f00d5c4e544924bc7282e18497c4a4c92046/MulticallWithETH.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.20",
+    "vulnerabilities": [
+      {
+        "lines": [
+          26
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "BITDOG.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/access_control/bsc/0x4bbb53252b0cee84e6824e85989ea2eddeec25f1/BITDOG.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.7",
+    "vulnerabilities": [
+      {
+        "lines": [
+          596,
+          597
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "Token.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/arithmetic/bsc/0x65f11b2de17c4af7a8f70858d6ccb63aac215697/Token.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.4.25",
+    "vulnerabilities": [
+      {
+        "lines": [
+          147
+        ],
+        "category": "arithmetic"
+      }
+    ]
+  },
+  {
+    "name": "MinterProxyV2.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/unchecked_low_level_calls/bsc/0x80a0d7a6fd2a22982ce282933b384568e5c852bf/MinterProxyV2.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.17",
+    "vulnerabilities": [
+      {
+        "lines": [
+          721
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "MasterChef.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/reentrancy/bsc/0xa386f30853a7eb7e6a25ec8389337a5c6973421d/MasterChef.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.6.12",
+    "vulnerabilities": [
+      {
+        "lines": [
+          2502,
+          2503,
+          2532
+        ],
+        "category": "reentrancy"
+      }
+    ]
+  },
+  {
+    "name": "LW.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/arithmetic/bsc/0xabc6e5a63689b8542dbdc4b4f39a7e00d4ac30c8/LW.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.7.6",
+    "vulnerabilities": [
+      {
+        "lines": [
+          638
+        ],
+        "category": "arithmetic"
+      }
+    ]
+  },
+  {
+    "name": "DemaxPlatform.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/reentrancy/bsc/0xbf6527834dbb89cdc97a79fcd62e6c08b19f8ec0/DemaxPlatform.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.6.6",
+    "vulnerabilities": [
+      {
+        "lines": [
+          812,
+          821,
+          832
+        ],
+        "category": "reentrancy"
+      }
+    ]
+  },
+  {
+    "name": "AkashaOFT.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/access_control/bsc/0xc3b1b45e5784a8efececfc0be2e28247d3f49963/AkashaOFT.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.12",
+    "vulnerabilities": [
+      {
+        "lines": [
+          2793
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "ROIToken.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/access_control/bsc/0xe48b75dc1b131fd3a8364b0580f76efd04cf6e9c/ROIToken.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.4",
+    "vulnerabilities": [
+      {
+        "lines": [
+          185
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "WeightedIndex.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/reentrancy/eth/0x04c80bb477890f3021f03b068238836ee20aa0b8/WeightedIndex.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.7.6",
+    "vulnerabilities": [
+      {
+        "lines": [
+          2174,
+          2175
+        ],
+        "category": "reentrancy"
+      }
+    ]
+  },
+  {
+    "name": "MainnetTakerSubmittedFlat.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/unchecked_low_level_calls/eth/0x0d0e364aa7852291883c162b22d6d81f6355428f/MainnetTakerSubmittedFlat.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.25",
+    "vulnerabilities": [
+      {
+        "lines": [
+          5891
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "Arbitrator.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/access_control/eth/0x1ee09a2caa0813a5183f90f5a6d0e4871f4c6002/Arbitrator.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.25",
+    "vulnerabilities": [
+      {
+        "lines": [
+          3130,
+          3135,
+          3137
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "LevErc20.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/access_control/eth/0x2a2b195558cf89aa617979ce28880bbf7e17bc45/LevErc20.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.15",
+    "vulnerabilities": [
+      {
+        "lines": [
+          2088
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "LinearVesting.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/access_control/eth/0x2c7112245fc4af701ebf90399264a7e89205dad4/LinearVesting.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.19",
+    "vulnerabilities": [
+      {
+        "lines": [
+          899
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "RubicProxy.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/unchecked_low_level_calls/eth/0x3335a88bb18fd3b6824b59af62b50ce494143333/RubicProxy.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.16",
+    "vulnerabilities": [
+      {
+        "lines": [
+          2466
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "RubicProxy.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/unchecked_low_level_calls/eth/0x33388cf69e032c6f60a420b37e44b1f5443d3333/RubicProxy.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.16",
+    "vulnerabilities": [
+      {
+        "lines": [
+          2446
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "SushiBar.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/reentrancy/eth/0x3561081260186e69369e6c32f280836554292e08/SushiBar.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.6.12",
+    "vulnerabilities": [
+      {
+        "lines": [
+          754,
+          756
+        ],
+        "category": "reentrancy"
+      }
+    ]
+  },
+  {
+    "name": "LiquidXv2Zap.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/access_control/eth/0x364f17a23ae4350319b7491224d10df5796190bc/LiquidXv2Zap.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.19",
+    "vulnerabilities": [
+      {
+        "lines": [
+          410
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "Rnspay.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/unchecked_low_level_calls/eth/0x4c7f92d77b331ea74092e2e347c9fd026faa1c3f/Rnspay.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.18",
+    "vulnerabilities": [
+      {
+        "lines": [
+          925
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "sBold.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/access_control/eth/0x50bd66d59911f5e086ec87ae43c811e0d059dd11/sBold.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.24",
+    "vulnerabilities": [
+      {
+        "lines": [
+          5105,
+          5107
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "V3Utils.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/unchecked_low_level_calls/eth/0x531110418d8591c92e9cbbfc722db8ffb604fafd/V3Utils.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.15",
+    "vulnerabilities": [
+      {
+        "lines": [
+          1668
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "MainnetFlat.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/access_control/eth/0x70bf6634ee8cb27d04478f184b9b8bb13e5f4710/MainnetFlat.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.25",
+    "vulnerabilities": [
+      {
+        "lines": [
+          2820
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "CauldronV4.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/arithmetic/eth/0x7259e152103756e1616a77ae982353c3751a6a90/CauldronV4.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.16",
+    "vulnerabilities": [
+      {
+        "lines": [
+          1191,
+          1563
+        ],
+        "category": "arithmetic"
+      }
+    ]
+  },
+  {
+    "name": "BankrollNetworkStackPlus.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/arithmetic/eth/0x7b3611b0affc27d212a68293831d3b55354b802f/BankrollNetworkStackPlus.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.4.26",
+    "vulnerabilities": [
+      {
+        "lines": [
+          297
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "factory.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/access_control/eth/0x930f9fa91e1e46d8e44abc3517e2965c6f9c4763/factory.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.24",
+    "vulnerabilities": [
+      {
+        "lines": [
+          1014,
+          1015,
+          1039,
+          1042
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "ZeroXStargateLPSwapper.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/access_control/eth/0xa5564a2d1190a141cac438c9fde686ac48a18a79/ZeroXStargateLPSwapper.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.16",
+    "vulnerabilities": [
+      {
+        "lines": [
+          746
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "Settlement.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/unchecked_low_level_calls/eth/0xa88800cd213da5ae406ce248380802bd53b47647/Settlement.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.17",
+    "vulnerabilities": [
+      {
+        "lines": [
+          1684,
+          1688
+        ],
+        "category": "arithmetic"
+      }
+    ]
+  },
+  {
+    "name": "Wallet.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/access_control/eth/0xbec591de75b8699a3ba52f073428822d0bfc0d7e/Wallet.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.4.9",
+    "vulnerabilities": [
+      {
+        "lines": [
+          219,
+          430
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "PointFarm.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/reentrancy/eth/0xd3c41c85be295607e8ea5c58487ec5894300ee67/PointFarm.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.6.12",
+    "vulnerabilities": [
+      {
+        "lines": [
+          1585,
+          1592
+        ],
+        "category": "reentrancy"
+      }
+    ]
+  },
+  {
+    "name": "pandorasblock404.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/arithmetic/eth/0xddadf1bf44363d07e750c20219c2347ed7d826b9/pandorasblock404.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.7.6",
+    "vulnerabilities": [
+      {
+        "lines": [
+          291
+        ],
+        "category": "arithmetic"
+      }
+    ]
+  },
+  {
+    "name": "LedgerChannel.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/reentrancy/eth/0xf91546835f756da0c10cfa0cda95b15577b84aa7/LedgerChannel.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.4.24",
+    "vulnerabilities": [
+      {
+        "lines": [
+          421,
+          427
+        ],
+        "category": "reentrancy"
+      }
+    ]
+  },
+  {
+    "name": "EtherVistaPair.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/access_control/eth/0xfdd05552f1377aa488afed744c8024358af02041/EtherVistaPair.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.5.16",
+    "vulnerabilities": [
+      {
+        "lines": [
+          634
+        ],
+        "category": "arithmetic"
+      }
+    ]
+  },
+  {
+    "name": "LibertiVault.sol",
+    "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/reentrancy/poly/0x9c80a455ecaca7025a45f5fa3b85fd6a462a447b/LibertiVault.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.17",
+    "vulnerabilities": [
+      {
+        "lines": [
+          3040,
+          3270,
+          3299
+        ],
+        "category": "reentrancy"
+      }
+    ]
+  },
+  {
+    "name": "MixedSwapRouter.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/unchecked_low_level_calls/arb/0x58637aaac44e2a2f190d9e1976e236d86d691542/MixedSwapRouter.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.12",
+    "vulnerabilities": [
+      {
+        "lines": [
+          2487,
+          2500
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "vat.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/unchecked_low_level_calls/arb/0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b/vat.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.19",
+    "vulnerabilities": [
+      {
+        "lines": [
+          1038
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "CEther.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/reentrancy/base/0x23811c17bac40500decd5fb92d4feb972ae1e607/CEther.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.19",
+    "vulnerabilities": [
+      {
+        "lines": [
+          3455,
+          3458
+        ],
+        "category": "reentrancy"
+      }
+    ]
+  },
+  {
+    "name": "LeetSwapV2Pair.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/access_control/base/0x94dac4a3ce998143aa119c05460731da80ad90cf/LeetSwapV2Pair.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.17",
+    "vulnerabilities": [
+      {
+        "lines": [
+          614
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "LimitOrderProtocol.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/access_control/base/0xce8d7cd4ddb3fd50baae0cc59dbfd786a7f0e44e/LimitOrderProtocol.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.10",
+    "vulnerabilities": [
+      {
+        "lines": [
+          3667
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "Settings.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/access_control/base/0xf282737992da4217bf5f8b6ae621181e84d7d3b9/Settings.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.15",
+    "vulnerabilities": [
+      {
+        "lines": [
+          617
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "BonfireSwap.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/access_control/bsc/0x17e801e17cefc6334059189c178d4783830e03d3/BonfireSwap.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.7",
+    "vulnerabilities": [
+      {
+        "lines": [
+          737,
+          746
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "ABCCApp.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/access_control/bsc/0x1bc016c00f8d603c41a582d5da745905b9d034e5/ABCCApp.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.24",
+    "vulnerabilities": [
+      {
+        "lines": [
+          609,
+          611
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "ORBCore.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/reentrancy/bsc/0x24b6308ab84b182d0598b73d21a42f4c2bb33c18/ORBCore.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.17",
+    "vulnerabilities": [
+      {
+        "lines": [
+          510,
+          520
+        ],
+        "category": "reentrancy"
+      }
+    ]
+  },
+  {
+    "name": "WMRP.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/reentrancy/bsc/0x35f5cef517317694df8c50c894080caa8c92af7d/WMRP.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.24",
+    "vulnerabilities": [
+      {
+        "lines": [
+          1037,
+          1038,
+          1039
+        ],
+        "category": "reentrancy"
+      }
+    ]
+  },
+  {
+    "name": "RewardsChain.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/access_control/bsc/0x67cea5e25903c3022ebaf99e67e1898f1de6a75e/RewardsChain.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.0",
+    "vulnerabilities": [
+      {
+        "lines": [
+          479,
+          502
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "RedKeysGame.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/arithmetic/bsc/0x71e3056aa4985de9f5441f079e6c74454a3c95f0/RedKeysGame.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.19",
+    "vulnerabilities": [
+      {
+        "lines": [
+          212,
+          229
+        ],
+        "category": "bad_randomness"
+      }
+    ]
+  },
+  {
+    "name": "PresaleBEP20.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/access_control/bsc/0x760c2aaa22220f24b9343b2a91a62dd664953853/PresaleBEP20.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.6.12",
+    "vulnerabilities": [
+      {
+        "lines": [
+          773
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "RewardVault.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/access_control/bsc/0x7bacb1c805cbbf7c4f74556a4b34fde7793d0887/RewardVault.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.15",
+    "vulnerabilities": [
+      {
+        "lines": [
+          544
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "GoldCoin.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/bad_randomness/bsc/0x80121da952a74c06adc1d7f85a237089b57af347/GoldCoin.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.17",
+    "vulnerabilities": [
+      {
+        "lines": [
+          353,
+          357,
+          358
+        ],
+        "category": "bad_randomness"
+      }
+    ]
+  },
+  {
+    "name": "UniverseGoldMountain.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/access_control/bsc/0xae975a25646e6eb859615d0a147b909c13d31fed/UniverseGoldMountain.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.5.16",
+    "vulnerabilities": [
+      {
+        "lines": [
+          983
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "Utopia.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/bad_randomness/bsc/0xb1da08c472567eb0ec19639b1822f578d39f3333/Utopia.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.19",
+    "vulnerabilities": [
+      {
+        "lines": [
+          329,
+          334,
+          335
+        ],
+        "category": "bad_randomness"
+      }
+    ]
+  },
+  {
+    "name": "token.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/access_control/bsc/0xcff086ead392ccb39c49ecda8c974ad5238452ac/token.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.6",
+    "vulnerabilities": [
+      {
+        "lines": [
+          1404
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "Router.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/reentrancy/bsc/0xfadda925e10d07430f5d7461689fd90d3d81bb48/Router.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.18",
+    "vulnerabilities": [
+      {
+        "lines": [
+          4486,
+          4490
+        ],
+        "category": "reentrancy"
+      }
+    ]
+  },
+  {
+    "name": "ParaSwapRepayAdapter.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/unchecked_low_level_calls/eth/0x02e7b8511831b1b02d9018215a0f8f500ea5c6b3/ParaSwapRepayAdapter.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.10",
+    "vulnerabilities": [
+      {
+        "lines": [
+          2335,
+          2351
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "Dexible.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/unchecked_low_level_calls/eth/0x33e690aea97e4ef25f0d140f1bf044d663091daf/Dexible.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.17",
+    "vulnerabilities": [
+      {
+        "lines": [
+          3806
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "BBTOKENv2.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/access_control/eth/0x3541499cda8ca51b24724bb8e7ce569727406e04/BBTOKENv2.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.20",
+    "vulnerabilities": [
+      {
+        "lines": [
+          1140
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "TokenERC20.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/unchecked_low_level_calls/eth/0x4b0e9a7da8bab813efae92a6651019b8bd6c0a29/TokenERC20.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.12",
+    "vulnerabilities": [
+      {
+        "lines": [
+          1081,
+          3769
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "Chamber2.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/unchecked_low_level_calls/eth/0x65c210c59b43eb68112b7a4f75c8393c36491f06/Chamber2.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.19",
+    "vulnerabilities": [
+      {
+        "lines": [
+          2993
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "Bean.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/access_control/eth/0x8189afbe7b0e81dae735ef027cd31371b3974feb/Bean.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.6",
+    "vulnerabilities": [
+      {
+        "lines": [
+          1963,
+          1981
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "ConnectorDeleverageParaswap.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/unchecked_low_level_calls/eth/0x9f54e8eaa9658316bb8006e03fff1cb191aafbe6/ConnectorDeleverageParaswap.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.24",
+    "vulnerabilities": [
+      {
+        "lines": [
+          2830
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "BatchSwap.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/reentrancy/eth/0xc310e760778ecbca4c65b6c559874757a4c4ece0/BatchSwap.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.7.6",
+    "vulnerabilities": [
+      {
+        "lines": [
+          807,
+          903
+        ],
+        "category": "reentrancy"
+      }
+    ]
+  },
+  {
+    "name": "RewardsHypervisor.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/reentrancy/eth/0xc9f27a50f82571c1c8423a42970613b8dbda14ef/RewardsHypervisor.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.7.6",
+    "vulnerabilities": [
+      {
+        "lines": [
+          1720,
+          1721
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "WeightedIndex.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/reentrancy/eth/0xdbb20a979a92cccce15229e41c9b082d5b5d7e31/WeightedIndex.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.7.6",
+    "vulnerabilities": [
+      {
+        "lines": [
+          2062,
+          2063,
+          2231
+        ],
+        "category": "reentrancy"
+      }
+    ]
+  },
+  {
+    "name": "DeFiPlaza.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/arithmetic/eth/0xe68c1d72340aeefe5be76eda63ae2f4bc7514110/DeFiPlaza.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.6",
+    "vulnerabilities": [
+      {
+        "lines": [
+          1298,
+          1300,
+          1302,
+          1303
+        ],
+        "category": "arithmetic"
+      }
+    ]
+  },
+  {
+    "name": "ACOWriter.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/unchecked_low_level_calls/eth/0xe7597f774fd0a15a617894dc39d45a28b97afa4f/ACOWriter.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.6.6",
+    "vulnerabilities": [
+      {
+        "lines": [
+          270
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "FlippazOne.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/access_control/eth/0xe85a08cf316f695ebe7c13736c8cc38a7cc3e944/FlippazOne.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.15",
+    "vulnerabilities": [
+      {
+        "lines": [
+          1361
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "JAY.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/reentrancy/eth/0xf2919d1d80aff2940274014bef534f7791906ff2/JAY.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.7",
+    "vulnerabilities": [
+      {
+        "lines": [
+          1121,
+          1143,
+          1158
+        ],
+        "category": "reentrancy"
+      }
+    ]
+  },
+  {
+    "name": "SilicaPools.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/arithmetic/eth/0xf3f84ce038442ae4c4dcb6a8ca8bacd7f28c9bde/SilicaPools.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.20",
+    "vulnerabilities": [
+      {
+        "lines": [
+          7201
+        ],
+        "category": "arithmetic"
+      }
+    ]
+  },
+  {
+    "name": "LaunchpadFactoryAuto.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/unchecked_low_level_calls/eth/0xfb60cd0b36ad4bd839b91767a6ad9055ab6ad825/LaunchpadFactoryAuto.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.24",
+    "vulnerabilities": [
+      {
+        "lines": [
+          841
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "Pool.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/arithmetic/eth/0xfd7b111aa83b9b6f547e617c7601efd997f64703/Pool.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.9",
+    "vulnerabilities": [
+      {
+        "lines": [
+          1715
+        ],
+        "category": "arithmetic"
+      }
+    ]
+  },
+  {
+    "name": "Market.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/reentrancy/eth/0xfe380fe1db07e531e3519b9ae3ea9f7888ce20c6/Market.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.20",
+    "vulnerabilities": [
+      {
+        "lines": [
+          2118,
+          2133,
+          2135
+        ],
+        "category": "reentrancy"
+      }
+    ]
+  },
+  {
+    "name": "Vault.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/reentrancy/opt/0x13c0ef5f1996b4f119e9d6c32f5e23e8dc313109/Vault.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.17",
+    "vulnerabilities": [
+      {
+        "lines": [
+          1121,
+          1191,
+          1200
+        ],
+        "category": "reentrancy"
+      }
+    ]
+  },
+  {
+    "name": "NblNftStake.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/reentrancy/opt/0x5499178919c79086fd580d6c5f332a4253244d91/NblNftStake.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.18",
+    "vulnerabilities": [
+      {
+        "lines": [
+          1914,
+          1921,
+          1927,
+          1929
+        ],
+        "category": "reentrancy"
+      }
+    ]
+  },
+  {
+    "name": "CheckoutPool.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/access_control/poly/0x13046f513802de93f3fc48f0cdb2cb7df22ec01a/CheckoutPool.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.20",
+    "vulnerabilities": [
+      {
+        "lines": [
+          25384,
+          25403
+        ],
+        "category": "access_control"
+      }
+    ]
+  },
+  {
+    "name": "MOOVEStaking.sol",
+    "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/reentrancy/poly/0x9d6cb01fb91f8c6616e822cf90a4b3d8eb0569c6/MOOVEStaking.sol",
+    "source": "DeFiHackLabs-dataset-expansion-proposal",
+    "pragma": "0.8.20",
+    "vulnerabilities": [
+      {
+        "lines": [
+          2149,
+          2151,
+          2152
+        ],
+        "category": "reentrancy"
+      }
+    ]
+  }
+]
