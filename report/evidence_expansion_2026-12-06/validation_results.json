@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-06T02:39:16.180849+00:00",
+  "method": "Offline checks; no compile or exploit execution.",
+  "results": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "_tools/build_expansion_review.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"passed\", \"all_package_identities\": 313, \"additional_scope\": 251, \"prior_55_separate_PR2\": 55, \"excluded_reference\": 7, \"poc_snapshots_available\": 313, \"poc_git_blob_matches_cached_tree\": 313, \"cached_notion_pages_by_identity\": 241, \"source_snapshot_integrity_checked\": 313, \"semantically_reviewed_additional\": 7, \"additional_proposed\": 6, \"proposed_label_positions\": 10, \"sections\": {\"awaiting_static_review\": 203, \"excluded_reference\": 7, \"hold_category\": 1, \"needs_target_or_flattened_labels\": 41, \"prior_55_in_PR2\": 55, \"proposed\": 6}, \"saved_compile_statuses\": {\"not_recorded_for_exact_source\": 41, \"saved_failed_or_unavailable\": 44, \"saved_passed\": 228}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_expansion_review.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_category_correction_and_baseline_separation (test_expansion_review.ExpansionReviewTests.test_category_correction_and_baseline_separation) ... ok\ntest_duplicate_review_identity_is_rejected (test_expansion_review.ExpansionReviewTests.test_duplicate_review_identity_is_rejected) ... ok\ntest_header_and_comment_cannot_replace_reviewed_statement (test_expansion_review.ExpansionReviewTests.test_header_and_comment_cannot_replace_reviewed_statement) ... ok\ntest_missing_poc_anchor_is_not_treated_as_evidence (test_expansion_review.ExpansionReviewTests.test_missing_poc_anchor_is_not_treated_as_evidence) ... ok\ntest_only_supported_reviewed_cases_are_exported (test_expansion_review.ExpansionReviewTests.test_only_supported_reviewed_cases_are_exported) ... ok\ntest_population_is_partitioned_without_promoting_availability (test_expansion_review.ExpansionReviewTests.test_population_is_partitioned_without_promoting_availability) ... ok\ntest_snapshot_changes_are_rejected (test_expansion_review.ExpansionReviewTests.test_snapshot_changes_are_rejected) ... ok\ntest_unresolved_binding_cannot_be_exported (test_expansion_review.ExpansionReviewTests.test_unresolved_binding_cannot_be_exported) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 10.637s\n\nOK\n"
+    }
+  ]
+}

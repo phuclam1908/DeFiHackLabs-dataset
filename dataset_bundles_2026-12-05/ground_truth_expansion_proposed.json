@@ -1,0 +1,90 @@
+[
+  {
+    "name": "BlindBoxV2.sol",
+    "path": "02_ai_labels_need_verification/contracts/bad_randomness/bsc/0x1f8336aef584795e282fece8de356babd7734c59/BlindBoxV2.sol",
+    "pragma": "0.8.19",
+    "source": "https://bscscan.com/address/0x1f8336aef584795e282fece8de356babd7734c59#code",
+    "vulnerabilities": [
+      {
+        "category": "bad_randomness",
+        "lines": [
+          157
+        ]
+      }
+    ]
+  },
+  {
+    "name": "RedKeysGame.sol",
+    "path": "03_missing_evidence_manual_review/contracts/arithmetic/bsc/0x71e3056aa4985de9f5441f079e6c74454a3c95f0/RedKeysGame.sol",
+    "pragma": "0.8.19",
+    "source": "https://bscscan.com/address/0x71e3056aa4985de9f5441f079e6c74454a3c95f0#code",
+    "vulnerabilities": [
+      {
+        "category": "bad_randomness",
+        "lines": [
+          212
+        ]
+      }
+    ]
+  },
+  {
+    "name": "GoldCoin.sol",
+    "path": "03_missing_evidence_manual_review/contracts/bad_randomness/bsc/0x80121da952a74c06adc1d7f85a237089b57af347/GoldCoin.sol",
+    "pragma": "0.8.17",
+    "source": "https://bscscan.com/address/0x80121da952a74c06adc1d7f85a237089b57af347#code",
+    "vulnerabilities": [
+      {
+        "category": "bad_randomness",
+        "lines": [
+          353,
+          357,
+          358
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Utopia.sol",
+    "path": "03_missing_evidence_manual_review/contracts/bad_randomness/bsc/0xb1da08c472567eb0ec19639b1822f578d39f3333/Utopia.sol",
+    "pragma": "0.8.19",
+    "source": "https://bscscan.com/address/0xb1da08c472567eb0ec19639b1822f578d39f3333#code",
+    "vulnerabilities": [
+      {
+        "category": "bad_randomness",
+        "lines": [
+          329,
+          334,
+          335
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Wallet.sol",
+    "path": "02_ai_labels_need_verification/contracts/access_control/eth/0xbec591de75b8699a3ba52f073428822d0bfc0d7e/Wallet.sol",
+    "pragma": "0.4.9",
+    "source": "https://etherscan.io/address/0xbec591de75b8699a3ba52f073428822d0bfc0d7e#code",
+    "vulnerabilities": [
+      {
+        "category": "access_control",
+        "lines": [
+          219
+        ]
+      }
+    ]
+  },
+  {
+    "name": "LedgerChannel.sol",
+    "path": "02_ai_labels_need_verification/contracts/reentrancy/eth/0xf91546835f756da0c10cfa0cda95b15577b84aa7/LedgerChannel.sol",
+    "pragma": "0.4.24",
+    "source": "https://etherscan.io/address/0xf91546835f756da0c10cfa0cda95b15577b84aa7#code",
+    "vulnerabilities": [
+      {
+        "category": "reentrancy",
+        "lines": [
+          421
+        ]
+      }
+    ]
+  }
+]

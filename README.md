@@ -2,7 +2,13 @@
 
 Source smart contract đã verify từ Etherscan, phân tích Notion DeFi Hacks Analysis và PoC của SunWeb3Sec/DeFiHackLabs. Dữ liệu gốc có 325 dòng, 307 contract duy nhất thuộc 283 vụ; 187 dòng bị bỏ qua tương ứng 166 vụ. Lọc theo 9 loại lỗi; `short_addresses` chưa có mẫu.
 
-## Tình trạng hiện tại — 2026-12-05
+## Rà mở rộng evidence — 2026-12-06
+
+Bảng [inventory 313 ID](report/evidence_expansion_2026-12-06/inventory.csv) phân biệt source, PoC, Notion, hồ sơ compile và phần đã rà ngữ nghĩa. Phạm vi mới là **251 ID** ngoài 55 ID ở [PR #2](https://github.com/phuclam1908/DeFiHackLabs-dataset/pull/2) và 7 reference. Số đã rà sâu, đề xuất giữ và phần còn thiếu nằm ở [summary](report/evidence_expansion_2026-12-06/summary.json); không dùng số có cache làm số đã xác minh lỗ hổng.
+
+Đọc [hướng dẫn review](report/evidence_expansion_2026-12-06/README.txt), [từng mẫu đã rà](report/evidence_expansion_2026-12-06/reviewed_cases.json) và [GT đề xuất mở rộng](dataset_bundles_2026-12-05/ground_truth_expansion_proposed.json). Mọi đề xuất chờ review; source, final và các bucket gốc giữ nguyên. Kiểm tra commit/comment mới mỗi 10 phút đến 08:00 sáng 2026-12-06 giờ Việt Nam trong phiên này. Không compile lại hoặc replay exploit.
+
+## Lịch sử kiểm tra — 2026-12-05
 
 **Bộ đã clean đạt kiểm tra toàn vẹn và tái lập snapshot. Category DASP còn cần review trước khi dùng làm ground truth để chấm theo loại lỗi.**
 
