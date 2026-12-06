@@ -1,0 +1,2695 @@
+[
+  {
+    "counterevidence": "None; _reentrancyGuardEntered() is satisfied during swapTokensForTokens and _validatePoolTokens queries the attacker-supplied pool.",
+    "note": "Notion tags Arbitrary call with controllable data.pool; PoC bypasses contract check via constructor and triggers algebraSwapCallback to drain Victim WINR allowance.",
+    "notion_category": "arbitrary_call",
+    "poc_markers": [
+      "Swaprouter.swapTokensForTokens(pgs);",
+      "Swaprouter.algebraSwapCallback(-20_057_735_863_910_611_438, 293_182_421_809_175_367_609_122, encodedParams);",
+      "payer: address(Victim),"
+    ],
+    "project": "MixedSwapRouter",
+    "proposed_lines": [
+      2487,
+      2500
+    ],
+    "root_cause": "_processV3Callback trusts caller-supplied data.pool (L2487) without pool validation and pulls arbitrary data.payer tokens via pay() (L2500).",
+    "root_lines": [
+      2487
+    ],
+    "sample_id": "arb_0x58637aaac44e2a2f190d9e1976e236d86d691542.sol",
+    "sink_lines": [
+      2500
+    ],
+    "static_call_path": "swapTokensForTokens -> _swap -> _exactInputInternalV3 -> IUniswap(data.pool).swap -> algebraSwapCallback -> _processV3Callback -> pay",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; flash() is public with no restriction on code or data, and revert bubbling is handled at L1039.",
+    "note": "Notion tags Arbitrary call over flash(); PoC invokes flash() on ERC20 token addresses to execute transfer and transferFrom from BankDiamond.",
+    "notion_category": "arbitrary_call",
+    "poc_markers": [
+      "IBankDiamond(BankDiamond).flash(token, _getTransferData(token));",
+      "IBankDiamond(BankDiamond).flash(token, callData);",
+      "abi.encodeWithSelector(IERC20.transferFrom.selector, user, address(this), tokenBalance)"
+    ],
+    "project": "Rico",
+    "proposed_lines": [
+      1038
+    ],
+    "root_cause": "flash() executes an unrestricted low-level code.call(data) (L1038) using caller-controlled target and calldata.",
+    "root_lines": [
+      1038
+    ],
+    "sample_id": "arb_0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b.sol",
+    "sink_lines": [
+      1038
+    ],
+    "static_call_path": "flash -> code.call(data)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; L1783 only blocks permit2 and tokenManager, leaving ERC20 vaults reachable as stepTarget.",
+    "note": "No Notion page; PoC supplies ERC20 vault addresses as step.target with transferFrom calldata to drain third-party allowances.",
+    "notion_category": "arbitrary_call",
+    "poc_markers": [
+      "IBeefyZapRouter(BEEFY_ZAP_ROUTER).executeOrder(order, route);",
+      "route[0].data = abi.encodeWithSelector(IERC20.transferFrom.selector, VICTIM_A, address(this), VAULT_A_AMOUNT);",
+      "route[0].target = BEEFY_VAULT_A;"
+    ],
+    "project": "BeefyZapRouter",
+    "proposed_lines": [
+      1783,
+      1814
+    ],
+    "root_cause": "_executeSteps executes arbitrary caller-supplied stepTarget.call{value: value}(callData) (L1814) while only blocking permit2 and tokenManager (L1783).",
+    "root_lines": [
+      1783
+    ],
+    "sample_id": "arb_0xf49f7bb6f4f50d272a0914a671895c4384696e5a.sol",
+    "sink_lines": [
+      1814
+    ],
+    "static_call_path": "executeOrder -> _executeOrder -> _executeSteps -> stepTarget.call{value: value}(callData)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; withdraw() updates user.amount via _withdrawFor before checking isSolvent, whereas emergencyWithdraw checks isSolvent first.",
+    "note": "Notion tags Incorrect logic (and lending/Miscalculation); primary flaw is solvency check before collateral state removal in emergencyWithdraw.",
+    "notion_category": "business_logic_flaw",
+    "poc_markers": [
+      "Master.emergencyWithdraw(4);",
+      "Treasure.borrow(address(LPUSDC), borrowAmount);",
+      "Master.deposit(4, LPUSDCAmount);"
+    ],
+    "project": "Platypusdefi",
+    "proposed_lines": [
+      2097,
+      2108,
+      2113
+    ],
+    "root_cause": "emergencyWithdraw checks platypusTreasure.isSolvent (L2097) before transferring LP collateral (L2108) and zeroing user.amount (L2113).",
+    "root_lines": [
+      2097
+    ],
+    "sample_id": "avax_0xc007f27b757a782c833c568f5851ae1dfe0e6ec7.sol",
+    "sink_lines": [
+      2108,
+      2113
+    ],
+    "static_call_path": "emergencyWithdraw -> platypusTreasure.isSolvent -> pool.lpToken.transfer -> user.amount = 0",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; repayBorrowBehalf lacks nonReentrant and executes the refund call before repayBorrowBehalfInternal acquires the lock and updates totalBorrows.",
+    "note": "Notion tags Reentrancy; refunding msg.sender before repayBorrowBehalfInternal allows re-entering at an inflated exchange rate.",
+    "notion_category": "reentrancy",
+    "poc_markers": [
+      "sdrETH.repayBorrowBehalf{value: borrowAmount + 1}(address(this));",
+      "owner.call(abi.encodeWithSignature(\"attack()\"));",
+      "sdrETH.redeemUnderlying(150 ether);"
+    ],
+    "project": "SumerMoney",
+    "proposed_lines": [
+      3455,
+      3458
+    ],
+    "root_cause": "repayBorrowBehalf sends excess ETH via msg.sender.call (L3455) before updating debt and cash accounting in repayBorrowBehalfInternal (L3458).",
+    "root_lines": [
+      3455
+    ],
+    "sample_id": "base_0x23811c17bac40500decd5fb92d4feb972ae1e607.sol",
+    "sink_lines": [
+      3455,
+      3458
+    ],
+    "static_call_path": "repayBorrowBehalf -> msg.sender.call -> [reenter borrow/redeemUnderlying] -> repayBorrowBehalfInternal",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; _transferFeesSupportingTaxTokens has public visibility with no caller check.",
+    "note": "Notion tags Access Control; PoC invokes _transferFeesSupportingTaxTokens directly to drain pair reserves to fees and sync().",
+    "notion_category": "access_control",
+    "poc_markers": [
+      "Pair._transferFeesSupportingTaxTokens(address(axlUSDC), axlUSDC.balanceOf(address(Pair)) - 100);",
+      "Pair.sync();"
+    ],
+    "project": "LeetSwap",
+    "proposed_lines": [
+      614
+    ],
+    "root_cause": "_transferFeesSupportingTaxTokens is declared public without authorization, allowing any caller to transfer pair tokens to fees (L614).",
+    "root_lines": [
+      614
+    ],
+    "sample_id": "base_0x94dac4a3ce998143aa119c05460731da80ad90cf.sol",
+    "sink_lines": [
+      614
+    ],
+    "static_call_path": "_transferFeesSupportingTaxTokens -> _safeTransfer(token, fees, amount)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; identity precompile 0x04 has zero code length, satisfying contractCodeLen == 0 while avoiding revert in isValidSignature.",
+    "note": "Notion tags Arbitrary call; OdosLimitOrderRouter inherits UniversalSigValidator and exposes public isValidSigImpl.",
+    "notion_category": "arbitrary_call",
+    "poc_markers": [
+      "odosLimitOrderRouterInstance.isValidSigImpl(address(0x04), bytes32(0x0), signature, true);",
+      "bytes memory customCalldata = abi.encodeCall(IUSDC.transfer, (address(this), victimUSDCBalance));",
+      "ERC6492_DETECTION_SUFFIX"
+    ],
+    "project": "ODOS",
+    "proposed_lines": [
+      2042,
+      2046
+    ],
+    "root_cause": "isValidSigImpl decodes caller-supplied create2Factory and factoryCalldata (L2042) and executes create2Factory.call(factoryCalldata) (L2046) when _signer code length is zero.",
+    "root_lines": [
+      2042
+    ],
+    "sample_id": "base_0xb6333e994fd02a9255e794c177efbdeb1fe779c7.sol",
+    "sink_lines": [
+      2046
+    ],
+    "static_call_path": "isValidSigImpl -> abi.decode -> create2Factory.call(factoryCalldata)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; transferTokens is external with no msg.sender == address(this) restriction despite being intended for internal try-this calls in swap().",
+    "note": "No Notion page; PoC calls transferTokens directly via proxy to drain victim BRAINS allowance.",
+    "notion_category": "access_control",
+    "poc_markers": [
+      "limitOrderProxy.transferTokens(BRAINS_TOKEN, VICTIM, ATTACKER, victimBalance);",
+      "uint256 allowanceBefore = brains.allowance(VICTIM, LIMIT_ORDER_PROXY);"
+    ],
+    "project": "LimitOrderProtocol",
+    "proposed_lines": [
+      3667
+    ],
+    "root_cause": "transferTokens is external without caller restriction, allowing anyone to invoke safeTransferFrom (L3667) on allowances granted to the contract.",
+    "root_lines": [
+      3667
+    ],
+    "sample_id": "base_0xce8d7cd4ddb3fd50baae0cc59dbfd786a7f0e44e.sol",
+    "sink_lines": [
+      3667
+    ],
+    "static_call_path": "transferTokens -> IERC20Upgradeable(token).safeTransferFrom",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; AccountLiquidator never validates houseOfReserve against assetsAccountant.isARegisteredHouse or houseOfReserves.",
+    "note": "No Notion page; PoC supplies fake HouseOfReserve pointing to real reserveTokenIDs with a minimal price to seize collateral at zero cost.",
+    "notion_category": "insufficient_validation",
+    "poc_markers": [
+      "liquidator.liquidateUser(victim, fakeReserve);",
+      "FakeHouseOfReserve fakeCbEthReserve =",
+      "IHouseOfReserve(CBETH_RESERVE).withdraw(accountant.balanceOf(address(this), CBETH_RESERVE_TOKEN_ID));"
+    ],
+    "project": "XocolatlLiquidator",
+    "proposed_lines": [
+      1532,
+      1540,
+      1664
+    ],
+    "root_cause": "liquidateUser accepts an unvalidated houseOfReserve address (L1532) and uses its spoofed price (L1540) and token IDs to seize victim collateral (L1664).",
+    "root_lines": [
+      1532,
+      1540
+    ],
+    "sample_id": "base_0xeab948ec7ce3f403b63787ba3884aaf43d07ca9c.sol",
+    "sink_lines": [
+      1664
+    ],
+    "static_call_path": "liquidateUser -> getLatestPrice -> _computeCostOfLiquidation -> _executeLiquidation -> assetsAccountant.safeTransferFrom",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; Settings inherits OwnableUpgradeable but neither setContractAddress nor setBatchAddress enforces onlyOwner.",
+    "note": "No Notion page; PoC overwrites StakingManager and RewardsDistributor via setBatchAddress to drain Staking SQT.",
+    "notion_category": "access_control",
+    "poc_markers": [
+      "settings.setBatchAddress(ids, attackerContracts);",
+      "staking.unbondCommission(address(this), drainAmount);",
+      "staking.withdrawARequest(address(this), 0);"
+    ],
+    "project": "SubQuerySettings",
+    "proposed_lines": [
+      617
+    ],
+    "root_cause": "setBatchAddress lacks an onlyOwner check, allowing any caller to overwrite contractAddresses entries (L617).",
+    "root_lines": [
+      617
+    ],
+    "sample_id": "base_0xf282737992da4217bf5f8b6ae621181e84d7d3b9.sol",
+    "sink_lines": [
+      617
+    ],
+    "static_call_path": "setBatchAddress -> contractAddresses[_sq[i]] = _address[i]",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None. Verified TokenERC20.sol inherits both ERC2771ContextUpgradeable and MulticallUpgradeable; Forwarder.execute calls multicall(datas), which delegatecalls burn with Pair's address appended to calldata so _msgSender() returns Pair.",
+    "note": "Classic Thirdweb ERC2771 + Multicall address spoofing: multicall delegatecalls burn(amountToBurn) while preserving trusted Forwarder msg.sender, causing _msgSender() to read the attacker-appended Pair address from the last 20 bytes of calldata and burn Pair's tokens.",
+    "notion_category": "access_control",
+    "poc_markers": [
+      "datas[0] = abi.encodePacked(IDominoTT.burn.selector, amountToBurn, address(Pair));",
+      "bytes memory data_muliti = abi.encodeWithSelector(IDominoTT.multicall.selector, datas);",
+      "Forwarder.execute(req, signature);"
+    ],
+    "project": "DominoTT",
+    "proposed_lines": [
+      1159,
+      4965
+    ],
+    "root_cause": "ERC2771ContextUpgradeable._msgSender() trusts the trailing 20 bytes of calldata whenever msg.sender is a trusted forwarder, and MulticallUpgradeable.multicall() executes self-delegatecalls preserving msg.sender across subcalls with attacker-controlled trailing bytes.",
+    "root_lines": [
+      1159,
+      4965
+    ],
+    "sample_id": "bsc_0x0dabdc92af35615443412a336344c591faed3f90.sol",
+    "sink_lines": [
+      1601,
+      4980
+    ],
+    "static_call_path": "Forwarder.execute -> TokenERC20.multicall(datas) [L4965] -> _functionDelegateCall(address(this), data[i]) [L4980] -> ERC20BurnableUpgradeable.burn(amountToBurn) [L1601] -> ERC2771ContextUpgradeable._msgSender() [L1159] -> _burn(Pair, amountToBurn)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None. Verified ERC721.transferFrom delegates authorization checks to _update, which BTNFT overrides and short-circuits when to == address(this).",
+    "note": "BTNFT._update skips super._update (which enforces _checkAuthorized) whenever to == address(this), instead calling claimReward(tokenId) and transferring vested BTT tokens to msg.sender for any arbitrary owner's tokenId.",
+    "notion_category": "access_control",
+    "poc_markers": [
+      "address owner = IERC721(BTNFT).ownerOf(i);",
+      "IERC721(BTNFT).transferFrom(owner, BTNFT, i);"
+    ],
+    "project": "BTNFT",
+    "proposed_lines": [
+      3918,
+      3919
+    ],
+    "root_cause": "BTNFT._update(to, tokenId, auth) bypasses super._update ownership/approval verification when to == address(this) and directly invokes claimReward(tokenId), which pays out bttToken to msg.sender.",
+    "root_lines": [
+      3918,
+      3919
+    ],
+    "sample_id": "bsc_0x0fc91b6fea2e7a827a8c99c91101ed36c638521b.sol",
+    "sink_lines": [
+      3939
+    ],
+    "static_call_path": "ERC721.transferFrom(owner, BTNFT, i) [L3318] -> BTNFT._update(BTNFT, i, attacker) [L3918-L3919] -> BTNFT.claimReward(i) -> bttToken.transfer(msg.sender, claimableAmount) [L3939]",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None. Verified EthernalFinanceII.sol has public doBuyback() with explicit developer comment '//set to private', and PoC invokes doBuyback() directly after inflating N_holders via 1-wei transfers and manipulating pool reserves.",
+    "note": "EthernalFinanceII.doBuyback() was left public despite the developer comment '//set to private' (L1941), allowing anyone to trigger a 40% BuybackPotBNB swap on PancakeSwap with zero slippage protection after inflating N_holders via dust transfers and manipulating pool price.",
+    "notion_category": "access_control",
+    "poc_markers": [
+      "IETHFIN(ethfin).transfer(address(base), 1);",
+      "bool status = IETHFINToken(ethfin).doBuyback();"
+    ],
+    "project": "ETHFIN",
+    "proposed_lines": [
+      1943,
+      1952
+    ],
+    "root_cause": "doBuyback() is publicly callable (missing private/access restriction as indicated by '//set to private') and swaps 40% of BuybackPotBNB for ETHFIN on PancakeSwap with 0 minimum output once N_holders >= NextBuybackMemberCount (which anyone can reach via 1-wei transfers).",
+    "root_lines": [
+      1943,
+      1952
+    ],
+    "sample_id": "bsc_0x17bd2e09fa4585c15749f40bb32a6e3db58522ba.sol",
+    "sink_lines": [
+      1363,
+      1952
+    ],
+    "static_call_path": "ETHFIN.transfer(base, 1) -> UpdateRegister [L644] -> ETHFIN.doBuyback() [L1943, L1952] -> _swapBNBforChosenTokenandPayout(amountBNB, address(this), MainWallet) [L1363]",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None. Verified BonfireSwap.transfer and loggedTransfer pass user-supplied `to` directly as `from` to _safeTransferFrom without checking msg.sender == to.",
+    "note": "BonfireSwap.transfer() (L737) and loggedTransfer() (L746) pull tokens from an arbitrary caller-supplied address `to` into pancakePair using victims' standing ERC20 allowances, then skimPools(beneficiary) forwards the tokens to the attacker.",
+    "notion_category": "access_control",
+    "poc_markers": [
+      "ROUTER.transfer(victims[i], amounts[i], address(this), block.timestamp);",
+      "ROUTER.sell(chunk, 0, address(this), block.timestamp);"
+    ],
+    "project": "BonfireSwap",
+    "proposed_lines": [
+      737,
+      746
+    ],
+    "root_cause": "Missing caller authorization check (msg.sender == to) in transfer() and loggedTransfer() before calling _safeTransferFrom(tokenAddress, to, pancakePair, amountAIn), allowing anyone to spend victims' standing token allowances and skim the excess via skimPools(beneficiary).",
+    "root_lines": [
+      737,
+      746
+    ],
+    "sample_id": "bsc_0x17e801e17cefc6334059189c178d4783830e03d3.sol",
+    "sink_lines": [
+      738,
+      800
+    ],
+    "static_call_path": "BonfireSwap.transfer(victim, amount, attacker, deadline) -> _safeTransferFrom(tokenAddress, victim, pancakePair, amount) [L737, L800] -> skimPools(attacker) [L738]",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None. Verified FIREDRAKE.deliver subtracts rAmount from _rTotal without changing _tTotal, reducing _getRate() and inflating balanceOf(pair) for non-excluded pair.",
+    "note": "FDP Token (FIREDRAKE.sol) deliver() subtracts rAmount from _rTotal while leaving _tTotal unchanged, lowering _getRate() and inflating the reflection-based balanceOf() of the non-excluded PancakePair so the attacker can skim/swap out WBNB. Matches Notion's Miscalculation tag.",
+    "notion_category": "miscalculation",
+    "poc_markers": [
+      "FDP.deliver(28_463.16 ether);",
+      "WBNB.balanceOf(address(FDP_WBNB)) - 0.15 ether"
+    ],
+    "project": "FDP Token",
+    "proposed_lines": [
+      576,
+      577
+    ],
+    "root_cause": "deliver(tAmount) decrements _rTotal by rAmount without reducing _tTotal, lowering _getRate() = _rSupply / _tSupply and artificially inflating tokenFromReflection(_rOwned[pair]) in balanceOf(pair).",
+    "root_lines": [
+      576,
+      577
+    ],
+    "sample_id": "bsc_0x1954b6bd198c29c3ecf2d6f6bc70a4d41ea1cc07.sol",
+    "sink_lines": [
+      493,
+      595,
+      763
+    ],
+    "static_call_path": "FIREDRAKE.deliver(tAmount) [L576-L577] -> Pair.swap() -> FIREDRAKE.balanceOf(pair) [L493] -> tokenFromReflection [L595] -> _getRate [L763]",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "Notion tags Reentrancy, but Mosca.sol protects join, buy, and exitProgram with nonReentrant and Mosca_exp.sol uses a flat loop (no reentrancy). However, Notion's own root-cause prose, Mosca.sol, and Mosca_exp.sol all confirm the real business logic flaw: exitProgram() fails to reset user.balanceUSDT and user.balanceUSDC.",
+    "note": "Reclassified from Notion's mislabeled Reentrancy tag to business_logic_flaw: join() and exitProgram() are nonReentrant, and the PoC uses a flat 20x join/exitProgram loop exploiting exitProgram() resetting user.balance = 0 (L824) while leaving user.balanceUSDC/balanceUSDT intact for repeated withdrawAll() payouts (L922).",
+    "notion_category": "business_logic_flaw",
+    "poc_markers": [
+      "IMosca(MOSCA).buy(amount, true, 2);",
+      "IMosca(MOSCA).join(joinAmount, 0, 2, false);",
+      "IMosca(MOSCA).exitProgram();"
+    ],
+    "project": "Mosca",
+    "proposed_lines": [
+      819,
+      824,
+      922
+    ],
+    "root_cause": "exitProgram() calls withdrawAll(msg.sender) which pays out user.balance + user.balanceUSDT + user.balanceUSDC, but then only resets user.balance = 0 without resetting user.balanceUSDT or user.balanceUSDC, allowing repeated join() + exitProgram() drains.",
+    "root_lines": [
+      819,
+      824
+    ],
+    "sample_id": "bsc_0x1962b3356122d6a56f978e112d14f5e23a25037d.sol",
+    "sink_lines": [
+      922,
+      925,
+      928
+    ],
+    "static_call_path": "Mosca.buy(amount, true, 2) -> loop { Mosca.join(...) -> Mosca.exitProgram() [L819, L824] -> withdrawAll(msg.sender) [L922, L925/L928] }",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None. Verified addFixedDay(uint target) is public with no onlyOwner check and directly mutates fixedDay used by getCanClaimUSDT and claimDDDD.",
+    "note": "ABCCApp.addFixedDay() is public without access control, allowing an attacker to call addFixedDay(1_000_000_000) to advance getFixedDay() in getCanClaimUSDT() and immediately claim maximum DDDD rewards via claimDDDD().",
+    "notion_category": "access_control",
+    "poc_markers": [
+      "IABCCApp(ABCCAPP_TOKEN).deposit(125, address(0));",
+      "IABCCApp(ABCCAPP_TOKEN).addFixedDay(1_000_000_000);",
+      "IABCCApp(ABCCAPP_TOKEN).claimDDDD();"
+    ],
+    "project": "ABCCApp",
+    "proposed_lines": [
+      609,
+      611
+    ],
+    "root_cause": "addFixedDay(uint target) lacks an onlyOwner/admin modifier, allowing any user to inflate fixedDay and bypass the vesting time elapsed calculation in getCanClaimUSDT() before calling claimDDDD().",
+    "root_lines": [
+      609,
+      611
+    ],
+    "sample_id": "bsc_0x1bc016c00f8d603c41a582d5da745905b9d034e5.sol",
+    "sink_lines": [
+      378,
+      472
+    ],
+    "static_call_path": "ABCCApp.deposit(125, 0) -> ABCCApp.addFixedDay(1_000_000_000) [L611] -> ABCCApp.claimDDDD() -> getCanClaimUSDT() [L378] -> DDDD.transfer(msg.sender, ddddAmount) [L472]",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None. Verified ORBCore.addPoolAndSell and _sellToken have no reentrancy guard and perform external ETH transfers to `account` before _sellToken / burnLP.",
+    "note": "ORBCore lacks reentrancy guards in addPoolAndSell() (refunds BNB at L510 before _sellToken at L520) and _sellToken() (transfers userBNB at L671 before burnLP at L674), allowing nested reentrancy that defers burnLP until after the pool ORB reserve is bought down.",
+    "notion_category": "reentrancy",
+    "poc_markers": [
+      "(bool ok,) = address(ORB).call{value: TRIGGER}(\"\");",
+      "if (!inLoop || msg.sender != CORE) return;",
+      "ROUTER.swapTokensForExactTokens(orbOut, WBNB.balanceOf(address(this)), path, CORE, block.timestamp);"
+    ],
+    "project": "ORB",
+    "proposed_lines": [
+      510,
+      520,
+      671,
+      674
+    ],
+    "root_cause": "Unguarded external ETH calls via TransferHelper.safeTransferETH(account, ...) in addPoolAndSell() before _sellToken() and in _sellToken() before IToken.burnLP() violate checks-effects-interactions and enable nested reentrancy over pool ORB burning.",
+    "root_lines": [
+      510,
+      671
+    ],
+    "sample_id": "bsc_0x24b6308ab84b182d0598b73d21a42f4c2bb33c18.sol",
+    "sink_lines": [
+      520,
+      674
+    ],
+    "static_call_path": "ORBToken.receive -> ORBCore.addPoolAndSell(account) [L510] -> _sellToken(account, sellTokenAmount) [L520, L671] -> attacker.receive() reenters -> unwinds into IToken(Token_Address).burnLP(sellBurnTax) [L674]",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None. Verified MatezStakingProgram.stake casts uint256 amnt to uint128(amnt) at L1305 while crediting un-truncated amnt to selfInvest, directInvest, orders, and teamInvest.",
+    "note": "MatezStakingProgram.stake(amnt) silently downcasts amnt (2^128) to uint128(amnt) == 0 when computing deposit amount amntin (L1305), transferring 0 tokens (L1306) while crediting full 2^128 amnt to selfInvest, directInvest, orders, and teamInvest so the attacker can claim rewards via claim(3, 1, 0).",
+    "notion_category": "under_overflow",
+    "poc_markers": [
+      "uint256 amount = 340282366920938463463374607431768211456;",
+      "matez.stake(amount);",
+      "IMatez(MATEZ_STAKING_PROG).claim(uint40(3), uint40(1), 0);"
+    ],
+    "project": "Matez",
+    "proposed_lines": [
+      1305,
+      1307,
+      1310,
+      1314
+    ],
+    "root_cause": "Unsafe integer downcast uint128(amnt) in stake() overflows/truncates 2^128 to 0 for depositToken.transferFrom, while full uint256 amnt is recorded in user and referral investment accounting.",
+    "root_lines": [
+      1305
+    ],
+    "sample_id": "bsc_0x326fb70ef9e70f8f4c38cfbfaf39f960a5c252fa.sol",
+    "sink_lines": [
+      1306,
+      1307,
+      1310,
+      1314,
+      1479
+    ],
+    "static_call_path": "MatezStakingProgram.stake(2**128) [L1305-L1307, L1310, L1314] -> MatezStakingProgram.claim(3, 1, 0) -> depositToken.transfer(msg.sender, amntin) [L1479]",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None. Verified WMRP._removeLiquidity sends ETH at L1037 before transferring/burning amountMRP at L1038-L1039, allowing attacker fallback to re-enter _buy() against deflated ETH and un-updated token reserve.",
+    "note": "WMRP._removeLiquidity() transfers ETH via _safeEthTransfer(account, amountETH) (L1037) before transferring and burning amountMRP from address(this) (L1038-L1039), allowing the attacker's fallback to re-enter _buy() with reduced ethContractAmount and un-updated balanceOf(address(this)).",
+    "notion_category": "reentrancy",
+    "poc_markers": [
+      "WMRP.transfer(address(this), 0);",
+      "address(WMRP).call{value: 58 ether}(\"\");",
+      "if (msg.value > 50 ether && msg.value < 100 ether)"
+    ],
+    "project": "MRP",
+    "proposed_lines": [
+      1037,
+      1038,
+      1039
+    ],
+    "root_cause": "Violated checks-effects-interactions in _removeLiquidity(): ETH is sent to account via _safeEthTransfer() before the corresponding amountMRP is transferred out and burned via _transfer() and _withdraw(), letting a reentrant _buy() compute inflated buyAmount from stale token reserves and post-transfer ETH balance.",
+    "root_lines": [
+      1037
+    ],
+    "sample_id": "bsc_0x35f5cef517317694df8c50c894080caa8c92af7d.sol",
+    "sink_lines": [
+      966,
+      1038,
+      1039
+    ],
+    "static_call_path": "WMRP.transfer(this, 0) -> _removeLiquidity(this) [L1037] -> attacker.fallback() -> WMRP.receive() -> _buy() [L966] -> resumes _transfer/_withdraw [L1038-L1039]",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None. swapProfitFees() lacks any onlyOwner() check (unlike resetRound() at L1914) and executes zero-slippage PancakeSwap swaps on demand.",
+    "note": "Unprotected external swapProfitFees() allows any caller to trigger zero-slippage token/BNB/LINK swaps on PancakeSwap inside a flash-loaned pool manipulation.",
+    "notion_category": "access_control",
+    "poc_markers": [
+      "IPancakeV3Pool(PancakeV3Pool).flash(recipient, amount0, amount1, data);",
+      "IFortuneWheel(victim).swapProfitFees();",
+      "IUniswapV2Router(payable(PancakeV2Router)).swapExactTokensForTokensSupportingFeeOnTransferTokens(amountIn, amonutOutMin, path, recipient, deadline);"
+    ],
+    "project": "JPulsepot",
+    "proposed_lines": [
+      1945,
+      2019
+    ],
+    "root_cause": "swapProfitFees() is external with no access control (missing onlyOwner() check), allowing an attacker to flash-manipulate the LINK/WBNB pool and trigger swapProfitFees() to swap contract funds into LINK with amountOutMin=0 at the manipulated rate.",
+    "root_lines": [
+      1945
+    ],
+    "sample_id": "bsc_0x384b9fb6e42dab87f3023d87ea1575499a69998e.sol",
+    "sink_lines": [
+      2002,
+      2019,
+      2042
+    ],
+    "static_call_path": "JPulsepot.pancakeV3FlashCallback -> FortuneWheel.swapProfitFees (L1945) -> router.swapExactETHForTokens (L2019)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "Exploit requires victim users to have granted ERC20 approvals to MulticallWithETH, which acts as a confused deputy via its unrestricted aggregate() call.",
+    "note": "aggregate() performs arbitrary external low-level calls without caller/target/selector restrictions; L28 checks !success when !allowFailure, so unchecked_low_level_calls does not apply.",
+    "notion_category": "arbitrary_call",
+    "poc_markers": [
+      "abi.encodeWithSelector(0x23b872dd,address(0xfb0De204791110Caa5535aeDf4E71dF5bA68A581),address(this),IERC20(USDC).balanceOf(address(0xfb0De204791110Caa5535aeDf4E71dF5bA68A581)))",
+      "address(victim).call(abi.encodeWithSelector(0xc9586258, call));"
+    ],
+    "project": "MulticallWithETH",
+    "proposed_lines": [
+      26
+    ],
+    "root_cause": "MulticallWithETH.aggregate() executes arbitrary calls[i].target.call{value: calls[i].value}(calls[i].callData) without any access control or call filtering, allowing anyone to invoke ERC20.transferFrom on behalf of the contract against approving users.",
+    "root_lines": [
+      26
+    ],
+    "sample_id": "bsc_0x3da0f00d5c4e544924bc7282e18497c4a4c92046.sol",
+    "sink_lines": [
+      26
+    ],
+    "static_call_path": "MulticallWithETH.testExploit -> MulticallWithETH.aggregate -> calls[i].target.call (L26)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None. onlyOwner is commented out on changeRouterVersion (L582), allowing any non-_nameis caller to overwrite uniswapPair and uniswapV2Router.",
+    "note": "Public changeRouterVersion() with commented-out onlyOwner lets an attacker install a malicious router/pair and drain contract BNB via swapAndLiquify -> addLiquidityETH.",
+    "notion_category": "access_control",
+    "poc_markers": [
+      "IBITDOG(token).changeRouterVersion(0, address(this));",
+      "fakeRouter.install();",
+      "bitdog.transfer(address(fakeRouter), 0);"
+    ],
+    "project": "bitdog",
+    "proposed_lines": [
+      596,
+      597
+    ],
+    "root_cause": "changeRouterVersion() lacks an active onlyOwner modifier (only a comment at L582), letting any caller replace uniswapPair and uniswapV2Router with an attacker-controlled router and then trigger swapAndLiquify() to forward contract BNB to the fake router.",
+    "root_lines": [
+      586,
+      596,
+      597
+    ],
+    "sample_id": "bsc_0x4bbb53252b0cee84e6824e85989ea2eddeec25f1.sol",
+    "sink_lines": [
+      693,
+      706
+    ],
+    "static_call_path": "MaliciousBITDOGRouter.install -> BITDOG.changeRouterVersion (L596-597) -> BITDOG.transfer -> swapAndLiquify -> addLiquidity -> uniswapV2Router.addLiquidityETH (L706)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None. Both updateExpiredOrders() and settleExpiredPositions(minTokensToReceive) are public and accept caller-supplied slippage (0 in the PoC).",
+    "note": "Public settleExpiredPositions(0) executes a large USDT->token swap on PancakeSwap using expiredNotClosedUSDT computed by updateExpiredOrders(), enabling a profitable sandwich attack.",
+    "notion_category": "sandwich",
+    "poc_markers": [
+      "trading.placeSellOrder(71_000 ether, 0, 0);",
+      "trading.updateExpiredOrders();",
+      "trading.settleExpiredPositions(0);"
+    ],
+    "project": "Will",
+    "proposed_lines": [
+      521,
+      543
+    ],
+    "root_cause": "updateExpiredOrders() and settleExpiredPositions(uint256 minTokensToReceive) are permissionless and let an attacker trigger a large market buyback of expired short positions with zero slippage protection (minTokensToReceive=0), enabling front-running and back-running on the AMM pair.",
+    "root_lines": [
+      521
+    ],
+    "sample_id": "bsc_0x566777ed780dbbe17c130ae97b9fbc0a3ab829df.sol",
+    "sink_lines": [
+      543
+    ],
+    "static_call_path": "ContractTest.attack -> trading.updateExpiredOrders (L521) -> trading.settleExpiredPositions -> pancakeSwapRouter.swapExactTokensForTokensSupportingFeeOnTransferTokens (L543)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None. Verified in TokenVault.sol: _depositTokens increments currentTotalStaked and records payoutsTo_ before depositTo calls distribute().",
+    "note": "Drip-vault dividend accounting flaw: donate() increases dripPoolBalance, depositTo() mints shares and triggers distribute(), and same-tx resolve()/harvest() extracts inflated dividends.",
+    "notion_category": "business_logic_flaw",
+    "poc_markers": [
+      "ITokenVault1325(TOKEN_VAULT).donate(DONATE_AMOUNT);",
+      "ITokenVault1325(TOKEN_VAULT).depositTo(address(this), DEPOSIT_AMOUNT);",
+      "ITokenVault1325(TOKEN_VAULT).harvest();"
+    ],
+    "project": "TokenVault",
+    "proposed_lines": [
+      289,
+      539,
+      545
+    ],
+    "root_cause": "depositTo() mints vault shares via _depositTokens() (updating currentTotalStaked, balanceOf_, and payoutsTo_) before calling distribute() to drip dripPoolBalance into profitPerShare_, allowing a flash-loan attacker to donate(), depositTo(), resolve(), and harvest() more WBNB than deposited in the same transaction.",
+    "root_lines": [
+      286,
+      289,
+      539,
+      545
+    ],
+    "sample_id": "bsc_0x5b68efe78d9951a8c347a5dc807998c40934cd14.sol",
+    "sink_lines": [
+      315,
+      505
+    ],
+    "static_call_path": "TokenVaultAttack.pancakeCall -> TokenVault.donate -> TokenVault.depositTo -> _depositTokens (L539, L545) -> distribute (L289, L505) -> TokenVault.resolve -> TokenVault.harvest (L315)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None. Contract uses pragma solidity ^0.4.25 and _basicTransfer subtracts without SafeMath.",
+    "note": "Unchecked balanceOf[sender] -= value in Solidity 0.4.25 _basicTransfer underflows on a 0-balance sender during _transfer's fee loop, letting balanceOf[from].sub(value) succeed.",
+    "notion_category": "under_overflow",
+    "poc_markers": [
+      "Pair.swap(0, WBNB.balanceOf(address(Pair)) - 1e7, address(this), bytes(\"0x123\"));",
+      "qixi.transfer(address(Pair), 999_999_999_999_999e18);"
+    ],
+    "project": "Qixi",
+    "proposed_lines": [
+      147
+    ],
+    "root_cause": "In BaseToken._transfer() (Solidity 0.4.25), when sender is not excluded from fees, it calls _basicTransfer(from, ad, freeToken/10) before checking sender balance; _basicTransfer executes unchecked balanceOf[sender] -= value (L147), underflowing a zero balance to ~2^256 and allowing transfer of arbitrary tokens.",
+    "root_lines": [
+      113,
+      147
+    ],
+    "sample_id": "bsc_0x65f11b2de17c4af7a8f70858d6ccb63aac215697.sol",
+    "sink_lines": [
+      147
+    ],
+    "static_call_path": "Exploit.pancakeCall -> BaseToken.transfer -> _transfer (L113) -> _basicTransfer (L147)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None. initialize() has no initializer guard or access restriction despite the proxy already having non-zero owner and router at the fork block.",
+    "note": "Unprotected public initialize(address _dexRouter) allows any caller to reinitialize the live token proxy, take ownership, set a malicious router, and drain BNB via triggerZeusBuyback.",
+    "notion_category": "access_control",
+    "poc_markers": [
+      "IRewardsChain(WALE_COIN).initialize(address(this));",
+      "IRewardsChain(WALE_COIN).triggerZeusBuyback(amountToDrain, false);"
+    ],
+    "project": "WaleCoin",
+    "proposed_lines": [
+      479,
+      502
+    ],
+    "root_cause": "RewardsChain.initialize(address _dexRouter) is public with no initializer guard, allowing anyone to call it on the already-live proxy to overwrite owner/authorizations (L479) and router (L502), then call authorized triggerZeusBuyback() to send the contract's BNB balance to an attacker-controlled router.",
+    "root_lines": [
+      479,
+      502
+    ],
+    "sample_id": "bsc_0x67cea5e25903c3022ebaf99e67e1898f1de6a75e.sol",
+    "sink_lines": [
+      710
+    ],
+    "static_call_path": "WaleCoinAttack.execute -> RewardsChain.initialize (L479, L502) -> RewardsChain.triggerZeusBuyback -> buyTokens -> router.swapExactETHForTokensSupportingFeeOnTransferTokens (L710)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None. Verified both flaws in LPMine.sol: extractReward(1) resets only wtoRewardTime while claiming rewards generated by coarLpAmount, and getRemoveTokens reads raw pair token balances.",
+    "note": "extractReward() fails to update coarRewardTime when claiming wtoTokenId rewards accrued from coarLpAmount, and getRemoveTokens() uses raw spot pair balances, allowing repeated flash-inflated reward claims.",
+    "notion_category": "business_logic_flaw",
+    "poc_markers": [
+      "LPMine.partakeAddLp(2,ZF.balanceOf(address(this)),500 ether,0x114FAA79157c6Ba61818CE2A383841e56B20250B);",
+      "USDT.transfer(address(pair), USDT.balanceOf(address(this)));",
+      "try LPMine.extractReward(1) {"
+    ],
+    "project": "LPMine",
+    "proposed_lines": [
+      422,
+      428,
+      466,
+      482
+    ],
+    "root_cause": "extractReward(_tokenId) calls getCanClaimed() which sums rewards from both wtoLpAmount and coarLpAmount into _wtoAmount (L466), but only updates _pledge.wtoRewardTime (L422) when _tokenId == wtoTokenId, leaving coarRewardTime stale for unlimited repeated claims; additionally getRemoveTokens() uses manipulable pair.balanceOf() (L482) to inflate rewards via flash-loaned USDT.",
+    "root_lines": [
+      422,
+      466,
+      482
+    ],
+    "sample_id": "bsc_0x6bbef6df8db12667ae88519090984e4f871e5feb.sol",
+    "sink_lines": [
+      428
+    ],
+    "static_call_path": "ContractTest.pancakeV3FlashCallback -> LPMine.extractReward -> getCanClaimed (L466) -> getRemoveTokens (L482) -> rewardPool.claimToken (L428)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None. triggerAutoBurn() is external with no role/auth check and calls _autoBurn(true), which burns BY directly from the AMM pair and calls sync().",
+    "note": "Permissionless triggerAutoBurn() burns BY tokens directly from the PancakeSwap pool and calls sync(), collapsing BY reserve and inflating BY price vs WBNB.",
+    "notion_category": "access_control",
+    "poc_markers": [
+      "WBNBT.transfer(address(PAIR), DONATE);",
+      "BY.triggerAutoBurn();",
+      "ROUTER.swapExactTokensForTokensSupportingFeeOnTransferTokens(1, 0, byToW, address(this), dl);"
+    ],
+    "project": "BYToken",
+    "proposed_lines": [
+      3643,
+      3644,
+      3657
+    ],
+    "root_cause": "triggerAutoBurn() is publicly callable without access control and invokes _autoBurn(true) (L3657), which burns BY directly from the PancakeSwap pool (L3643) and calls IUniswapV2Pair(pool).sync() (L3644), allowing an attacker who accumulated BY to slash the pool's BY reserve on demand and drain WBNB.",
+    "root_lines": [
+      3657
+    ],
+    "sample_id": "bsc_0x6f50cffecd4e00ecf7e442774c08c089450b62ca.sol",
+    "sink_lines": [
+      3643,
+      3644
+    ],
+    "static_call_path": "BYTokenExploitTest.testExploit -> BYToken.triggerAutoBurn (L3657) -> _autoBurn -> _burn (L3643) -> IUniswapV2Pair(pool).sync (L3644)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None. Verified in SinstakeNetworkZombie.sol: buyFor calls purchaseTokens (minting shares & recording payoutsTo_) before calling distribute().",
+    "note": "Drip-vault dividend accounting flaw: donatePool() funds dividendBalance_, buy() mints shares and triggers distribute(), and same-tx sell()/withdraw() extracts more ZOMBIE than deposited.",
+    "notion_category": "business_logic_flaw",
+    "poc_markers": [
+      "ISinstakeNetworkZombie(SINSTAKE_ZOMBIE).donatePool(DONATE_AMOUNT);",
+      "ISinstakeNetworkZombie(SINSTAKE_ZOMBIE).buy(BUY_AMOUNT);",
+      "ISinstakeNetworkZombie(SINSTAKE_ZOMBIE).withdraw();"
+    ],
+    "project": "SinstakeZombie",
+    "proposed_lines": [
+      330,
+      355,
+      660
+    ],
+    "root_cause": "buyFor() mints shares via purchaseTokens() (updating tokenSupply_, tokenBalanceLedger_, and payoutsTo_) and then immediately calls distribute() (L355), which distributes dividendBalance_ (inflated via donatePool() at L330) into profitPerShare_ (L660), allowing a same-transaction flash buyer to capture drip dividends and withdraw surplus ZOMBIE.",
+    "root_lines": [
+      330,
+      345,
+      355,
+      660
+    ],
+    "sample_id": "bsc_0x7314729d691fd074dbba03ca3c6ef3be61b31d34.sol",
+    "sink_lines": [
+      410
+    ],
+    "static_call_path": "SinstakeZombieAttack.BSCswapCall -> SinstakeNetworkZombie.donatePool (L330) -> buy -> buyFor (L345, L355) -> distribute (L660) -> sell -> withdraw (L410)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; deposit() checks per-msg.sender maximumDepositEthAmount, which is bypassed by deploying fresh cycler contracts and recycling BNB via withdrawAddress.",
+    "note": "PresaleBEP20.set lacks onlyOwner (unlike recoverBEP20 at L776), letting anyone hijack withdrawAddress (L773) and recycle deposited BNB across deposit() calls.",
+    "notion_category": "access_control",
+    "poc_markers": [
+      "IPresaleBEP20(PRESALE).set(withdrawReceiver);",
+      "IPresaleBEP20(PRESALE).deposit{value: msg.value}();",
+      "cycler.depositAndSweep{value: FLASH_LOAN_AMOUNT}(payable(address(this)));"
+    ],
+    "project": "BetaPresale",
+    "proposed_lines": [
+      773
+    ],
+    "root_cause": "Missing access control modifier on PresaleBEP20.set(address payable _address), allowing arbitrary overwrite of withdrawAddress.",
+    "root_lines": [
+      773
+    ],
+    "sample_id": "bsc_0x760c2aaa22220f24b9343b2a91a62dd664953853.sol",
+    "sink_lines": [
+      765,
+      766
+    ],
+    "static_call_path": "BetaPresaleFlashBorrower.DPPFlashLoanCall -> BetaDepositCycler.depositAndSweep -> PresaleBEP20.set (L773) -> PresaleBEP20.deposit (L765-766)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; PoC targets the delegator proxy (0x7bACB1...), which delegates to this RewardVault implementation.",
+    "note": "RewardVault.initialize lacks an initializer/onlyAdmin guard, enabling re-initialization of admin (L544) and subsequent implementation hijack.",
+    "notion_category": "access_control",
+    "poc_markers": [
+      "RewardVaultDelegator.initialize(address(this), address(this), uint64(1));",
+      "RewardVaultDelegator.setImplementation(address(this));",
+      "RewardVaultDelegator.a(address(this));"
+    ],
+    "project": "OpenLeverage",
+    "proposed_lines": [
+      544
+    ],
+    "root_cause": "Unprotected public initialize() without single-execution or admin check allows overwriting admin.",
+    "root_lines": [
+      543,
+      544
+    ],
+    "sample_id": "bsc_0x7bacb1c805cbbf7c4f74556a4b34fde7793d0887.sol",
+    "sink_lines": [
+      544
+    ],
+    "static_call_path": "ContractTest.testExploit -> RewardVaultDelegator.initialize (RewardVault L542-546) -> setImplementation -> delegatecall a",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "notion_blocks references a mismatched contract (0xbCbCb0... setReward), whereas MinterProxyV2.sol and ChaingeFinance_exp.sol genuinely target MinterProxyV2.swap.",
+    "note": "MinterProxyV2.swap executes arbitrary external calls via target.functionCall(callData) at L721, draining tokens approved to the proxy by victims.",
+    "notion_category": "arbitrary_call",
+    "poc_markers": [
+      "minterproxy.swap(",
+      "abi.encodeWithSignature(\"transferFrom(address,address,uint256)\", victim, address(this), amount);"
+    ],
+    "project": "Chainge",
+    "proposed_lines": [
+      721
+    ],
+    "root_cause": "MinterProxyV2.swap allows caller-supplied target and callData without target/selector restriction before invoking functionCall.",
+    "root_lines": [
+      721
+    ],
+    "sample_id": "bsc_0x80a0d7a6fd2a22982ce282933b384568e5c852bf.sol",
+    "sink_lines": [
+      721
+    ],
+    "static_call_path": "ChaingeFinanceTest._attack -> MinterProxyV2.swap -> target.functionCall(callData) (L721)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; depositByAddLiquidity lacks a nonReentrant guard and does not validate _tokens against pool.lpToken.",
+    "note": "Paraluni MasterChef depositByAddLiquidity pulls unvalidated tokens and invokes paraRouter.addLiquidity (L2532) before crediting LP from balance delta, enabling reentrant double-crediting.",
+    "notion_category": "reentrancy",
+    "poc_markers": [
+      "masterchef.depositByAddLiquidity(18, [address(token0), address(token1)], [uint256(1), uint256(1)]);",
+      "masterchef.depositByAddLiquidity(",
+      "masterchef.withdrawAndRemoveLiquidity(18, _amount, false);"
+    ],
+    "project": "Paraluni",
+    "proposed_lines": [
+      2502,
+      2503,
+      2532
+    ],
+    "root_cause": "Missing reentrancy guard and token validation in depositByAddLiquidity/addLiquidityInternal around external token/router calls before LP balance-delta accounting.",
+    "root_lines": [
+      2502,
+      2503,
+      2531,
+      2532
+    ],
+    "sample_id": "bsc_0xa386f30853a7eb7e6a25ec8389337a5c6973421d.sol",
+    "sink_lines": [
+      2523,
+      2535
+    ],
+    "static_call_path": "ContractTest.pancakeCall -> MasterChef.depositByAddLiquidity (L2502-2504) -> depositByAddLiquidityInternal -> addLiquidityInternal (L2531-2535) -> EvilToken.transferFrom -> MasterChef.depositByAddLiquidity",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; Notion Type specifies Slippage and Root Cause is No Slippage Check.",
+    "note": "ATM Token.swapTokensForCurrency executes router swapExactTokensForTokensSupportingFeeOnTransferTokens with amountOutMin=0 (L1198, L1200) during taxed transfers, enabling repeated transfer/skim reserve drain.",
+    "notion_category": "slippage",
+    "poc_markers": [
+      "ATM.transfer(address(wbnb_atm), ATM.balanceOf(address(this)));",
+      "wbnb_atm.skim(address(this));",
+      "swap_token_to_token(address(WBNB), address(ATM), 70 ether);"
+    ],
+    "project": "ATM",
+    "proposed_lines": [
+      1198,
+      1200
+    ],
+    "root_cause": "Hardcoded zero slippage bound (amountOutMin = 0) in swapTokensForCurrency called from _transfer -> distributeCurrency.",
+    "root_lines": [
+      1198,
+      1200
+    ],
+    "sample_id": "bsc_0xa5957e0e2565dc93880da7be32abcbdf55788888.sol",
+    "sink_lines": [
+      979,
+      1114,
+      1198
+    ],
+    "static_call_path": "ContractTest.pancakeV3FlashCallback -> Token._transfer -> distributeCurrency (L979) -> swapTokensForCurrency (L1114) -> _swapRouter.swapExactTokensForTokensSupportingFeeOnTransferTokens (L1198-1200)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; pragma solidity ^0.7.6 leaves subtraction unchecked.",
+    "note": "LW.transferFrom (Solidity 0.7.6) subtracts amount from _allowances[sender][msg.sender] without SafeMath or require check (L638-640), causing integer underflow.",
+    "notion_category": "under_overflow",
+    "poc_markers": [
+      "Lw.transferFrom(address(Lw), address(this), 1_000_000_000_000_000_000_000_000_000_000_000);",
+      "swap_token_to_token(address(Lw), address(BUSDT), 800_000_000 ether);"
+    ],
+    "project": "LW",
+    "proposed_lines": [
+      638,
+      639,
+      640
+    ],
+    "root_cause": "Unchecked allowance subtraction in Solidity 0.7.6 transferFrom permits arbitrary balance theft via underflow.",
+    "root_lines": [
+      638,
+      639,
+      640
+    ],
+    "sample_id": "bsc_0xabc6e5a63689b8542dbdc4b4f39a7e00d4ac30c8.sol",
+    "sink_lines": [
+      636,
+      638
+    ],
+    "static_call_path": "Money.Attack -> LW.transferFrom (L636-640)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; Notion primary tag is Price Manipulation, matching the flash-loan sandwich around buyMiner swaps, while buyMiner also lacks user == msg.sender validation.",
+    "note": "ULME buyMiner(user, usdt) pulls pre-approved USDT from arbitrary user (L983) and swaps it into ULME via PancakeRouter (L987), enabling flash-loan price manipulation against victims.",
+    "notion_category": "price_manipulation",
+    "poc_markers": [
+      "try ULME.buyMiner(victims[i], 100 * take / 110 - 1) {",
+      "USDTToULME();",
+      "ULMEToUSDT();"
+    ],
+    "project": "ULME",
+    "proposed_lines": [
+      983,
+      987
+    ],
+    "root_cause": "Public buyMiner allows anyone to spend pre-approved victim USDT to buy ULME on-chain, enabling attackers to sandwich the swap for price manipulation profit.",
+    "root_lines": [
+      983
+    ],
+    "sample_id": "bsc_0xae975a25646e6eb859615d0a147b909c13d31fed.sol",
+    "sink_lines": [
+      983,
+      987
+    ],
+    "static_call_path": "Attacker.DPPFlashLoanCall -> USDTToULME -> ULME.buyMiner (L983, L987) -> ULMEToUSDT",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "controlburn() itself is guarded by msg.sender == _poolControl (L258), so this is not an access_control bug; _poolControl is unverified on-chain, while TENDRIL._transfer invokes sellToken and exposes pair-balance burning.",
+    "note": "TENDRIL._transfer triggers _poolControl.sellToken(amount) on every taxed sell (L250) and controlburn directly burns _uniswapV2Pair balance (L259), enabling pair-reserve drain when skewed.",
+    "notion_category": "business_logic_flaw",
+    "poc_markers": [
+      "ROUTER.swapExactTokensForTokensSupportingFeeOnTransferTokens(SKEW_USDT, 0, p2, POOL_CONTROL, block.timestamp);",
+      "TENDRIL.balanceOf(address(this)), 0, p3, address(this), block.timestamp",
+      "exploit.attack();"
+    ],
+    "project": "TENDRIL",
+    "proposed_lines": [
+      250,
+      259
+    ],
+    "root_cause": "Taxed sell path triggers synchronous external sellToken auto-liquidation and pair-reserve burning without reserve or price guards.",
+    "root_lines": [
+      249,
+      250
+    ],
+    "sample_id": "bsc_0xb1afdfd850da168f2cc9f742e11cdda5273973d2.sol",
+    "sink_lines": [
+      250,
+      254,
+      259
+    ],
+    "static_call_path": "TENDRILExploit.lockAcquired -> TENDRIL._transfer (L249-250, L254) -> _poolControl.sellToken -> TENDRIL.controlburn (L259)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; Notion Type is Slippage and root cause is _amountOut().",
+    "note": "NewFi StakedV3._amountOut computes swap minimum output using spot IQuoterV2.quoteExactInput (L2745), allowing flash-loan sandwiching of Invest() rebalances.",
+    "notion_category": "slippage",
+    "poc_markers": [
+      "BUSDToUSDT();",
+      "StakedV3.Invest(2, 1 ether, 2, 1, 7, block.timestamp + 1000);",
+      "USDTToBUSD();"
+    ],
+    "project": "NewFi",
+    "proposed_lines": [
+      2745
+    ],
+    "root_cause": "Slippage protection relies on manipulable on-chain spot quoter quoteExactInput in _amountOut (and _swap fallback).",
+    "root_lines": [
+      2745
+    ],
+    "sample_id": "bsc_0xb8dc09eec82cab2e86c7edc8dd5882dd92d22411.sol",
+    "sink_lines": [
+      2678,
+      2724,
+      3040
+    ],
+    "static_call_path": "ContractTest.pancakeV3FlashCallback -> BUSDToUSDT -> StakedV3.Invest -> _reSwap -> _amountOut (L2745) -> Swap -> _swap -> USDTToBUSD",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; swapExactTokensForTokens lacks a nonReentrant modifier.",
+    "note": "BurgerSwap DemaxPlatform.swapExactTokensForTokens precomputes amounts (L812) before _innerTransferFrom/safeTransferFrom (L832), allowing token transferFrom callback to reenter swap before _swap (L821).",
+    "notion_category": "reentrancy",
+    "poc_markers": [
+      "demaxPlatform.swapExactTokensForTokens(1 ether, 0, path2, address(this), type(uint256).max);",
+      "exploit.enter();",
+      "demaxPlatform.swapExactTokensForTokens(45_452 ether, 0, path, address(this), type(uint256).max);"
+    ],
+    "project": "BurgerSwap",
+    "proposed_lines": [
+      812,
+      821,
+      832
+    ],
+    "root_cause": "Precomputation of swap amounts prior to unguarded external token transferFrom allows reentrant reserve manipulation.",
+    "root_lines": [
+      812,
+      832
+    ],
+    "sample_id": "bsc_0xbf6527834dbb89cdc97a79fcd62e6c08b19f8ec0.sol",
+    "sink_lines": [
+      821
+    ],
+    "static_call_path": "Exploit.pancakeCall -> DemaxPlatform.swapExactTokensForTokens (L812) -> _innerTransferFrom (L832) -> FAKE_TOKEN.transferFrom -> Exploit.enter -> DemaxPlatform.swapExactTokensForTokens -> _swap (L821)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; OFT.nonblockingLzReceive1 is public without any access control or endpoint check and AkashaOFT inherits it without overriding.",
+    "note": "Verified Ak1111 AkashaOFT vulnerability: OFT.nonblockingLzReceive1 (2787-2794) lacks authorization and mints arbitrary tokens via _creditTo (2793 -> 2817).",
+    "notion_category": "access_control",
+    "poc_markers": [
+      "IAk1111 ak1111 = IAk1111(AK1111_ADDR);",
+      "ak1111.nonblockingLzReceive1(0, address(this), ak1111Balance, \"\");",
+      "IPancakeRouter(payable(PANCAKE_ROUTER)).swapExactTokensForTokensSupportingFeeOnTransferTokens(ak1111Balance, 0, path, address(this), block.timestamp);"
+    ],
+    "project": "Ak1111",
+    "proposed_lines": [
+      2793
+    ],
+    "root_cause": "OFT.nonblockingLzReceive1 is public with no caller/endpoint validation and directly calls _creditTo(_srcChainId, _srcAddress, _nonce), allowing any caller to mint arbitrary tokens to any address.",
+    "root_lines": [
+      2793
+    ],
+    "sample_id": "bsc_0xc3b1b45e5784a8efececfc0be2e28247d3f49963.sol",
+    "sink_lines": [
+      2817
+    ],
+    "static_call_path": "ContractTest.testExploit() -> AkashaOFT(OFT).nonblockingLzReceive1(0, address(this), ak1111Balance, \"\") [L2793] -> OFT._creditTo(..., _toAddress, _amount) [L2817 _mint]",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; _transfer updates userBalanceTime via updateUserBalance(to) before transferring tokens when userBalanceTime was already initialized, and getUserCanMint calculates rewards purely from instantaneous super.balanceOf(account).",
+    "note": "Verified VTF Token business logic flaw: reward minting in getUserCanMint/updateUserBalance depends on instantaneous balance instead of time-weighted holdings, allowing flash-loaned tokens passed across pre-initialized contracts to mint rewards.",
+    "notion_category": "business_logic_flaw",
+    "poc_markers": [
+      "VTF.updateUserBalance(address(this));",
+      "VTF.transfer(contractList[0], VTF.balanceOf(address(this)));",
+      "contractList[i].call(abi.encodeWithSignature(\"claim(address)\", contractList[i + 1]));"
+    ],
+    "project": "VTF Token",
+    "proposed_lines": [
+      1106,
+      1108,
+      1109,
+      1110,
+      1123,
+      1126,
+      1129
+    ],
+    "root_cause": "getUserCanMint computes rewards from instantaneous super.balanceOf(account) multiplied by (block.timestamp - userBalanceTime[account]), and updateUserBalance(to) in _transfer leaves prior userBalanceTime[to] unchanged when balance is still 0 before super._transfer, enabling flash-loaned VTF cycled through pre-registered contracts to mint rewards for the elapsed time.",
+    "root_lines": [
+      1106,
+      1108,
+      1129,
+      1319
+    ],
+    "sample_id": "bsc_0xc6548caf18e20f88cc437a52b6d388b0d54d830d.sol",
+    "sink_lines": [
+      1126
+    ],
+    "static_call_path": "claimReward.constructor() -> VTF.updateUserBalance(this) [L1129] -> VTF._transfer(..., to, amount) [L1319 updateUserBalance(to) -> L1333 super._transfer] -> claimReward.claim() -> VTF.updateUserBalance(this) [L1123 getUserCanMint (L1106-1110) -> L1126 _mint]",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; swapTokensForEth hardcodes amountOutMin = 0 and addLiquidity hardcodes slippage bounds to 0 under a transfer-triggered swapAndLiquify path.",
+    "note": "Verified BabyDogeCoin02 CoinToken flaw: attacker manipulates pool reserves via flash loan and triggers _transfer -> swapAndLiquify -> swapTokensForEth with amountOutMin=0, profiting from zero-slippage swap during price manipulation.",
+    "notion_category": "price_manipulation",
+    "poc_markers": [
+      "BabyDogeCoin.transfer(address(BabyDogeCoin), transferAmount);",
+      "BabyDogeCoin.transfer(address(this), 1); // trigger swap BabyDogeCoin to WBNB without slippage protection",
+      "Sandwich();"
+    ],
+    "project": "BabyDogeCoin02",
+    "proposed_lines": [
+      1061,
+      1081,
+      1083
+    ],
+    "root_cause": "CoinToken._transfer triggers swapAndLiquify, which calls swapTokensForEth with amountOutMin = 0 and addLiquidity with zero min bounds, allowing an attacker to manipulate pool price with flash-loaned liquidity and force an unguarded swap at the distorted price.",
+    "root_lines": [
+      1061,
+      1083
+    ],
+    "sample_id": "bsc_0xc748673057861a797275cd8a068abb95a902e8de.sol",
+    "sink_lines": [
+      1067,
+      1081
+    ],
+    "static_call_path": "ContractTest.Sandwich() -> CoinToken.transfer(...) -> CoinToken._transfer(...) [L1034] -> CoinToken.swapAndLiquify(...) [L1061, L1067] -> CoinToken.swapTokensForEth(...) [L1081-1083]",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; transReward is public with no caller check and forwards arbitrary calldata via pool.functionCall(data).",
+    "note": "Verified Carrot token.sol arbitrary external call: public transReward(bytes memory data) executes pool.functionCall(data) (L1404), allowing attacker to change pool owner and bypass transferFrom allowance via _beforeTransfer (L405, L479-481).",
+    "notion_category": "arbitrary_call",
+    "poc_markers": [
+      "CARROT_TOKEN.transReward(abi.encodeWithSelector(0xbf699b4b, address(this)));",
+      "CARROT_TOKEN.transferFrom("
+    ],
+    "project": "Carrot",
+    "proposed_lines": [
+      1404
+    ],
+    "root_cause": "token.transReward(bytes memory data) is public without authorization and executes arbitrary calldata on pool via Address.functionCall, letting an attacker take ownership of pool and then trigger _beforeTransfer to whitelist themselves in _isExcludedFromFee and bypass allowance checks in transferFrom.",
+    "root_lines": [
+      1404
+    ],
+    "sample_id": "bsc_0xcff086ead392ccb39c49ecda8c974ad5238452ac.sol",
+    "sink_lines": [
+      405,
+      480,
+      1404
+    ],
+    "static_call_path": "ContractTest.testExploit() -> token.transReward(abi.encodeWithSelector(0xbf699b4b, address(this))) [L1404 pool.functionCall(data)] -> token.transferFrom(...) -> token._beforeTransfer(...) [L405 _isExcludedFromFee[from] = true] -> token.transferFrom [L480 _transfer without allowance decrement]",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "setSaleInfo itself is guarded by OPERATOR_ROLE (L2591), so the issue is parameter misconfiguration of sale price and immediateReleaseTokens combined with uncapped buy(), not missing access control on setSaleInfo.",
+    "note": "Verified wKeyDao WebKeyProSales misconfiguration: operator configured low currentSaleInfo.price with immediateReleaseTokens > 0 (L2597-2605), enabling anyone to repeatedly call buy() (L2615-2644) to mint wkey at below-market cost.",
+    "notion_category": "misconfiguration",
+    "poc_markers": [
+      "IwKeyDaoSell(wKeyDaoSell).buy();",
+      "IPancakeRouter02(pancakeSwapRouterV2).swapExactTokensForTokensSupportingFeeOnTransferTokens("
+    ],
+    "project": "wKeyDao",
+    "proposed_lines": [
+      2597,
+      2617,
+      2641,
+      2643
+    ],
+    "root_cause": "Operational misconfiguration of currentSaleInfo.price and immediateReleaseTokens via setSaleInfo without price/rate sanity checks or per-buyer limits in buy() allowed the attacker to repeatedly mint and immediately receive WKEY tokens far below DEX market price.",
+    "root_lines": [
+      2597
+    ],
+    "sample_id": "bsc_0xd511096a73292a7419a94354d4c1c73e8a3cd851.sol",
+    "sink_lines": [
+      2641,
+      2643
+    ],
+    "static_call_path": "Attacker.__realAttack() -> WebKeyProSales.buy() [L2617 usdt.transferFrom, L2641 IMintable(wkey).mint, L2643 IERC20Upgradeable(wkey).transfer]",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; autoBurnLiquidityPairTokens is public and performs no lpBurnFrequency cooldown or caller check inside the function itself.",
+    "note": "Verified ARK AbsToken business logic flaw: public autoBurnLiquidityPairTokens() lacks cooldown and access checks, allowing anyone to repeatedly burn ARK from _mainPair and call sync() to inflate ARK spot price.",
+    "notion_category": "business_logic_flaw",
+    "poc_markers": [
+      "ARK.autoBurnLiquidityPairTokens();",
+      "ARK_WBNB.swap(amountOut[1], 0, address(this), \"\");"
+    ],
+    "project": "ARK",
+    "proposed_lines": [
+      783,
+      785
+    ],
+    "root_cause": "AbsToken.autoBurnLiquidityPairTokens() is public without caller restriction or timestamp cooldown enforcement (the lpBurnFrequency check only exists in _transfer), allowing anyone to invoke it repeatedly to burn _mainPair ARK reserves and sync() the pair to manipulate price.",
+    "root_lines": [
+      783,
+      785
+    ],
+    "sample_id": "bsc_0xde698b5bbb4a12ddf2261bbdf8e034af34399999.sol",
+    "sink_lines": [
+      439,
+      440,
+      785
+    ],
+    "static_call_path": "ContractTest.testExploit() -> AbsToken.autoBurnLiquidityPairTokens() [L783 _basicTransfer (L439-440), L785 ISwapPair(_mainPair).sync()]",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; _transfer triggers buyBackTokens on arbitrary non-pair transfers without throttling, and swapETHForTokens swaps with 0 amountOutMin.",
+    "note": "Verified EHX Token sandwich vulnerability: attacker pumps EHX price, repeatedly calls transfer+skim to trigger buyBackTokens -> swapETHForTokens with amountOutMin=0 (L1129, L1185, L1196-1197), and back-runs by selling EHX.",
+    "notion_category": "sandwich",
+    "poc_markers": [
+      "WBNBToEHX();",
+      "EHX.transfer(address(EHX_WBNB), amountEHXToTransfer);",
+      "EHX_WBNB.skim(address(this));"
+    ],
+    "project": "EHX",
+    "proposed_lines": [
+      1129,
+      1185,
+      1196,
+      1197
+    ],
+    "root_cause": "Token._transfer triggers buyBackTokens(buyBackAmount) on any non-pair transfer when contract ETH balance exceeds buyBackAmount * 10, and swapETHForTokens calls swapExactETHForTokensSupportingFeeOnTransferTokens with amountOutMin = 0, allowing atomic sandwiching via repeated tiny transfers and pair skim().",
+    "root_lines": [
+      1128,
+      1129
+    ],
+    "sample_id": "bsc_0xe1747a23c44f445062078e3c528c9f4c28c50a51.sol",
+    "sink_lines": [
+      1196,
+      1197
+    ],
+    "static_call_path": "EHXExploit.DPPFlashLoanCall() -> EHX.transfer(EHX_WBNB, amount) -> Token._transfer(...) [L1128-1129] -> Token.buyBackTokens(...) [L1185] -> Token.swapETHForTokens(...) [L1196-1197]",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; Ownable.transferOwnership (L182-186) has no onlyOwner modifier, allowing anyone to overwrite _owner and call privileged fee/reflection setters.",
+    "note": "Verified Ragnarok ROIToken access control flaw: Ownable.transferOwnership lacks onlyOwner, letting attacker take ownership (L185) and then abuse privileged fee/reward-exclusion setters to drain the pair.",
+    "notion_category": "access_control",
+    "poc_markers": [
+      "ROI.transferOwnership(address(this)); // Broken Access Control",
+      "ROI.setTaxFeePercent(99);"
+    ],
+    "project": "Ragnarok Online Invasion",
+    "proposed_lines": [
+      185
+    ],
+    "root_cause": "Ownable.transferOwnership(address newOwner) is missing the onlyOwner modifier, allowing any caller to overwrite _owner and subsequently invoke privileged functions (setTaxFeePercent, excludeFromReward, includeInReward) to manipulate reflection accounting and drain the liquidity pair.",
+    "root_lines": [
+      185
+    ],
+    "sample_id": "bsc_0xe48b75dc1b131fd3a8364b0580f76efd04cf6e9c.sol",
+    "sink_lines": [
+      185
+    ],
+    "static_call_path": "Attacker.testExploit() -> ROIToken(Ownable).transferOwnership(address(this)) [L185 _owner = newOwner] -> ROIToken.setTaxFeePercent(99) / excludeFromReward / includeInReward",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "sweepTokenForMarketing sends swapped ETH to addressForMarketing rather than msg.sender, so Notion prose saying 'drain BIN tokens' refers to depleting the contract's accumulated BIN balance via forced zero-slippage swaps.",
+    "note": "Verified Binemon access control flaw: sweepTokenForMarketing() (L1215-1220) is public with no onlyOwner guard, enabling anyone to repeatedly force the contract to sell tokenForMarketing BIN into the AMM pool at 0 slippage.",
+    "notion_category": "access_control",
+    "poc_markers": [
+      "BIN.sweepTokenForMarketing();",
+      "while (BIN.balanceOf(address(BIN)) > 1_000_000_000_000_000_000_000_000) {"
+    ],
+    "project": "Binemon",
+    "proposed_lines": [
+      1217,
+      1218
+    ],
+    "root_cause": "Binemon.sweepTokenForMarketing() is public without access control (e.g., onlyOwner), allowing any attacker to repeatedly trigger swapTokensForEth(tokenForMarketing) with 0 slippage protection and depress the BIN pool price.",
+    "root_lines": [
+      1217,
+      1218
+    ],
+    "sample_id": "bsc_0xe56842ed550ff2794f010738554db45e60730371.sol",
+    "sink_lines": [
+      1232
+    ],
+    "static_call_path": "ContractTest.testExploit() -> Binemon.sweepTokenForMarketing() [L1217-1218] -> Binemon.swapTokensForEth(tokenForMarketing) [L1232]",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; Router.swapXSDForETH has no nonReentrant guard and sends ETH to msg.sender before calling XSD.burnpoolXSD, while XSDWETHpool.swap allows direct pool swaps during the Router callback.",
+    "note": "Verified XSDWETHpool Router.swapXSDForETH reentrancy: ETH is transferred to msg.sender via safeTransferETH (L4486) before XSD.burnpoolXSD (L4490), enabling fallback() reentrancy into XSDWETHpool.swap before pool XSD burn and sync.",
+    "notion_category": "reentrancy",
+    "poc_markers": [
+      "Router.swapXSDForETH(amountOut, XSD.balanceOf(address(this)));",
+      "fallback() external payable {",
+      "XSDWETHpool.swap(swapAmount, 0, address(this));"
+    ],
+    "project": "XSDWETHpool",
+    "proposed_lines": [
+      4486,
+      4490
+    ],
+    "root_cause": "Router.swapXSDForETH transfers ETH to msg.sender via TransferHelper.safeTransferETH (CEI violation) before calling XSD.burnpoolXSD(amountInMax/10), allowing the attacker's fallback() to swap WETH for XSD in XSDWETHpool before burnpoolXSD burns XSD from the pool and calls sync().",
+    "root_lines": [
+      4486
+    ],
+    "sample_id": "bsc_0xfadda925e10d07430f5d7461689fd90d3d81bb48.sol",
+    "sink_lines": [
+      2748,
+      2749,
+      4490
+    ],
+    "static_call_path": "ContractTest.DPPFlashLoanCall() -> Router.swapXSDForETH(...) [L4486 TransferHelper.safeTransferETH -> L1238 to.call{value}] -> ContractTest.fallback() -> XSDWETHpool.swap(...) -> return to Router.swapXSDForETH [L4490 XSD.burnpoolXSD -> L2748 _burn, L2749 sync]",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "unchecked_low_level_calls label is incorrect because L2352 reverts on failure; real flaw is unvalidated buyCalldata and unrevoked allowance.",
+    "note": "Verified against ParaSwapRepayAdapter.sol and PoC; matches Notion Insufficient validation.",
+    "notion_category": "insufficient_validation",
+    "poc_markers": [
+      "paraswapData = abi.encode(buyCallData, AUGUSTUS_SWAPPER);",
+      "IParaswapRepayAdapter(PARASWAP_REPAY_ADAPTER).swapAndRepay(",
+      "function withdraw(address user, uint256 withdrawAmount) public {"
+    ],
+    "project": "AAVERepayAdapter",
+    "proposed_lines": [
+      2335,
+      2351
+    ],
+    "root_cause": "_buyOnParaSwap approves tokenTransferProxy (L2335) without revoking leftover allowance and executes unvalidated caller-supplied buyCalldata on augustus (L2351).",
+    "root_lines": [
+      2335,
+      2351
+    ],
+    "sample_id": "eth_0x02e7b8511831b1b02d9018215a0f8f500ea5c6b3.sol",
+    "sink_lines": [
+      2351
+    ],
+    "static_call_path": "swapAndRepay (L2530) -> _buyOnParaSwap (L2299) -> safeApprove (L2335) -> augustus.call (L2351)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "No counterevidence; flash() lacks the noSwap guard used by bond/debond.",
+    "note": "Verified against WeightedIndex.sol and PoC; matches Notion Reentrancy.",
+    "notion_category": "reentrancy",
+    "poc_markers": [
+      "wBARL.flash(address(this), address(BARL), BARL.balanceOf(address(wBARL)), \"\");",
+      "wBARL.bond(address(BARL), BARL.balanceOf(address(this)));",
+      "wBARL.debond(wBARL.balanceOf(address(this)), token, percentage);"
+    ],
+    "project": "Barley Finance",
+    "proposed_lines": [
+      2174,
+      2175
+    ],
+    "root_cause": "flash() invokes external callback (L2174) before balance check (L2175) without reentrancy protection, allowing reentrant bond() to satisfy the balance check while minting shares.",
+    "root_lines": [
+      2174
+    ],
+    "sample_id": "eth_0x04c80bb477890f3021f03b068238836ee20aa0b8.sol",
+    "sink_lines": [
+      2175
+    ],
+    "static_call_path": "flash (L2160) -> callback (L2174) -> bond (L2341) -> balance check (L2175) -> debond (L2368)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "Not unchecked_low_level_calls because success.maybeRevert (L5892) checks return status.",
+    "note": "Verified against MainnetTakerSubmittedFlat.sol and PoC; no Notion page, classified as arbitrary_call.",
+    "notion_category": "arbitrary_call",
+    "poc_markers": [
+      "IERC20.transferFrom.selector,",
+      "BASIC_ACTION_SELECTOR,",
+      "IMainnetSettler(MAINNET_SETTLER).execute(slippage, actions, ZID_AND_AFFILIATE);"
+    ],
+    "project": "ZeroExSettler",
+    "proposed_lines": [
+      5854,
+      5891
+    ],
+    "root_cause": "basicSellToPool only blocks Permit2/AllowanceHolder via _isRestrictedTarget (L5854) and performs an arbitrary call to caller-supplied pool with caller-supplied data (L5891).",
+    "root_lines": [
+      5854
+    ],
+    "sample_id": "eth_0x0d0e364aa7852291883c162b22d6d81f6355428f.sol",
+    "sink_lines": [
+      5891
+    ],
+    "static_call_path": "execute (L7499) -> _dispatch (L7362) -> basicSellToPool (L5853) -> pool.call (L5891)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "PoC enters through public relayer 0x0FDC..., which calls Arbitrator 0x1ee0... claimMessage.",
+    "note": "Verified against Arbitrator.sol and PoC; no Notion page, classified as access_control.",
+    "notion_category": "access_control",
+    "poc_markers": [
+      "attacker.attack();",
+      "_populate();",
+      "_installRoot();"
+    ],
+    "project": "ZkLinkNova",
+    "proposed_lines": [
+      3130,
+      3135,
+      3137
+    ],
+    "root_cause": "claimMessage calls unvalidated _sourceChainCanonicalMessageService (L3130) and never clears transient finalizeMessageHash (L3135, L3137), allowing same-tx auth bypass.",
+    "root_lines": [
+      3130,
+      3135
+    ],
+    "sample_id": "eth_0x1ee09a2caa0813a5183f90f5a6d0e4871f4c6002.sol",
+    "sink_lines": [
+      3137
+    ],
+    "static_call_path": "claimMessage (L3114) -> functionCall (L3130) -> tload (L3135) -> require (L3137) -> sendMessage (L3168)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "Notion Miscalculation / reward claim in emergencyWithdraw is unsupported (no reward math exists); code + PoC instead verify unchecked transferFrom in deposit plus cToken emergencyWithdraw.",
+    "note": "Verified against Staking.sol and SWAPPStaking_exp.sol; reclassified from Miscalculation to insufficient_validation.",
+    "notion_category": "insufficient_validation",
+    "poc_markers": [
+      "uint256 staking_cusdc_balance = cUsdc.balanceOf(address(staking));",
+      "staking.deposit(address(cUsdc), staking_cusdc_balance, address(0x0));",
+      "staking.emergencyWithdraw(address(cUsdc));"
+    ],
+    "project": "SWAPPStaking",
+    "proposed_lines": [
+      893,
+      900,
+      1253,
+      1254,
+      1262
+    ],
+    "root_cause": "deposit ignores transferFrom return value (L893) and credits balance (L900) for cUsdc without receiving tokens, and emergencyWithdraw (L1253-L1262) allows draining cUsdc because checkStableCoin excludes cTokens.",
+    "root_lines": [
+      893,
+      900,
+      1253,
+      1254
+    ],
+    "sample_id": "eth_0x245a551ee0f55005e510b239c917fa34b41b3461.sol",
+    "sink_lines": [
+      1262
+    ],
+    "static_call_path": "deposit (L877) -> transferFrom (L893) -> balances update (L900) -> emergencyWithdraw (L1251) -> transfer (L1262)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "No counterevidence; approveToken has no access control modifier.",
+    "note": "Verified against LevErc20.sol and PoC; matches Notion Access Control.",
+    "notion_category": "access_control",
+    "poc_markers": [
+      "ProxyLEVUSDC.approveToken(address(LEVUSDC), address(this), type(uint256).max);",
+      "LEVUSDC.transferFrom(address(ProxyLEVUSDC), address(this), LEVUSDC.balanceOf(address(ProxyLEVUSDC)));"
+    ],
+    "project": "DEPUSDT_LEVUSDC",
+    "proposed_lines": [
+      2088
+    ],
+    "root_cause": "Public approveToken() lacks authorization checks and calls safeApprove(spender, _amount) (L2088) for arbitrary callers.",
+    "root_lines": [
+      2088
+    ],
+    "sample_id": "eth_0x2a2b195558cf89aa617979ce28880bbf7e17bc45.sol",
+    "sink_lines": [
+      2088
+    ],
+    "static_call_path": "approveToken (L2087) -> safeApprove (L2088)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "No oracle manipulation; latestPrice() stays constant throughout the PoC.",
+    "note": "Verified against USM.sol and PoC; no Notion page, classified as math.",
+    "notion_category": "math",
+    "poc_markers": [
+      "USM.fund{value: assets}(address(this), 0);",
+      "USM.defund(address(this), SLICE, 0);",
+      "USM.defund(address(this), FUM.balanceOf(address(this)), 0);"
+    ],
+    "project": "USM",
+    "proposed_lines": [
+      1451,
+      1455,
+      1456,
+      1940,
+      1941,
+      1942
+    ],
+    "root_cause": "ethFromDefund averages start and end FUM sell prices (L1940-L1942) while _defundFum contracts state per call (L1455-L1456), breaking split invariance so sliced defund() calls pay more ETH.",
+    "root_lines": [
+      1455,
+      1456,
+      1940,
+      1941,
+      1942
+    ],
+    "sample_id": "eth_0x2a7fff44c19f39468064ab5e5c304de01d591675.sol",
+    "sink_lines": [
+      1465
+    ],
+    "static_call_path": "defund (L1309) -> _defundFum (L1440) -> ethFromDefund (L1891) -> sendValue (L1465)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "No counterevidence; init() has no initializer or owner check.",
+    "note": "Verified against LinearVesting.sol and PoC; matches Notion Access Control.",
+    "notion_category": "access_control",
+    "poc_markers": [
+      "IProxy(victim).init(IERC20(WETH), initPeriods, initInterval);",
+      "IProxy(victim).withdraw(IERC20(FLIX), amount, address(this));"
+    ],
+    "project": "FILX DN404",
+    "proposed_lines": [
+      899
+    ],
+    "root_cause": "Public init() lacks an initializer or owner guard and overwrites owner = _msgSender() (L899), allowing anyone to take ownership and call withdraw().",
+    "root_lines": [
+      899
+    ],
+    "sample_id": "eth_0x2c7112245fc4af701ebf90399264a7e89205dad4.sol",
+    "sink_lines": [
+      1220
+    ],
+    "static_call_path": "init (L891) -> owner assignment (L899) -> withdraw (L1212) -> safeTransfer (L1220)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "Not unchecked_low_level_calls because functionCallWithValue verifies call success.",
+    "note": "Verified against RubicProxy.sol (0x3335) and PoC; matches Notion Arbitrary call.",
+    "notion_category": "arbitrary_call",
+    "poc_markers": [
+      "Rubic1.routerCallNative(_params1, data);",
+      "abi.encodeWithSignature(\"transferFrom(address,address,uint256)\", victims[i], address(this), amount);"
+    ],
+    "project": "Rubic",
+    "proposed_lines": [
+      2466
+    ],
+    "root_cause": "routerCallNative executes arbitrary caller-supplied _data against whitelisted _params.router via functionCallWithValue (L2466), enabling transferFrom on whitelisted USDC.",
+    "root_lines": [
+      2466
+    ],
+    "sample_id": "eth_0x3335a88bb18fd3b6824b59af62b50ce494143333.sol",
+    "sink_lines": [
+      2466
+    ],
+    "static_call_path": "routerCallNative (L2445) -> functionCallWithValue (L2466)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "Not unchecked_low_level_calls because functionCallWithValue verifies call success; distinct contract from 0x3335.",
+    "note": "Verified against RubicProxy.sol (0x3338) and PoC; matches Notion Arbitrary call.",
+    "notion_category": "arbitrary_call",
+    "poc_markers": [
+      "Rubic2.routerCallNative(\"\", _params2, data);",
+      "abi.encodeWithSignature(\"transferFrom(address,address,uint256)\", victims[i], address(this), amount);"
+    ],
+    "project": "Rubic",
+    "proposed_lines": [
+      2446
+    ],
+    "root_cause": "routerCallNative executes arbitrary caller-supplied _data against whitelisted _params.router via functionCallWithValue (L2446), enabling transferFrom on whitelisted USDC.",
+    "root_lines": [
+      2446
+    ],
+    "sample_id": "eth_0x33388cf69e032c6f60a420b37e44b1f5443d3333.sol",
+    "sink_lines": [
+      2446
+    ],
+    "static_call_path": "routerCallNative (L2427) -> functionCallWithValue (L2446)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None. preCheck (L4084-4108) only checks feeToken allowlist and transfers input token; selfSwap (L4329) routes directly to fill (L4360) without validating rr.router or rr.routerData.",
+    "note": "Dexible SwapHandler.fill executes unvalidated caller-supplied rr.router.call(rr.routerData) at L3806, enabling arbitrary external calls (e.g., ERC20.transferFrom on approved victims).",
+    "notion_category": "arbitrary_call",
+    "poc_markers": [
+      "Dexible.selfSwap(requests);",
+      "abi.encodeWithSignature(\"transferFrom(address,address,uint256)\", victim, address(this), transferAmount);",
+      "router: address(TRU),"
+    ],
+    "project": "Dexible",
+    "proposed_lines": [
+      3806
+    ],
+    "root_cause": "SwapHandler.fill loops through user-supplied routes and performs a low-level call to rr.router with rr.routerData without restricting target or selector.",
+    "root_lines": [
+      3804,
+      3806
+    ],
+    "sample_id": "eth_0x33e690aea97e4ef25f0d140f1bf044d663091daf.sol",
+    "sink_lines": [
+      3806
+    ],
+    "static_call_path": "selfSwap (L4329) -> this.fill (L4360, L3798) -> rr.router.call(rr.routerData) (L3806)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None. setRegistry has no modifier or msg.sender check, unlike setMaxSupply (L1143).",
+    "note": "BBToken.setRegistry lacks access control (L1140), letting an attacker point registry to a malicious contract to pass _isAuthorizedAddress and mint unlimited tokens.",
+    "notion_category": "access_control",
+    "poc_markers": [
+      "BBT.setRegistry(xx);",
+      "BBT.mint(address(this), 10_000_000_000_000_000_000 ether);"
+    ],
+    "project": "BBT Token",
+    "proposed_lines": [
+      1140
+    ],
+    "root_cause": "setRegistry is an unprotected external setter updating the registry used by _isAuthorizedAddress in mint.",
+    "root_lines": [
+      1140
+    ],
+    "sample_id": "eth_0x3541499cda8ca51b24724bb8e7ce569727406e04.sol",
+    "sink_lines": [
+      1119,
+      1120
+    ],
+    "static_call_path": "setRegistry (L1139-1140) -> mint (L1118) -> _isAuthorizedAddress (L1119, L1123-1131) -> _mint (L1120)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None. _transfer has no protection against repeated LP transfer/skim pressure accumulation or self-transfer triggering UNIv2 burn.",
+    "note": "UpSwing._transfer triggers releasePressure on a zero-amount self-transfer (L635), burning tokens directly from UNIv2 (L597) and calling sync (L611) to inflate pool price.",
+    "notion_category": "business_logic_flaw",
+    "poc_markers": [
+      "IERC20(upsToken).transfer(address(lp), balance);",
+      "lp.skim(address(this));",
+      "IERC20(upsToken).transfer(address(this), 0);"
+    ],
+    "project": "UPS",
+    "proposed_lines": [
+      597,
+      611,
+      635
+    ],
+    "root_cause": "_transfer accumulates sellPressure on transfers to UNIv2 and triggers releasePressure on 0-amount self-transfers, burning UNIv2 pool reserves and syncing.",
+    "root_lines": [
+      635
+    ],
+    "sample_id": "eth_0x35a254223960c18b69c0526c46b013d022e93902.sol",
+    "sink_lines": [
+      597,
+      611
+    ],
+    "static_call_path": "_transfer (L621, L629-635) -> releasePressure (L588) -> ERC20._burn(UNIv2, amount) (L597) -> IUNIv2(UNIv2).sync() (L611)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None. deposit has no require(account == msg.sender) or authorization check anywhere in L398-441.",
+    "note": "LiquidXv2Zap.deposit accepts an arbitrary account parameter without verifying account == msg.sender, pulling approved funds via safeTransferFrom (L410).",
+    "notion_category": "insufficient_validation",
+    "poc_markers": [
+      "zap.deposit(",
+      "WETH.approve(address(zap), 10 ether);"
+    ],
+    "project": "LQDX",
+    "proposed_lines": [
+      410
+    ],
+    "root_cause": "deposit pulls tokens from a caller-supplied account address via safeTransferFrom without checking msg.sender authorization.",
+    "root_lines": [
+      410
+    ],
+    "sample_id": "eth_0x364f17a23ae4350319b7491224d10df5796190bc.sol",
+    "sink_lines": [
+      410
+    ],
+    "static_call_path": "deposit (L398) -> safeTransferFrom(account, address(this), amount[0]) (L410)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None. TokenERC20 inherits both ERC2771ContextUpgradeable and MulticallUpgradeable (L3833-3834) without overriding multicall to prevent sender spoofing.",
+    "note": "TokenERC20 combines MulticallUpgradeable self-delegatecall (L3769) with ERC2771ContextUpgradeable._msgSender() (L1081), allowing trusted-forwarder callers to spoof _msgSender() via trailing calldata bytes and burn arbitrary victims' tokens.",
+    "notion_category": "access_control",
+    "poc_markers": [
+      "datas[0] = abi.encodePacked(TIME.burn.selector, amountToBurn, address(TIME_WETH));",
+      "bytes memory data = abi.encodeWithSelector(TIME.multicall.selector, datas);",
+      "Forwarder.execute(request, signature);"
+    ],
+    "project": "TIME",
+    "proposed_lines": [
+      1081,
+      3769
+    ],
+    "root_cause": "Multicall delegatecall preserves trusted-forwarder msg.sender while inner _msgSender() reads the trailing 20 bytes of attacker-controlled sub-calldata.",
+    "root_lines": [
+      1081,
+      3769
+    ],
+    "sample_id": "eth_0x4b0e9a7da8bab813efae92a6651019b8bd6c0a29.sol",
+    "sink_lines": [
+      1523,
+      3784
+    ],
+    "static_call_path": "multicall (L3766) -> _functionDelegateCall (L3769, L3784) -> burn (L1522-1523) -> _msgSender (L4075, L1081)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None. Although RnsPay defines an exchanges mapping (L781) and enable() (L990), _convert never checks exchanges[payment.dexRouterContractAddress].",
+    "note": "RnsPay._convert executes an unvalidated external call payment.dexRouterContractAddress.call(payment.dexRouterFeedData) (L925), allowing arbitrary calls such as stealing approved USDC.",
+    "notion_category": "arbitrary_call",
+    "poc_markers": [
+      "IRnsPay(RNS_PAY).pay(payment);",
+      "dexRouterContractAddress: USDC_TOKEN,",
+      "dexRouterFeedData: drainCall,"
+    ],
+    "project": "RnsPay",
+    "proposed_lines": [
+      925
+    ],
+    "root_cause": "_convert performs a low-level call to caller-supplied dexRouterContractAddress with dexRouterFeedData without checking the exchanges allowlist.",
+    "root_lines": [
+      925
+    ],
+    "sample_id": "eth_0x4c7f92d77b331ea74092e2e347c9fd026faa1c3f.sol",
+    "sink_lines": [
+      925
+    ],
+    "static_call_path": "pay (L825) -> _pay (L817) -> _performPayment (L865) -> _convert (L911, L925)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None. SwapLogic._execute only verifies dst balance delta >= _minOut and never checks _src expenditure or resets the adapter approval.",
+    "note": "sBold permissionless swap calls SwapLogic._execute, which approves _adapter (L5105) and executes unvalidated caller-supplied _swapData (L5107) without checking collateral spent or revoking residual approval.",
+    "notion_category": "insufficient_validation",
+    "poc_markers": [
+      "SBOLD.swap(sd, address(this));",
+      "_doSwap(SP_WETH, address(dummy), 1, SWAP1_DELIVER);",
+      "_doSwap(SP_WSTETH, address(WETH), 4 ether, SWAP2_DELIVER);"
+    ],
+    "project": "sBOLD",
+    "proposed_lines": [
+      5105,
+      5107
+    ],
+    "root_cause": "SwapLogic._execute approves collateral to the router and calls _adapter.call(_swapData) with unvalidated calldata, leaving residual approvals and ignoring unspent collateral.",
+    "root_lines": [
+      5105,
+      5107
+    ],
+    "sample_id": "eth_0x50bd66d59911f5e086ec87ae43c811e0d059dd11.sol",
+    "sink_lines": [
+      5107
+    ],
+    "static_call_path": "sBold.swap (L5267) -> SwapLogic.swap (L5273, L5004) -> SwapLogic._execute (L5105, L5107)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None. _swap decodes swapRouter and data directly from user-supplied swapData without any whitelist check.",
+    "note": "RevertFinance V3Utils._swap decodes an untrusted swapRouter and calldata from params.swapData (L1662) and executes swapRouter.call(data) (L1668).",
+    "notion_category": "arbitrary_call",
+    "poc_markers": [
+      "bytes memory swapdata = abi.encode(address(USDC), address(this), data);",
+      "utils.swap(params);"
+    ],
+    "project": "RevertFinance",
+    "proposed_lines": [
+      1668
+    ],
+    "root_cause": "_swap performs a low-level call to an arbitrary user-supplied swapRouter with arbitrary calldata.",
+    "root_lines": [
+      1662,
+      1668
+    ],
+    "sample_id": "eth_0x531110418d8591c92e9cbbfc722db8ffb604fafd.sol",
+    "sink_lines": [
+      1668
+    ],
+    "static_call_path": "swap (L1364) -> _swap (L1369, L1662, L1668)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None. _calculateRewards computes rewards from remaining dep.amount without recording or deducting previously claimed rewards.",
+    "note": "sorraStaking.withdraw calculates full pending rewards on every withdrawal (L953, L1069) and transfers _amount + rewardAmount (L960) without marking rewards as claimed, enabling repeated draining via 1-wei withdrawals.",
+    "notion_category": "business_logic_flaw",
+    "poc_markers": [
+      "\"withdraw(uint256)\",",
+      "(bool withdrawSuccess,) = sorStaking.call(withdrawData);"
+    ],
+    "project": "SorStaking",
+    "proposed_lines": [
+      953,
+      960,
+      1069
+    ],
+    "root_cause": "withdraw pays full _calculateRewards on each partial withdrawal without resetting or tracking claimed rewards per deposit.",
+    "root_lines": [
+      953,
+      1069
+    ],
+    "sample_id": "eth_0x5d16b8ba2a9a4eca6126635a6ffbf05b52727d50.sol",
+    "sink_lines": [
+      960
+    ],
+    "static_call_path": "withdraw (L939) -> getPendingRewards (L953, L1052) -> _calculateRewards (L1069) -> safeTransfer (L960)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None. _call only checks a blacklist mapping (L2991) rather than restricting target addresses or selectors.",
+    "note": "Seneca Chamber2.performOperations dispatches OPERATION_CALL to _call, which executes an arbitrary callee.call{value: value}(callData) (L2993) with only a blacklist check.",
+    "notion_category": "arbitrary_call",
+    "poc_markers": [
+      "Chamber.performOperations(actions, values, datas);",
+      "actions[0] = OPERATION_CALL;"
+    ],
+    "project": "Seneca",
+    "proposed_lines": [
+      2993
+    ],
+    "root_cause": "_call invokes arbitrary user-supplied callee and callData with only a blacklist guard.",
+    "root_lines": [
+      2980,
+      2993
+    ],
+    "sample_id": "eth_0x65c210c59b43eb68112b7a4f75c8393c36491f06.sol",
+    "sink_lines": [
+      2993
+    ],
+    "static_call_path": "performOperations (L3012, L3058) -> _call (L2974, L2980, L2993)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; the code executes payable(pool).call{value: value}(data) with caller-controlled pool and data whenever _isRestrictedTarget(pool) returns false (which only blocks _PERMIT2 and _ALLOWANCE_HOLDER), matching the PoC invoking transferFrom on an arbitrary ERC20 token.",
+    "note": "MainnetSettler.basicSellToPool restricts only _PERMIT2 (2976) and _ALLOWANCE_HOLDER (3100) via _isRestrictedTarget (2783), allowing arbitrary payable(pool).call{value: value}(data) (2820) to invoke ERC20.transferFrom against users with approvals on MainnetSettler.",
+    "notion_category": "arbitrary_call",
+    "poc_markers": [
+      "bytes4(0x38c9c147),",
+      "bytes4(0x23b872dd),",
+      "(bool ok, ) = MainnetSettler.call(data);"
+    ],
+    "project": "MainnetSettler",
+    "proposed_lines": [
+      2783,
+      2820
+    ],
+    "root_cause": "Basic.basicSellToPool accepts user-supplied pool and data when sellToken is address(0) and only restricts _PERMIT2 and _ALLOWANCE_HOLDER via _isRestrictedTarget, enabling arbitrary external calls (e.g., ERC20.transferFrom) using MainnetSettler's token approvals.",
+    "root_lines": [
+      2783,
+      2976,
+      3100
+    ],
+    "sample_id": "eth_0x70bf6634ee8cb27d04478f184b9b8bb13e5f4710.sol",
+    "sink_lines": [
+      2820
+    ],
+    "static_call_path": "Settler.execute -> MainnetSettler._dispatch -> MainnetMixin._dispatch -> SettlerBase._dispatch -> Basic.basicSellToPool -> payable(pool).call{value: value}(data)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; repayForAll directly reduces totalBorrow.elastic without updating totalBorrow.base, and RebaseLibrary.sub/add rounding allows driving totalBorrow.elastic to 0 while inflating totalBorrow.base so _isSolvent computes zero debt.",
+    "note": "Verified precision/rounding exploit in CauldronV4: repayForAll shrinks totalBorrow.elastic (1563) without totalBorrow.base; _repay (1191) rounds elastic reduction up to hit elastic=0 while base>0; repeated borrow(1)/repay(1) loops double totalBorrow.base via _borrow (1156) / toBase (445) until _isSolvent (1063) truncates debt to 0.",
+    "notion_category": "precision",
+    "poc_markers": [
+      "CauldronV4.repayForAll(uint128(240_000 * 1e18), true);",
+      "CauldronV4.borrow(address(this), 1);",
+      "CauldronV4.repay(address(this), true, 1);"
+    ],
+    "project": "MIM_Spell",
+    "proposed_lines": [
+      1156,
+      1191,
+      1563
+    ],
+    "root_cause": "repayForAll decrements totalBorrow.elastic without adjusting totalBorrow.base, enabling totalBorrow.sub(part, true) in _repay to round elastic down to zero with non-zero base and repeated borrow(1)/repay(1) cycles in _borrow/_repay to exponentially inflate totalBorrow.base until _isSolvent rounds borrower debt to zero.",
+    "root_lines": [
+      445,
+      465,
+      1191,
+      1563
+    ],
+    "sample_id": "eth_0x7259e152103756e1616a77ae982353c3751a6a90.sol",
+    "sink_lines": [
+      1063,
+      1156
+    ],
+    "static_call_path": "CauldronV4.repayForAll -> CauldronV4.repay -> CauldronV4._repay -> RebaseLibrary.sub -> CauldronV4.borrow -> CauldronV4._borrow -> CauldronV4._isSolvent",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; buyFor is public and performs cToken.transferFrom(_customerAddress, address(this), _buy_amount) without checking msg.sender == _customerAddress.",
+    "note": "BankrollNetworkStackPlus.buyFor lacks caller authorization before calling cToken.transferFrom(_customerAddress, address(this), _buy_amount) (297), allowing any caller to spend victims' LINK allowances and harvest instant dividends via allocateFees (663).",
+    "notion_category": "access_control",
+    "poc_markers": [
+      "IBankrollStackPlus(BANKROLL_STACK_PLUS).buy(ATTACKER_BUY_AMOUNT);",
+      "IBankrollStackPlus(BANKROLL_STACK_PLUS).buyFor(buyers[i], buyAmounts[i]);",
+      "IBankrollStackPlus(BANKROLL_STACK_PLUS).withdraw();"
+    ],
+    "project": "BankrollStackPlus",
+    "proposed_lines": [
+      297
+    ],
+    "root_cause": "BankrollNetworkStackPlus.buyFor accepts an arbitrary _customerAddress and pulls cToken via transferFrom without requiring msg.sender == _customerAddress, letting an attacker consume third-party token allowances to trigger entry-fee dividend distribution via purchaseTokens/allocateFees.",
+    "root_lines": [
+      297
+    ],
+    "sample_id": "eth_0x7b3611b0affc27d212a68293831d3b55354b802f.sol",
+    "sink_lines": [
+      297,
+      663
+    ],
+    "static_call_path": "BankrollNetworkStackPlus.buyFor -> Token.transferFrom -> BankrollNetworkStackPlus.purchaseTokens -> BankrollNetworkStackPlus.allocateFees",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; Bean.claim writes signatureClaimed[_signature] = true and tokenClaimed[contractAddr][tokenId] = true but never checks either mapping before transferring _claimAmount.",
+    "note": "AzukiDAO Bean.claim verifies signatureManager signature (1963) and records signatureClaimed[_signature] = true (1981) without checking !signatureClaimed[_signature] or !tokenClaimed[contractAddr][tokenId], enabling unlimited signature replay before _endTime.",
+    "notion_category": "access_control",
+    "poc_markers": [
+      "bytes memory signature = abi.encodePacked(r, s, v);",
+      "for (uint256 i; i < 200; ++i) {",
+      "Bean.claim("
+    ],
+    "project": "AzukiDAO",
+    "proposed_lines": [
+      1963,
+      1981
+    ],
+    "root_cause": "Bean.claim records signatureClaimed[_signature] = true and tokenClaimed[contractAddr][tokenId] = true but omits require(!signatureClaimed[_signature]) and require(!tokenClaimed[contractAddr][tokenId]), allowing the same signed claim parameters to be replayed repeatedly until _endTime.",
+    "root_lines": [
+      1963,
+      1981
+    ],
+    "sample_id": "eth_0x8189afbe7b0e81dae735ef027cd31371b3974feb.sol",
+    "sink_lines": [
+      1983
+    ],
+    "static_call_path": "Bean.claim -> ECDSA.recover -> signatureClaimed[_signature] = true -> ERC20._transfer",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; swapTokensForEth hardcodes amountOutMin to 0 in swapExactTokensForETHSupportingFeeOnTransferTokens and is triggered inside _transfer on sells to uniswapV2Pair.",
+    "note": "GROK._transfer triggers swapTokensForEth (243) when selling to uniswapV2Pair above _taxSwapThreshold, and swapTokensForEth executes swapExactTokensForETHSupportingFeeOnTransferTokens with amountOutMin hardcoded to 0 (278, 280), enabling sandwich/reserve-skewing extraction as shown in the PoC.",
+    "notion_category": "slippage",
+    "poc_markers": [
+      "grok.transfer(address(grok), 2_737_958_999_089_419);",
+      "router_v2.swapExactTokensForTokensSupportingFeeOnTransferTokens(",
+      "router_v2.swapTokensForExactTokens("
+    ],
+    "project": "grok",
+    "proposed_lines": [
+      243,
+      278,
+      280
+    ],
+    "root_cause": "GROK._transfer automatically invokes swapTokensForEth when selling to uniswapV2Pair and contract balance exceeds _taxSwapThreshold, calling uniswapV2Router.swapExactTokensForETHSupportingFeeOnTransferTokens with amountOutMin hardcoded to 0 (no slippage protection).",
+    "root_lines": [
+      280
+    ],
+    "sample_id": "eth_0x8390a1da07e376ef7add4be859ba74fb83aa02d5.sol",
+    "sink_lines": [
+      243,
+      278
+    ],
+    "static_call_path": "GROK.transferFrom -> GROK._transfer -> GROK.swapTokensForEth -> IUniswapV2Router02.swapExactTokensForETHSupportingFeeOnTransferTokens",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; collectFees reads token0.creator() without checking that token0 was deployed by the factory or that token1 == WETH.",
+    "note": "InitcodeFactoryFees.collectFees reads token0/token1 from arbitrary Uniswap V3 position tokenId, checks authorization against untrusted IToken(token0).creator() (1014-1015), fails to enforce token1 == WETH (1009), calls IWETH(token1).withdraw(half) (1039), and sends factory ETH to creator (1042).",
+    "notion_category": "access_control",
+    "poc_markers": [
+      "FakeCreatorToken tokenA = new FakeCreatorToken(\"Fake Alpha\", \"FALPHA\");",
+      "IVictimFactory1366(VICTIM_FACTORY).collectFees(tokenId);",
+      "if (account == VICTIM_FACTORY && balances[account] != 0) return HISTORICAL_ETH_PROFIT * 2;"
+    ],
+    "project": "InitcodeFactoryFees",
+    "proposed_lines": [
+      1014,
+      1015,
+      1039,
+      1042
+    ],
+    "root_cause": "collectFees authorizes the caller via untrusted IToken(token0).creator() without verifying that the position's tokens were created by the factory or that token1 == WETH, allowing an attacker to supply fake tokens where withdraw() is a no-op and balanceOf() is inflated to drain factory ETH.",
+    "root_lines": [
+      1009,
+      1014,
+      1015
+    ],
+    "sample_id": "eth_0x930f9fa91e1e46d8e44abc3517e2965c6f9c4763.sol",
+    "sink_lines": [
+      1039,
+      1042
+    ],
+    "static_call_path": "Factory.collectFees -> INonfungiblePositionManager.positions -> IToken(token0).creator -> IWETH(token1).withdraw -> payable(creator).call{value: half}(\"\")",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; deloopAllCollaterals decodes paraSwapContract and paraswapCallData directly from unvalidated flashloan callback swapData and calls paraSwapContract.call(paraswapCallData).",
+    "note": "Dough Finance ConnectorDeleverageParaswap.flashloanReq forwards unvalidated swapData into Aave flashloan callback executeOperation (2752); deloopAllCollaterals unpacks attacker-controlled paraSwapContract and paraswapCallData via _getParaswapData (2826) and executes paraSwapContract.call(paraswapCallData) (2830), draining approved WETH from victim DSA.",
+    "notion_category": "insufficient_validation",
+    "poc_markers": [
+      "bytes[] memory swapData = new bytes[](2);",
+      "abi.encodeWithSelector(bytes4(0x23b872dd), address(onBehalfOf), address(this), 596_744_648_055_377_423_623)",
+      "vulnContract.flashloanReq("
+    ],
+    "project": "Dough Finance",
+    "proposed_lines": [
+      2826,
+      2830
+    ],
+    "root_cause": "ConnectorDeleverageParaswap fails to validate user-supplied swapData / flash loan callback parameters, decoding arbitrary paraSwapContract, tokenTransferProxy, and paraswapCallData in deloopAllCollaterals and executing an unrestricted paraSwapContract.call(paraswapCallData).",
+    "root_lines": [
+      2752,
+      2826
+    ],
+    "sample_id": "eth_0x9f54e8eaa9658316bb8006e03fff1cb191aafbe6.sol",
+    "sink_lines": [
+      2830
+    ],
+    "static_call_path": "ConnectorDeleverageParaswap.flashloanReq -> IPool.flashLoan -> ConnectorDeleverageParaswap.executeOperation -> deloopInOneOrMultipleTransactions -> deloopAllCollaterals -> paraSwapContract.call(paraswapCallData)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; swap() is public with no access control and executes zeroXExchangeProxy.call(swapData) while zeroXExchangeProxy holds max approval on underlyingToken.",
+    "note": "ZeroXStargateLPSwapper grants max approval on underlyingToken to zeroXExchangeProxy in constructor (723) and exposes public swap() without access control, executing caller-supplied zeroXExchangeProxy.call(swapData) (746) to swap contract-held USDT to MIM for the attacker.",
+    "notion_category": "access_control",
+    "poc_markers": [
+      "DegenBox.deposit(address(SUSDT), address(this), address(ZeroXStargateLPSwapper), 0, 2_400_000);",
+      "\"sellToLiquidityProvider(address,address,address,address,uint256,uint256,bytes)\",",
+      "ZeroXStargateLPSwapper.swap(address(this), address(this), address(this), 0, 1_920_000, data);"
+    ],
+    "project": "MIMSpell",
+    "proposed_lines": [
+      746
+    ],
+    "root_cause": "ZeroXStargateLPSwapper.swap is publicly callable without authorization and passes unvalidated caller-controlled swapData directly to zeroXExchangeProxy.call(swapData), allowing anyone to spend the contract's underlyingToken balance/approval and redirect swap proceeds.",
+    "root_lines": [
+      723,
+      746
+    ],
+    "sample_id": "eth_0xa5564a2d1190a141cac438c9fde686ac48a18a79.sol",
+    "sink_lines": [
+      746
+    ],
+    "static_call_path": "ZeroXStargateLPSwapper.swap -> zeroXExchangeProxy.call(swapData)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; _settleOrder only checks lt(interactionLength, 20) in Yul and uses unchecked add(interactionLength, suffixLength) and add(add(ptr, interactionOffset), interactionLength) which wrap on uint256 overflow.",
+    "note": "1inch Fusion V1 Settlement._settleOrder only validates interactionLength >= 20 (1674) and computes add(interactionLength, suffixLength) (1684) and offset = add(add(ptr, interactionOffset), interactionLength) (1688) in Yul without overflow checks; negative-equivalent interactionLength (-512) wraps offset backwards into copied calldata, overwriting resolver (1690) before calling limitOrderProtocol (1700).",
+    "notion_category": "under_overflow",
+    "poc_markers": [
+      "uint256 FAKE_INTERACTION_LENGTH = 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe00; // -512 in int",
+      "bytes memory orderData = abi.encode(orderStruct, signature, interaction, 0, 1, 0, ATTACK_CONTRACT);",
+      "ATTACK_CONTRACT.call(abi.encodeWithSignature(\"settle(bytes)\", orderData));"
+    ],
+    "project": "1inch Fusion V1",
+    "proposed_lines": [
+      1684,
+      1688
+    ],
+    "root_cause": "Settlement._settleOrder uses unchecked Yul add() with attacker-controlled interactionLength (only checking lt(interactionLength, 20)), allowing uint256 wraparound when interactionLength + suffixLength overflows so suffix fields overwrite earlier calldata (including resolver) prior to calling limitOrderProtocol.",
+    "root_lines": [
+      1674,
+      1684,
+      1688
+    ],
+    "sample_id": "eth_0xa88800cd213da5ae406ce248380802bd53b47647.sol",
+    "sink_lines": [
+      1689,
+      1690,
+      1700
+    ],
+    "static_call_path": "Settlement.settleOrders -> Settlement._settleOrder -> IOrderMixin.fillOrderTo -> Settlement.fillOrderInteraction -> Settlement._settleOrder",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; closeSwapIntent has no reentrancy guard and loops over nftsTwo calling safeTransferFrom before editCounterPart mutates swapList[...].addressTwo mid-loop.",
+    "note": "NFTTrader BatchSwap.closeSwapIntent calls ERC721 safeTransferFrom inside the nftsTwo loop (807) without nonReentrant; attacker reenters unguarded editCounterPart (903) from onERC721Received to overwrite addressTwo to victim mid-loop, draining victim's approved NFTs on subsequent iterations.",
+    "notion_category": "reentrancy",
+    "poc_markers": [
+      "NFTTrader.createSwapIntent{value: 0.005 ether}(_swapIntent, _nftsOne, _nftsTwo);",
+      "NFTTrader.closeSwapIntent{value: 0.005 ether}(address(this), swapId);",
+      "NFTTrader.editCounterPart(swapId, victim);"
+    ],
+    "project": "NFTTrader",
+    "proposed_lines": [
+      807,
+      903
+    ],
+    "root_cause": "BatchSwap.closeSwapIntent lacks reentrancy protection around its ERC721 safeTransferFrom loop and re-reads swapList[_swapCreator][swapMatch[_swapId]].addressTwo on each iteration, while editCounterPart lacks both nonReentrant and swapStatus.Opened checks, allowing onERC721Received reentrancy to change addressTwo to a victim mid-swap.",
+    "root_lines": [
+      807,
+      903
+    ],
+    "sample_id": "eth_0xc310e760778ecbca4c65b6c559874757a4c4ece0.sol",
+    "sink_lines": [
+      807
+    ],
+    "static_call_path": "BatchSwap.closeSwapIntent -> ERC721Interface.safeTransferFrom -> onERC721Received -> BatchSwap.editCounterPart -> BatchSwap.closeSwapIntent (next safeTransferFrom iteration)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "Notion also tags 'reentrancy' and claims reentrancy via delegatedTransferERC20, but the PoC implements delegatedTransferERC20 as an empty no-op `{}` with no reentrancy; the actual flaw is trusting an arbitrary caller-supplied `from` contract.",
+    "note": "Visor Finance RewardsHypervisor.deposit() checks isContract(from) and trusts caller-supplied IVisor(from).owner() == msg.sender (L1720) and IVisor(from).delegatedTransferERC20(...) (L1721) without verifying that `from` is a genuine Visor vault or checking VISR balance delta before minting vVISR (L1727).",
+    "notion_category": "insufficient_validation",
+    "poc_markers": [
+      "irrewards.deposit(100_000_000_000_000_000_000_000_000, address(this), msg.sender);",
+      "return (address(this));",
+      "function delegatedTransferERC20(address token, address to, uint256 amount) external {}"
+    ],
+    "project": "Visor Finance",
+    "proposed_lines": [
+      1720,
+      1721,
+      1727
+    ],
+    "root_cause": "RewardsHypervisor.deposit() accepts an arbitrary contract address `from` and relies on `IVisor(from).owner() == msg.sender` and `IVisor(from).delegatedTransferERC20(...)` without validating `from` against a trusted registry/factory or verifying VISR tokens were actually transferred into the contract before calling `vvisr.mint(to, shares)`.",
+    "root_lines": [
+      1720,
+      1721
+    ],
+    "sample_id": "eth_0xc9f27a50f82571c1c8423a42970613b8dbda14ef.sol",
+    "sink_lines": [
+      1727
+    ],
+    "static_call_path": "ContractTest.testExploit() -> RewardsHypervisor.deposit(100e24, address(this), msg.sender) [L1704] -> IVisor(from).owner() [L1720] -> IVisor(from).delegatedTransferERC20(...) [L1721] -> vvisr.mint(to, shares) [L1727]",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; code and PoC match Notion's Insufficient validation claim (via flash callback reentering bond while passing the naive balanceOf check).",
+    "note": "PeapodsFinance WeightedIndex.flash() transfers _token out, invokes external callback (L2062) without a reentrancy lock, and only checks raw balanceOf >= _balance (L2063). The callback reenters bond() to transfer the flash-loaned Peas back in and mint ppPP shares (L2231), satisfying the flash balance check.",
+    "notion_category": "insufficient_validation",
+    "poc_markers": [
+      "ppPP.flash(address(this), address(Peas), Peas.balanceOf(address(ppPP)), \"\");",
+      "ppPP.bond(address(Peas), Peas.balanceOf(address(this)));",
+      "ppPP.debond(ppPP.balanceOf(address(this)), token, percentage);"
+    ],
+    "project": "PeapodsFinance",
+    "proposed_lines": [
+      2062,
+      2063,
+      2231
+    ],
+    "root_cause": "WeightedIndex.flash() lacks a reentrancy guard and validates repayment solely via `IERC20(_token).balanceOf(address(this)) >= _balance` after `IFlashLoanRecipient(_recipient).callback(_data)`, allowing the callback to reenter `bond()` with the loaned tokens so the balance check passes while minting free index shares.",
+    "root_lines": [
+      2062,
+      2063
+    ],
+    "sample_id": "eth_0xdbb20a979a92cccce15229e41c9b082d5b5d7e31.sol",
+    "sink_lines": [
+      2231
+    ],
+    "static_call_path": "ContractTest.testExploit() -> WeightedIndex.flash() [L2048] -> IFlashLoanRecipient(_recipient).callback() [L2062] -> WeightedIndex.bond() [L2225] -> _mint(_msgSender(), ...) [L2231] -> require(balanceOf >= _balance) [L2063] -> WeightedIndex.debond() [L2252]",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "Notion's snippet showed `_transfer` instead of `transferFrom`, though the Notion category `Under/Overflow` and root cause match the Solidity 0.7.x unchecked allowance underflow exploited in the PoC.",
+    "note": "Pandora ERC404 (pragma solidity ^0.7.0) performs unchecked subtraction `allowance[from][msg.sender] = allowed - amountOrId` in transferFrom() (L291) before calling _transfer (L293), allowing any caller with 0 allowance to underflow allowance and transfer fractional tokens from the Uniswap V2 pair.",
+    "notion_category": "under_overflow",
+    "poc_markers": [
+      "PANDORA.transferFrom(address(V2_PAIR), address(PANDORA), pandora_balance - 1);",
+      "PANDORA.transferFrom(address(PANDORA), address(V2_PAIR), pandora_balance - 1);",
+      "V2_PAIR.swap(swapAmount, 0, address(this), \"\");"
+    ],
+    "project": "Pandora",
+    "proposed_lines": [
+      291,
+      293
+    ],
+    "root_cause": "Under Solidity ^0.7.0 without SafeMath, `ERC404.transferFrom` computes `allowance[from][msg.sender] = allowed - amountOrId` unchecked (L291) for fractional amounts (`amountOrId > minted`), so calling `transferFrom` with zero allowance silently underflows instead of reverting and executes `_transfer(from, to, amountOrId)` (L293).",
+    "root_lines": [
+      291
+    ],
+    "sample_id": "eth_0xddadf1bf44363d07e750c20219c2347ed7d826b9.sol",
+    "sink_lines": [
+      293
+    ],
+    "static_call_path": "ContractTest.testExploit() -> ERC404.transferFrom(V2_PAIR, PANDORA, pandora_balance - 1) [L242] -> allowance[from][msg.sender] = allowed - amountOrId [L291] -> _transfer(from, to, amountOrId) [L293] -> V2_PAIR.sync() -> V2_PAIR.swap()",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; no Notion page exists, and code + PoC directly demonstrate unauthorized triggering of liqBurnAt() via zero-amount transferFrom.",
+    "note": "PLNTOKEN transferFrom(addr, dead, 0) calls _transfer() before checking allowance (and 0-amount sub(0) succeeds with 0 allowance). Since teamWallet (`addr`) is excluded from fee (L496, L713), recipient == 0xdead triggers liqBurnAt() (L716), burning uniswapV2Pair tokens (L555) and calling pair.sync() (L560) without owner/sender authorization.",
+    "notion_category": "access_control",
+    "poc_markers": [
+      "address constant addr = 0x3f5a63B89773986Fd436a65884fcD321DE77B832;",
+      "IPLNTOKEN(PLNTOKEN).transferFrom(addr, dead, 0);"
+    ],
+    "project": "PLN",
+    "proposed_lines": [
+      555,
+      560,
+      716
+    ],
+    "root_cause": "`PLNTOKEN._transfer` allows any caller to trigger the privileged liquidity-burning `liqBurnAt()` function (L716) whenever `isExcludedFromFee[sender]` (true for `teamWallet`) and `recipient == address(0xdead)`, which can be reached with zero allowance via `transferFrom(teamWallet, deadAddress, 0)` (L673-675) to burn `uniswapV2Pair` reserves (L555) and call `pair.sync()` (L560).",
+    "root_lines": [
+      713,
+      716
+    ],
+    "sample_id": "eth_0xe0c218e1633a5c76d57ff4f11149f07bfff16aea.sol",
+    "sink_lines": [
+      555,
+      560
+    ],
+    "static_call_path": "AttackerC.attack() -> PLNTOKEN.transferFrom(addr, dead, 0) [L673] -> _transfer(addr, dead, 0) [L679] -> if (isExcludedFromFee[sender] ...) [L713] -> if (recipient == address(0xdead)) liqBurnAt() [L716] -> _basicTransfer(uniswapV2Pair, deadAddress, amountToBurn) [L555] -> pair.sync() [L560]",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; no Notion page exists, and code + PoC directly show SushiMaker._swap executing swaps without slippage protection (with explicit `// TODO: Add maximum slippage?` comments).",
+    "note": "SushiMaker._swap computes amountOut solely from current pair reserves (L416, L421) and swaps via pair.swap() (L418, L423) with zero minimum output / slippage protection. Because DIGG lacked a configured bridge (defaulting to WETH in bridgeFor), calling convert(WBTC, DIGG) dumped DIGG into an attacker-created tiny DIGG<>WETH pair for negligible WETH.",
+    "notion_category": "slippage",
+    "poc_markers": [
+      "pair = IUniswapV2Pair(sushiFactory.createPair(address(nonWethBridgeToken), address(WETH)));",
+      "sushiMaker.convert(address(wethBridgeToken), address(nonWethBridgeToken));",
+      "rugPull();"
+    ],
+    "project": "Sushi Badger Digg",
+    "proposed_lines": [
+      416,
+      418,
+      421,
+      423
+    ],
+    "root_cause": "`SushiMaker._swap` calculates `amountOut` from the target pair's spot reserves (L416, L421) and executes `pair.swap(...)` (L418, L423) without any minimum output or slippage check, allowing an attacker to create a heavily imbalanced `DIGG/WETH` pair and call `convert` to drain SushiMaker's DIGG fees for almost zero WETH.",
+    "root_lines": [
+      416,
+      421
+    ],
+    "sample_id": "eth_0xe11fc0b43ab98eb91e9836129d1ee7c3bc95df50.sol",
+    "sink_lines": [
+      418,
+      423
+    ],
+    "static_call_path": "Exploit.testHack() -> createAndProvideLiquidity() -> sushiMaker.convert(WBTC, DIGG) [L320] -> _convert() [L337] -> _convertStep() [L356] -> bridgeFor(DIGG)=weth [L289] -> _swap(DIGG, weth, ...) [L405] -> pair.swap(...) [L418, L423] -> rugPull()",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; code and PoC match Notion's Rounding root cause.",
+    "note": "DeFiPlaza.removeLiquidity computes F_ = (1-R)^16 in 0.64 fixed point via right-shifts by 192 bits (L1298, L1300, L1302). For LP withdrawals > 15/16 of totalSupply, F_ rounds down to 0 at L1302, causing actualOutput = initialBalance * ((1 << 64) - 0) >> 64 (L1303) to drain 100% of ETH (L1310).",
+    "notion_category": "rounding",
+    "poc_markers": [
+      "DEFI.addMultiple{value: 32_732 ether}(tokens, amounts);",
+      "DEFI.removeLiquidity(amount, address(0), 0);"
+    ],
+    "project": "DefiPlaza",
+    "proposed_lines": [
+      1298,
+      1300,
+      1302,
+      1303
+    ],
+    "root_cause": "In `DeFiPlaza.removeLiquidity`, the fixed-point exponentiation `F_ = (1 - R)^16` truncates via `>> 192` shifts (L1300, L1302), rounding `F_` down to `0` whenever `LPamount / totalSupply() > 15/16`, which causes `actualOutput` (L1303) to equal 100% of the contract's `initialBalance` of the output token.",
+    "root_lines": [
+      1298,
+      1300,
+      1302
+    ],
+    "sample_id": "eth_0xe68c1d72340aeefe5be76eda63ae2f4bc7514110.sol",
+    "sink_lines": [
+      1303,
+      1310
+    ],
+    "static_call_path": "ContractTest.receiveFlashLoan() -> DEFI.addMultiple(...) -> DEFI.removeLiquidity(amount, address(0), 0) [L1282] -> F_ computation [L1298-1302] -> actualOutput [L1303] -> sender.transfer(actualOutput) [L1310]",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; code and PoC directly match Notion's Arbitrary call tag and root cause (and Notion Type does not specify Access Control). Note that the original bucket `unchecked_low_level_calls` was inaccurate because L271 checks `require(success)`.",
+    "note": "Auctus ACOWriter.write() sets _exchange from caller-supplied exchangeAddress via modifier setExchange (L192) and calls _sellACOTokens(acoToken, exchangeData) (L259), which performs an arbitrary external call `_exchange.call{value: address(this).balance}(exchangeData)` (L270), enabling attackers to invoke transferFrom on victims' ERC20 approvals.",
+    "notion_category": "arbitrary_call",
+    "poc_markers": [
+      "acowrite.write{value: 1}(",
+      "address(usdc),",
+      "bytes4(keccak256(bytes(\"transferFrom(address,address,uint256)\")))"
+    ],
+    "project": "Auctus",
+    "proposed_lines": [
+      192,
+      259,
+      270
+    ],
+    "root_cause": "`ACOWriter.write()` binds `_exchange` to an arbitrary caller-supplied `exchangeAddress` (L192) and passes unvalidated `exchangeData` into `_sellACOTokens` (L259), which executes `_exchange.call{value: address(this).balance}(exchangeData)` (L270), allowing anyone to invoke arbitrary functions such as `USDC.transferFrom` on users who granted approvals to `ACOWriter`.",
+    "root_lines": [
+      192,
+      259
+    ],
+    "sample_id": "eth_0xe7597f774fd0a15a617894dc39d45a28b97afa4f.sol",
+    "sink_lines": [
+      270
+    ],
+    "static_call_path": "ContractTest.test() -> ACOWriter.write(address(this), 1, address(usdc), transferFromCalldata) [L236] -> setExchange(exchangeAddress) [L192] -> _sellACOTokens(acoToken, exchangeData) [L259] -> _exchange.call(exchangeData) [L270]",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "Notion also tags 'Time', but ownerWithdrawAllTo() contains no block.timestamp or time check; the vulnerability is purely missing access control.",
+    "note": "FlippazOne.ownerWithdrawAllTo(address toAddress) is public with no `onlyOwner` check and sends the entire contract ETH balance to any caller-specified `toAddress` (L1361).",
+    "notion_category": "access_control",
+    "poc_markers": [
+      "FlippazOne.bid{value: 2 ether}();",
+      "FlippazOne.ownerWithdrawAllTo(address(alice));"
+    ],
+    "project": "FlippazOne NFT",
+    "proposed_lines": [
+      1361
+    ],
+    "root_cause": "`FlippazOne.ownerWithdrawAllTo(address toAddress)` lacks an `onlyOwner` access-control check, allowing any external caller to transfer `address(this).balance` to an arbitrary `toAddress` (L1361).",
+    "root_lines": [
+      1361
+    ],
+    "sample_id": "eth_0xe85a08cf316f695ebe7c13736c8cc38a7cc3e944.sol",
+    "sink_lines": [
+      1361
+    ],
+    "static_call_path": "ContractTest.testExploit() -> FlippazOne.ownerWithdrawAllTo(address(alice)) [L1360] -> toAddress.call{value: address(this).balance}(\"\") [L1361]",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; code and PoC match Notion's Reentrancy root cause.",
+    "note": "JAY.buyJay() is payable (increasing address(this).balance on entry) and calls buyJayWithERC721() (L1121 -> untrusted IERC721.transferFrom at L1158) before _mint() (L1143). Passing a malicious ERC721 lets transferFrom reenter sell() (L1189) at an inflated ETH/totalSupply ratio.",
+    "notion_category": "reentrancy",
+    "poc_markers": [
+      "JAY_TOKEN.buyJay{value: 50.5 ether}(",
+      "function transferFrom(address, /*sender*/ address, /*recipient*/ uint256 /*amount*/ ) external {",
+      "JAY_TOKEN.sell(JAY_TOKEN.balanceOf(address(this))); // reenter call JAY_TOKEN.sell"
+    ],
+    "project": "JAY",
+    "proposed_lines": [
+      1121,
+      1143,
+      1158
+    ],
+    "root_cause": "`JAY.buyJay()` receives `msg.value` ETH before calling `buyJayWithERC721()` (L1121), which executes `IERC721(_tokenAddress[id]).transferFrom(...)` (L1158) on untrusted caller-supplied NFT addresses before updating `totalSupply()` via `_mint` (L1143), enabling reentrancy into `sell()` (L1189) at a manipulated `address(this).balance / totalSupply()` price.",
+    "root_lines": [
+      1121,
+      1158
+    ],
+    "sample_id": "eth_0xf2919d1d80aff2940274014bef534f7791906ff2.sol",
+    "sink_lines": [
+      1143,
+      1189
+    ],
+    "static_call_path": "ContractTest.receiveFlashLoan() -> JAY.buyJay{value: 50.5 ether}(...) [L1112] -> buyJayWithERC721() [L1121] -> IERC721(_tokenAddress[id]).transferFrom(...) [L1158] -> ContractTest.transferFrom() -> JAY.sell() [L1186] -> JAYtoETH() [L1189] -> back to _mint() [L1143]",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; code and PoC match Notion's Math/Miscalculation ('Unsafe Cast Truncation') root cause.",
+    "note": "Alkimiya_IO SilicaPools._collateralizedMint() casts uint256 `shares` to uint128 via `sState.sharesMinted += uint128(shares)` (L7201) while minting full uint256 ERC1155 balances (L7203-7204). Passing shares = 2^128 + 1 sets sharesMinted=1, inflating PoolMaths.shortPayout (L7062) in redeemShort() (L7066).",
+    "notion_category": "math",
+    "poc_markers": [
+      "uint256(type(uint128).max) + 2, // To trigger the unsafecast `uint128(shares)`",
+      "IFS(silicaPools).safeTransferFrom(",
+      "IFS(silicaPools).redeemShort(poolParams);"
+    ],
+    "project": "Alkimiya_IO",
+    "proposed_lines": [
+      7062,
+      7201,
+      7203,
+      7204
+    ],
+    "root_cause": "`SilicaPools._collateralizedMint` downcasts `uint256 shares` to `uint128(shares)` when updating `sState.sharesMinted` (L7201), silently truncating `type(uint128).max + 2` to `1` while minting the full `uint256 shares` ERC1155 long/short tokens (L7203-7204), causing `PoolMaths.shortPayout` (L7062) to overpay on `redeemShort` (L7066).",
+    "root_lines": [
+      7201,
+      7203,
+      7204
+    ],
+    "sample_id": "eth_0xf3f84ce038442ae4c4dcb6a8ca8bacd7f28c9bde.sol",
+    "sink_lines": [
+      7062,
+      7066
+    ],
+    "static_call_path": "AttackerC.onMorphoFlashLoan() -> SilicaPools.collateralizedMint(..., 2^128+1, ...) [L6526] -> _collateralizedMint() [L7171] -> sState.sharesMinted += uint128(shares) [L7201] -> _mint(...) [L7203-7204] -> redeemShort() [L7050] -> PoolMaths.shortPayout() [L7062] -> SafeERC20.safeTransfer(..., payout) [L7066]",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; verified LaunchpadFactoryAuto.launch forwards caller-supplied initCalldata and modifyCalldata verbatim into POSITION_MANAGER.multicall(calls) without selector validation.",
+    "note": "LaunchpadFactoryAuto.launch() passes unvalidated initCalldata and modifyCalldata into IPositionManager(POSITION_MANAGER).multicall(calls), enabling any caller to inject setApprovalForAll(attacker, true) as the factory and drain all custodied Uniswap V4 LP NFTs.",
+    "notion_category": "arbitrary_call",
+    "poc_markers": [
+      "FACTORY.launch(p, initCalldata, modifyCalldata, sb);",
+      "abi.encodeWithSelector(IPositionManager.setApprovalForAll.selector, address(this), true);",
+      "POSM.modifyLiquidities(abi.encode(actions, params), block.timestamp + 300);"
+    ],
+    "project": "UnistreetLaunchpad",
+    "proposed_lines": [
+      839,
+      840,
+      841
+    ],
+    "root_cause": "Permissionless launch() forwards unvalidated caller-supplied initCalldata and modifyCalldata directly to IPositionManager(POSITION_MANAGER).multicall(calls) as the factory, which is the ERC721 owner of all custodied LP positions.",
+    "root_lines": [
+      839,
+      840
+    ],
+    "sample_id": "eth_0xfb60cd0b36ad4bd839b91767a6ad9055ab6ad825.sol",
+    "sink_lines": [
+      841
+    ],
+    "static_call_path": "UnistreetLaunchpadAttack.attack -> LaunchpadFactoryAuto.launch -> IPositionManager(POSITION_MANAGER).multicall(calls) -> PositionManager.setApprovalForAll",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; Pool.sol SwapMath.estimateIncrementalLiquidity line 1715 explicitly uses FullMath.mulDivFloor despite the comment at line 1714 stating deltaL must be rounded up.",
+    "note": "KyberSwap Elastic Pool.sol SwapMath.estimateIncrementalLiquidity rounds deltaL down via mulDivFloor instead of up via mulDivCeiling, causing calcFinalPrice to overshoot the tick boundary without crossing and double-counting liquidity on subsequent swaps.",
+    "notion_category": "precision",
+    "poc_markers": [
+      "IKyberswapPool(_victim).swap(_attacker, int256(_amount), false, 0x100000000000000000000000000, \"\");",
+      "IKyberswapPool(_victim).swap(_attacker, -int256(IERC20(_token1).balanceOf(_victim)), false, 4_295_128_740, \"\");"
+    ],
+    "project": "KyberSwap",
+    "proposed_lines": [
+      1715
+    ],
+    "root_cause": "SwapMath.estimateIncrementalLiquidity calls FullMath.mulDivFloor instead of mulDivCeiling when computing deltaL for token1 exact-input swaps, producing an underestimated deltaL and overestimated nextSqrtP.",
+    "root_lines": [
+      1715
+    ],
+    "sample_id": "eth_0xfd7b111aa83b9b6f547e617c7601efd997f64703.sol",
+    "sink_lines": [
+      1604,
+      3480
+    ],
+    "static_call_path": "Exploiter._flashCallback -> Pool.swap -> SwapMath.computeSwapStep -> SwapMath.estimateIncrementalLiquidity -> SwapMath.calcFinalPrice",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "swap() checks msg.sender == factory.router(), so exploitation in the PoC/incident relied on routerSetter first installing the attacker's router; however, the uint112*uint112 overflow in EtherVistaPair.swap line 634 is genuine and unpatched.",
+    "note": "EtherVistaPair.sol (Solidity 0.5.16) evaluates reserve0 * reserve1 in uint112 inside swap()'s K invariant check at line 634, silently wrapping mod 2^112 when reserves exceed sqrt(2^112) and allowing reserves to be drained.",
+    "notion_category": "under_overflow",
+    "poc_markers": [
+      "router.swapWeth(PAIR, wethOut);",
+      "uint256 wrapped = (uint256(r0) * uint256(r1)) % TWO_112;"
+    ],
+    "project": "EtherVista",
+    "proposed_lines": [
+      634
+    ],
+    "root_cause": "In Solidity 0.5.16, reserve0 and reserve1 are uint112 storage variables, so reserve0 * reserve1 in require(balance0 * balance1 >= reserve0 * reserve1, \"K\") overflows modulo 2^112 instead of widening to uint256.",
+    "root_lines": [
+      634
+    ],
+    "sample_id": "eth_0xfdd05552f1377aa488afed744c8024358af02041.sol",
+    "sink_lines": [
+      634
+    ],
+    "static_call_path": "EtherVistaAttacker.swapWeth -> EtherVistaPair.swap -> require(balance0 * balance1 >= reserve0 * reserve1)",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; targetedPurchase lacks nonReentrant while stake() only prevents reentry into stake/unstake/claimReward, not from targetedPurchase into stake.",
+    "note": "RuggedArt Market.sol targetedPurchase executes UNIVERSAL_ROUTER.execute with user-supplied swapParam without a reentrancy guard, enabling SWEEP ETH callback reentrancy into stake() to inflate balanceOf delta and steal NFTs.",
+    "notion_category": "reentrancy",
+    "poc_markers": [
+      "proxy.targetedPurchase{value: 0.000000000000000001 ether}(tokenId, swapParam);",
+      "proxy.stake(flashnumber);"
+    ],
+    "project": "RuggedArt",
+    "proposed_lines": [
+      2118,
+      2133,
+      2135
+    ],
+    "root_cause": "targetedPurchase(uint256[],UniversalRouterExecute) lacks nonReentrant and measures ruggedToken balance delta across _executeSwap(swapParam) -> UNIVERSAL_ROUTER.execute, allowing attacker fallback to reenter stake() and credit staked tokens toward NFT purchases.",
+    "root_lines": [
+      2118,
+      2133
+    ],
+    "sample_id": "eth_0xfe380fe1db07e531e3519b9ae3ea9f7888ce20c6.sol",
+    "sink_lines": [
+      2135,
+      2139
+    ],
+    "static_call_path": "ContractTest.uniswapV3FlashCallback -> Market.targetedPurchase -> Market._executeSwap -> UNIVERSAL_ROUTER.execute -> ContractTest.fallback -> Market.stake -> Market._targetedPurchase",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; verified in Decoder.decodeProof() and RollupProcessorV3.processDepositsAndWithdrawals() that numTxs sets chunk count ceil(numTxs/numJoinSplitsPerRollup) while directly bounding the settlement loop.",
+    "note": "Aztec Connect RollupProcessorV3 fails to validate numRealTxs against the proof-committed inner rollup chunks: decodeProof hashes full inner-rollup chunks (1..32 -> 1 chunk) while processDepositsAndWithdrawals only settles numTxs slots, letting slot-1 deposits mint unbacked L2 notes without L1 backing checks.",
+    "notion_category": "insufficient_validation",
+    "poc_markers": [
+      "(bool ok,) = ROLLUP.call(cd);",
+      "_setNumRealTxs(cd, 2);",
+      "assertFalse(ok, \"same proof + honest numRealTxs => deposit validated => revert\");"
+    ],
+    "project": "Aztec Connect",
+    "proposed_lines": [
+      2147,
+      2266,
+      3891,
+      3895
+    ],
+    "root_cause": "numRealTxs is unvalidated/unbound by the hashed header and allows any value in [1..numTxsPerRollup] to hash an entire inner-rollup chunk in decodeProof(), while processDepositsAndWithdrawals() loops only up to _numTxs * TX_PUBLIC_INPUT_LENGTH, skipping L1 deposit validation for subsequent proven slots.",
+    "root_lines": [
+      2147,
+      2266
+    ],
+    "sample_id": "eth_0xff1f2b4adb9df6fc8eafecdcbf96a2b351680455.sol",
+    "sink_lines": [
+      3891,
+      3895,
+      3950
+    ],
+    "static_call_path": "AztecConnect_exp.testExploit -> RollupProcessorV3.processRollup -> Decoder.decodeProof -> RollupProcessorV3.processRollupProof -> RollupProcessorV3.processDepositsAndWithdrawals",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; vaultManagementAction lacks a reentrancy lock, and liquidateVault resets isTrustedCreditorSet and fixedLiquidationCost to 0.",
+    "note": "ArcadiaFi Vault.sol vaultManagementAction calls IActionBase(actionHandler).executeAction without reentrancy protection; the attacker reenters liquidateVault() during the action callback to clear trustedCreditor/isTrustedCreditorSet, bypassing the final margin health check.",
+    "notion_category": "reentrancy",
+    "poc_markers": [
+      "Proxy2.vaultManagementAction(address(ActionMultiCall), callData2);",
+      "darcWETH.liquidateVault(proxy);",
+      "darcUSDC.liquidateVault(proxy);"
+    ],
+    "project": "ArcadiaFi",
+    "proposed_lines": [
+      1120,
+      1191,
+      1200
+    ],
+    "root_cause": "vaultManagementAction lacks a reentrancy guard around _withdraw and executeAction, allowing an action handler callback to trigger liquidateVault() which sets isTrustedCreditorSet = false and fixedLiquidationCost = 0 so getUsedMargin() returns 0 and skips the post-action health check.",
+    "root_lines": [
+      1191
+    ],
+    "sample_id": "opt_0x13c0ef5f1996b4f119e9d6c32f5e23e8dc313109.sol",
+    "sink_lines": [
+      1120,
+      1198,
+      1200
+    ],
+    "static_call_path": "ContractTest.WETHDrain -> Vault.vaultManagementAction -> IActionBase.executeAction -> Helper1.rekt -> LendingPool.liquidateVault -> Vault.liquidateVault",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; CheckoutPool.bridge() explicitly notes '// TODO: Only allow to be executed by an operator.' and has no caller authorization check, while _ALLOW_ALL_ bypasses target/chain allowlists.",
+    "note": "CheckoutPool (OLD_BOC 0x1304..) bridge() lacks operator access control, allowing any caller to invoke bridge() with _ALLOW_ALL_ enabled and route arbitrary calls via _bridgeToRecipient into trusted CheckoutPaymaster.activateAndCall -> CheckoutPool.execute.",
+    "notion_category": "access_control",
+    "poc_markers": [
+      "oldBoc.bridge(ATTACK_CONTRACT, _buildBridgeParams(ops));",
+      "assertTrue(oldBoc._ALLOW_ALL_(), \"old BOC allow-all disabled\");",
+      "abi.encodeWithSelector(ICheckoutPaymaster.activateAndCall.selector, CHECKOUT_POOL, executeCall);"
+    ],
+    "project": "unverified",
+    "proposed_lines": [
+      25384,
+      25403,
+      25597
+    ],
+    "root_cause": "bridge() is external with no operator access control (and _ALLOW_ALL_ bypasses target/chain restrictions), enabling any unprivileged caller to make the trusted OLD_BOC approve heldAsset and invoke _bridgeToRecipient(target, callData, ...) against CheckoutPaymaster.",
+    "root_lines": [
+      25384,
+      25403
+    ],
+    "sample_id": "poly_0x13046f513802de93f3fc48f0cdb2cb7df22ec01a.sol",
+    "sink_lines": [
+      25597
+    ],
+    "static_call_path": "ContractTest.testExploit -> CheckoutPool.bridge -> CheckoutPool._bridgeToRecipient -> target.call(callData) -> CheckoutPaymaster.activateAndCall -> CheckoutPool.execute",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; this contract (0x17684f4d5385fac79e75ceafc93f22d90066ed5c) is SdoRewardPool.sol, the actual vulnerable reward pool called by SafeDollar_exp.sol (not MTokenERC777.sol).",
+    "note": "SafeDollar SdoRewardPool.sol updatePool() computes lpSupply using live pool.lpToken.balanceOf(address(this)) while deposit/withdraw do not account for deflationary token fees, allowing an attacker to shrink the pool's PLX balance to 2 wei and massively inflate accSdoPerShare.",
+    "notion_category": "miscalculation",
+    "poc_markers": [
+      "Pool.deposit(uint256(9), amount);",
+      "Pool.withdraw(uint256(9), amount);",
+      "uint256 amountreward = Pool.pendingReward(uint256(9), addressContract);"
+    ],
+    "project": "SafeDollar",
+    "proposed_lines": [
+      732,
+      744
+    ],
+    "root_cause": "updatePool() relies on pool.lpToken.balanceOf(address(this)) for lpSupply rather than tracked staked deposits, and deposit/withdraw do not adjust for fee-on-transfer/deflationary PLX, enabling repeated deposit/withdraw cycles to shrink lpSupply and inflate accSdoPerShare.",
+    "root_lines": [
+      732
+    ],
+    "sample_id": "poly_0x17684f4d5385fac79e75ceafc93f22d90066ed5c.sol",
+    "sink_lines": [
+      744
+    ],
+    "static_call_path": "ContractTest.polydexCall -> SdoRewardPool.deposit -> SdoRewardPool.withdraw -> SdoRewardPool.updatePool -> SdoRewardPool._harvestReward",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; FirebirdReserveFund._firebirdSwapToken passes hardcoded amountOutMin = 1 to firebirdRouter.swapExactTokensForTokens inside permissionless sellTokensToUsdc().",
+    "note": "FirebirdReserveFund.sol _firebirdSwapToken() (called by permissionless sellTokensToUsdc()) swaps with hardcoded amountOutMin = 1 (zero slippage protection), allowing flash-loan manipulation/sandwiching of the pool swap.",
+    "notion_category": "slippage",
+    "poc_markers": [
+      "ReserveFund.collectFeeFromProtocol();",
+      "ReserveFund.sellTokensToUsdc();"
+    ],
+    "project": "FireBirdPair",
+    "proposed_lines": [
+      2065,
+      2247
+    ],
+    "root_cause": "_firebirdSwapToken() hardcodes minimum output amountOutMin = 1 when calling firebirdRouter.swapExactTokensForTokens() from permissionless sellTokensToUsdc(), omitting slippage protection.",
+    "root_lines": [
+      2247
+    ],
+    "sample_id": "poly_0x5d53c9f5017198333c625840306d7544516618e4.sol",
+    "sink_lines": [
+      2247
+    ],
+    "static_call_path": "ContractTest.WMATIC_HOPE_PairSwap -> FirebirdReserveFund.sellTokensToUsdc -> FirebirdReserveFund._firebirdSwapToken -> firebirdRouter.swapExactTokensForTokens",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None; Withdraw() transfers the ERC721 via safeTransferFrom (L2149) and rewardToken via transfer (L2151) before calling _removeStake(_tokenId) (L2152) and lacks nonReentrant.",
+    "note": "SMOOFSStaking MOOVEStaking.sol Withdraw() performs nftCollection.safeTransferFrom and rewardToken.transfer before _removeStake(_tokenId) without a reentrancy lock, enabling onERC721Received reentrancy to repeatedly withdraw carry rewards.",
+    "notion_category": "reentrancy",
+    "poc_markers": [
+      "SMOOFSStaking.Withdraw(smoofsTokenId, true);",
+      "Smoofs.safeTransferFrom(address(this), address(SMOOFSStaking), smoofsTokenId);"
+    ],
+    "project": "SMOOFSStaking",
+    "proposed_lines": [
+      2149,
+      2151,
+      2152
+    ],
+    "root_cause": "Withdraw() lacks nonReentrant and executes nftCollection.safeTransferFrom(address(this), msg.sender, _tokenId) and rewardToken.transfer(msg.sender, nftStakeCarryAmount) before clearing stake state in _removeStake(_tokenId), allowing onERC721Received to transfer the NFT back and reenter Withdraw().",
+    "root_lines": [
+      2149,
+      2152
+    ],
+    "sample_id": "poly_0x9d6cb01fb91f8c6616e822cf90a4b3d8eb0569c6.sol",
+    "sink_lines": [
+      2149,
+      2151
+    ],
+    "static_call_path": "ContractTest.testExploit -> MOOVEStaking.Withdraw -> IERC721.safeTransferFrom -> ContractTest.onERC721Received -> MOOVEStaking.Withdraw",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "None in BPool.sol itself: joinswapExternAmountIn and exitswapPoolAmountIn use linear 0.5x/2x single-sided math (calcPoolOutGivenSingleIn and calcSingleOutGivenPoolIn) and proceed even when ssContract.canStake is false, while gulp() overwrites _records[token].balance with the raw ERC20 balance including uncollected communityFees/publishMarketFees. Note that SideStaking itself (0x3efdd8f7...) is an external dependency not included in BPool.sol.",
+    "note": "Confirmed miscalculation in Ocean BPool single-sided join/exit logic: calcPoolOutGivenSingleIn halves the computed pool share ratio (L714) assuming SideStaking mints a matching poolAmountOut, while joinswapExternAmountIn still mints and accepts deposits even when ssContract.canStake returns false (L2212, L2234); calcSingleOutGivenPoolIn doubles poolAmountIn (L744) on exitswapPoolAmountIn (L2276, L2333), and gulp (L2476) absorbs raw contract token balance into _records[token].balance, enabling the PoC's join-gulp-exit drain of mOCEAN.",
+    "notion_category": "miscalculation",
+    "poc_markers": [
+      "pool.joinswapExternAmountIn(amountIn, 0);",
+      "pool.gulp(MOCEAN);",
+      "pool.exitswapPoolAmountIn(poolAmountIn, 0);"
+    ],
+    "project": "OceanBPoolSideStaking",
+    "proposed_lines": [
+      714,
+      744,
+      2212,
+      2234,
+      2276,
+      2333,
+      2476
+    ],
+    "root_cause": "Asymmetric linear single-sided join/exit math (calcPoolOutGivenSingleIn divides by 2 while calcSingleOutGivenPoolIn multiplies poolAmountIn by 2) combined with conditional SideStaking mirroring (ssContract.canStake) and gulp() absorbing unrecorded token balances into _records[token].balance allows single-sided joiners to exit with more base tokens than deposited.",
+    "root_lines": [
+      714,
+      744,
+      2212,
+      2234,
+      2276,
+      2476
+    ],
+    "sample_id": "poly_0xbb3051df2d3e408dae6e6daa2296bc6215f0dcfd.sol",
+    "sink_lines": [
+      2253,
+      2333
+    ],
+    "static_call_path": "ContractTest.testExploit() -> uniswapV2Call() -> drainPool() -> BPool.joinswapExternAmountIn() [L2212 calcPoolOutGivenSingleIn -> L714, L2234 ssContract.canStake, L2253 _pushPoolShare] -> BPool.gulp() [L2476] -> BPool.exitswapPoolAmountIn() [L2276 calcSingleOutGivenPoolIn -> L744, L2333 _pushUnderlying]",
+    "status": "proposed"
+  },
+  {
+    "counterevidence": "MTokenERC777.sol (0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95) is not referenced in SafeDollar_exp.sol (source_address_literal_in_poc is false) and merely implements a standard fee-on-transfer/burn ERC777 token in _move (L1910-1969). The exploited SafeDollar contract in SafeDollar_exp.sol is SdoRewardPOOL (0x17684f4d5385FAc79e75CeafC93f22D90066eD5C, real target poly_0x17684f4d5385fb9cfafa28bf275498b16a38a7c7.sol).",
+    "note": "Rejected as wrong target contract: MTokenERC777.sol (0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95) is a deflationary fee-on-transfer token contract, whereas the SafeDollar exploit targets SdoRewardPOOL (0x17684f4d5385FAc79e75CeafC93f22D90066eD5C) for failing to account for deflationary token transfer fees during deposit/withdraw reward accounting.",
+    "notion_category": "null",
+    "poc_markers": [
+      "SdoRewardPOOL Pool = SdoRewardPOOL(0x17684f4d5385FAc79e75CeafC93f22D90066eD5C);",
+      "Pool.deposit(uint256(9), amount);",
+      "Pool.withdraw(uint256(9), amount);"
+    ],
+    "project": "SafeDollar",
+    "proposed_lines": [],
+    "root_cause": "Wrong target contract: MTokenERC777.sol implements a fee-on-transfer/burn mechanism on token transfers (_move L1922-1961, _burn L1958), while the actual SafeDollar vulnerability is in SdoRewardPOOL's reward/balance accounting when handling deflationary tokens like PLX.",
+    "root_lines": [],
+    "sample_id": "poly_0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95.sol",
+    "sink_lines": [],
+    "static_call_path": "SafeDollar_exp.sol calls SdoRewardPOOL(0x17684f4d5385FAc79e75CeafC93f22D90066eD5C).deposit/withdraw/pendingReward; does not target 0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95.",
+    "status": "reject_wrong_target"
+  }
+]

@@ -1,0 +1,474 @@
+{
+  "schema_version": 1,
+  "scope": "Selected unmodified read-only relation envelopes from the retained external-verification-20 archive; not new RPC calls or full runtime equality proofs.",
+  "origin_sha256": {
+    "smartbugs_format/notion_marked_evidence/external_verification_20.json": "2469eb3646ba00771ba19711d5c50479ffb219ce3a1fb5be809f90c1f547cacf",
+    "smartbugs_format/notion_marked_evidence/external_verification_20_responses.json.gz": "f1ce6ffb0c6ddcbdc091dab7941130a733922df1f40a2569f646b77d6c12a6ee"
+  },
+  "records": [
+    {
+      "sample_id": "bsc_0x0288fba0bf19072d30490a0f3c81cd9b0634258a.sol",
+      "project": "GYMNetwork",
+      "source_address": "0x0288fba0bf19072d30490a0f3c81cd9b0634258a",
+      "source_sha256": "c084cd38fe65f8f40e7be360cb8a37f96bfa0d353237922d9e1884d2818b8147",
+      "poc_sha256": "7f858922b169cb505b7e6dd94e6f46f2b68dac50bf4ae128dbe479eae47da0e1",
+      "block_number": 18501049,
+      "entrypoint_address": "0xa8987285e100a8b557f06a7889f79e0064b359f2",
+      "relation_kind": "eip1967",
+      "primary_label": "proxy_impl_at_fork",
+      "envelopes": [
+        {
+          "sample": "bsc_0x0288fba0bf19072d30490a0f3c81cd9b0634258a.sol",
+          "label": "proxy_impl_at_fork",
+          "kind": "rpc",
+          "chain": "bsc",
+          "url": "https://bsc-mainnet.public.blastapi.io",
+          "method": "POST",
+          "request": {
+            "jsonrpc": "2.0",
+            "method": "eth_getStorageAt",
+            "params": [
+              "0xA8987285E100A8b557F06A7889F79E0064b359f2",
+              "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+              "0x11a4db9"
+            ],
+            "id": 1
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": "0x0000000000000000000000000288fba0bf19072d30490a0f3c81cd9b0634258a"
+          },
+          "request_sha256": "13e70658073b969b0d9119720a501cffc4dc887924542b559677d7b76d821f7b",
+          "response_sha256": "8bd7c5346f59c5ed1d9ba8a10227b399b96200d8c655009728b79bc4588e5d51"
+        }
+      ],
+      "original_sample_id": "bsc_0x0288fba0bf19072d30490a0f3c81cd9b0634258a.sol",
+      "original_summary": "Tại block PoC `18501049`, EIP-1967 slot của proxy `0xA8987285E100A8b557F06A7889F79E0064b359f2` trỏ đúng về `0x0288…` (hiện đã nâng cấp lên bản vá `0xb131…`). File `.sol` dòng 1866 là `) external  {` (Notion chép dư từ `external`)."
+    },
+    {
+      "sample_id": "bsc_0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a.sol",
+      "project": "SafeMoon",
+      "source_address": "0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a",
+      "source_sha256": "0caa6dedc7832391f843c5815c58c8aac59f07457bb399ccaaac31ae64c4a213",
+      "poc_sha256": "0aa30c52a964fa9c01de0ff0e15a49aae0faab8b6cb5ae27c49441ed735f2ed0",
+      "block_number": 26864889,
+      "entrypoint_address": "0x42981d0bfbaf196529376ee702f2a9eb9092fcb5",
+      "relation_kind": "eip1967",
+      "primary_label": "proxy_impl_at_testBurn",
+      "envelopes": [
+        {
+          "sample": "bsc_0x42981d0bfbaf196529376ee702f2a9eb9092fcb5.sol",
+          "label": "proxy_impl_at_testBurn",
+          "kind": "rpc",
+          "chain": "bsc",
+          "url": "https://bsc-mainnet.public.blastapi.io",
+          "method": "POST",
+          "request": {
+            "jsonrpc": "2.0",
+            "method": "eth_getStorageAt",
+            "params": [
+              "0x42981d0bfbAf196529376EE702F2a9Eb9092fcB5",
+              "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+              "0x199ecf9"
+            ],
+            "id": 1
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": "0x000000000000000000000000eb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a"
+          },
+          "request_sha256": "32e7cb483aaf80b9ad639c8f8278a4b5d1462bcde759304480fb62f46b394bc9",
+          "response_sha256": "0ff9c132b5a5ab8bbef873dfcd151a6b455de27d2f5a0f237c4f13436f704a1d"
+        }
+      ],
+      "original_sample_id": "bsc_0x42981d0bfbaf196529376ee702f2a9eb9092fcb5.sol",
+      "original_summary": "Archive RPC chứng minh tại block hack `testBurn` `26864889`, proxy `0x4298…` trỏ implementation `0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a` (Sourcify `Safemoon.sol:1733` có `burn(address,uint256)` công khai); repo lưu nhầm bản vá sau này `0xa35aae…`."
+    },
+    {
+      "sample_id": "bsc_0x9b9bad4c6513e0ff3fb77c739359d59601c7caff.sol",
+      "project": "Uranium",
+      "source_address": "0x9b9bad4c6513e0ff3fb77c739359d59601c7caff",
+      "source_sha256": "f4067e63e0f8155af82f3dca01d8012e277746f6403dbbd549b71e90a5cc115e",
+      "poc_sha256": "d3c7d96485eafc8aaf71397dae163bd31cac7866e5c6b11aa14ec7a255b11963",
+      "block_number": 6920000,
+      "entrypoint_address": "0xa943ea143cd7e79806d670f4a7cf08f8922a454f",
+      "relation_kind": "factory_getPair",
+      "primary_label": "factory_getPair_at_fork",
+      "envelopes": [
+        {
+          "sample": "bsc_0xa943ea143cd7e79806d670f4a7cf08f8922a454f.sol",
+          "label": "factory_getPair_at_fork",
+          "kind": "rpc",
+          "chain": "bsc",
+          "url": "https://bsc-mainnet.public.blastapi.io",
+          "method": "POST",
+          "request": {
+            "jsonrpc": "2.0",
+            "method": "eth_call",
+            "params": [
+              {
+                "to": "0xA943eA143cd7E79806d670f4a7cf08F8922a454F",
+                "data": "0xe6a43905000000000000000000000000bb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c000000000000000000000000e9e7cea3dedca5984780bafc599bd69add087d56"
+              },
+              "0x699740"
+            ],
+            "id": 1
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": "0x0000000000000000000000009b9bad4c6513e0ff3fb77c739359d59601c7caff"
+          },
+          "request_sha256": "4cd2c0007ac0b9c456c4463f01f4617146f41c9d1a90d9902338ef2f37d62458",
+          "response_sha256": "024ef8c440b624b029e54e5f57befb528a14e4a3f20ca4aa6297eba52b9511f7"
+        }
+      ],
+      "original_sample_id": "bsc_0xa943ea143cd7e79806d670f4a7cf08f8922a454f.sol",
+      "original_summary": "Địa chỉ dataset `0xA943…` là `UraniumFactory`, nhưng 3 dòng lỗi thuộc `UraniumPair.swap` (có sẵn trong file flatten tại dòng 471–473). Gọi on-chain `getPair(WBNB,BUSD)` tại block `6920000` ra đúng Pair `0x9b9bad4c6513e0ff3fb77c739359d59601c7caff`.",
+      "call_data": "0xe6a43905000000000000000000000000bb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c000000000000000000000000e9e7cea3dedca5984780bafc599bd69add087d56"
+    },
+    {
+      "sample_id": "bsc_0x81ef2bc1e02fee5414e46accc6ae14d833eebba0.sol",
+      "project": "PancakeBunny",
+      "source_address": "0x81ef2bc1e02fee5414e46accc6ae14d833eebba0",
+      "source_sha256": "5a368f0d0dec3534844c7405bdcaeb57bc1da8e46acc84a3edeeb356b7715b86",
+      "poc_sha256": "17527a36b6a4efc3128073faf89fc83d4b6bf377e23fd6be58df837559d4f51e",
+      "block_number": 7556330,
+      "entrypoint_address": "0x633e538ecf0bee1a18c2edfe10c4da0d6e71e77b",
+      "relation_kind": "pancake_bunny_vault_minter_oracle",
+      "primary_label": "price_calc_impl_at_fork",
+      "envelopes": [
+        {
+          "sample": "bsc_0x819eea71d3f93bb604816f1797d4828c90219b5d.sol",
+          "label": "vault_minter_at_fork",
+          "kind": "rpc",
+          "chain": "bsc",
+          "url": "https://bsc-mainnet.public.blastapi.io",
+          "method": "POST",
+          "request": {
+            "jsonrpc": "2.0",
+            "method": "eth_call",
+            "params": [
+              {
+                "to": "0x633e538EcF0bee1a18c2EDFE10C4Da0d6E71e77B",
+                "data": "0x07546172"
+              },
+              "0x734cea"
+            ],
+            "id": 1
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": "0x0000000000000000000000008cb88701790f650f273c8bb2cc4c5f439cd65219"
+          },
+          "request_sha256": "c966761eda9beccfb74e4dfda836dab7c246fb9630d04ba358d6e8d9834cbbbc",
+          "response_sha256": "fa7c79a57ad32ef0097e5ae3a2f76231bb28f5d2beff503b60d89e91b16a16aa"
+        },
+        {
+          "sample": "bsc_0x819eea71d3f93bb604816f1797d4828c90219b5d.sol",
+          "label": "minter_proxy_impl_at_fork",
+          "kind": "rpc",
+          "chain": "bsc",
+          "url": "https://bsc-mainnet.public.blastapi.io",
+          "method": "POST",
+          "request": {
+            "jsonrpc": "2.0",
+            "method": "eth_getStorageAt",
+            "params": [
+              "0x8cb88701790f650f273c8bb2cc4c5f439cd65219",
+              "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+              "0x734cea"
+            ],
+            "id": 1
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": "0x000000000000000000000000819eea71d3f93bb604816f1797d4828c90219b5d"
+          },
+          "request_sha256": "c475324f887c4b632d18c5f7713ea21358028b526c8c2c3372da861c8bfa177e",
+          "response_sha256": "afca601855abdced51a128003605b36a2ba1ef0b15b76bb0e31998404898bdbe"
+        },
+        {
+          "sample": "bsc_0x819eea71d3f93bb604816f1797d4828c90219b5d.sol",
+          "label": "price_calc_impl_at_fork",
+          "kind": "rpc",
+          "chain": "bsc",
+          "url": "https://bsc-mainnet.public.blastapi.io",
+          "method": "POST",
+          "request": {
+            "jsonrpc": "2.0",
+            "method": "eth_getStorageAt",
+            "params": [
+              "0x542c06a5dc3f27e0fbDc9FB7BC6748f26d54dDb0",
+              "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+              "0x734cea"
+            ],
+            "id": 1
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": "0x00000000000000000000000081ef2bc1e02fee5414e46accc6ae14d833eebba0"
+          },
+          "request_sha256": "ed59c8bf26da4630e3a4cf7edd71a4c3fc7f37c09cd0301bec4f54acd7786f91",
+          "response_sha256": "77a445727a0d200accbbe4e21617a2b72add8471494ab4814d00aae9f5ffd779"
+        }
+      ],
+      "original_sample_id": "bsc_0x819eea71d3f93bb604816f1797d4828c90219b5d.sol",
+      "original_summary": "Archive RPC tại block `7556330` xác nhận `0x819e…` là implementation của `BunnyMinterV2` nhưng proxy oracle `0x542c06…` thực tế lúc đó trỏ tới `PriceCalculatorBSCV1` (`0x81ef2bc1e02fee5414e46accc6ae14d833eebba0`, dùng `reserve0`/`reserve1` trên Sourcify), còn dòng 1614 trong file `.sol` đang lưu chỉ là file cũ `PriceCalculatorBSC.sol` được import trong bundle.",
+      "minter_implementation": "0x819eea71d3f93bb604816f1797d4828c90219b5d",
+      "oracle_proxy_from_saved_minter_source": "0x542c06a5dc3f27e0fbDc9FB7BC6748f26d54dDb0",
+      "static_hop_limitation": "Oracle proxy address comes from the retained verified minter source; raw requests prove vault/minter and oracle implementation at the fork. No compiled-runtime equality claim."
+    },
+    {
+      "sample_id": "opt_0x7100cbca885905f922a19006cf7fd5d0e1bbb26c.sol",
+      "project": "HundredFinance",
+      "source_address": "0x7100cbca885905f922a19006cf7fd5d0e1bbb26c",
+      "source_sha256": "0a30b0ee16668f5335315dec0c0287ec8a15f870f811df14e15deb6d4374bcab",
+      "poc_sha256": "8b9068a3b9474214880a128ccc8f3729e8ebbf7d4d88a42f0706ed8ccae8ea90",
+      "block_number": 90760765,
+      "entrypoint_address": "0x35594e4992dfefcb0c20ec487d7af22a30bdec60",
+      "relation_kind": "implementation_getter",
+      "primary_label": "hwbtc_impl_at_fork",
+      "envelopes": [
+        {
+          "sample": "opt_0x7100cbca885905f922a19006cf7fd5d0e1bbb26c.sol",
+          "label": "hwbtc_impl_at_fork",
+          "kind": "rpc",
+          "chain": "opt",
+          "url": "https://mainnet.optimism.io",
+          "method": "POST",
+          "request": {
+            "jsonrpc": "2.0",
+            "method": "eth_call",
+            "params": [
+              {
+                "to": "0x35594E4992DFefcB0C20EC487d7af22a30bDec60",
+                "data": "0x5c60da1b"
+              },
+              "0x568e63d"
+            ],
+            "id": 1
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "result": "0x0000000000000000000000007100cbca885905f922a19006cf7fd5d0e1bbb26c",
+            "id": 1
+          },
+          "request_sha256": "1db47bf22c8e8ca5933f518f7370c08a718a6d645a3d0a67c07eb906a6190664",
+          "response_sha256": "be7e17c46bbee8166dc3d3652c5ccc53db3a346522fea15f68a68eda76cb591c"
+        }
+      ],
+      "original_sample_id": "opt_0x7100cbca885905f922a19006cf7fd5d0e1bbb26c.sol",
+      "original_summary": "Tại block PoC `90760765`, on-chain `hWBTC.implementation()` trả về chính xác `0x7100cbca…`; Blockscout và file `.sol` dòng 1869 đều là `Exp({mantissa: vars.exchangeRateMantissa})` (Notion viết tắt `Exp(...)`)."
+    },
+    {
+      "sample_id": "eth_0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf.sol",
+      "project": "Rari Capital",
+      "source_address": "0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf",
+      "source_sha256": "479e25ea5797c342704433fcd47cc6b89ad2ebabaaab1dfb042a4752eadc1d41",
+      "poc_sha256": "7ffa961e45cb89fd5144f62f49b8a583e25ab376ea46664620af37bcf819747e",
+      "block_number": 14684813,
+      "entrypoint_address": "0x26267e41ceca7c8e0f143554af707336f27fa051",
+      "relation_kind": "implementation_getter",
+      "primary_label": "feth_impl_at_fork",
+      "envelopes": [
+        {
+          "sample": "eth_0xe16db319d9da7ce40b666dd2e365a4b8b3c18217.sol",
+          "label": "feth_impl_at_fork",
+          "kind": "rpc",
+          "chain": "eth",
+          "url": "https://eth.drpc.org",
+          "method": "POST",
+          "request": {
+            "jsonrpc": "2.0",
+            "method": "eth_call",
+            "params": [
+              {
+                "to": "0x26267e41CeCa7C8E0f143554Af707336f27Fa051",
+                "data": "0x5c60da1b"
+              },
+              "0xe0128d"
+            ],
+            "id": 1
+          },
+          "response": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": "0x000000000000000000000000d77e28a1b9a9cfe1fc2eee70e391c05d25853cbf"
+          },
+          "request_sha256": "c555850fcb13c3554b3dc8343c935dd5f92369671fa5783edcc9a6236dc6db81",
+          "response_sha256": "77a915904dfd6fb9704a29093f4c6f785f9d7e5712cfb4230a4dc956e8e039b6"
+        }
+      ],
+      "original_sample_id": "eth_0xe16db319d9da7ce40b666dd2e365a4b8b3c18217.sol",
+      "original_summary": "Địa chỉ dataset `0xe16d…` là `Comptroller`, nhưng archive RPC tại block `14684813` chứng minh PoC tấn công `fETH_127` (impl `CEtherDelegate` `0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf`) và `fusdc_127` (`0x67db14e73c2dce786b5bbbfa4d010deab4bbfcf9`). Blockscout xác nhận `CToken.sol:812` của `0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf` chứa dòng lỗi `2335`."
+    },
+    {
+      "sample_id": "eth_0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929.sol",
+      "project": "GoodDollar",
+      "source_address": "0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929",
+      "source_sha256": "a7bf596d16bb3f63ea97ad81a93474415bcda2a946e79de63ff8bcc83dc2b4dc",
+      "poc_sha256": "2ddcd07ca2e68e35b77917276938b2a28a9203045951d3050ecdb310b0efacba",
+      "block_number": 18802014,
+      "entrypoint_address": "0x0c6c80d2061afa35e160f3799411d83bdeea0a5a",
+      "relation_kind": "eip1967",
+      "primary_label": "proxy_impl_at_fork",
+      "envelopes": [
+        {
+          "sample": "eth_0x0c6c80d2061afa35e160f3799411d83bdeea0a5a.sol",
+          "label": "proxy_impl_at_fork",
+          "kind": "rpc",
+          "chain": "eth",
+          "url": "https://eth.drpc.org",
+          "method": "POST",
+          "request": {
+            "jsonrpc": "2.0",
+            "method": "eth_getStorageAt",
+            "params": [
+              "0x0c6c80d2061afa35e160f3799411d83bdeea0a5a",
+              "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+              "0x11ee55e"
+            ],
+            "id": 1
+          },
+          "response": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": "0x0000000000000000000000004a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929"
+          },
+          "request_sha256": "097a7ef17d478fb4648d4836cffc07e2bb3a5bf68c0b9acca7c770758be74af5",
+          "response_sha256": "02b9c57cd1f3647c7a72c839ae863eb54b823f650cb39fd4344b5f8ddac82c9b"
+        }
+      ],
+      "original_sample_id": "eth_0x0c6c80d2061afa35e160f3799411d83bdeea0a5a.sol",
+      "original_summary": "Archive RPC tại block hack `18802014` và log `Upgraded` chứng minh proxy `0x0c6c…` đang dùng implementation `0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929` (không có `nonReentrant`), đến block `22,165,594` mới nâng cấp lên `0xaacbaab8571cbeceb46ba85b5981efdb8928545e` (bản có `nonReentrant` đang lưu)."
+    },
+    {
+      "sample_id": "arb_0x7b8b944ab2f24c829504a7a6d70fce5298f2147c.sol",
+      "project": "PredyFinance",
+      "source_address": "0x7b8b944ab2f24c829504a7a6d70fce5298f2147c",
+      "source_sha256": "d5365be434940efc428a4b42be4486846c9c4d5513263502910c48d6828bd046",
+      "poc_sha256": "bdbb450f4647d99bca59f8e5dfd83e7ff5db47c084680f179bda3c5987529ade",
+      "block_number": 211107441,
+      "entrypoint_address": "0x9215748657319b17fecb2b5d086a3147bfbc8613",
+      "relation_kind": "eip1967",
+      "primary_label": "poc_proxy_impl_at_fork",
+      "envelopes": [
+        {
+          "sample": "arb_0x7b8b944ab2f24c829504a7a6d70fce5298f2147c.sol",
+          "label": "poc_proxy_impl_at_fork",
+          "kind": "rpc",
+          "chain": "arb",
+          "url": "https://arb-pokt.nodies.app",
+          "method": "POST",
+          "request": {
+            "jsonrpc": "2.0",
+            "method": "eth_getStorageAt",
+            "params": [
+              "0x9215748657319B17fecb2b5D086A3147BFBC8613",
+              "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+              "0xc953e71"
+            ],
+            "id": 1
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": "0x0000000000000000000000007b8b944ab2f24c829504a7a6d70fce5298f2147c"
+          },
+          "request_sha256": "180a758467919c1dc6be4a5ee8072da7f4ab387dba5494254c485c000e3aacaf",
+          "response_sha256": "2d323cefc7be2789e934a0c13064e3f1b69ba1659fb5e692d41c6ed740a63c93"
+        }
+      ],
+      "original_sample_id": "arb_0x7b8b944ab2f24c829504a7a6d70fce5298f2147c.sol",
+      "original_summary": "Tại block `211107441`, proxy PoC `0x9215748657319B17fecb2b5D086A3147BFBC8613` trỏ đúng `PredyPool` (`0x7b8b…`) và bytecode on-chain lúc đó link cứng library `TradeLogic` (`0xde12aa19734dacbd34cedde14f8290a70a85537f`, khớp Sourcify `stdJsonInput`). Cả 3 marker khớp dòng 7175, 7194, 7217."
+    },
+    {
+      "sample_id": "arb_0x58637aaac44e2a2f190d9e1976e236d86d691542.sol",
+      "project": "MixedSwapRouter",
+      "source_address": "0x58637aaac44e2a2f190d9e1976e236d86d691542",
+      "source_sha256": "d7696ac3ef161962b8677cb9862b2af238cb0817629e3d67c276afa7f32f09a0",
+      "poc_sha256": "2269ea33e2814e6dc5ff60a61df8cd193030858d342670932e0f7688a861efa2",
+      "block_number": 216881055,
+      "entrypoint_address": "0xe3e98241cb99af7a452e94b9cf219aaa766e0869",
+      "relation_kind": "eip1967",
+      "primary_label": "poc_proxy_impl_at_fork",
+      "envelopes": [
+        {
+          "sample": "arb_0x58637aaac44e2a2f190d9e1976e236d86d691542.sol",
+          "label": "poc_proxy_impl_at_fork",
+          "kind": "rpc",
+          "chain": "arb",
+          "url": "https://arb-pokt.nodies.app",
+          "method": "POST",
+          "request": {
+            "jsonrpc": "2.0",
+            "method": "eth_getStorageAt",
+            "params": [
+              "0xE3E98241CB99AF7a452e94B9cf219aAa766e0869",
+              "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+              "0xced579f"
+            ],
+            "id": 1
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": "0x00000000000000000000000058637aaac44e2a2f190d9e1976e236d86d691542"
+          },
+          "request_sha256": "cdf801df54ca86aeca4ce3d741327d250aa8cdd8fcbc0065d65d29f2caa994dd",
+          "response_sha256": "e0fc991c4452e1529d5fff93cda3600409044054a816b16443bbeb880cd8c11e"
+        }
+      ],
+      "original_sample_id": "arb_0x58637aaac44e2a2f190d9e1976e236d86d691542.sol",
+      "original_summary": "Tại block PoC `216881055` (và `latest`), proxy `0xE3E98241CB99AF7a452e94B9cf219aAa766e0869` trỏ đúng về `0x5863…`. Hai marker chính (`2474`, `2620`) khớp duy nhất; marker thứ 2 (`data.`) chỉ bị ngắn nên khớp 8 chỗ trong `_processV3Callback`."
+    },
+    {
+      "sample_id": "arb_0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b.sol",
+      "project": "Rico",
+      "source_address": "0xc6d7b37fe18a3dd007f9b1c3b339b8c6043b3ccf",
+      "source_sha256": "a24384ea6d136a02419ea859be40072987f0ca21e986821743704cb7a6909cdc",
+      "poc_sha256": "91e171d0d885f40925edef2dd40532ec80f67aeec37f79ca59b7e1dc1cdd934e",
+      "block_number": 202973712,
+      "entrypoint_address": "0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b",
+      "relation_kind": "diamond_flash_selector",
+      "primary_label": "diamond_facetAddress_flash_at_fork",
+      "envelopes": [
+        {
+          "sample": "arb_0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b.sol",
+          "label": "diamond_facetAddress_flash_at_fork",
+          "kind": "rpc",
+          "chain": "arb",
+          "url": "https://arb-pokt.nodies.app",
+          "method": "POST",
+          "request": {
+            "jsonrpc": "2.0",
+            "method": "eth_call",
+            "params": [
+              {
+                "to": "0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b",
+                "data": "0xcdffacc6a0a7930a00000000000000000000000000000000000000000000000000000000"
+              },
+              "0xc192210"
+            ],
+            "id": 1
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": "0x000000000000000000000000c6d7b37fe18a3dd007f9b1c3b339b8c6043b3ccf"
+          },
+          "request_sha256": "dc1564b43fda727890eccf3c5422f2cc9ef7b221a55a6acd4f74c4422fe8d8ef",
+          "response_sha256": "e057fb7bbf5e04cf2db4e7ec2087443bd2c0e1fcda8d77ad202bb83a2b9201f9"
+        }
+      ],
+      "original_sample_id": "arb_0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b.sol",
+      "original_summary": "Archive RPC tại block PoC `202973712` chứng minh `BankDiamond.facetAddress(0xa0a7930a)` và `facets()` đều định tuyến `flash(address,bytes)` tới đúng `Vat` (`0xc6d7b37fe18a3dd007f9b1c3b339b8c6043b3ccf`), cùng receipt giao dịch hack block `202973713` (`status=0x1`). Dòng lỗi 1038 khớp chính xác."
+    }
+  ]
+}

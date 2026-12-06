@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-06T05:51:26.039680+00:00",
+  "scope": "Offline re-audit and correction of PR4; no compile, exploit replay or promotion.",
+  "results": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "_tools/build_notion_taxonomy_proposal.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"passed\", \"total\": 265, \"proposed\": 160, \"non_exported\": 105, \"reject_code_contradicts_notion\": 2, \"hold_compile\": 43, \"proposed_from_01_verified_55\": 53, \"proposed_from_expansion_15\": 12, \"proposed_from_remaining_195\": 95, \"proposed_label_positions\": 328, \"categories\": {\"access_control\": 49, \"arbitrary_call\": 17, \"bad_randomness\": 6, \"business_logic_flaw\": 10, \"dos\": 1, \"insufficient_validation\": 9, \"math\": 4, \"miscalculation\": 13, \"misconfiguration\": 1, \"precision\": 3, \"price_manipulation\": 4, \"reentrancy\": 23, \"rounding\": 1, \"sandwich\": 4, \"slippage\": 5, \"under_overflow\": 9, \"uninitialized\": 1}, \"statuses\": {\"excluded_duplicate_incident\": 16, \"excluded_duplicate_source\": 3, \"hold_binding\": 9, \"hold_compile\": 43, \"hold_scope\": 11, \"hold_taxonomy\": 3, \"proposed\": 160, \"reject_code_contradicts_notion\": 2, \"reject_offchain_key_compromise\": 2, \"reject_patched_source\": 5, \"reject_proxy_stub\": 2, \"reject_wrong_target\": 9}, \"historical_rpc_address_relations_validated\": 19, \"legacy_address_relations_validated\": 10, \"proposed_source_binding_scopes\": {\"direct_static_literal\": 132, \"retained_archive_relation\": 19, \"retained_legacy_archive_relation\": 9}, \"proposed_label_origins\": {\"notion_root_cause_fallback_domain_only_type\": 1, \"notion_type\": 61, \"notion_type_or_root_cause\": 66, \"poc_readme_no_notion_page\": 32}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_notion_taxonomy_proposal.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_comments_and_padded_integer_addresses (test_notion_taxonomy_proposal.NotionTaxonomyProposalTests.test_comments_and_padded_integer_addresses) ... ok\ntest_complete_265_partition_and_160_proposals (test_notion_taxonomy_proposal.NotionTaxonomyProposalTests.test_complete_265_partition_and_160_proposals) ... ok\ntest_duplicate_or_missing_identity_is_rejected (test_notion_taxonomy_proposal.NotionTaxonomyProposalTests.test_duplicate_or_missing_identity_is_rejected) ... ok\ntest_header_and_comment_lines_are_rejected (test_notion_taxonomy_proposal.NotionTaxonomyProposalTests.test_header_and_comment_lines_are_rejected) ... ok\ntest_imported_audit_and_held_identity_cannot_be_silently_replaced (test_notion_taxonomy_proposal.NotionTaxonomyProposalTests.test_imported_audit_and_held_identity_cannot_be_silently_replaced) ... ok\ntest_legacy_relation_result_is_validated (test_notion_taxonomy_proposal.NotionTaxonomyProposalTests.test_legacy_relation_result_is_validated) ... ok\ntest_locked_baselines_untouched_and_unapproved_flags (test_notion_taxonomy_proposal.NotionTaxonomyProposalTests.test_locked_baselines_untouched_and_unapproved_flags) ... ok\ntest_missing_poc_marker_is_rejected (test_notion_taxonomy_proposal.NotionTaxonomyProposalTests.test_missing_poc_marker_is_rejected) ... ok\ntest_previous_47_cases_are_included_not_added_twice (test_notion_taxonomy_proposal.NotionTaxonomyProposalTests.test_previous_47_cases_are_included_not_added_twice) ... ok\ntest_raw_rpc_bindings_block_hex_and_all_19_targets (test_notion_taxonomy_proposal.NotionTaxonomyProposalTests.test_raw_rpc_bindings_block_hex_and_all_19_targets) ... ok\ntest_raw_rpc_result_and_request_are_checked_beyond_match_flag (test_notion_taxonomy_proposal.NotionTaxonomyProposalTests.test_raw_rpc_result_and_request_are_checked_beyond_match_flag) ... ok\ntest_rejected_and_compile_held_cannot_export_lines (test_notion_taxonomy_proposal.NotionTaxonomyProposalTests.test_rejected_and_compile_held_cannot_export_lines) ... ok\ntest_schema_paths_and_no_domain_tags_in_categories (test_notion_taxonomy_proposal.NotionTaxonomyProposalTests.test_schema_paths_and_no_domain_tags_in_categories) ... ok\ntest_unproven_indirect_callers_cannot_return_to_export (test_notion_taxonomy_proposal.NotionTaxonomyProposalTests.test_unproven_indirect_callers_cannot_return_to_export) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 22.649s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_semantic_proposal.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_duplicate_or_missing_identity_is_rejected (test_semantic_proposal.SemanticProposalTests.test_duplicate_or_missing_identity_is_rejected) ... ok\ntest_export_is_disjoint_from_all_held_cases (test_semantic_proposal.SemanticProposalTests.test_export_is_disjoint_from_all_held_cases) ... ok\ntest_header_and_commented_out_auth_are_never_body_labels (test_semantic_proposal.SemanticProposalTests.test_header_and_commented_out_auth_are_never_body_labels) ... ok\ntest_held_case_cannot_silently_acquire_export_lines (test_semantic_proposal.SemanticProposalTests.test_held_case_cannot_silently_acquire_export_lines) ... ok\ntest_locked_input_changes_are_rejected_before_export (test_semantic_proposal.SemanticProposalTests.test_locked_input_changes_are_rejected_before_export) ... ok\ntest_missing_poc_evidence_is_rejected (test_semantic_proposal.SemanticProposalTests.test_missing_poc_evidence_is_rejected) ... ok\ntest_multiple_findings_and_source_only_branches_are_distinguished (test_semantic_proposal.SemanticProposalTests.test_multiple_findings_and_source_only_branches_are_distinguished) ... ok\ntest_reproduction_has_no_promotion_or_baseline_writes (test_semantic_proposal.SemanticProposalTests.test_reproduction_has_no_promotion_or_baseline_writes) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 7.156s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_expansion_review.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_airdrop_kind_requires_selection_and_balance_overwrite_evidence (test_expansion_review.ExpansionReviewTests.test_airdrop_kind_requires_selection_and_balance_overwrite_evidence) ... ok\ntest_category_correction_and_baseline_separation (test_expansion_review.ExpansionReviewTests.test_category_correction_and_baseline_separation) ... ok\ntest_duplicate_review_identity_is_rejected (test_expansion_review.ExpansionReviewTests.test_duplicate_review_identity_is_rejected) ... ok\ntest_header_and_comment_cannot_replace_reviewed_statement (test_expansion_review.ExpansionReviewTests.test_header_and_comment_cannot_replace_reviewed_statement) ... ok\ntest_missing_poc_anchor_is_not_treated_as_evidence (test_expansion_review.ExpansionReviewTests.test_missing_poc_anchor_is_not_treated_as_evidence) ... ok\ntest_only_supported_reviewed_cases_are_exported (test_expansion_review.ExpansionReviewTests.test_only_supported_reviewed_cases_are_exported) ... ok\ntest_population_is_partitioned_without_promoting_availability (test_expansion_review.ExpansionReviewTests.test_population_is_partitioned_without_promoting_availability) ... ok\ntest_snapshot_changes_are_rejected (test_expansion_review.ExpansionReviewTests.test_snapshot_changes_are_rejected) ... ok\ntest_unresolved_binding_cannot_be_exported (test_expansion_review.ExpansionReviewTests.test_unresolved_binding_cannot_be_exported) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 17.893s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "dataset_bundles_2026-12-05/01_verified/verify.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"schema_path_source_hash_checks\": \"passed\", \"ground_truth_counts\": {\"ground_truth_with_declarations.json\": 55, \"ground_truth_body_only.json\": 33, \"final.json\": 33}, \"inventory_cases\": 55, \"label_scope\": \"Annotation đã đối chiếu, đã lọc các vấn đề đã biết; chưa kiểm chứng ngữ nghĩa toàn bộ\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "dataset_bundles_2026-12-05/02_ai_labels_need_verification/verify.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"schema_path_source_hash_checks\": \"passed\", \"ground_truth_counts\": {\"ground_truth_ai_candidates.json\": 101}, \"inventory_cases\": 101, \"label_scope\": \"Nhãn tay do AI gán, cần xác minh; không dùng như ground truth đã xác nhận\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/verify.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"schema_path_source_hash_checks\": \"passed\", \"ground_truth_counts\": {\"ground_truth_review_candidates.json\": 109}, \"inventory_cases\": 109, \"label_scope\": \"Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "dataset_bundles_2026-12-05/04_no_ground_truth/verify.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"schema_path_source_hash_checks\": \"passed\", \"ground_truth_counts\": {\"ground_truth.json\": 0}, \"inventory_cases\": 41, \"label_scope\": \"Chưa có nhãn ground truth; không phải mẫu âm tính/contract an toàn\"}\n",
+      "stderr": ""
+    }
+  ],
+  "all_passed": true,
+  "validated_files_sha256": {
+    "README.md": "8e8587f0c7ec4842740ea9d386a4da1434011b5470e019b4b8c728c0c75e38c5",
+    "_tools/build_notion_taxonomy_proposal.py": "408a21e0a1a15469833684d28e9b7825815bce5238f8ed763d94f4f313be12eb",
+    "_tools/capture_historical_bindings.py": "e4c91804c104a5e157da6152895514aa9021e394c10b396bf9d3b3c2ecc5eac7",
+    "_tools/validate_historical_bindings.py": "07369a32044d6d6bdb89d6c4bfb7efe3e8bfeef892ba0e021c8827278e3724e8",
+    "_tools/validate_proposal_binding.py": "de6fd8b5eecac40079df55d8713fa3653481cf5910a16527e2e3accc6d7e4ff6",
+    "dataset_bundles_2026-12-05/ground_truth_notion_taxonomy_proposed.json": "12467e509a79c620cf8b56ffec596709ba410d812b5b1abdfc2a967b713432f3",
+    "labels/notion_taxonomy_policy_2026-12-06.json": "fb661a511be2d6eca38a4a5bc605135d8e64fb781f927c2b5026ea082e0b3c8b",
+    "labels/notion_taxonomy_review_2026-12-06.json": "bbeeb31a63d44113eca6b37c49501b92e6cd8807dd56f57846a13e0ad06438d9",
+    "report/notion_taxonomy_2026-12-06/README.txt": "16376d85dfe4ed02e3ce49abac25722eb4e80dd81a17c654356efc893afad99b",
+    "report/notion_taxonomy_2026-12-06/historical_bindings_raw.json": "832883a6f9e57188d0c827a5c42ff910d42ff09e35f5fb5af1b60857bbe4e3d6",
+    "report/notion_taxonomy_2026-12-06/imported_audits/audit_102_results.json": "c36703e7be3e77e183b6dfeabf2d982e155e16bf937722e8b2cb963fa6f2b31f",
+    "report/notion_taxonomy_2026-12-06/imported_audits/hold_compile_40.json": "cfb825eeda08f8b445982ebe063ec6fab4d29af2527c6457cb6873dfc86bbf6d",
+    "report/notion_taxonomy_2026-12-06/imported_audits/non_export_53.json": "c36adead1dc6a086bf3d03e40ab6b07ccef85a0c18bbfd2bcebf327a04c113ca",
+    "report/notion_taxonomy_2026-12-06/legacy_binding_relations.json": "65111dd322a4768e3c98063b2c5858deb0ff934c509dfb4b8f6358d88e68b98e",
+    "report/notion_taxonomy_2026-12-06/manual_check.csv": "015a839fa594283a8636ae7b06f62b96dba8dd152dd9e6a2d436cdf69e1625f5",
+    "report/notion_taxonomy_2026-12-06/non_exported.json": "e49012e35ace12f92a3646e77ccf25b6ebd04e3d7bf8f1862f4fda8d7205bfda",
+    "report/notion_taxonomy_2026-12-06/proposal_manifest.json": "5fd6fdc2682d706cfbd665036f2d1d7969d4917cd7731e915ba6b2152f23d095",
+    "report/notion_taxonomy_2026-12-06/reaudit_results.json": "29cd7537cee43db5b4c6b090140a1c779d404ca1448ea4a288c892fb20e49131",
+    "report/notion_taxonomy_2026-12-06/review.csv": "8b7432fd31519697cbd141f45ea4c916689529ac28391f2ebc5b0dca5a14aa20",
+    "report/notion_taxonomy_2026-12-06/review.json": "7c9b6bacfaf0a073482190134d1f848d8ec243282302dc50279cec2a08469ccc",
+    "report/notion_taxonomy_2026-12-06/summary.json": "2f474dbee4e369a0da3447c50e15bf5c024ec777985b8dcf4988ce927445f0b7",
+    "tests/test_notion_taxonomy_proposal.py": "63082ee4b7d967b4fff7831a16e977b4255730cc4e3758ea412666b88fbd2d95"
+  },
+  "compile_rerun": false,
+  "exploit_replayed": false,
+  "promotion_performed": false,
+  "post_validation_formatting": "CSV uses LF with UTF-8 BOM. Corrected stale DualPools wording after confirming cached PoC availability; status/counts unchanged. Reran builder --check and all 14 Notion tests. Other six check results remain valid against unchanged implementation and protected inputs."
+}

@@ -2,6 +2,18 @@
 
 Source smart contract đã verify từ Etherscan, phân tích Notion DeFi Hacks Analysis và PoC của SunWeb3Sec/DeFiHackLabs. Dữ liệu gốc có 325 dòng, 307 contract duy nhất thuộc 283 vụ; 187 dòng bị bỏ qua tương ứng 166 vụ. Lọc theo 9 loại lỗi; `short_addresses` chưa có mẫu.
 
+## Đề xuất primary taxonomy theo Notion — rà lại 265 case
+
+Bản mới nhất trong [PR #4](https://github.com/phuclam1908/DeFiHackLabs-dataset/pull/4) xuất riêng **160 mẫu / 328 vị trí** tại [ground_truth_notion_taxonomy_proposed.json](dataset_bundles_2026-12-05/ground_truth_notion_taxonomy_proposed.json). Phạm vi là **265 ID** thuộc ba bộ 01/02/03; **105 ID không xuất**: 43 hold_compile, 9 hold_binding, 11 hold_scope, 3 hold_taxonomy, 19 exclusions trùng source/sự cố và 20 rejects. Exclusion không phải nhãn an toàn/âm tính.
+
+Lượt rà lại thay thế con số 166/342 trước đó: SumerMoney, XocolatlLiquidator, SubQuerySettings, WaleCoin, ArcadiaFi và SMOOFSStaking được chuyển sang hold_binding vì chưa nối đủ caller trong PoC với source tại block fork. JPulsepot đổi [1945,2019] thành [2019,2020], giữ lệnh swap và amountOutMin=0 thay cho dòng chỉ khởi tạo biến router.
+
+Đọc [bảng kiểm tay 265 ID](report/notion_taxonomy_2026-12-06/manual_check.csv), [hồ sơ chi tiết](report/notion_taxonomy_2026-12-06/review.json), [các mẫu chưa xuất và evidence thiếu](report/notion_taxonomy_2026-12-06/non_exported.json) và [policy](labels/notion_taxonomy_policy_2026-12-06.json). Mỗi mẫu xuất một primary category snake_case; Type/Root của Notion giữ nguyên. **128** mẫu dùng Notion cache, **32** dùng PoC/README fallback được ghi riêng.
+
+Source/PoC hashes, dòng body, compile cũ đúng source/flags và request/response lịch sử được kiểm tra offline. **132** đề xuất có source address trực tiếp trong phần code PoC; **28** dùng quan hệ archive đã lưu (19 hồ sơ hiện tại cộng 9 hồ sơ legacy khác). Các legacy envelopes cần thiết đã đóng gói trong [legacy_binding_relations.json](report/notion_taxonomy_2026-12-06/legacy_binding_relations.json); Rico có thêm bằng chứng định tuyến flash selector từ legacy, ngoài facet membership của capture mới. Không đồng nhất các quan hệ này với full source/runtime bytecode equality.
+
+**160 mẫu đã bao gồm 47 ID DASP trước đó**. `final.json` vẫn 33; các GT DASP cũ, source Solidity và manifest bundle giữ nguyên. Không compile lại, replay PoC hoặc promote. Đây là đề xuất chờ review, chưa có human approval.
+
 ## Hồ sơ rà source–line–PoC — 2026-12-06
 
 Hai PR đề xuất tách khỏi GT đang dùng, cùng dựa trên baseline `1e9a20a`:
