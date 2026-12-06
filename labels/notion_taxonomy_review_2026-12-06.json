@@ -6,13 +6,13 @@
   "human_approved": false,
   "expected_counts": {
     "total": 265,
-    "proposed": 166,
-    "non_exported": 99,
+    "proposed": 160,
+    "non_exported": 105,
     "reject_code_contradicts_notion": 2,
     "hold_compile": 43,
     "proposed_from_01_verified_55": 53,
     "proposed_from_expansion_15": 12,
-    "proposed_from_remaining_195": 101
+    "proposed_from_remaining_195": 95
   },
   "locked_inputs": {
     "dataset_bundles_2026-12-05/01_verified/final.json": "6973bf2975172ebd4a2b287cb47c42ba37a42fe90dae8d1fc8d79307972a25ac",
@@ -477,15 +477,12 @@
       "project": "SumerMoney",
       "source_batch": "remaining_195",
       "prior_cohort": "03_missing_evidence_manual_review",
-      "status": "proposed",
-      "notion_category": "reentrancy",
+      "status": "hold_binding",
+      "notion_category": null,
       "notion_type_raw": "Reentrancy,Manipulation",
       "notion_root_cause_raw": "Reentrancy to Cause Exchange Rate Manipulation",
       "label_source_origin": "notion_type_or_root_cause",
-      "proposed_lines": [
-        3455,
-        3458
-      ],
+      "proposed_lines": [],
       "root_lines": [
         3455
       ],
@@ -503,12 +500,26 @@
       ],
       "counterevidence": "None; repayBorrowBehalf lacks nonReentrant and executes the refund call before repayBorrowBehalfInternal acquires the lock and updates totalBorrows.",
       "historical_binding_ref": null,
-      "note": "Notion tags Reentrancy; refunding msg.sender before repayBorrowBehalfInternal allows re-entering at an inflated exchange rate.",
+      "note": "Notion tags Reentrancy; refunding msg.sender before repayBorrowBehalfInternal allows re-entering at an inflated exchange rate. Reaudit: PoC executes 0x7b5969bb51fa3b002579d7ee41a454ac691716dc; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 13076768.",
       "audit_origin": {
         "file": "report/notion_taxonomy_2026-12-06/imported_audits/audit_102_results.json",
         "sample_id": "base_0x23811c17bac40500decd5fb92d4feb972ae1e607.sol",
         "imported_status": "proposed",
         "reviewer": "Prior paused independent audit; continuation validates source/line/PoC and recorded constraints."
+      },
+      "evidence_gap": "PoC executes 0x7b5969bb51fa3b002579d7ee41a454ac691716dc; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 13076768.",
+      "binding_candidate": {
+        "entrypoint": "0x7b5969bb51fa3b002579d7ee41a454ac691716dc",
+        "fork_block": 13076768
+      },
+      "not_a_negative_label": true,
+      "reaudit_previous_proposal": {
+        "status": "proposed",
+        "category": "reentrancy",
+        "lines": [
+          3455,
+          3458
+        ]
       }
     },
     {
@@ -812,16 +823,12 @@
       "project": "XocolatlLiquidator",
       "source_batch": "remaining_195",
       "prior_cohort": "02_ai_labels_need_verification",
-      "status": "proposed",
-      "notion_category": "insufficient_validation",
+      "status": "hold_binding",
+      "notion_category": null,
       "notion_type_raw": "",
       "notion_root_cause_raw": "",
       "label_source_origin": "poc_readme_no_notion_page",
-      "proposed_lines": [
-        1532,
-        1540,
-        1664
-      ],
+      "proposed_lines": [],
       "root_lines": [
         1532,
         1540
@@ -839,12 +846,27 @@
       ],
       "counterevidence": "None; AccountLiquidator never validates houseOfReserve against assetsAccountant.isARegisteredHouse or houseOfReserves.",
       "historical_binding_ref": null,
-      "note": "No Notion page; PoC supplies fake HouseOfReserve pointing to real reserveTokenIDs with a minimal price to seize collateral at zero cost.",
+      "note": "No Notion page; PoC supplies fake HouseOfReserve pointing to real reserveTokenIDs with a minimal price to seize collateral at zero cost. Reaudit: PoC executes 0x4b75fb5b0d323672fc6eac5afbf487ae4c2ff6de; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 43801482.",
       "audit_origin": {
         "file": "report/notion_taxonomy_2026-12-06/imported_audits/audit_102_results.json",
         "sample_id": "base_0xeab948ec7ce3f403b63787ba3884aaf43d07ca9c.sol",
         "imported_status": "proposed",
         "reviewer": "Prior paused independent audit; continuation validates source/line/PoC and recorded constraints."
+      },
+      "evidence_gap": "PoC executes 0x4b75fb5b0d323672fc6eac5afbf487ae4c2ff6de; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 43801482.",
+      "binding_candidate": {
+        "entrypoint": "0x4b75fb5b0d323672fc6eac5afbf487ae4c2ff6de",
+        "fork_block": 43801482
+      },
+      "not_a_negative_label": true,
+      "reaudit_previous_proposal": {
+        "status": "proposed",
+        "category": "insufficient_validation",
+        "lines": [
+          1532,
+          1540,
+          1664
+        ]
       }
     },
     {
@@ -852,14 +874,12 @@
       "project": "SubQuerySettings",
       "source_batch": "remaining_195",
       "prior_cohort": "03_missing_evidence_manual_review",
-      "status": "proposed",
-      "notion_category": "access_control",
+      "status": "hold_binding",
+      "notion_category": null,
       "notion_type_raw": "",
       "notion_root_cause_raw": "",
       "label_source_origin": "poc_readme_no_notion_page",
-      "proposed_lines": [
-        617
-      ],
+      "proposed_lines": [],
       "root_lines": [
         617
       ],
@@ -876,12 +896,25 @@
       ],
       "counterevidence": "None; Settings inherits OwnableUpgradeable but neither setContractAddress nor setBatchAddress enforces onlyOwner.",
       "historical_binding_ref": null,
-      "note": "No Notion page; PoC overwrites StakingManager and RewardsDistributor via setBatchAddress to drain Staking SQT.",
+      "note": "No Notion page; PoC overwrites StakingManager and RewardsDistributor via setBatchAddress to drain Staking SQT. Reaudit: PoC executes 0x1d1e8c85a2c99575fcb95903c9ad9ae2adea54fc; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 44590468.",
       "audit_origin": {
         "file": "report/notion_taxonomy_2026-12-06/imported_audits/audit_102_results.json",
         "sample_id": "base_0xf282737992da4217bf5f8b6ae621181e84d7d3b9.sol",
         "imported_status": "proposed",
         "reviewer": "Prior paused independent audit; continuation validates source/line/PoC and recorded constraints."
+      },
+      "evidence_gap": "PoC executes 0x1d1e8c85a2c99575fcb95903c9ad9ae2adea54fc; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 44590468.",
+      "binding_candidate": {
+        "entrypoint": "0x1d1e8c85a2c99575fcb95903c9ad9ae2adea54fc",
+        "fork_block": 44590468
+      },
+      "not_a_negative_label": true,
+      "reaudit_previous_proposal": {
+        "status": "proposed",
+        "category": "access_control",
+        "lines": [
+          617
+        ]
       }
     },
     {
@@ -1749,18 +1782,21 @@
       "notion_root_cause_raw": "Incorrect Access Control",
       "label_source_origin": "notion_type_or_root_cause",
       "proposed_lines": [
-        1945,
-        2019
+        2019,
+        2020
       ],
       "root_lines": [
-        1945
+        2019,
+        2020
       ],
       "sink_lines": [
         2002,
         2019,
         2042
       ],
-      "context_lines": [],
+      "context_lines": [
+        1945
+      ],
       "root_cause": "swapProfitFees() is external with no access control (missing onlyOwner() check), allowing an attacker to flash-manipulate the LINK/WBNB pool and trigger swapProfitFees() to swap contract funds into LINK with amountOutMin=0 at the manipulated rate.",
       "static_call_path": "JPulsepot.pancakeV3FlashCallback -> FortuneWheel.swapProfitFees (L1945) -> router.swapExactETHForTokens (L2019)",
       "poc_markers": [
@@ -1770,7 +1806,7 @@
       ],
       "counterevidence": "None. swapProfitFees() lacks any onlyOwner() check (unlike resetRound() at L1914) and executes zero-slippage PancakeSwap swaps on demand.",
       "historical_binding_ref": null,
-      "note": "Unprotected external swapProfitFees() allows any caller to trigger zero-slippage token/BNB/LINK swaps on PancakeSwap inside a flash-loaned pool manipulation.",
+      "note": "Unprotected external swapProfitFees() allows any caller to trigger zero-slippage token/BNB/LINK swaps on PancakeSwap inside a flash-loaned pool manipulation. Reaudit: replace router initialization L1945 with hardcoded amountOutMin=0 at L2020; retain actual swap call L2019.",
       "audit_origin": {
         "file": "report/notion_taxonomy_2026-12-06/imported_audits/audit_102_results.json",
         "sample_id": "bsc_0x384b9fb6e42dab87f3023d87ea1575499a69998e.sol",
@@ -2183,15 +2219,12 @@
       "project": "WaleCoin",
       "source_batch": "remaining_195",
       "prior_cohort": "03_missing_evidence_manual_review",
-      "status": "proposed",
-      "notion_category": "access_control",
+      "status": "hold_binding",
+      "notion_category": null,
       "notion_type_raw": "",
       "notion_root_cause_raw": "",
       "label_source_origin": "poc_readme_no_notion_page",
-      "proposed_lines": [
-        479,
-        502
-      ],
+      "proposed_lines": [],
       "root_lines": [
         479,
         502
@@ -2208,12 +2241,26 @@
       ],
       "counterevidence": "None. initialize() has no initializer guard or access restriction despite the proxy already having non-zero owner and router at the fork block.",
       "historical_binding_ref": null,
-      "note": "Unprotected public initialize(address _dexRouter) allows any caller to reinitialize the live token proxy, take ownership, set a malicious router, and drain BNB via triggerZeusBuyback.",
+      "note": "Unprotected public initialize(address _dexRouter) allows any caller to reinitialize the live token proxy, take ownership, set a malicious router, and drain BNB via triggerZeusBuyback. Reaudit: PoC executes 0x67cea5e25903c3022ebaf99e67e1898f1de6a75e; historical relationship to the saved source implementation is not established by retained raw evidence. Derive the PoC fork block and obtain its implementation-slot proof.",
       "audit_origin": {
         "file": "report/notion_taxonomy_2026-12-06/imported_audits/audit_102_results.json",
         "sample_id": "bsc_0x67cea5e25903c3022ebaf99e67e1898f1de6a75e.sol",
         "imported_status": "proposed",
         "reviewer": "Prior paused independent audit; continuation validates source/line/PoC and recorded constraints."
+      },
+      "evidence_gap": "PoC calls proxy 0x67cea5e25903c3022ebaf99e67e1898f1de6a75e at block 51488106; saved source is implementation 0x904d8c8ac825b70ce893cfdb133899d21e10e8b7. Explorer/config metadata is not a retained historical implementation-slot response.",
+      "binding_candidate": {
+        "entrypoint": "0x67cea5e25903c3022ebaf99e67e1898f1de6a75e",
+        "fork_block": 51488106
+      },
+      "not_a_negative_label": true,
+      "reaudit_previous_proposal": {
+        "status": "proposed",
+        "category": "access_control",
+        "lines": [
+          479,
+          502
+        ]
       }
     },
     {
@@ -8286,16 +8333,12 @@
       "project": "ArcadiaFi",
       "source_batch": "remaining_195",
       "prior_cohort": "03_missing_evidence_manual_review",
-      "status": "proposed",
-      "notion_category": "reentrancy",
+      "status": "hold_binding",
+      "notion_category": null,
       "notion_type_raw": "Reentrancy,Unchecked User Input",
       "notion_root_cause_raw": "vaultManagementAction()",
       "label_source_origin": "notion_type_or_root_cause",
-      "proposed_lines": [
-        1120,
-        1191,
-        1200
-      ],
+      "proposed_lines": [],
       "root_lines": [
         1191
       ],
@@ -8314,12 +8357,27 @@
       ],
       "counterevidence": "None; vaultManagementAction lacks a reentrancy lock, and liquidateVault resets isTrustedCreditorSet and fixedLiquidationCost to 0.",
       "historical_binding_ref": null,
-      "note": "ArcadiaFi Vault.sol vaultManagementAction calls IActionBase(actionHandler).executeAction without reentrancy protection; the attacker reenters liquidateVault() during the action callback to clear trustedCreditor/isTrustedCreditorSet, bypassing the final margin health check.",
+      "note": "ArcadiaFi Vault.sol vaultManagementAction calls IActionBase(actionHandler).executeAction without reentrancy protection; the attacker reenters liquidateVault() during the action callback to clear trustedCreditor/isTrustedCreditorSet, bypassing the final margin health check. Reaudit: PoC executes Factory.createVault(version=1) via 0x00cb53780ea58503d3059fc02ddd596d0be926cb; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 106676494.",
       "audit_origin": {
         "file": "report/notion_taxonomy_2026-12-06/imported_audits/audit_102_results.json",
         "sample_id": "opt_0x13c0ef5f1996b4f119e9d6c32f5e23e8dc313109.sol",
         "imported_status": "proposed",
         "reviewer": "Prior paused independent audit; continuation validates source/line/PoC and recorded constraints."
+      },
+      "evidence_gap": "PoC executes Factory.createVault(version=1) via 0x00cb53780ea58503d3059fc02ddd596d0be926cb; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 106676494.",
+      "binding_candidate": {
+        "entrypoint": "Factory.createVault(version=1) via 0x00cb53780ea58503d3059fc02ddd596d0be926cb",
+        "fork_block": 106676494
+      },
+      "not_a_negative_label": true,
+      "reaudit_previous_proposal": {
+        "status": "proposed",
+        "category": "reentrancy",
+        "lines": [
+          1120,
+          1191,
+          1200
+        ]
       }
     },
     {
@@ -8903,16 +8961,12 @@
       "project": "SMOOFSStaking",
       "source_batch": "remaining_195",
       "prior_cohort": "03_missing_evidence_manual_review",
-      "status": "proposed",
-      "notion_category": "reentrancy",
+      "status": "hold_binding",
+      "notion_category": null,
       "notion_type_raw": "Reentrancy",
       "notion_root_cause_raw": "Reentrancy",
       "label_source_origin": "notion_type_or_root_cause",
-      "proposed_lines": [
-        2149,
-        2151,
-        2152
-      ],
+      "proposed_lines": [],
       "root_lines": [
         2149,
         2152
@@ -8930,12 +8984,27 @@
       ],
       "counterevidence": "None; Withdraw() transfers the ERC721 via safeTransferFrom (L2149) and rewardToken via transfer (L2151) before calling _removeStake(_tokenId) (L2152) and lacks nonReentrant.",
       "historical_binding_ref": null,
-      "note": "SMOOFSStaking MOOVEStaking.sol Withdraw() performs nftCollection.safeTransferFrom and rewardToken.transfer before _removeStake(_tokenId) without a reentrancy lock, enabling onERC721Received reentrancy to repeatedly withdraw carry rewards.",
+      "note": "SMOOFSStaking MOOVEStaking.sol Withdraw() performs nftCollection.safeTransferFrom and rewardToken.transfer before _removeStake(_tokenId) without a reentrancy lock, enabling onERC721Received reentrancy to repeatedly withdraw carry rewards. Reaudit: PoC executes 0x757c2d1ef0942f7a1b9fc1e618aea3a6f3441a3c; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 54056707.",
       "audit_origin": {
         "file": "report/notion_taxonomy_2026-12-06/imported_audits/audit_102_results.json",
         "sample_id": "poly_0x9d6cb01fb91f8c6616e822cf90a4b3d8eb0569c6.sol",
         "imported_status": "proposed",
         "reviewer": "Prior paused independent audit; continuation validates source/line/PoC and recorded constraints."
+      },
+      "evidence_gap": "PoC executes 0x757c2d1ef0942f7a1b9fc1e618aea3a6f3441a3c; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 54056707.",
+      "binding_candidate": {
+        "entrypoint": "0x757c2d1ef0942f7a1b9fc1e618aea3a6f3441a3c",
+        "fork_block": 54056707
+      },
+      "not_a_negative_label": true,
+      "reaudit_previous_proposal": {
+        "status": "proposed",
+        "category": "reentrancy",
+        "lines": [
+          2149,
+          2151,
+          2152
+        ]
       }
     },
     {
@@ -9057,7 +9126,113 @@
   "audit_inputs": {
     "report/notion_taxonomy_2026-12-06/imported_audits/audit_102_results.json": "c36703e7be3e77e183b6dfeabf2d982e155e16bf937722e8b2cb963fa6f2b31f",
     "report/notion_taxonomy_2026-12-06/imported_audits/hold_compile_40.json": "cfb825eeda08f8b445982ebe063ec6fab4d29af2527c6457cb6873dfc86bbf6d",
-    "report/notion_taxonomy_2026-12-06/imported_audits/non_export_53.json": "c36adead1dc6a086bf3d03e40ab6b07ccef85a0c18bbfd2bcebf327a04c113ca"
+    "report/notion_taxonomy_2026-12-06/imported_audits/non_export_53.json": "c36adead1dc6a086bf3d03e40ab6b07ccef85a0c18bbfd2bcebf327a04c113ca",
+    "report/notion_taxonomy_2026-12-06/legacy_binding_relations.json": "65111dd322a4768e3c98063b2c5858deb0ff934c509dfb4b8f6358d88e68b98e"
   },
-  "method": "Merge prior completed static audits with per-case source/line/PoC integrity validation. Hold/exclusion notes are retained audit decisions, not a claim of dynamic reproduction or a fresh independent deep audit of every excluded case."
+  "method": "Merge prior completed static audits with per-case source/line/PoC integrity validation. Hold/exclusion notes are retained audit decisions, not a claim of dynamic reproduction or a fresh independent deep audit of every excluded case.",
+  "reaudit_2026_12_06": {
+    "previous_published_commit": "feb8d4ccb36503fa6b216408823bb5b3188da1da",
+    "scope": "Read source statements, root-cause explanations and PoC anchors for all 166 previous proposals; recheck all 265 identities and retained source/PoC integrity; identify unproven indirect caller bindings.",
+    "changes": [
+      {
+        "project": "SumerMoney",
+        "sample_id": "base_0x23811c17bac40500decd5fb92d4feb972ae1e607.sol",
+        "previous": {
+          "status": "proposed",
+          "category": "reentrancy",
+          "lines": [
+            3455,
+            3458
+          ]
+        },
+        "now": "hold_binding",
+        "reason": "PoC executes 0x7b5969bb51fa3b002579d7ee41a454ac691716dc; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 13076768."
+      },
+      {
+        "project": "XocolatlLiquidator",
+        "sample_id": "base_0xeab948ec7ce3f403b63787ba3884aaf43d07ca9c.sol",
+        "previous": {
+          "status": "proposed",
+          "category": "insufficient_validation",
+          "lines": [
+            1532,
+            1540,
+            1664
+          ]
+        },
+        "now": "hold_binding",
+        "reason": "PoC executes 0x4b75fb5b0d323672fc6eac5afbf487ae4c2ff6de; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 43801482."
+      },
+      {
+        "project": "SubQuerySettings",
+        "sample_id": "base_0xf282737992da4217bf5f8b6ae621181e84d7d3b9.sol",
+        "previous": {
+          "status": "proposed",
+          "category": "access_control",
+          "lines": [
+            617
+          ]
+        },
+        "now": "hold_binding",
+        "reason": "PoC executes 0x1d1e8c85a2c99575fcb95903c9ad9ae2adea54fc; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 44590468."
+      },
+      {
+        "project": "JPulsepot",
+        "sample_id": "bsc_0x384b9fb6e42dab87f3023d87ea1575499a69998e.sol",
+        "previous_lines": [
+          1945,
+          2019
+        ],
+        "proposed_lines": [
+          2019,
+          2020
+        ],
+        "reason": "L1945 only initializes a router variable; L2019-2020 is the permissionless treasury swap with zero minimum output."
+      },
+      {
+        "project": "WaleCoin",
+        "sample_id": "bsc_0x67cea5e25903c3022ebaf99e67e1898f1de6a75e.sol",
+        "previous": {
+          "status": "proposed",
+          "category": "access_control",
+          "lines": [
+            479,
+            502
+          ]
+        },
+        "now": "hold_binding",
+        "reason": "PoC calls proxy 0x67cea5e25903c3022ebaf99e67e1898f1de6a75e at block 51488106; saved source is implementation 0x904d8c8ac825b70ce893cfdb133899d21e10e8b7. Explorer/config metadata is not a retained historical implementation-slot response."
+      },
+      {
+        "project": "ArcadiaFi",
+        "sample_id": "opt_0x13c0ef5f1996b4f119e9d6c32f5e23e8dc313109.sol",
+        "previous": {
+          "status": "proposed",
+          "category": "reentrancy",
+          "lines": [
+            1120,
+            1191,
+            1200
+          ]
+        },
+        "now": "hold_binding",
+        "reason": "PoC executes Factory.createVault(version=1) via 0x00cb53780ea58503d3059fc02ddd596d0be926cb; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 106676494."
+      },
+      {
+        "project": "SMOOFSStaking",
+        "sample_id": "poly_0x9d6cb01fb91f8c6616e822cf90a4b3d8eb0569c6.sol",
+        "previous": {
+          "status": "proposed",
+          "category": "reentrancy",
+          "lines": [
+            2149,
+            2151,
+            2152
+          ]
+        },
+        "now": "hold_binding",
+        "reason": "PoC executes 0x757c2d1ef0942f7a1b9fc1e618aea3a6f3441a3c; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 54056707."
+      }
+    ]
+  }
 }

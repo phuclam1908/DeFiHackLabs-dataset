@@ -19,6 +19,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from validate_historical_bindings import validate as validate_raw_bindings
+from validate_proposal_binding import source_binding_scope, validate_legacy
 
 BUNDLES = Path("dataset_bundles_2026-12-05")
 B01 = BUNDLES / "01_verified"
@@ -26,6 +27,7 @@ REPORT = Path("report/notion_taxonomy_2026-12-06")
 POLICY = Path("labels/notion_taxonomy_policy_2026-12-06.json")
 DECISIONS = Path("labels/notion_taxonomy_review_2026-12-06.json")
 BINDINGS = REPORT / "historical_bindings_raw.json"
+LEGACY_BINDINGS = REPORT / "legacy_binding_relations.json"
 GT_OUT = BUNDLES / "ground_truth_notion_taxonomy_proposed.json"
 STATUSES = {"proposed", "reject_code_contradicts_notion", "hold_compile", "hold_scope", "hold_binding",
             "hold_taxonomy", "reject_wrong_target", "reject_proxy_stub", "reject_patched_source",
@@ -100,6 +102,7 @@ def build(root, decisions=None):
 
     bindings_data = load(root / BINDINGS)
     bindings_by_id = validate_bindings(bindings_data)
+    legacy_by_id = validate_legacy(load(root / LEGACY_BINDINGS))
 
     runtime = runpy.run_path(str(root / B01 / "verify.py"))
     manifest01, _, _ = runtime["validate"](root / B01)
@@ -227,7 +230,13 @@ def build(root, decisions=None):
                     "Historical relation differs from selected source: " + sid)
 
         cat = decision["notion_category"]
+        legacy_rec = legacy_by_id.get(sid)
+        if legacy_rec:
+            require(legacy_rec["poc_sha256"] == poc["sha256"], "Legacy binding PoC changed: " + sid)
+        binding_scope = source_binding_scope(meta, poc["text"], binding_rec, legacy_rec)
         if selected:
+            require(binding_scope != "unresolved_historical_relation",
+                    "Indirect PoC caller requires retained historical relation: " + sid)
             require(compile_ok, "Proposed case requires saved exact-source compile pass: " + sid)
             require(cat in allowed_cats and cat.casefold() not in domain_tags_lower,
                     f"Invalid Notion category for {sid}: {cat}")
@@ -258,6 +267,8 @@ def build(root, decisions=None):
             poc_evidence=poc_anchors,
             notion_url=notion_url,
             historical_binding=binding_rec,
+            legacy_historical_binding=legacy_rec,
+            source_binding_scope=binding_scope,
             historical_binding_scope=("Retained relation responses validated offline; code presence may be summarized. Not source/runtime equality."
                                       if binding_rec else "No new archive relation in this proposal; see saved source/PoC provenance."),
             runtime_source_equality_verified=False,
@@ -314,6 +325,8 @@ def build(root, decisions=None):
         "categories": dict(sorted(Counter(r["notion_category"] for r in accepted).items())),
         "statuses": dict(sorted(Counter(r["status"] for r in reviews).items())),
         "historical_rpc_address_relations_validated": len(bindings_by_id),
+        "legacy_address_relations_validated": len(legacy_by_id),
+        "proposed_source_binding_scopes": dict(sorted(Counter(r["source_binding_scope"] for r in accepted).items())),
         "proposed_label_origins": dict(sorted(Counter(r["label_source_origin"] for r in accepted).items())),
     }
 
@@ -333,6 +346,8 @@ def build(root, decisions=None):
         "decisions_sha256": sha((root / DECISIONS).read_bytes()),
         "historical_bindings_file": str(BINDINGS),
         "historical_bindings_sha256": sha((root / BINDINGS).read_bytes()),
+        "legacy_bindings_file": str(LEGACY_BINDINGS),
+        "legacy_bindings_sha256": sha((root / LEGACY_BINDINGS).read_bytes()),
         "locked_baseline_inputs": ledger["locked_inputs"],
         "imported_audit_sha256": ledger["audit_inputs"],
         "method": ledger["method"],
@@ -353,6 +368,7 @@ def build(root, decisions=None):
         "notion_type_raw", "notion_root_cause_raw", "label_source_origin",
         "proposed_lines", "root_lines", "sink_lines", "saved_compile_passed",
         "historical_binding_ref", "source_path", "source_sha256", "poc_url", "notion_url", "note",
+        "source_binding_scope", "evidence_gap",
     ]
     writer = csv.DictWriter(csv_buf, fieldnames=fields, lineterminator="\n")
     writer.writeheader()
@@ -367,10 +383,10 @@ def build(root, decisions=None):
         f"- Total reviewed dispositions: {counts['total']} -> {counts['proposed']} proposed ({summary['proposed_label_positions']} statement positions), "
         f"{counts['non_exported']} non-exported, including {counts['hold_compile']} hold_compile.\n"
         f"- Status counts: {json.dumps(summary['statuses'], sort_keys=True)}\n"
-        f"- {len(bindings_by_id)} retained historical address relations validated offline. Raw relation responses are retained; large runtime code and the Orion receipt are summaries, not full packets or compiled-runtime equality proofs. Rico is facet membership, not selector routing.\n"
+        f"- {len(bindings_by_id)} current and {len(legacy_by_id)} selected legacy historical relations validated offline (28 distinct proposed IDs; Rico overlaps). Raw relation responses are retained; large runtime code and the Orion receipt are summaries, not compiled-runtime equality proofs. Legacy Rico evidence additionally covers flash selector routing.\n"
         f"- Label origins: {json.dumps(summary['proposed_label_origins'], sort_keys=True)}. PoC/README fallback is explicitly labeled when Notion content is unavailable.\n"
-        "- Imported audit records are retained under imported_audits/. All265 case IDs are preserved; excluded duplicate/secondary contracts are not safe/negative labels.\n"
-        "- Scope excludes the41 raw/no-GT IDs and7 old/reference IDs. This extends the prior70-case Notion profile, not the narrower47-case DASP proposals.\n"
+        "- Imported audit records are retained under imported_audits/. All 265 case IDs are preserved; excluded duplicate/secondary contracts are not safe/negative labels.\n"
+        "- Scope excludes the 41 raw/no-GT IDs and 7 old/reference IDs. This extends the prior 70-case Notion profile, not the narrower 47-case DASP proposals.\n"
         "- Baseline files final.json (33), ground_truth_body_only.json (33), ground_truth_with_declarations.json (55), ground_truth_proposed_36.json (36), ground_truth_expansion_proposed.json (11), .sol files, and manifest.json are UNTOUCHED.\n"
         "- human_approved=false, compile_rerun=false, exploit_replayed=false, promotion_performed=false.\n"
     ).encode("utf-8")

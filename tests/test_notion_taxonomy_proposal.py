@@ -27,7 +27,7 @@ class NotionTaxonomyProposalTests(unittest.TestCase):
         ledger = copy.deepcopy(self.ledger)
         return ledger, next(c for c in ledger["cases"] if c["project"] == project)
 
-    def test_complete_265_partition_and_166_proposals(self):
+    def test_complete_265_partition_and_160_proposals(self):
         gt = json.loads(self.outputs[proposal.GT_OUT])
         review = json.loads(self.outputs[proposal.REPORT / "review.json"])["cases"]
         proposed_ids = {proposal.identity(e) for e in gt}
@@ -35,15 +35,15 @@ class NotionTaxonomyProposalTests(unittest.TestCase):
         held_ids = {c["sample_id"] for c in review if c["status"] == "hold_compile"}
         non_exported = {c["sample_id"] for c in review if c["status"] != "proposed"}
 
-        self.assertEqual((len(proposed_ids), len(rejected_ids), len(held_ids), len(review)), (166, 2, 43, 265))
+        self.assertEqual((len(proposed_ids), len(rejected_ids), len(held_ids), len(review)), (160, 2, 43, 265))
         self.assertEqual(len(proposed_ids | non_exported), 265)
-        self.assertEqual(len(non_exported), 99)
+        self.assertEqual(len(non_exported), 105)
         self.assertFalse(proposed_ids & non_exported)
         self.assertEqual({c["project"] for c in review if c["status"] == "reject_code_contradicts_notion"}, {"BIGFI", "SATX"})
         self.assertTrue({"Bizness", "Game", "H2O", "Premia"} <= {c["project"] for c in review if c["status"] == "hold_compile"})
         cat = ei.Catalog(gt)
-        self.assertEqual(len(cat.entries), 166)
-        self.assertEqual(len({c["source_sha256"] for c in review if c["status"] == "proposed"}), 166)
+        self.assertEqual(len(cat.entries), 160)
+        self.assertEqual(len({c["source_sha256"] for c in review if c["status"] == "proposed"}), 160)
 
     def test_schema_paths_and_no_domain_tags_in_categories(self):
         gt = json.loads(self.outputs[proposal.GT_OUT])
@@ -126,6 +126,30 @@ class NotionTaxonomyProposalTests(unittest.TestCase):
         current_ids = {proposal.identity(e) for e in json.loads(self.outputs[proposal.GT_OUT])}
         self.assertEqual(len(prior_ids), 47)
         self.assertTrue(prior_ids <= current_ids)
+
+    def test_unproven_indirect_callers_cannot_return_to_export(self):
+        for project in ("SumerMoney", "XocolatlLiquidator", "SubQuerySettings", "WaleCoin", "ArcadiaFi", "SMOOFSStaking"):
+            with self.subTest(project=project):
+                ledger = copy.deepcopy(self.ledger)
+                case = next(c for c in ledger["cases"] if c["project"] == project and "reaudit_previous_proposal" in c)
+                self.assertEqual(case["status"], "hold_binding")
+                prior = case["reaudit_previous_proposal"]
+                case.update(status="proposed", notion_category=prior["category"], proposed_lines=prior["lines"])
+                with self.assertRaisesRegex(ValueError, "Indirect PoC caller requires retained historical relation"):
+                    proposal.build(ROOT, ledger)
+
+    def test_legacy_relation_result_is_validated(self):
+        data = proposal.load(ROOT / proposal.LEGACY_BINDINGS)
+        self.assertEqual(len(proposal.validate_legacy(data)), 10)
+        data["records"][0]["envelopes"][0]["response"]["result"] = "0x" + "0" * 64
+        with self.assertRaisesRegex(ValueError, "resolved source mismatch"):
+            proposal.validate_legacy(data)
+
+    def test_comments_and_padded_integer_addresses(self):
+        from validate_proposal_binding import live_addresses
+        addr = "1234567890123456789012345678901234567890"
+        self.assertFalse(live_addresses('// 0x' + addr + '\nstring s = "0x' + addr + '";'))
+        self.assertIn("0x" + addr, live_addresses("address(uint160(0x00" + addr + "));"))
 
     def test_locked_baselines_untouched_and_unapproved_flags(self):
         self.assertTrue(all(

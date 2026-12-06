@@ -121,5 +121,6 @@
     "poly_0x5d53c9f5017198333c625840306d7544516618e4.sol"
   ],
   "duplicate_policy": "Preserve all265 IDs in the report, but keep the inherited representative-source/incident exclusions outside this proposal. A duplicate incident or excluded secondary contract is not a safe/negative label; independent instances can be revisited.",
-  "binding_evidence_scope": "Validate retained raw address-relation responses and request blocks. Large runtime bytecode and Orion receipt are summarized by the capture script. No full compiled-source/runtime equality claim; Rico proves facet membership, not selector-specific routing."
+  "binding_evidence_scope": "Retained current 19 relations plus 9 additional legacy relations (28 distinct proposed IDs). Large runtime and Orion receipt may be summaries. Rico has a legacy flash selector routing response in addition to current facet membership. No full compiled-source/runtime equality proof.",
+  "binding_acceptance": "An executable PoC literal equal to the saved source address supports direct_static only when source metadata does not select an implementation. Indirect callers require a retained raw relation at the fork (current 19-record archive or selected legacy relations); comments, explorer metadata and latest-only relations do not establish historical binding."
 }

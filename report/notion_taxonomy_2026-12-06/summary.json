@@ -8,11 +8,13 @@
   "exploit_replayed": false,
   "promotion_performed": false,
   "policy_file": "labels/notion_taxonomy_policy_2026-12-06.json",
-  "policy_sha256": "cf386fad296839f9ad32e4a980b360ab0567def2c40d32d2b2d454a94005f088",
+  "policy_sha256": "fb661a511be2d6eca38a4a5bc605135d8e64fb781f927c2b5026ea082e0b3c8b",
   "decisions_file": "labels/notion_taxonomy_review_2026-12-06.json",
-  "decisions_sha256": "8749649ef04439c8b84d7bfa1d603f0f38c26169cc79edfb34e0576fb12dbb99",
+  "decisions_sha256": "36e42a5d0175258db56c9661fc7e67a5c76dc6a309fda44f9088dff373fd205c",
   "historical_bindings_file": "report/notion_taxonomy_2026-12-06/historical_bindings_raw.json",
   "historical_bindings_sha256": "832883a6f9e57188d0c827a5c42ff910d42ff09e35f5fb5af1b60857bbe4e3d6",
+  "legacy_bindings_file": "report/notion_taxonomy_2026-12-06/legacy_binding_relations.json",
+  "legacy_bindings_sha256": "65111dd322a4768e3c98063b2c5858deb0ff934c509dfb4b8f6358d88e68b98e",
   "locked_baseline_inputs": {
     "dataset_bundles_2026-12-05/01_verified/final.json": "6973bf2975172ebd4a2b287cb47c42ba37a42fe90dae8d1fc8d79307972a25ac",
     "dataset_bundles_2026-12-05/01_verified/ground_truth_body_only.json": "2e0e162ec33e0bc33c239bb203f86aac3316b40d915644f76176fd51a97ffe19",
@@ -47,33 +49,34 @@
   "imported_audit_sha256": {
     "report/notion_taxonomy_2026-12-06/imported_audits/audit_102_results.json": "c36703e7be3e77e183b6dfeabf2d982e155e16bf937722e8b2cb963fa6f2b31f",
     "report/notion_taxonomy_2026-12-06/imported_audits/hold_compile_40.json": "cfb825eeda08f8b445982ebe063ec6fab4d29af2527c6457cb6873dfc86bbf6d",
-    "report/notion_taxonomy_2026-12-06/imported_audits/non_export_53.json": "c36adead1dc6a086bf3d03e40ab6b07ccef85a0c18bbfd2bcebf327a04c113ca"
+    "report/notion_taxonomy_2026-12-06/imported_audits/non_export_53.json": "c36adead1dc6a086bf3d03e40ab6b07ccef85a0c18bbfd2bcebf327a04c113ca",
+    "report/notion_taxonomy_2026-12-06/legacy_binding_relations.json": "65111dd322a4768e3c98063b2c5858deb0ff934c509dfb4b8f6358d88e68b98e"
   },
   "method": "Merge prior completed static audits with per-case source/line/PoC integrity validation. Hold/exclusion notes are retained audit decisions, not a claim of dynamic reproduction or a fresh independent deep audit of every excluded case.",
-  "historical_binding_evidence_scope": "Validate retained raw address-relation responses and request blocks. Large runtime bytecode and Orion receipt are summarized by the capture script. No full compiled-source/runtime equality claim; Rico proves facet membership, not selector-specific routing.",
+  "historical_binding_evidence_scope": "Retained current 19 relations plus 9 additional legacy relations (28 distinct proposed IDs). Large runtime and Orion receipt may be summaries. Rico has a legacy flash selector routing response in addition to current facet membership. No full compiled-source/runtime equality proof.",
   "summary": {
     "total": 265,
-    "proposed": 166,
-    "non_exported": 99,
+    "proposed": 160,
+    "non_exported": 105,
     "reject_code_contradicts_notion": 2,
     "hold_compile": 43,
     "proposed_from_01_verified_55": 53,
     "proposed_from_expansion_15": 12,
-    "proposed_from_remaining_195": 101,
-    "proposed_label_positions": 342,
+    "proposed_from_remaining_195": 95,
+    "proposed_label_positions": 328,
     "categories": {
-      "access_control": 51,
+      "access_control": 49,
       "arbitrary_call": 17,
       "bad_randomness": 6,
       "business_logic_flaw": 10,
       "dos": 1,
-      "insufficient_validation": 10,
+      "insufficient_validation": 9,
       "math": 4,
       "miscalculation": 13,
       "misconfiguration": 1,
       "precision": 3,
       "price_manipulation": 4,
-      "reentrancy": 26,
+      "reentrancy": 23,
       "rounding": 1,
       "sandwich": 4,
       "slippage": 5,
@@ -83,11 +86,11 @@
     "statuses": {
       "excluded_duplicate_incident": 16,
       "excluded_duplicate_source": 3,
-      "hold_binding": 3,
+      "hold_binding": 9,
       "hold_compile": 43,
       "hold_scope": 11,
       "hold_taxonomy": 3,
-      "proposed": 166,
+      "proposed": 160,
       "reject_code_contradicts_notion": 2,
       "reject_offchain_key_compromise": 2,
       "reject_patched_source": 5,
@@ -95,11 +98,17 @@
       "reject_wrong_target": 9
     },
     "historical_rpc_address_relations_validated": 19,
+    "legacy_address_relations_validated": 10,
+    "proposed_source_binding_scopes": {
+      "direct_static_literal": 132,
+      "retained_archive_relation": 19,
+      "retained_legacy_archive_relation": 9
+    },
     "proposed_label_origins": {
       "notion_root_cause_fallback_domain_only_type": 1,
       "notion_type": 61,
-      "notion_type_or_root_cause": 69,
-      "poc_readme_no_notion_page": 35
+      "notion_type_or_root_cause": 66,
+      "poc_readme_no_notion_page": 32
     }
   }
 }

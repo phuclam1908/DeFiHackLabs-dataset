@@ -8,11 +8,13 @@
   "exploit_replayed": false,
   "promotion_performed": false,
   "policy_file": "labels/notion_taxonomy_policy_2026-12-06.json",
-  "policy_sha256": "cf386fad296839f9ad32e4a980b360ab0567def2c40d32d2b2d454a94005f088",
+  "policy_sha256": "fb661a511be2d6eca38a4a5bc605135d8e64fb781f927c2b5026ea082e0b3c8b",
   "decisions_file": "labels/notion_taxonomy_review_2026-12-06.json",
-  "decisions_sha256": "8749649ef04439c8b84d7bfa1d603f0f38c26169cc79edfb34e0576fb12dbb99",
+  "decisions_sha256": "36e42a5d0175258db56c9661fc7e67a5c76dc6a309fda44f9088dff373fd205c",
   "historical_bindings_file": "report/notion_taxonomy_2026-12-06/historical_bindings_raw.json",
   "historical_bindings_sha256": "832883a6f9e57188d0c827a5c42ff910d42ff09e35f5fb5af1b60857bbe4e3d6",
+  "legacy_bindings_file": "report/notion_taxonomy_2026-12-06/legacy_binding_relations.json",
+  "legacy_bindings_sha256": "65111dd322a4768e3c98063b2c5858deb0ff934c509dfb4b8f6358d88e68b98e",
   "locked_baseline_inputs": {
     "dataset_bundles_2026-12-05/01_verified/final.json": "6973bf2975172ebd4a2b287cb47c42ba37a42fe90dae8d1fc8d79307972a25ac",
     "dataset_bundles_2026-12-05/01_verified/ground_truth_body_only.json": "2e0e162ec33e0bc33c239bb203f86aac3316b40d915644f76176fd51a97ffe19",
@@ -47,33 +49,34 @@
   "imported_audit_sha256": {
     "report/notion_taxonomy_2026-12-06/imported_audits/audit_102_results.json": "c36703e7be3e77e183b6dfeabf2d982e155e16bf937722e8b2cb963fa6f2b31f",
     "report/notion_taxonomy_2026-12-06/imported_audits/hold_compile_40.json": "cfb825eeda08f8b445982ebe063ec6fab4d29af2527c6457cb6873dfc86bbf6d",
-    "report/notion_taxonomy_2026-12-06/imported_audits/non_export_53.json": "c36adead1dc6a086bf3d03e40ab6b07ccef85a0c18bbfd2bcebf327a04c113ca"
+    "report/notion_taxonomy_2026-12-06/imported_audits/non_export_53.json": "c36adead1dc6a086bf3d03e40ab6b07ccef85a0c18bbfd2bcebf327a04c113ca",
+    "report/notion_taxonomy_2026-12-06/legacy_binding_relations.json": "65111dd322a4768e3c98063b2c5858deb0ff934c509dfb4b8f6358d88e68b98e"
   },
   "method": "Merge prior completed static audits with per-case source/line/PoC integrity validation. Hold/exclusion notes are retained audit decisions, not a claim of dynamic reproduction or a fresh independent deep audit of every excluded case.",
-  "historical_binding_evidence_scope": "Validate retained raw address-relation responses and request blocks. Large runtime bytecode and Orion receipt are summarized by the capture script. No full compiled-source/runtime equality claim; Rico proves facet membership, not selector-specific routing.",
+  "historical_binding_evidence_scope": "Retained current 19 relations plus 9 additional legacy relations (28 distinct proposed IDs). Large runtime and Orion receipt may be summaries. Rico has a legacy flash selector routing response in addition to current facet membership. No full compiled-source/runtime equality proof.",
   "summary": {
     "total": 265,
-    "proposed": 166,
-    "non_exported": 99,
+    "proposed": 160,
+    "non_exported": 105,
     "reject_code_contradicts_notion": 2,
     "hold_compile": 43,
     "proposed_from_01_verified_55": 53,
     "proposed_from_expansion_15": 12,
-    "proposed_from_remaining_195": 101,
-    "proposed_label_positions": 342,
+    "proposed_from_remaining_195": 95,
+    "proposed_label_positions": 328,
     "categories": {
-      "access_control": 51,
+      "access_control": 49,
       "arbitrary_call": 17,
       "bad_randomness": 6,
       "business_logic_flaw": 10,
       "dos": 1,
-      "insufficient_validation": 10,
+      "insufficient_validation": 9,
       "math": 4,
       "miscalculation": 13,
       "misconfiguration": 1,
       "precision": 3,
       "price_manipulation": 4,
-      "reentrancy": 26,
+      "reentrancy": 23,
       "rounding": 1,
       "sandwich": 4,
       "slippage": 5,
@@ -83,11 +86,11 @@
     "statuses": {
       "excluded_duplicate_incident": 16,
       "excluded_duplicate_source": 3,
-      "hold_binding": 3,
+      "hold_binding": 9,
       "hold_compile": 43,
       "hold_scope": 11,
       "hold_taxonomy": 3,
-      "proposed": 166,
+      "proposed": 160,
       "reject_code_contradicts_notion": 2,
       "reject_offchain_key_compromise": 2,
       "reject_patched_source": 5,
@@ -95,11 +98,17 @@
       "reject_wrong_target": 9
     },
     "historical_rpc_address_relations_validated": 19,
+    "legacy_address_relations_validated": 10,
+    "proposed_source_binding_scopes": {
+      "direct_static_literal": 132,
+      "retained_archive_relation": 19,
+      "retained_legacy_archive_relation": 9
+    },
     "proposed_label_origins": {
       "notion_root_cause_fallback_domain_only_type": 1,
       "notion_type": 61,
-      "notion_type_or_root_cause": 69,
-      "poc_readme_no_notion_page": 35
+      "notion_type_or_root_cause": 66,
+      "poc_readme_no_notion_page": 32
     }
   },
   "cases": [
@@ -154,6 +163,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/38372927411381b59f90ced18915ece4",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -215,6 +226,8 @@
       "poc_evidence": [],
       "notion_url": "",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -278,6 +291,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/38372927411381b59f90ced18915ece4",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -339,6 +354,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/1a172927411380adaed6f25d88f63bbb",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -402,6 +419,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/38372927411381b59f90ced18915ece4",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -463,6 +482,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/38c72927411381399b16ca97eac24038",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -524,11 +545,141 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/1735b1b56c4e4cf9976d3f4f5a2f521a",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
       "review_request": "Reviewer: check primary category, source/line/PoC path, controls and evidence gaps; no promotion approval inferred.",
       "source_evidence": [],
+      "human_approved": false,
+      "compile_rerun": false,
+      "exploit_replayed": false,
+      "promoted": false
+    },
+    {
+      "sample_id": "base_0x23811c17bac40500decd5fb92d4feb972ae1e607.sol",
+      "project": "SumerMoney",
+      "source_batch": "remaining_195",
+      "prior_cohort": "03_missing_evidence_manual_review",
+      "status": "hold_binding",
+      "notion_category": null,
+      "notion_type_raw": "Reentrancy,Manipulation",
+      "notion_root_cause_raw": "Reentrancy to Cause Exchange Rate Manipulation",
+      "label_source_origin": "notion_type_or_root_cause",
+      "proposed_lines": [],
+      "root_lines": [
+        3455
+      ],
+      "sink_lines": [
+        3455,
+        3458
+      ],
+      "context_lines": [],
+      "root_cause": "repayBorrowBehalf sends excess ETH via msg.sender.call (L3455) before updating debt and cash accounting in repayBorrowBehalfInternal (L3458).",
+      "static_call_path": "repayBorrowBehalf -> msg.sender.call -> [reenter borrow/redeemUnderlying] -> repayBorrowBehalfInternal",
+      "poc_markers": [
+        "sdrETH.repayBorrowBehalf{value: borrowAmount + 1}(address(this));",
+        "owner.call(abi.encodeWithSignature(\"attack()\"));",
+        "sdrETH.redeemUnderlying(150 ether);"
+      ],
+      "counterevidence": "None; repayBorrowBehalf lacks nonReentrant and executes the refund call before repayBorrowBehalfInternal acquires the lock and updates totalBorrows.",
+      "historical_binding_ref": null,
+      "note": "Notion tags Reentrancy; refunding msg.sender before repayBorrowBehalfInternal allows re-entering at an inflated exchange rate. Reaudit: PoC executes 0x7b5969bb51fa3b002579d7ee41a454ac691716dc; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 13076768.",
+      "audit_origin": {
+        "file": "report/notion_taxonomy_2026-12-06/imported_audits/audit_102_results.json",
+        "sample_id": "base_0x23811c17bac40500decd5fb92d4feb972ae1e607.sol",
+        "imported_status": "proposed",
+        "reviewer": "Prior paused independent audit; continuation validates source/line/PoC and recorded constraints."
+      },
+      "evidence_gap": "PoC executes 0x7b5969bb51fa3b002579d7ee41a454ac691716dc; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 13076768.",
+      "binding_candidate": {
+        "entrypoint": "0x7b5969bb51fa3b002579d7ee41a454ac691716dc",
+        "fork_block": 13076768
+      },
+      "not_a_negative_label": true,
+      "reaudit_previous_proposal": {
+        "status": "proposed",
+        "category": "reentrancy",
+        "lines": [
+          3455,
+          3458
+        ]
+      },
+      "bucket": "03_missing_evidence_manual_review",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/reentrancy/base/0x23811c17bac40500decd5fb92d4feb972ae1e607/CEther.sol",
+      "source_sha256": "962f33a48aca1d3b8f10f094e9a1d48679bd1468bfc07f0ff5a1b3fdc8dd75d1",
+      "saved_compile_passed": true,
+      "saved_compile": {
+        "sample_id": "base_0x23811c17bac40500decd5fb92d4feb972ae1e607.sol",
+        "name": "CEther.sol",
+        "path": "contracts/reentrancy/base/0x23811c17bac40500decd5fb92d4feb972ae1e607/CEther.sol",
+        "scope": "prior verification snapshot; bound by source hash",
+        "compiler_version": "0.8.19",
+        "compiler_flags": "--optimize --optimize-runs 200 --via-ir",
+        "result": "passed",
+        "error": "",
+        "source_sha256": "962f33a48aca1d3b8f10f094e9a1d48679bd1468bfc07f0ff5a1b3fdc8dd75d1",
+        "compiler_sha256": "7a5c1d3dc9a8eba62bb2ec37192c9178ae5fe8a54a56e5573fd3c9c17cd9eb48"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-04/SumerMoney_exp.sol",
+      "poc_snapshot_key": "src/test/2024-04/SumerMoney_exp.sol",
+      "poc_sha256": "9e3e094cc75906baf604e6753fe03d99ef8a27a32a72a87cf98de2e7ea5d5f44",
+      "poc_git_blob_sha": "5575c71f792cfae34d245e4b62fb187fa7c8b94c",
+      "poc_evidence": [
+        {
+          "marker": "sdrETH.repayBorrowBehalf{value: borrowAmount + 1}(address(this));",
+          "matches": [
+            {
+              "line": 129,
+              "text": "sdrETH.repayBorrowBehalf{value: borrowAmount + 1}(address(this)); // reentrancy"
+            }
+          ]
+        },
+        {
+          "marker": "owner.call(abi.encodeWithSignature(\"attack()\"));",
+          "matches": [
+            {
+              "line": 140,
+              "text": "owner.call(abi.encodeWithSignature(\"attack()\"));"
+            }
+          ]
+        },
+        {
+          "marker": "sdrETH.redeemUnderlying(150 ether);",
+          "matches": [
+            {
+              "line": 96,
+              "text": "sdrETH.redeemUnderlying(150 ether);"
+            }
+          ]
+        }
+      ],
+      "notion_url": "https://web3sec.notion.site/3870039e61e84128b05a47bfcae19f1a",
+      "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
+      "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
+      "runtime_source_equality_verified": false,
+      "poc_anchor_scope": "static_call_path",
+      "review_request": "Reviewer: check primary category, source/line/PoC path, controls and evidence gaps; no promotion approval inferred.",
+      "source_evidence": [
+        {
+          "line": 3455,
+          "text": "      (bool success, ) = msg.sender.call{value: received - borrows}('');",
+          "roles": [
+            "root",
+            "sink"
+          ]
+        },
+        {
+          "line": 3458,
+          "text": "    (uint256 err, ) = repayBorrowBehalfInternal(borrower, borrows);",
+          "roles": [
+            "sink"
+          ]
+        }
+      ],
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -585,6 +736,8 @@
       "poc_evidence": [],
       "notion_url": "",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -646,6 +799,8 @@
       "poc_evidence": [],
       "notion_url": "",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -738,6 +893,8 @@
       ],
       "notion_url": "",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "static_call_path",
@@ -776,6 +933,260 @@
           "text": "            (bool _success, ) = payable(_msgSender()).call{value: msg.value - _f}(\"\");",
           "roles": [
             "root"
+          ]
+        }
+      ],
+      "human_approved": false,
+      "compile_rerun": false,
+      "exploit_replayed": false,
+      "promoted": false
+    },
+    {
+      "sample_id": "base_0xeab948ec7ce3f403b63787ba3884aaf43d07ca9c.sol",
+      "project": "XocolatlLiquidator",
+      "source_batch": "remaining_195",
+      "prior_cohort": "02_ai_labels_need_verification",
+      "status": "hold_binding",
+      "notion_category": null,
+      "notion_type_raw": "",
+      "notion_root_cause_raw": "",
+      "label_source_origin": "poc_readme_no_notion_page",
+      "proposed_lines": [],
+      "root_lines": [
+        1532,
+        1540
+      ],
+      "sink_lines": [
+        1664
+      ],
+      "context_lines": [],
+      "root_cause": "liquidateUser accepts an unvalidated houseOfReserve address (L1532) and uses its spoofed price (L1540) and token IDs to seize victim collateral (L1664).",
+      "static_call_path": "liquidateUser -> getLatestPrice -> _computeCostOfLiquidation -> _executeLiquidation -> assetsAccountant.safeTransferFrom",
+      "poc_markers": [
+        "liquidator.liquidateUser(victim, fakeReserve);",
+        "FakeHouseOfReserve fakeCbEthReserve =",
+        "IHouseOfReserve(CBETH_RESERVE).withdraw(accountant.balanceOf(address(this), CBETH_RESERVE_TOKEN_ID));"
+      ],
+      "counterevidence": "None; AccountLiquidator never validates houseOfReserve against assetsAccountant.isARegisteredHouse or houseOfReserves.",
+      "historical_binding_ref": null,
+      "note": "No Notion page; PoC supplies fake HouseOfReserve pointing to real reserveTokenIDs with a minimal price to seize collateral at zero cost. Reaudit: PoC executes 0x4b75fb5b0d323672fc6eac5afbf487ae4c2ff6de; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 43801482.",
+      "audit_origin": {
+        "file": "report/notion_taxonomy_2026-12-06/imported_audits/audit_102_results.json",
+        "sample_id": "base_0xeab948ec7ce3f403b63787ba3884aaf43d07ca9c.sol",
+        "imported_status": "proposed",
+        "reviewer": "Prior paused independent audit; continuation validates source/line/PoC and recorded constraints."
+      },
+      "evidence_gap": "PoC executes 0x4b75fb5b0d323672fc6eac5afbf487ae4c2ff6de; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 43801482.",
+      "binding_candidate": {
+        "entrypoint": "0x4b75fb5b0d323672fc6eac5afbf487ae4c2ff6de",
+        "fork_block": 43801482
+      },
+      "not_a_negative_label": true,
+      "reaudit_previous_proposal": {
+        "status": "proposed",
+        "category": "insufficient_validation",
+        "lines": [
+          1532,
+          1540,
+          1664
+        ]
+      },
+      "bucket": "02_ai_labels_need_verification",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/access_control/base/0xeab948ec7ce3f403b63787ba3884aaf43d07ca9c/AccountLiquidator.sol",
+      "source_sha256": "97dea44a54985b1a3bc2f4129a13fec280176359bbea07540486a8b6da9bab90",
+      "saved_compile_passed": true,
+      "saved_compile": {
+        "sample_id": "base_0xeab948ec7ce3f403b63787ba3884aaf43d07ca9c.sol",
+        "name": "AccountLiquidator.sol",
+        "path": "contracts/access_control/base/0xeab948ec7ce3f403b63787ba3884aaf43d07ca9c/AccountLiquidator.sol",
+        "scope": "prior verification snapshot; bound by source hash",
+        "compiler_version": "0.8.17",
+        "compiler_flags": "--optimize --optimize-runs 10000",
+        "result": "passed",
+        "error": "",
+        "source_sha256": "97dea44a54985b1a3bc2f4129a13fec280176359bbea07540486a8b6da9bab90",
+        "compiler_sha256": "99f2070b776e9714f1f76c43c229cf99b8978a92938ee8d2364c6de11c1a03d4"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-03/XocolatlLiquidator_exp.sol",
+      "poc_snapshot_key": "src/test/2026-03/XocolatlLiquidator_exp.sol",
+      "poc_sha256": "ed9c31afd0e2eddc973c6154424537b241133f86e833be95136465706dddc41c",
+      "poc_git_blob_sha": "64a7797a9ae775c537c0976c9706d77dc4048da3",
+      "poc_evidence": [
+        {
+          "marker": "liquidator.liquidateUser(victim, fakeReserve);",
+          "matches": [
+            {
+              "line": 189,
+              "text": "liquidator.liquidateUser(victim, fakeReserve);"
+            }
+          ]
+        },
+        {
+          "marker": "FakeHouseOfReserve fakeCbEthReserve =",
+          "matches": [
+            {
+              "line": 124,
+              "text": "FakeHouseOfReserve fakeCbEthReserve ="
+            }
+          ]
+        },
+        {
+          "marker": "IHouseOfReserve(CBETH_RESERVE).withdraw(accountant.balanceOf(address(this), CBETH_RESERVE_TOKEN_ID));",
+          "matches": [
+            {
+              "line": 127,
+              "text": "IHouseOfReserve(CBETH_RESERVE).withdraw(accountant.balanceOf(address(this), CBETH_RESERVE_TOKEN_ID));"
+            }
+          ]
+        }
+      ],
+      "notion_url": "",
+      "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
+      "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
+      "runtime_source_equality_verified": false,
+      "poc_anchor_scope": "static_call_path",
+      "review_request": "Reviewer: check primary category, source/line/PoC path, controls and evidence gaps; no promotion approval inferred.",
+      "source_evidence": [
+        {
+          "line": 1532,
+          "text": "        IHouseOfReserve hOfReserve = IHouseOfReserve(houseOfReserve);",
+          "roles": [
+            "root"
+          ]
+        },
+        {
+          "line": 1540,
+          "text": "        uint256 latestPrice = getLatestPrice(houseOfReserve);",
+          "roles": [
+            "root"
+          ]
+        },
+        {
+          "line": 1664,
+          "text": "        assetsAccountant.safeTransferFrom(user, msg.sender, reserveTokenID, collatPenaltyBal, \"\");",
+          "roles": [
+            "sink"
+          ]
+        }
+      ],
+      "human_approved": false,
+      "compile_rerun": false,
+      "exploit_replayed": false,
+      "promoted": false
+    },
+    {
+      "sample_id": "base_0xf282737992da4217bf5f8b6ae621181e84d7d3b9.sol",
+      "project": "SubQuerySettings",
+      "source_batch": "remaining_195",
+      "prior_cohort": "03_missing_evidence_manual_review",
+      "status": "hold_binding",
+      "notion_category": null,
+      "notion_type_raw": "",
+      "notion_root_cause_raw": "",
+      "label_source_origin": "poc_readme_no_notion_page",
+      "proposed_lines": [],
+      "root_lines": [
+        617
+      ],
+      "sink_lines": [
+        617
+      ],
+      "context_lines": [],
+      "root_cause": "setBatchAddress lacks an onlyOwner check, allowing any caller to overwrite contractAddresses entries (L617).",
+      "static_call_path": "setBatchAddress -> contractAddresses[_sq[i]] = _address[i]",
+      "poc_markers": [
+        "settings.setBatchAddress(ids, attackerContracts);",
+        "staking.unbondCommission(address(this), drainAmount);",
+        "staking.withdrawARequest(address(this), 0);"
+      ],
+      "counterevidence": "None; Settings inherits OwnableUpgradeable but neither setContractAddress nor setBatchAddress enforces onlyOwner.",
+      "historical_binding_ref": null,
+      "note": "No Notion page; PoC overwrites StakingManager and RewardsDistributor via setBatchAddress to drain Staking SQT. Reaudit: PoC executes 0x1d1e8c85a2c99575fcb95903c9ad9ae2adea54fc; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 44590468.",
+      "audit_origin": {
+        "file": "report/notion_taxonomy_2026-12-06/imported_audits/audit_102_results.json",
+        "sample_id": "base_0xf282737992da4217bf5f8b6ae621181e84d7d3b9.sol",
+        "imported_status": "proposed",
+        "reviewer": "Prior paused independent audit; continuation validates source/line/PoC and recorded constraints."
+      },
+      "evidence_gap": "PoC executes 0x1d1e8c85a2c99575fcb95903c9ad9ae2adea54fc; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 44590468.",
+      "binding_candidate": {
+        "entrypoint": "0x1d1e8c85a2c99575fcb95903c9ad9ae2adea54fc",
+        "fork_block": 44590468
+      },
+      "not_a_negative_label": true,
+      "reaudit_previous_proposal": {
+        "status": "proposed",
+        "category": "access_control",
+        "lines": [
+          617
+        ]
+      },
+      "bucket": "03_missing_evidence_manual_review",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/access_control/base/0xf282737992da4217bf5f8b6ae621181e84d7d3b9/Settings.sol",
+      "source_sha256": "81bc0efd9f27f0a6ae3f1b256c5ac2bbb1992859327fcb7e0f7048231e2dd3dc",
+      "saved_compile_passed": true,
+      "saved_compile": {
+        "sample_id": "base_0xf282737992da4217bf5f8b6ae621181e84d7d3b9.sol",
+        "name": "Settings.sol",
+        "path": "contracts/access_control/base/0xf282737992da4217bf5f8b6ae621181e84d7d3b9/Settings.sol",
+        "scope": "prior verification snapshot; bound by source hash",
+        "compiler_version": "0.8.15",
+        "compiler_flags": "--optimize --optimize-runs 200",
+        "result": "passed",
+        "error": "",
+        "source_sha256": "81bc0efd9f27f0a6ae3f1b256c5ac2bbb1992859327fcb7e0f7048231e2dd3dc",
+        "compiler_sha256": "5189155ce322d57fb75e8518d9b39139627edea4fb25b5f0ebed0391c52e74cc"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-04/SubQuerySettings_exp.sol",
+      "poc_snapshot_key": "src/test/2026-04/SubQuerySettings_exp.sol",
+      "poc_sha256": "226dbd67169eb400eebc60ea0844c49d267420b9d39eb147d9d191e656bdf2ec",
+      "poc_git_blob_sha": "9eda1565c4167b09e711175bd6cfc878581daa4c",
+      "poc_evidence": [
+        {
+          "marker": "settings.setBatchAddress(ids, attackerContracts);",
+          "matches": [
+            {
+              "line": 149,
+              "text": "settings.setBatchAddress(ids, attackerContracts);"
+            }
+          ]
+        },
+        {
+          "marker": "staking.unbondCommission(address(this), drainAmount);",
+          "matches": [
+            {
+              "line": 152,
+              "text": "staking.unbondCommission(address(this), drainAmount);"
+            }
+          ]
+        },
+        {
+          "marker": "staking.withdrawARequest(address(this), 0);",
+          "matches": [
+            {
+              "line": 155,
+              "text": "staking.withdrawARequest(address(this), 0);"
+            }
+          ]
+        }
+      ],
+      "notion_url": "",
+      "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
+      "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
+      "runtime_source_equality_verified": false,
+      "poc_anchor_scope": "static_call_path",
+      "review_request": "Reviewer: check primary category, source/line/PoC path, controls and evidence gaps; no promotion approval inferred.",
+      "source_evidence": [
+        {
+          "line": 617,
+          "text": "            contractAddresses[_sq[i]] = _address[i];",
+          "roles": [
+            "root",
+            "sink"
           ]
         }
       ],
@@ -835,6 +1246,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/c139bc9bb4de44d19f48d7791baabb53",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -896,6 +1309,8 @@
       "poc_evidence": [],
       "notion_url": "",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -957,6 +1372,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/f3790f54af164d8fbafbcff573a4d15c",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -1018,6 +1435,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/8fb249fd24d74980aa71f6cff8525d6a",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -1079,6 +1498,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/38c729274113811caf8ee5ace4cccf34",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -1140,6 +1561,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/38c729274113810db6d1f9f03ffce4c6",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -1201,6 +1624,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/3837292741138186a770c2061c0feee6",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -1262,6 +1687,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/383729274113811cac0ccf0eed3ac54c",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -1323,6 +1750,8 @@
       "poc_evidence": [],
       "notion_url": "",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -1384,6 +1813,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/3837292741138118984be300e7c0c72a",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -1445,6 +1876,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/1c015d69d7434649bd7bdbb8898f8d6b",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -1506,11 +1939,137 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/965de8bbfe5c48f6be134dc883eea414",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
       "review_request": "Reviewer: check primary category, source/line/PoC path, controls and evidence gaps; no promotion approval inferred.",
       "source_evidence": [],
+      "human_approved": false,
+      "compile_rerun": false,
+      "exploit_replayed": false,
+      "promoted": false
+    },
+    {
+      "sample_id": "bsc_0x67cea5e25903c3022ebaf99e67e1898f1de6a75e.sol",
+      "project": "WaleCoin",
+      "source_batch": "remaining_195",
+      "prior_cohort": "03_missing_evidence_manual_review",
+      "status": "hold_binding",
+      "notion_category": null,
+      "notion_type_raw": "",
+      "notion_root_cause_raw": "",
+      "label_source_origin": "poc_readme_no_notion_page",
+      "proposed_lines": [],
+      "root_lines": [
+        479,
+        502
+      ],
+      "sink_lines": [
+        710
+      ],
+      "context_lines": [],
+      "root_cause": "RewardsChain.initialize(address _dexRouter) is public with no initializer guard, allowing anyone to call it on the already-live proxy to overwrite owner/authorizations (L479) and router (L502), then call authorized triggerZeusBuyback() to send the contract's BNB balance to an attacker-controlled router.",
+      "static_call_path": "WaleCoinAttack.execute -> RewardsChain.initialize (L479, L502) -> RewardsChain.triggerZeusBuyback -> buyTokens -> router.swapExactETHForTokensSupportingFeeOnTransferTokens (L710)",
+      "poc_markers": [
+        "IRewardsChain(WALE_COIN).initialize(address(this));",
+        "IRewardsChain(WALE_COIN).triggerZeusBuyback(amountToDrain, false);"
+      ],
+      "counterevidence": "None. initialize() has no initializer guard or access restriction despite the proxy already having non-zero owner and router at the fork block.",
+      "historical_binding_ref": null,
+      "note": "Unprotected public initialize(address _dexRouter) allows any caller to reinitialize the live token proxy, take ownership, set a malicious router, and drain BNB via triggerZeusBuyback. Reaudit: PoC executes 0x67cea5e25903c3022ebaf99e67e1898f1de6a75e; historical relationship to the saved source implementation is not established by retained raw evidence. Derive the PoC fork block and obtain its implementation-slot proof.",
+      "audit_origin": {
+        "file": "report/notion_taxonomy_2026-12-06/imported_audits/audit_102_results.json",
+        "sample_id": "bsc_0x67cea5e25903c3022ebaf99e67e1898f1de6a75e.sol",
+        "imported_status": "proposed",
+        "reviewer": "Prior paused independent audit; continuation validates source/line/PoC and recorded constraints."
+      },
+      "evidence_gap": "PoC calls proxy 0x67cea5e25903c3022ebaf99e67e1898f1de6a75e at block 51488106; saved source is implementation 0x904d8c8ac825b70ce893cfdb133899d21e10e8b7. Explorer/config metadata is not a retained historical implementation-slot response.",
+      "binding_candidate": {
+        "entrypoint": "0x67cea5e25903c3022ebaf99e67e1898f1de6a75e",
+        "fork_block": 51488106
+      },
+      "not_a_negative_label": true,
+      "reaudit_previous_proposal": {
+        "status": "proposed",
+        "category": "access_control",
+        "lines": [
+          479,
+          502
+        ]
+      },
+      "bucket": "03_missing_evidence_manual_review",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/access_control/bsc/0x67cea5e25903c3022ebaf99e67e1898f1de6a75e/RewardsChain.sol",
+      "source_sha256": "fb645b3c776aea7fde759bc0b85100cc8829dc84c4c8e0d302ff4383d27084f0",
+      "saved_compile_passed": true,
+      "saved_compile": {
+        "sample_id": "bsc_0x67cea5e25903c3022ebaf99e67e1898f1de6a75e.sol",
+        "name": "RewardsChain.sol",
+        "path": "contracts/access_control/bsc/0x67cea5e25903c3022ebaf99e67e1898f1de6a75e/RewardsChain.sol",
+        "scope": "prior verification snapshot; bound by source hash",
+        "compiler_version": "0.8.0",
+        "compiler_flags": "--optimize --optimize-runs 200",
+        "result": "passed",
+        "error": "",
+        "source_sha256": "fb645b3c776aea7fde759bc0b85100cc8829dc84c4c8e0d302ff4383d27084f0",
+        "compiler_sha256": "64016310a57caf1af76a3610f1f94c8848c04c9673e7fa268492e608918a4bdc"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2025-06/WaleCoin_exp.sol",
+      "poc_snapshot_key": "src/test/2025-06/WaleCoin_exp.sol",
+      "poc_sha256": "495f5347eb357d61ee2db7f2cb0d4b13ae0705c68cbdb1d33f904cd815de4b1a",
+      "poc_git_blob_sha": "1518e987e5381a0a4790203073246deae2c9c6c2",
+      "poc_evidence": [
+        {
+          "marker": "IRewardsChain(WALE_COIN).initialize(address(this));",
+          "matches": [
+            {
+              "line": 92,
+              "text": "IRewardsChain(WALE_COIN).initialize(address(this));"
+            }
+          ]
+        },
+        {
+          "marker": "IRewardsChain(WALE_COIN).triggerZeusBuyback(amountToDrain, false);",
+          "matches": [
+            {
+              "line": 95,
+              "text": "IRewardsChain(WALE_COIN).triggerZeusBuyback(amountToDrain, false);"
+            }
+          ]
+        }
+      ],
+      "notion_url": "",
+      "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
+      "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
+      "runtime_source_equality_verified": false,
+      "poc_anchor_scope": "static_call_path",
+      "review_request": "Reviewer: check primary category, source/line/PoC path, controls and evidence gaps; no promotion approval inferred.",
+      "source_evidence": [
+        {
+          "line": 479,
+          "text": "        initializeOwner(msg.sender);",
+          "roles": [
+            "root"
+          ]
+        },
+        {
+          "line": 502,
+          "text": "        router = IDEXRouter(_dexRouter);",
+          "roles": [
+            "root"
+          ]
+        },
+        {
+          "line": 710,
+          "text": "        router.swapExactETHForTokensSupportingFeeOnTransferTokens{value: amount}(",
+          "roles": [
+            "sink"
+          ]
+        }
+      ],
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -1571,6 +2130,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/2e3de6dc99254ec4a52bbcdf9abc27cf",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -1636,6 +2197,8 @@
       "poc_evidence": [],
       "notion_url": "",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -1697,6 +2260,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/38372927411381ddb790e7a1634e4384",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -1762,6 +2327,8 @@
       "poc_evidence": [],
       "notion_url": "",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -1823,6 +2390,8 @@
       "poc_evidence": [],
       "notion_url": "",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -1884,6 +2453,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/1bb729274113800aa0f9eca11f1c6fce",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -1945,6 +2516,8 @@
       "poc_evidence": [],
       "notion_url": "",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -2006,6 +2579,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/38c72927411381a79de1cf062c9fdccb",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -2067,6 +2642,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/77c16c6a0dba4d96be29ae5acb89ff53",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -2128,6 +2705,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/3837292741138100bfbfc042bdd32867",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -2189,6 +2768,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/588ab80b8ce147e7a2b7331b9c6efd2c",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -2269,6 +2850,8 @@
       ],
       "notion_url": "https://web3sec.notion.site/f91fe4168c59469fb5f5deefc9e00af0",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "static_call_path",
@@ -2353,6 +2936,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/383729274113810eae70f993813227d4",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -2414,6 +2999,8 @@
       "poc_evidence": [],
       "notion_url": "",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -2475,6 +3062,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/5c105130966441aeb85a2f2b5a28b204",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -2540,6 +3129,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/3837292741138183864ff923eccea4a0",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -2635,6 +3226,8 @@
       ],
       "notion_url": "https://web3sec.notion.site/1b772927411380f9afe3d76b1bfe250c",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "static_call_path",
@@ -2753,6 +3346,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/38372927411381fea292c7243aa0eb71",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -2818,6 +3413,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/b83b7861e5e0468298b5e3396c70547f",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -2879,6 +3476,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/383729274113816fa987d7eb8efad8c4",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -2940,6 +3539,8 @@
       "poc_evidence": [],
       "notion_url": "",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -3018,6 +3619,8 @@
       ],
       "notion_url": "https://web3sec.notion.site/24a3bf61b0ef4eeaa72d72e3d3c98e94",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "static_call_path",
@@ -3094,6 +3697,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/63afccbb2dc5453baa523713ff55e344",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -3155,6 +3760,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/38c729274113818bb8f6fdc486be6053",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -3216,6 +3823,8 @@
       "poc_evidence": [],
       "notion_url": "",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -3277,6 +3886,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/1c972927411380049109d7cb370944ea",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -3338,6 +3949,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/e0d2fe14c801437586175ea9de891987",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -3399,6 +4012,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/e7dcfd1d68f24b8982ca93c13eb41bf7",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -3460,6 +4075,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/5107c7e65b174e86a981d82cb77097e9",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -3521,6 +4138,8 @@
       "poc_evidence": [],
       "notion_url": "",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -3582,6 +4201,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/ed8fb23bb85f4dc7853d616d6c9025f3",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -3647,6 +4268,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/95af0f471c024dbd9700775d9a5598ee",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -3742,6 +4365,8 @@
       ],
       "notion_url": "https://web3sec.notion.site/8f37e12a2116447997765f060b25fde3",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "static_call_path",
@@ -3832,6 +4457,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/e16ce0f6f3634acc83bd954f37f98b86",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -3893,6 +4520,8 @@
       "poc_evidence": [],
       "notion_url": "",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -3954,6 +4583,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/fa5ea1b0967c4d3cbf60b11bf9270f46",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -4015,6 +4646,8 @@
       "poc_evidence": [],
       "notion_url": "",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -4076,6 +4709,8 @@
       "poc_evidence": [],
       "notion_url": "",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -4141,6 +4776,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/d6783ed1864e465ea0c00ba3d0ae34c3",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -4202,6 +4839,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/90b5a0937ec64641bac809884ee45a2c",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -4263,6 +4902,8 @@
       "poc_evidence": [],
       "notion_url": "",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -4324,6 +4965,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/b00a4f7f2eda4635af6943c149c60c36",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -4385,6 +5028,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/e75e950b01bb41f79233054a697152a9",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -4446,6 +5091,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/9d5e72e22b3f4b91b360000ebbecde38",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -4507,6 +5154,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/d4baab44f1d245c59044bc332ac807da",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -4568,6 +5217,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/1321a0f42a5044778a3130d8723ce696",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -4629,6 +5280,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/ec6ef483727a4b90b7935f8e81fee64d",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -4690,6 +5343,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/0ce71afa66e248ff913d94b4dc6865a3",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -4753,6 +5408,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/5107c7e65b174e86a981d82cb77097e9",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -4814,6 +5471,8 @@
       "poc_evidence": [],
       "notion_url": "",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -4875,6 +5534,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/d0784fa245594434bf3ebf89f1273ff0",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -4936,6 +5597,8 @@
       "poc_evidence": [],
       "notion_url": "",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -4997,6 +5660,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/38013050ea084d51aecf328f09dafe58",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -5058,6 +5723,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/383729274113815f860dc90e87a5a8d5",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -5119,6 +5786,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/3fa31ef473a84e7fb5ba1db1013360c3",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -5180,6 +5849,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/1a172927411380e19e7bfac16362f17e",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -5241,6 +5912,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/38c72927411381d1ab32fe44dc66b51b",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -5302,6 +5975,8 @@
       "poc_evidence": [],
       "notion_url": "",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -5363,6 +6038,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/1e672927411380e0a2e7efeb86021826",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -5424,6 +6101,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/383729274113814c8267f87d201bdcde",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -5485,6 +6164,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/935018b1d66f40179e71b290748214bf",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -5546,6 +6227,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/21200ba2e5bd46f9a117ac31dac03a0e",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -5607,6 +6290,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/ec6ef483727a4b90b7935f8e81fee64d",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -5668,6 +6353,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/3837292741138105b51fe5e314642f4b",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -5729,11 +6416,156 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/3428cd9941fc49b4988bcb0c1fbcfb37",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
       "review_request": "Reviewer: check primary category, source/line/PoC path, controls and evidence gaps; no promotion approval inferred.",
       "source_evidence": [],
+      "human_approved": false,
+      "compile_rerun": false,
+      "exploit_replayed": false,
+      "promoted": false
+    },
+    {
+      "sample_id": "opt_0x13c0ef5f1996b4f119e9d6c32f5e23e8dc313109.sol",
+      "project": "ArcadiaFi",
+      "source_batch": "remaining_195",
+      "prior_cohort": "03_missing_evidence_manual_review",
+      "status": "hold_binding",
+      "notion_category": null,
+      "notion_type_raw": "Reentrancy,Unchecked User Input",
+      "notion_root_cause_raw": "vaultManagementAction()",
+      "label_source_origin": "notion_type_or_root_cause",
+      "proposed_lines": [],
+      "root_lines": [
+        1191
+      ],
+      "sink_lines": [
+        1120,
+        1198,
+        1200
+      ],
+      "context_lines": [],
+      "root_cause": "vaultManagementAction lacks a reentrancy guard around _withdraw and executeAction, allowing an action handler callback to trigger liquidateVault() which sets isTrustedCreditorSet = false and fixedLiquidationCost = 0 so getUsedMargin() returns 0 and skips the post-action health check.",
+      "static_call_path": "ContractTest.WETHDrain -> Vault.vaultManagementAction -> IActionBase.executeAction -> Helper1.rekt -> LendingPool.liquidateVault -> Vault.liquidateVault",
+      "poc_markers": [
+        "Proxy2.vaultManagementAction(address(ActionMultiCall), callData2);",
+        "darcWETH.liquidateVault(proxy);",
+        "darcUSDC.liquidateVault(proxy);"
+      ],
+      "counterevidence": "None; vaultManagementAction lacks a reentrancy lock, and liquidateVault resets isTrustedCreditorSet and fixedLiquidationCost to 0.",
+      "historical_binding_ref": null,
+      "note": "ArcadiaFi Vault.sol vaultManagementAction calls IActionBase(actionHandler).executeAction without reentrancy protection; the attacker reenters liquidateVault() during the action callback to clear trustedCreditor/isTrustedCreditorSet, bypassing the final margin health check. Reaudit: PoC executes Factory.createVault(version=1) via 0x00cb53780ea58503d3059fc02ddd596d0be926cb; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 106676494.",
+      "audit_origin": {
+        "file": "report/notion_taxonomy_2026-12-06/imported_audits/audit_102_results.json",
+        "sample_id": "opt_0x13c0ef5f1996b4f119e9d6c32f5e23e8dc313109.sol",
+        "imported_status": "proposed",
+        "reviewer": "Prior paused independent audit; continuation validates source/line/PoC and recorded constraints."
+      },
+      "evidence_gap": "PoC executes Factory.createVault(version=1) via 0x00cb53780ea58503d3059fc02ddd596d0be926cb; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 106676494.",
+      "binding_candidate": {
+        "entrypoint": "Factory.createVault(version=1) via 0x00cb53780ea58503d3059fc02ddd596d0be926cb",
+        "fork_block": 106676494
+      },
+      "not_a_negative_label": true,
+      "reaudit_previous_proposal": {
+        "status": "proposed",
+        "category": "reentrancy",
+        "lines": [
+          1120,
+          1191,
+          1200
+        ]
+      },
+      "bucket": "03_missing_evidence_manual_review",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/reentrancy/opt/0x13c0ef5f1996b4f119e9d6c32f5e23e8dc313109/Vault.sol",
+      "source_sha256": "78d0c6edf4b229d933af94b845853f0655686370cc0e7ac35188c27a96d3644e",
+      "saved_compile_passed": true,
+      "saved_compile": {
+        "sample_id": "opt_0x13c0ef5f1996b4f119e9d6c32f5e23e8dc313109.sol",
+        "name": "Vault.sol",
+        "path": "contracts/reentrancy/opt/0x13c0ef5f1996b4f119e9d6c32f5e23e8dc313109/Vault.sol",
+        "scope": "prior verification snapshot; bound by source hash",
+        "compiler_version": "0.8.17",
+        "compiler_flags": "--optimize --optimize-runs 200 --evm-version london",
+        "result": "passed",
+        "error": "",
+        "source_sha256": "78d0c6edf4b229d933af94b845853f0655686370cc0e7ac35188c27a96d3644e",
+        "compiler_sha256": "99f2070b776e9714f1f76c43c229cf99b8978a92938ee8d2364c6de11c1a03d4"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-07/ArcadiaFi_exp.sol",
+      "poc_snapshot_key": "src/test/2023-07/ArcadiaFi_exp.sol",
+      "poc_sha256": "ecd73db8a518479e56104dfed840ecbb5a0e29b3cef5adaafad16e872623962d",
+      "poc_git_blob_sha": "198ec5e27467a4c38b78a1202bca7a8a20cce070",
+      "poc_evidence": [
+        {
+          "marker": "Proxy2.vaultManagementAction(address(ActionMultiCall), callData2);",
+          "matches": [
+            {
+              "line": 245,
+              "text": "Proxy2.vaultManagementAction(address(ActionMultiCall), callData2); // transfer all the asset to his own controlled contract and re-entry the function liquidateVault to liquidiate the vault"
+            }
+          ]
+        },
+        {
+          "marker": "darcWETH.liquidateVault(proxy);",
+          "matches": [
+            {
+              "line": 265,
+              "text": "darcWETH.liquidateVault(proxy);"
+            }
+          ]
+        },
+        {
+          "marker": "darcUSDC.liquidateVault(proxy);",
+          "matches": [
+            {
+              "line": 285,
+              "text": "darcUSDC.liquidateVault(proxy);"
+            }
+          ]
+        }
+      ],
+      "notion_url": "https://web3sec.notion.site/f0c6e259d6744d60a011bd1f6981f5c6",
+      "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
+      "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
+      "runtime_source_equality_verified": false,
+      "poc_anchor_scope": "static_call_path",
+      "review_request": "Reviewer: check primary category, source/line/PoC path, controls and evidence gaps; no promotion approval inferred.",
+      "source_evidence": [
+        {
+          "line": 1120,
+          "text": "        isTrustedCreditorSet = false;",
+          "roles": [
+            "sink"
+          ]
+        },
+        {
+          "line": 1191,
+          "text": "        ActionData memory incoming = IActionBase(actionHandler).executeAction(actionData);",
+          "roles": [
+            "root"
+          ]
+        },
+        {
+          "line": 1198,
+          "text": "        if (usedMargin > fixedLiquidationCost) {",
+          "roles": [
+            "sink"
+          ]
+        },
+        {
+          "line": 1200,
+          "text": "            require(getCollateralValue() >= usedMargin, \"V_VMA: Vault Unhealthy\");",
+          "roles": [
+            "sink"
+          ]
+        }
+      ],
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -5794,6 +6626,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/f0c6e259d6744d60a011bd1f6981f5c6",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -5855,6 +6689,8 @@
       "poc_evidence": [],
       "notion_url": "https://web3sec.notion.site/1a172927411380f2b95bdffbf11c4991",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -5916,6 +6752,8 @@
       "poc_evidence": [],
       "notion_url": "",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -5981,6 +6819,8 @@
       "poc_evidence": [],
       "notion_url": "",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -6046,6 +6886,8 @@
       "poc_evidence": [],
       "notion_url": "",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -6111,6 +6953,8 @@
       "poc_evidence": [],
       "notion_url": "",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -6176,6 +7020,8 @@
       "poc_evidence": [],
       "notion_url": "",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -6241,6 +7087,8 @@
       "poc_evidence": [],
       "notion_url": "",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -6306,6 +7154,8 @@
       "poc_evidence": [],
       "notion_url": "",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
@@ -6371,11 +7221,144 @@
       "poc_evidence": [],
       "notion_url": "",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",
       "review_request": "Reviewer: check primary category, source/line/PoC path, controls and evidence gaps; no promotion approval inferred.",
       "source_evidence": [],
+      "human_approved": false,
+      "compile_rerun": false,
+      "exploit_replayed": false,
+      "promoted": false
+    },
+    {
+      "sample_id": "poly_0x9d6cb01fb91f8c6616e822cf90a4b3d8eb0569c6.sol",
+      "project": "SMOOFSStaking",
+      "source_batch": "remaining_195",
+      "prior_cohort": "03_missing_evidence_manual_review",
+      "status": "hold_binding",
+      "notion_category": null,
+      "notion_type_raw": "Reentrancy",
+      "notion_root_cause_raw": "Reentrancy",
+      "label_source_origin": "notion_type_or_root_cause",
+      "proposed_lines": [],
+      "root_lines": [
+        2149,
+        2152
+      ],
+      "sink_lines": [
+        2149,
+        2151
+      ],
+      "context_lines": [],
+      "root_cause": "Withdraw() lacks nonReentrant and executes nftCollection.safeTransferFrom(address(this), msg.sender, _tokenId) and rewardToken.transfer(msg.sender, nftStakeCarryAmount) before clearing stake state in _removeStake(_tokenId), allowing onERC721Received to transfer the NFT back and reenter Withdraw().",
+      "static_call_path": "ContractTest.testExploit -> MOOVEStaking.Withdraw -> IERC721.safeTransferFrom -> ContractTest.onERC721Received -> MOOVEStaking.Withdraw",
+      "poc_markers": [
+        "SMOOFSStaking.Withdraw(smoofsTokenId, true);",
+        "Smoofs.safeTransferFrom(address(this), address(SMOOFSStaking), smoofsTokenId);"
+      ],
+      "counterevidence": "None; Withdraw() transfers the ERC721 via safeTransferFrom (L2149) and rewardToken via transfer (L2151) before calling _removeStake(_tokenId) (L2152) and lacks nonReentrant.",
+      "historical_binding_ref": null,
+      "note": "SMOOFSStaking MOOVEStaking.sol Withdraw() performs nftCollection.safeTransferFrom and rewardToken.transfer before _removeStake(_tokenId) without a reentrancy lock, enabling onERC721Received reentrancy to repeatedly withdraw carry rewards. Reaudit: PoC executes 0x757c2d1ef0942f7a1b9fc1e618aea3a6f3441a3c; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 54056707.",
+      "audit_origin": {
+        "file": "report/notion_taxonomy_2026-12-06/imported_audits/audit_102_results.json",
+        "sample_id": "poly_0x9d6cb01fb91f8c6616e822cf90a4b3d8eb0569c6.sol",
+        "imported_status": "proposed",
+        "reviewer": "Prior paused independent audit; continuation validates source/line/PoC and recorded constraints."
+      },
+      "evidence_gap": "PoC executes 0x757c2d1ef0942f7a1b9fc1e618aea3a6f3441a3c; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 54056707.",
+      "binding_candidate": {
+        "entrypoint": "0x757c2d1ef0942f7a1b9fc1e618aea3a6f3441a3c",
+        "fork_block": 54056707
+      },
+      "not_a_negative_label": true,
+      "reaudit_previous_proposal": {
+        "status": "proposed",
+        "category": "reentrancy",
+        "lines": [
+          2149,
+          2151,
+          2152
+        ]
+      },
+      "bucket": "03_missing_evidence_manual_review",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/reentrancy/poly/0x9d6cb01fb91f8c6616e822cf90a4b3d8eb0569c6/MOOVEStaking.sol",
+      "source_sha256": "03389b1559e7480cdcfc57be32576464fa083be119665338124ddb200f24d26d",
+      "saved_compile_passed": true,
+      "saved_compile": {
+        "sample_id": "poly_0x9d6cb01fb91f8c6616e822cf90a4b3d8eb0569c6.sol",
+        "name": "MOOVEStaking.sol",
+        "path": "contracts/reentrancy/poly/0x9d6cb01fb91f8c6616e822cf90a4b3d8eb0569c6/MOOVEStaking.sol",
+        "scope": "prior verification snapshot; bound by source hash",
+        "compiler_version": "0.8.20",
+        "compiler_flags": "--evm-version paris",
+        "result": "passed",
+        "error": "",
+        "source_sha256": "03389b1559e7480cdcfc57be32576464fa083be119665338124ddb200f24d26d",
+        "compiler_sha256": "0479d44fdf9c501c25337fdc540419f1593b884a87b47f023da4f1c700fda782"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-02/SMOOFSStaking_exp.sol",
+      "poc_snapshot_key": "src/test/2024-02/SMOOFSStaking_exp.sol",
+      "poc_sha256": "f158781465e5f2e7adc1c968b44705b8afd3b317a4c067e9d8b35ffc1704670e",
+      "poc_git_blob_sha": "9b368840424314bf0fe7e7e63ff9fd73c392e201",
+      "poc_evidence": [
+        {
+          "marker": "SMOOFSStaking.Withdraw(smoofsTokenId, true);",
+          "matches": [
+            {
+              "line": 56,
+              "text": "SMOOFSStaking.Withdraw(smoofsTokenId, true);"
+            },
+            {
+              "line": 72,
+              "text": "SMOOFSStaking.Withdraw(smoofsTokenId, true);"
+            }
+          ]
+        },
+        {
+          "marker": "Smoofs.safeTransferFrom(address(this), address(SMOOFSStaking), smoofsTokenId);",
+          "matches": [
+            {
+              "line": 71,
+              "text": "Smoofs.safeTransferFrom(address(this), address(SMOOFSStaking), smoofsTokenId);"
+            }
+          ]
+        }
+      ],
+      "notion_url": "https://web3sec.notion.site/3cf3076e865f46df958c6e930994ec50",
+      "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
+      "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
+      "runtime_source_equality_verified": false,
+      "poc_anchor_scope": "static_call_path",
+      "review_request": "Reviewer: check primary category, source/line/PoC path, controls and evidence gaps; no promotion approval inferred.",
+      "source_evidence": [
+        {
+          "line": 2149,
+          "text": "        nftCollection.safeTransferFrom(address(this), msg.sender, _tokenId);",
+          "roles": [
+            "root",
+            "sink"
+          ]
+        },
+        {
+          "line": 2151,
+          "text": "        rewardToken.transfer(msg.sender, nftStakeCarryAmount);",
+          "roles": [
+            "sink"
+          ]
+        },
+        {
+          "line": 2152,
+          "text": "        _removeStake(_tokenId);",
+          "roles": [
+            "root"
+          ]
+        }
+      ],
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -6468,6 +7451,8 @@
       ],
       "notion_url": "https://web3sec.notion.site/98eef9de488640e29eed6e77d6eee240",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "unresolved_historical_relation",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "static_call_path",
@@ -6533,6 +7518,8 @@
       "poc_evidence": [],
       "notion_url": "",
       "historical_binding": null,
+      "legacy_historical_binding": null,
+      "source_binding_scope": "direct_static_literal",
       "historical_binding_scope": "No new archive relation in this proposal; see saved source/PoC provenance.",
       "runtime_source_equality_verified": false,
       "poc_anchor_scope": "snapshot_integrity_only; no reconstructed path claimed",

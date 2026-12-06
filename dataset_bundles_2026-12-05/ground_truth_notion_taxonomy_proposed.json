@@ -90,21 +90,6 @@
     ]
   },
   {
-    "name": "CEther.sol",
-    "path": "03_missing_evidence_manual_review/contracts/reentrancy/base/0x23811c17bac40500decd5fb92d4feb972ae1e607/CEther.sol",
-    "pragma": "0.8.19",
-    "source": "https://basescan.org/address/0x23811c17bac40500decd5fb92d4feb972ae1e607#code",
-    "vulnerabilities": [
-      {
-        "category": "reentrancy",
-        "lines": [
-          3455,
-          3458
-        ]
-      }
-    ]
-  },
-  {
     "name": "CAROLProtocol.sol",
     "path": "01_verified/snapshots/with_declarations/contracts/reentrancy/base/0x26fe408bbd7a490feb056da8e2d1e007938e5685/CAROLProtocol.sol",
     "pragma": "0.8.18",
@@ -188,36 +173,6 @@
         "category": "access_control",
         "lines": [
           3667
-        ]
-      }
-    ]
-  },
-  {
-    "name": "AccountLiquidator.sol",
-    "path": "02_ai_labels_need_verification/contracts/access_control/base/0xeab948ec7ce3f403b63787ba3884aaf43d07ca9c/AccountLiquidator.sol",
-    "pragma": "0.8.17",
-    "source": "https://basescan.org/address/0xeab948ec7ce3f403b63787ba3884aaf43d07ca9c#code",
-    "vulnerabilities": [
-      {
-        "category": "insufficient_validation",
-        "lines": [
-          1532,
-          1540,
-          1664
-        ]
-      }
-    ]
-  },
-  {
-    "name": "Settings.sol",
-    "path": "03_missing_evidence_manual_review/contracts/access_control/base/0xf282737992da4217bf5f8b6ae621181e84d7d3b9/Settings.sol",
-    "pragma": "0.8.15",
-    "source": "https://basescan.org/address/0xf282737992da4217bf5f8b6ae621181e84d7d3b9#code",
-    "vulnerabilities": [
-      {
-        "category": "access_control",
-        "lines": [
-          617
         ]
       }
     ]
@@ -500,8 +455,8 @@
       {
         "category": "access_control",
         "lines": [
-          1945,
-          2019
+          2019,
+          2020
         ]
       }
     ]
@@ -604,21 +559,6 @@
         "category": "under_overflow",
         "lines": [
           147
-        ]
-      }
-    ]
-  },
-  {
-    "name": "RewardsChain.sol",
-    "path": "03_missing_evidence_manual_review/contracts/access_control/bsc/0x67cea5e25903c3022ebaf99e67e1898f1de6a75e/RewardsChain.sol",
-    "pragma": "0.8.0",
-    "source": "https://bscscan.com/address/0x904d8c8ac825b70ce893cfdb133899d21e10e8b7#code",
-    "vulnerabilities": [
-      {
-        "category": "access_control",
-        "lines": [
-          479,
-          502
         ]
       }
     ]
@@ -2342,22 +2282,6 @@
     ]
   },
   {
-    "name": "Vault.sol",
-    "path": "03_missing_evidence_manual_review/contracts/reentrancy/opt/0x13c0ef5f1996b4f119e9d6c32f5e23e8dc313109/Vault.sol",
-    "pragma": "0.8.17",
-    "source": "https://optimistic.etherscan.io/address/0x3ae354d7e49039ccd582f1f3c9e65034ffd17bad#code",
-    "vulnerabilities": [
-      {
-        "category": "reentrancy",
-        "lines": [
-          1120,
-          1191,
-          1200
-        ]
-      }
-    ]
-  },
-  {
     "name": "NblNftStake.sol",
     "path": "03_missing_evidence_manual_review/contracts/reentrancy/opt/0x5499178919c79086fd580d6c5f332a4253244d91/NblNftStake.sol",
     "pragma": "0.8.18",
@@ -2459,22 +2383,6 @@
           3040,
           3270,
           3290
-        ]
-      }
-    ]
-  },
-  {
-    "name": "MOOVEStaking.sol",
-    "path": "03_missing_evidence_manual_review/contracts/reentrancy/poly/0x9d6cb01fb91f8c6616e822cf90a4b3d8eb0569c6/MOOVEStaking.sol",
-    "pragma": "0.8.20",
-    "source": "https://polygonscan.com/address/0x9d6cb01fb91f8c6616e822cf90a4b3d8eb0569c6#code",
-    "vulnerabilities": [
-      {
-        "category": "reentrancy",
-        "lines": [
-          2149,
-          2151,
-          2152
         ]
       }
     ]

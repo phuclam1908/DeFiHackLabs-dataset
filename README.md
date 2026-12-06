@@ -2,24 +2,17 @@
 
 Source smart contract đã verify từ Etherscan, phân tích Notion DeFi Hacks Analysis và PoC của SunWeb3Sec/DeFiHackLabs. Dữ liệu gốc có 325 dòng, 307 contract duy nhất thuộc 283 vụ; 187 dòng bị bỏ qua tương ứng 166 vụ. Lọc theo 9 loại lỗi; `short_addresses` chưa có mẫu.
 
-## Đề xuất nhãn gốc Notion — 2026-12-06
+## Đề xuất primary taxonomy theo Notion — rà lại 265 case
 
-Theo yêu cầu giữ nguyên nhãn lỗ hổng gốc của Notion (mỗi mẫu 1 nhãn lỗ hổng chính, lọc tag domain như `ERC20`/`Yield`/`Flashloans` khỏi `category` và lưu nguyên `notion_type_raw` trong báo cáo), đồng thời bổ sung raw JSON-RPC binding cho cả 7 target gián tiếp (`Nomad Bridge`, `SNOOD`, `Omni NFT`, `Orion Protocol`, `HPAY`, `XBridge`, `Parity Multisig`):
+Bản mới nhất trong [PR #4](https://github.com/phuclam1908/DeFiHackLabs-dataset/pull/4) xuất riêng **160 mẫu / 328 vị trí** tại [ground_truth_notion_taxonomy_proposed.json](dataset_bundles_2026-12-05/ground_truth_notion_taxonomy_proposed.json). Phạm vi là **265 ID** thuộc ba bộ 01/02/03; **105 ID không xuất**: 43 hold_compile, 9 hold_binding, 11 hold_scope, 3 hold_taxonomy, 19 exclusions trùng source/sự cố và 20 rejects. Exclusion không phải nhãn an toàn/âm tính.
 
-- **GT đề xuất riêng (65 mẫu / 105 vị trí):** [ground_truth_notion_taxonomy_proposed.json](dataset_bundles_2026-12-05/ground_truth_notion_taxonomy_proposed.json) (53 từ nhóm `01_verified` + 12 từ nhóm mở rộng).
-- **Hồ sơ & hướng dẫn:** [report/notion_taxonomy_2026-12-06/README.txt](report/notion_taxonomy_2026-12-06/README.txt), [review.csv](report/notion_taxonomy_2026-12-06/review.csv), [historical_bindings_raw.json](report/notion_taxonomy_2026-12-06/historical_bindings_raw.json).
-- **Loại/Giữ (5 mẫu):** `BIGFI`, `SATX` bị loại vì code trái ngược nhãn Notion; `Bizness`, `Game`, `H2O` giữ `hold_compile` vì thiếu kết quả biên dịch cũ đạt chuẩn cho source chính xác.
-- Các bộ `final.json` (33), hai snapshot, `ground_truth_proposed_36.json`, `ground_truth_expansion_proposed.json`, source `.sol` và `manifest.json` được giữ nguyên vẹn; chưa compile lại, replay PoC hoặc promote.
+Lượt rà lại thay thế con số 166/342 trước đó: SumerMoney, XocolatlLiquidator, SubQuerySettings, WaleCoin, ArcadiaFi và SMOOFSStaking được chuyển sang hold_binding vì chưa nối đủ caller trong PoC với source tại block fork. JPulsepot đổi [1945,2019] thành [2019,2020], giữ lệnh swap và amountOutMin=0 thay cho dòng chỉ khởi tạo biến router.
 
-## Đề xuất primary taxonomy theo Notion — 265 case
+Đọc [bảng kiểm tay 265 ID](report/notion_taxonomy_2026-12-06/manual_check.csv), [hồ sơ chi tiết](report/notion_taxonomy_2026-12-06/review.json), [các mẫu chưa xuất và evidence thiếu](report/notion_taxonomy_2026-12-06/non_exported.json) và [policy](labels/notion_taxonomy_policy_2026-12-06.json). Mỗi mẫu xuất một primary category snake_case; Type/Root của Notion giữ nguyên. **128** mẫu dùng Notion cache, **32** dùng PoC/README fallback được ghi riêng.
 
-Bản xuất riêng [ground_truth_notion_taxonomy_proposed.json](dataset_bundles_2026-12-05/ground_truth_notion_taxonomy_proposed.json) có **166 mẫu / 342 vị trí**, dựa trên **265 ID** của ba bộ 01/02/03. **99 ID không xuất**, gồm 43 hold_compile và 56 trường hợp thiếu binding/scope/taxonomy, target sai, source đã vá hoặc loại theo quy ước representative-source/incident. Các ID không xuất vẫn có trong report; chúng không phải mẫu âm tính/an toàn.
+Source/PoC hashes, dòng body, compile cũ đúng source/flags và request/response lịch sử được kiểm tra offline. **132** đề xuất có source address trực tiếp trong phần code PoC; **28** dùng quan hệ archive đã lưu (19 hồ sơ hiện tại cộng 9 hồ sơ legacy khác). Các legacy envelopes cần thiết đã đóng gói trong [legacy_binding_relations.json](report/notion_taxonomy_2026-12-06/legacy_binding_relations.json); Rico có thêm bằng chứng định tuyến flash selector từ legacy, ngoài facet membership của capture mới. Không đồng nhất các quan hệ này với full source/runtime bytecode equality.
 
-Đọc [bảng 265 case](report/notion_taxonomy_2026-12-06/review.csv), [các trường hợp không xuất](report/notion_taxonomy_2026-12-06/non_exported.json), [policy](labels/notion_taxonomy_policy_2026-12-06.json) và [hướng dẫn](report/notion_taxonomy_2026-12-06/README.txt). Mỗi mẫu xuất đúng một primary category snake_case; Type/Root cause của Notion giữ nguyên trong metadata. 131 đề xuất có nội dung Notion cache, 35 dùng PoC/README fallback được ghi rõ; không gán fallback thành annotation Notion.
-
-Tiếp nối commit local `515ed36`, đã gộp ba audit WIP cho 195 case còn lại và giữ bản input nguyên bytes trong `imported_audits/`. Builder kiểm tra đủ265 ID, source/PoC hashes, body lines, compile cũ đúng source/flags và19 quan hệ địa chỉ lịch sử từ response đã lưu. Runtime code lớn/receipt được tóm tắt; đây không phải so khớp bytecode với source sau compile mới. **166 mẫu đã bao gồm 47 mẫu DASP đề xuất trước đó**, không cộng thành213; taxonomy/profile khác nhau nên giữ file riêng.
-
-`final.json`, các GT DASP cũ, source Solidity và manifest bundle giữ nguyên. Không compile lại, replay PoC hoặc promote. Đề xuất 166 mẫu chưa có human approval/promotion receipt. Các giới hạn và kết quả validation được lưu cùng report.
+**160 mẫu đã bao gồm 47 ID DASP trước đó**. `final.json` vẫn 33; các GT DASP cũ, source Solidity và manifest bundle giữ nguyên. Không compile lại, replay PoC hoặc promote. Đây là đề xuất chờ review, chưa có human approval.
 
 ## Hồ sơ rà source–line–PoC — 2026-12-06
 

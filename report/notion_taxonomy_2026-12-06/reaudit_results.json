@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "reviewed_published_baseline": "feb8d4ccb36503fa6b216408823bb5b3188da1da",
+  "scope": "Offline source/line/PoC integrity on 265 IDs, reread previous 166 proposals' statement evidence, root-cause/counterevidence and PoC anchors; inspect indirect caller declarations and retained archive response chains. Not full dynamic reproduction.",
+  "total": 265,
+  "proposed": 160,
+  "statement_positions": 328,
+  "non_exported": 105,
+  "statuses": {
+    "hold_scope": 11,
+    "proposed": 160,
+    "hold_compile": 43,
+    "excluded_duplicate_incident": 16,
+    "reject_wrong_target": 9,
+    "reject_proxy_stub": 2,
+    "hold_binding": 9,
+    "reject_patched_source": 5,
+    "reject_offchain_key_compromise": 2,
+    "excluded_duplicate_source": 3,
+    "hold_taxonomy": 3,
+    "reject_code_contradicts_notion": 2
+  },
+  "categories": {
+    "access_control": 49,
+    "arbitrary_call": 17,
+    "bad_randomness": 6,
+    "business_logic_flaw": 10,
+    "dos": 1,
+    "insufficient_validation": 9,
+    "math": 4,
+    "miscalculation": 13,
+    "misconfiguration": 1,
+    "precision": 3,
+    "price_manipulation": 4,
+    "reentrancy": 23,
+    "rounding": 1,
+    "sandwich": 4,
+    "slippage": 5,
+    "under_overflow": 9,
+    "uninitialized": 1
+  },
+  "source_hash_mismatches": 0,
+  "poc_snapshot_hash_mismatches": 0,
+  "source_evidence_text_mismatches": 0,
+  "comment_only_selected_poc_markers": 0,
+  "protected_input_changes": [],
+  "source_binding_scopes": {
+    "direct_static_literal": 132,
+    "retained_archive_relation": 19,
+    "retained_legacy_archive_relation": 9
+  },
+  "changes": [
+    {
+      "project": "SumerMoney",
+      "sample_id": "base_0x23811c17bac40500decd5fb92d4feb972ae1e607.sol",
+      "previous": {
+        "status": "proposed",
+        "category": "reentrancy",
+        "lines": [
+          3455,
+          3458
+        ]
+      },
+      "now": "hold_binding",
+      "reason": "PoC executes 0x7b5969bb51fa3b002579d7ee41a454ac691716dc; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 13076768."
+    },
+    {
+      "project": "XocolatlLiquidator",
+      "sample_id": "base_0xeab948ec7ce3f403b63787ba3884aaf43d07ca9c.sol",
+      "previous": {
+        "status": "proposed",
+        "category": "insufficient_validation",
+        "lines": [
+          1532,
+          1540,
+          1664
+        ]
+      },
+      "now": "hold_binding",
+      "reason": "PoC executes 0x4b75fb5b0d323672fc6eac5afbf487ae4c2ff6de; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 43801482."
+    },
+    {
+      "project": "SubQuerySettings",
+      "sample_id": "base_0xf282737992da4217bf5f8b6ae621181e84d7d3b9.sol",
+      "previous": {
+        "status": "proposed",
+        "category": "access_control",
+        "lines": [
+          617
+        ]
+      },
+      "now": "hold_binding",
+      "reason": "PoC executes 0x1d1e8c85a2c99575fcb95903c9ad9ae2adea54fc; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 44590468."
+    },
+    {
+      "project": "JPulsepot",
+      "sample_id": "bsc_0x384b9fb6e42dab87f3023d87ea1575499a69998e.sol",
+      "previous_lines": [
+        1945,
+        2019
+      ],
+      "proposed_lines": [
+        2019,
+        2020
+      ],
+      "reason": "L1945 only initializes a router variable; L2019-2020 is the permissionless treasury swap with zero minimum output."
+    },
+    {
+      "project": "WaleCoin",
+      "sample_id": "bsc_0x67cea5e25903c3022ebaf99e67e1898f1de6a75e.sol",
+      "previous": {
+        "status": "proposed",
+        "category": "access_control",
+        "lines": [
+          479,
+          502
+        ]
+      },
+      "now": "hold_binding",
+      "reason": "PoC calls proxy 0x67cea5e25903c3022ebaf99e67e1898f1de6a75e at block 51488106; saved source is implementation 0x904d8c8ac825b70ce893cfdb133899d21e10e8b7. Explorer/config metadata is not a retained historical implementation-slot response."
+    },
+    {
+      "project": "ArcadiaFi",
+      "sample_id": "opt_0x13c0ef5f1996b4f119e9d6c32f5e23e8dc313109.sol",
+      "previous": {
+        "status": "proposed",
+        "category": "reentrancy",
+        "lines": [
+          1120,
+          1191,
+          1200
+        ]
+      },
+      "now": "hold_binding",
+      "reason": "PoC executes Factory.createVault(version=1) via 0x00cb53780ea58503d3059fc02ddd596d0be926cb; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 106676494."
+    },
+    {
+      "project": "SMOOFSStaking",
+      "sample_id": "poly_0x9d6cb01fb91f8c6616e822cf90a4b3d8eb0569c6.sol",
+      "previous": {
+        "status": "proposed",
+        "category": "reentrancy",
+        "lines": [
+          2149,
+          2151,
+          2152
+        ]
+      },
+      "now": "hold_binding",
+      "reason": "PoC executes 0x757c2d1ef0942f7a1b9fc1e618aea3a6f3441a3c; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 54056707."
+    }
+  ],
+  "manual_check_csv_sha256": "225460af335e03f99c2d627ab8a0c019714f98d28c25d5b6f000d4aded95075c",
+  "human_approved": false,
+  "compile_rerun": false,
+  "exploit_replayed": false,
+  "promotion_performed": false
+}
