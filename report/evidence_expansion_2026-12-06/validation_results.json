@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "observed_at_utc": "2026-12-06T02:39:16.180849+00:00",
-  "method": "Offline checks; no compile or exploit execution.",
+  "observed_at_utc": "2026-12-06T02:48:44.215980+00:00",
+  "method": "Offline final validation of 15 reviewed expansion cases; no new compile or exploit execution.",
   "results": [
     {
       "argv": [
@@ -11,7 +11,7 @@
         "--check"
       ],
       "exit_code": 0,
-      "stdout": "{\"result\": \"passed\", \"all_package_identities\": 313, \"additional_scope\": 251, \"prior_55_separate_PR2\": 55, \"excluded_reference\": 7, \"poc_snapshots_available\": 313, \"poc_git_blob_matches_cached_tree\": 313, \"cached_notion_pages_by_identity\": 241, \"source_snapshot_integrity_checked\": 313, \"semantically_reviewed_additional\": 7, \"additional_proposed\": 6, \"proposed_label_positions\": 10, \"sections\": {\"awaiting_static_review\": 203, \"excluded_reference\": 7, \"hold_category\": 1, \"needs_target_or_flattened_labels\": 41, \"prior_55_in_PR2\": 55, \"proposed\": 6}, \"saved_compile_statuses\": {\"not_recorded_for_exact_source\": 41, \"saved_failed_or_unavailable\": 44, \"saved_passed\": 228}}\n",
+      "stdout": "{\"result\": \"passed\", \"all_package_identities\": 313, \"additional_scope\": 251, \"prior_55_separate_PR2\": 55, \"excluded_reference\": 7, \"poc_snapshots_available\": 313, \"poc_git_blob_matches_cached_tree\": 313, \"cached_notion_pages_by_identity\": 241, \"source_snapshot_integrity_checked\": 313, \"semantically_reviewed_additional\": 15, \"additional_proposed\": 11, \"proposed_label_positions\": 23, \"sections\": {\"awaiting_static_review\": 195, \"excluded_reference\": 7, \"hold_category\": 1, \"hold_compile\": 2, \"needs_target_or_flattened_labels\": 41, \"prior_55_in_PR2\": 55, \"proposed\": 11, \"reject_current_claim\": 1}, \"saved_compile_statuses\": {\"not_recorded_for_exact_source\": 41, \"saved_failed_or_unavailable\": 44, \"saved_passed\": 228}}\n",
       "stderr": ""
     },
     {
@@ -29,7 +29,52 @@
       ],
       "exit_code": 0,
       "stdout": "",
-      "stderr": "test_category_correction_and_baseline_separation (test_expansion_review.ExpansionReviewTests.test_category_correction_and_baseline_separation) ... ok\ntest_duplicate_review_identity_is_rejected (test_expansion_review.ExpansionReviewTests.test_duplicate_review_identity_is_rejected) ... ok\ntest_header_and_comment_cannot_replace_reviewed_statement (test_expansion_review.ExpansionReviewTests.test_header_and_comment_cannot_replace_reviewed_statement) ... ok\ntest_missing_poc_anchor_is_not_treated_as_evidence (test_expansion_review.ExpansionReviewTests.test_missing_poc_anchor_is_not_treated_as_evidence) ... ok\ntest_only_supported_reviewed_cases_are_exported (test_expansion_review.ExpansionReviewTests.test_only_supported_reviewed_cases_are_exported) ... ok\ntest_population_is_partitioned_without_promoting_availability (test_expansion_review.ExpansionReviewTests.test_population_is_partitioned_without_promoting_availability) ... ok\ntest_snapshot_changes_are_rejected (test_expansion_review.ExpansionReviewTests.test_snapshot_changes_are_rejected) ... ok\ntest_unresolved_binding_cannot_be_exported (test_expansion_review.ExpansionReviewTests.test_unresolved_binding_cannot_be_exported) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 10.637s\n\nOK\n"
+      "stderr": "test_category_correction_and_baseline_separation (test_expansion_review.ExpansionReviewTests.test_category_correction_and_baseline_separation) ... ok\ntest_duplicate_review_identity_is_rejected (test_expansion_review.ExpansionReviewTests.test_duplicate_review_identity_is_rejected) ... ok\ntest_header_and_comment_cannot_replace_reviewed_statement (test_expansion_review.ExpansionReviewTests.test_header_and_comment_cannot_replace_reviewed_statement) ... ok\ntest_missing_poc_anchor_is_not_treated_as_evidence (test_expansion_review.ExpansionReviewTests.test_missing_poc_anchor_is_not_treated_as_evidence) ... ok\ntest_only_supported_reviewed_cases_are_exported (test_expansion_review.ExpansionReviewTests.test_only_supported_reviewed_cases_are_exported) ... ok\ntest_population_is_partitioned_without_promoting_availability (test_expansion_review.ExpansionReviewTests.test_population_is_partitioned_without_promoting_availability) ... ok\ntest_snapshot_changes_are_rejected (test_expansion_review.ExpansionReviewTests.test_snapshot_changes_are_rejected) ... ok\ntest_unresolved_binding_cannot_be_exported (test_expansion_review.ExpansionReviewTests.test_unresolved_binding_cannot_be_exported) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 10.917s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "dataset_bundles_2026-12-05/02_ai_labels_need_verification/verify.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"schema_path_source_hash_checks\": \"passed\", \"ground_truth_counts\": {\"ground_truth_ai_candidates.json\": 101}, \"inventory_cases\": 101, \"label_scope\": \"Nhãn tay do AI gán, cần xác minh; không dùng như ground truth đã xác nhận\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/verify.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"schema_path_source_hash_checks\": \"passed\", \"ground_truth_counts\": {\"ground_truth_review_candidates.json\": 109}, \"inventory_cases\": 109, \"label_scope\": \"Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "dataset_bundles_2026-12-05/04_no_ground_truth/verify.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"schema_path_source_hash_checks\": \"passed\", \"ground_truth_counts\": {\"ground_truth.json\": 0}, \"inventory_cases\": 41, \"label_scope\": \"Chưa có nhãn ground truth; không phải mẫu âm tính/contract an toàn\"}\n",
+      "stderr": ""
     }
-  ]
+  ],
+  "validated_files_sha256": {
+    "_tools/build_expansion_review.py": "e8ff538ed35e7aea3fdd9d36ed145f41888e4951fbeb1c9566d47c4a6a76c36e",
+    "labels/expansion_review_2026-12-06.json": "0916d0a04755fcd5807656ff8faa0ae686d1bf08a0d88e6ac136898eb3dcc0fd",
+    "tests/test_expansion_review.py": "3cd95a336681f6b6ca752f86e11214b73060866acf5ca9415c3f784783df27c9",
+    "dataset_bundles_2026-12-05/ground_truth_expansion_proposed.json": "27a38e47a6ce85554f900d3813bb3af1607c74558a303dac30e2912e3fb05f20",
+    "report/evidence_expansion_2026-12-06/README.txt": "5897bb8d6bba19022f590335e65351f7d59c198be66c0c3a6fa616903a0a3900",
+    "report/evidence_expansion_2026-12-06/inputs.json.gz": "b9482532c69fd3f4ab7a8d057f77b9bd0a9467fb749b5ed8c6c854a761f0d80e",
+    "report/evidence_expansion_2026-12-06/inventory.csv": "c0829fd7161880f3a0e428e4422c0b7606476ffa35494cc916d0d22d45561617",
+    "report/evidence_expansion_2026-12-06/inventory.json": "12884fd5e5215ef9fbb175ad289e21a2dadb2cf1d3c9daa2923eb31c7cd09281",
+    "report/evidence_expansion_2026-12-06/monitor_observations.jsonl": "174ffc2b5f34817e624db7f05148e677256a34de83ab808c85f6ddb33ec75c0b",
+    "report/evidence_expansion_2026-12-06/monitoring_receipt.json": "bcb12cd9f6ce4e2a6e5bc147255dec9cff47afc76661ad90e542c6e25c1b7cec",
+    "report/evidence_expansion_2026-12-06/proposal_manifest.json": "9a802a762e791a030bb5c4a503f0f22b868b52de3602922326c0a4ca0aa3e7e3",
+    "report/evidence_expansion_2026-12-06/reviewed_cases.json": "72b3648c46fd16a5fa40f7cb1e5bcb5397ccfb02a4274b34d09bb9393a1468cd",
+    "report/evidence_expansion_2026-12-06/summary.json": "6fd2097ce7854c65aa0e1c4617a61a0d8aa1d032978c67026d2dce4059fd4dc0"
+  }
 }

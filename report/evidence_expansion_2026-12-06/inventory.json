@@ -5,7 +5,7 @@
   "inputs_file": "report/evidence_expansion_2026-12-06/inputs.json.gz",
   "inputs_sha256": "b9482532c69fd3f4ab7a8d057f77b9bd0a9467fb749b5ed8c6c854a761f0d80e",
   "decisions_file": "labels/expansion_review_2026-12-06.json",
-  "decisions_sha256": "45eee10c642b4391870877aa585289f63874eff14218a391bc92bf8b40030cd7",
+  "decisions_sha256": "0916d0a04755fcd5807656ff8faa0ae686d1bf08a0d88e6ac136898eb3dcc0fd",
   "summary": {
     "all_package_identities": 313,
     "additional_scope": 251,
@@ -15,16 +15,18 @@
     "poc_git_blob_matches_cached_tree": 313,
     "cached_notion_pages_by_identity": 241,
     "source_snapshot_integrity_checked": 313,
-    "semantically_reviewed_additional": 7,
-    "additional_proposed": 6,
-    "proposed_label_positions": 10,
+    "semantically_reviewed_additional": 15,
+    "additional_proposed": 11,
+    "proposed_label_positions": 23,
     "sections": {
-      "awaiting_static_review": 203,
+      "awaiting_static_review": 195,
       "excluded_reference": 7,
       "hold_category": 1,
+      "hold_compile": 2,
       "needs_target_or_flattened_labels": 41,
       "prior_55_in_PR2": 55,
-      "proposed": 6
+      "proposed": 11,
+      "reject_current_claim": 1
     },
     "saved_compile_statuses": {
       "not_recorded_for_exact_source": 41,
@@ -98,7 +100,7 @@
       "sample_id": "arb_0x34b666992fcce34669940ab6b017fe11e5750799.sol",
       "project": "CitadelFinance",
       "bucket": "03_missing_evidence_manual_review",
-      "section": "awaiting_static_review",
+      "section": "reject_current_claim",
       "source_files": [
         {
           "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/reentrancy/arb/0x34b666992fcce34669940ab6b017fe11e5750799/CITRedeem.sol",
@@ -139,13 +141,11 @@
       "notion_url": "https://web3sec.notion.site/ad69ed55e97048b78b0a2365845af491",
       "cached_notion_page_available": true,
       "notion_page_id": "ad69ed55-e970-48b7-8b0a-2365845af491",
-      "source_binding_status": "not_assessed_in_this_batch",
-      "category_status": "not_assessed_in_this_batch",
-      "semantic_reviewed_in_this_batch": false,
+      "source_binding_status": "direct_static",
+      "category_status": "rejected",
+      "semantic_reviewed_in_this_batch": true,
       "evidence_gaps": [
-        "original_labels_include_function_header_or_parameters",
-        "static source-line-PoC/category review not yet performed",
-        "historical deployment/source equality not newly checked"
+        "Cần chốt taxonomy oracle/price manipulation thay thế; chưa auto gán arithmetic/front_running. Source+PoC hỗ trợ price manipulation nhưng không có exploit replay hoặc runtime equality query mới."
       ],
       "human_approved": false,
       "compile_rerun": false,
@@ -1444,7 +1444,7 @@
       "sample_id": "base_0x6a0b87d6b74f7d5c92722f6a11714dbeda9f3895.sol",
       "project": "CloberDEX",
       "bucket": "02_ai_labels_need_verification",
-      "section": "awaiting_static_review",
+      "section": "proposed",
       "source_files": [
         {
           "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/reentrancy/base/0x6a0b87d6b74f7d5c92722f6a11714dbeda9f3895/Rebalancer.sol",
@@ -1485,13 +1485,11 @@
       "notion_url": "https://web3sec.notion.site/1c97292741138012a0c6f81d5cf9c2bf",
       "cached_notion_page_available": true,
       "notion_page_id": "1c972927-4113-8012-a0c6-f81d5cf9c2bf",
-      "source_binding_status": "not_assessed_in_this_batch",
-      "category_status": "not_assessed_in_this_batch",
-      "semantic_reviewed_in_this_batch": false,
+      "source_binding_status": "direct_static",
+      "category_status": "supported",
+      "semantic_reviewed_in_this_batch": true,
       "evidence_gaps": [
-        "original_labels_include_function_header_or_parameters",
-        "static source-line-PoC/category review not yet performed",
-        "historical deployment/source equality not newly checked"
+        "Chưa replay/runtime mới; PoC cần quyền tạo pool/strategy và lượng LP hợp lệ, dùng fake token kiểm soát và flash WETH. Không suy mọi external hook đều là arbitrary access-control bug."
       ],
       "human_approved": false,
       "compile_rerun": false,
@@ -1952,7 +1950,7 @@
       "sample_id": "base_0xd6a7cfa86a41b8f40b8dfeb987582a479eb10693.sol",
       "project": "Bizness",
       "bucket": "02_ai_labels_need_verification",
-      "section": "awaiting_static_review",
+      "section": "hold_compile",
       "source_files": [
         {
           "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/reentrancy/base/0xd6a7cfa86a41b8f40b8dfeb987582a479eb10693/Locker.sol",
@@ -1993,15 +1991,11 @@
       "notion_url": "",
       "cached_notion_page_available": false,
       "notion_page_id": null,
-      "source_binding_status": "not_assessed_in_this_batch",
-      "category_status": "not_assessed_in_this_batch",
-      "semantic_reviewed_in_this_batch": false,
+      "source_binding_status": "peer_reported_historical_relation",
+      "category_status": "supported",
+      "semantic_reviewed_in_this_batch": true,
       "evidence_gaps": [
-        "no_cached_notion_page; static PoC evidence can still support a claim",
-        "saved_failed_or_unavailable",
-        "original_labels_include_function_header_or_parameters",
-        "static source-line-PoC/category review not yet performed",
-        "historical deployment/source equality not newly checked"
+        "Compile cũ đúng hash ghi missing_compiler0.8.26, không export. Cần giữ bằng chứng proxy0x80b9 -> source0xd6a7 tại block24282213; peer report nói đã xác minh nhưng chưa có raw packet đọc lại. Giữ ngoài đề xuất dù source path hỗ trợ reentrancy."
       ],
       "human_approved": false,
       "compile_rerun": false,
@@ -11067,7 +11061,7 @@
       "sample_id": "eth_0x3561081260186e69369e6c32f280836554292e08.sol",
       "project": "N00d Token",
       "bucket": "02_ai_labels_need_verification",
-      "section": "awaiting_static_review",
+      "section": "proposed",
       "source_files": [
         {
           "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/reentrancy/eth/0x3561081260186e69369e6c32f280836554292e08/SushiBar.sol",
@@ -11108,13 +11102,11 @@
       "notion_url": "https://web3sec.notion.site/8f9c85fb195748c6a8987bc99fa32abb",
       "cached_notion_page_available": true,
       "notion_page_id": "8f9c85fb-1957-48c6-a898-7bc99fa32abb",
-      "source_binding_status": "not_assessed_in_this_batch",
-      "category_status": "not_assessed_in_this_batch",
-      "semantic_reviewed_in_this_batch": false,
+      "source_binding_status": "direct_static",
+      "category_status": "supported",
+      "semantic_reviewed_in_this_batch": true,
       "evidence_gaps": [
-        "original_labels_include_function_header_or_parameters",
-        "static source-line-PoC/category review not yet performed",
-        "historical deployment/source equality not newly checked"
+        "Chưa replay/so runtime mới; PoC dùng balance fork đã có liquidity và ERC1820 hooks; nhánh totalShares>0/totalSushi>0 là điều kiện cụ thể."
       ],
       "human_approved": false,
       "compile_rerun": false,
@@ -12459,7 +12451,7 @@
       "sample_id": "eth_0x52d69c67536f55efefe02941868e5e762538dbd6.sol",
       "project": "Game",
       "bucket": "03_missing_evidence_manual_review",
-      "section": "awaiting_static_review",
+      "section": "hold_compile",
       "source_files": [
         {
           "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/reentrancy/eth/0x52d69c67536f55efefe02941868e5e762538dbd6/Game.sol",
@@ -12506,14 +12498,11 @@
       "notion_url": "https://web3sec.notion.site/8f37e12a2116447997765f060b25fde3",
       "cached_notion_page_available": true,
       "notion_page_id": "8f37e12a-2116-4479-9776-5f060b25fde3",
-      "source_binding_status": "not_assessed_in_this_batch",
-      "category_status": "not_assessed_in_this_batch",
-      "semantic_reviewed_in_this_batch": false,
+      "source_binding_status": "direct_static",
+      "category_status": "supported",
+      "semantic_reviewed_in_this_batch": true,
       "evidence_gaps": [
-        "saved_failed_or_unavailable",
-        "original_labels_include_function_header_or_parameters",
-        "static source-line-PoC/category review not yet performed",
-        "historical deployment/source equality not newly checked"
+        "Compile cũ exact-source chưa passed (xem saved compile row), không compile lại nên giữ ngoài export. Chưa replay/runtime mới; cần đang là bidder có bid đủ lớn và contract có ETH để refund lặp."
       ],
       "human_approved": false,
       "compile_rerun": false,
@@ -17257,7 +17246,7 @@
       "sample_id": "eth_0xd3c41c85be295607e8ea5c58487ec5894300ee67.sol",
       "project": "uniclyNFT",
       "bucket": "02_ai_labels_need_verification",
-      "section": "awaiting_static_review",
+      "section": "proposed",
       "source_files": [
         {
           "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/reentrancy/eth/0xd3c41c85be295607e8ea5c58487ec5894300ee67/PointFarm.sol",
@@ -17298,13 +17287,11 @@
       "notion_url": "https://web3sec.notion.site/7ebedbdfc76e4614a95d122e210caefc",
       "cached_notion_page_available": true,
       "notion_page_id": "7ebedbdf-c76e-4614-a95d-122e210caefc",
-      "source_binding_status": "not_assessed_in_this_batch",
-      "category_status": "not_assessed_in_this_batch",
-      "semantic_reviewed_in_this_batch": false,
+      "source_binding_status": "direct_static",
+      "category_status": "supported",
+      "semantic_reviewed_in_this_batch": true,
       "evidence_gaps": [
-        "original_labels_include_function_header_or_parameters",
-        "static source-line-PoC/category review not yet performed",
-        "historical deployment/source equality not newly checked"
+        "Chưa replay/runtime mới; PoC chuẩn bị stake, đợi đến block18149401 và cần NFT đang có trong PointShop. withdraw có sibling _mint1605 trước rewardDebt1611 nhưng supplied PoC withdraw sau khi rewardDebt đã settle nên không gọi đó là instance PoC-covered."
       ],
       "human_approved": false,
       "compile_rerun": false,
@@ -19600,7 +19587,7 @@
       "sample_id": "opt_0x5499178919c79086fd580d6c5f332a4253244d91.sol",
       "project": "NBLGAME",
       "bucket": "03_missing_evidence_manual_review",
-      "section": "awaiting_static_review",
+      "section": "proposed",
       "source_files": [
         {
           "path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/reentrancy/opt/0x5499178919c79086fd580d6c5f332a4253244d91/NblNftStake.sol",
@@ -19641,13 +19628,11 @@
       "notion_url": "https://web3sec.notion.site/4facbe47ec3d4af28bd33b2f8cd08b61",
       "cached_notion_page_available": true,
       "notion_page_id": "4facbe47-ec3d-4af2-8bd3-3b2f8cd08b61",
-      "source_binding_status": "not_assessed_in_this_batch",
-      "category_status": "not_assessed_in_this_batch",
-      "semantic_reviewed_in_this_batch": false,
+      "source_binding_status": "direct_static",
+      "category_status": "supported",
+      "semantic_reviewed_in_this_batch": true,
       "evidence_gaps": [
-        "original_labels_include_function_header_or_parameters",
-        "static source-line-PoC/category review not yet performed",
-        "historical deployment/source equality not newly checked"
+        "Chưa replay/runtime mới; PoC prank chuyển NFT từ attack contract lịch sử sang helper để mô hình hóa quyền sở hữu, cần vốn flash đủ NBL và slot unlock. Không dùng việc prank làm bằng chứng attacker có thể lấy NFT bất kỳ."
       ],
       "human_approved": false,
       "compile_rerun": false,
@@ -20700,7 +20685,7 @@
       "sample_id": "poly_0x9c80a455ecaca7025a45f5fa3b85fd6a462a447b.sol",
       "project": "Libertify",
       "bucket": "02_ai_labels_need_verification",
-      "section": "awaiting_static_review",
+      "section": "proposed",
       "source_files": [
         {
           "path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/reentrancy/poly/0x9c80a455ecaca7025a45f5fa3b85fd6a462a447b/LibertiVault.sol",
@@ -20741,13 +20726,11 @@
       "notion_url": "https://web3sec.notion.site/15984211b1d24e95b5a0d1d64c349a2e",
       "cached_notion_page_available": true,
       "notion_page_id": "15984211-b1d2-4e95-b5a0-d1d64c349a2e",
-      "source_binding_status": "not_assessed_in_this_batch",
-      "category_status": "not_assessed_in_this_batch",
-      "semantic_reviewed_in_this_batch": false,
+      "source_binding_status": "direct_static",
+      "category_status": "supported",
+      "semantic_reviewed_in_this_batch": true,
       "evidence_gaps": [
-        "original_labels_include_function_header_or_parameters",
-        "static source-line-PoC/category review not yet performed",
-        "historical deployment/source equality not newly checked"
+        "Chưa replay/runtime mới; cần 1inch executor route hợp lệ, invariant tạo swap, assets nằm trong min/max deposit và source clock/priceFeed fork phù hợp. PoC trả USDT vào router chứ không chỉ return true không có token."
       ],
       "human_approved": false,
       "compile_rerun": false,

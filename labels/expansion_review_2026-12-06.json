@@ -39,7 +39,7 @@
       },
       "confidence": "medium",
       "next_action": "Reviewer kiểm tra đúng source hash, root/sink và anchor PoC; duyệt hoặc sửa nhãn trong ledger trước khi promotion. Không chạy lại compile/PoC trong phạm vi này.",
-      "review_request": "Chờ review source, line, PoC và category. Ghi yêu cầu sửa vào comment PR hoặc commit file PR_REVIEW.md trên nhánh PR; assistant sẽ xử lý trong vòng kiểm tra 10 phút đến 08:00."
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json."
     },
     {
       "sample_id": "bsc_0x71e3056aa4985de9f5441f079e6c74454a3c95f0.sol",
@@ -74,7 +74,7 @@
       },
       "confidence": "high",
       "next_action": "Reviewer kiểm tra đúng source hash, root/sink và anchor PoC; duyệt hoặc sửa nhãn trong ledger trước khi promotion. Không chạy lại compile/PoC trong phạm vi này.",
-      "review_request": "Chờ review source, line, PoC và category. Ghi yêu cầu sửa vào comment PR hoặc commit file PR_REVIEW.md trên nhánh PR; assistant sẽ xử lý trong vòng kiểm tra 10 phút đến 08:00.",
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json.",
       "category_changes": {
         "removed": [
           "arithmetic"
@@ -119,7 +119,7 @@
       },
       "confidence": "high",
       "next_action": "Reviewer kiểm tra đúng source hash, root/sink và anchor PoC; duyệt hoặc sửa nhãn trong ledger trước khi promotion. Không chạy lại compile/PoC trong phạm vi này.",
-      "review_request": "Chờ review source, line, PoC và category. Ghi yêu cầu sửa vào comment PR hoặc commit file PR_REVIEW.md trên nhánh PR; assistant sẽ xử lý trong vòng kiểm tra 10 phút đến 08:00."
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json."
     },
     {
       "sample_id": "bsc_0xb1da08c472567eb0ec19639b1822f578d39f3333.sol",
@@ -157,7 +157,7 @@
       },
       "confidence": "high",
       "next_action": "Reviewer kiểm tra đúng source hash, root/sink và anchor PoC; duyệt hoặc sửa nhãn trong ledger trước khi promotion. Không chạy lại compile/PoC trong phạm vi này.",
-      "review_request": "Chờ review source, line, PoC và category. Ghi yêu cầu sửa vào comment PR hoặc commit file PR_REVIEW.md trên nhánh PR; assistant sẽ xử lý trong vòng kiểm tra 10 phút đến 08:00."
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json."
     },
     {
       "sample_id": "bsc_0xe9c4d4f095c7943a9ef5ec01afd1385d011855a1.sol",
@@ -195,7 +195,7 @@
       },
       "confidence": "medium",
       "next_action": "Reviewer kiểm tra đúng source hash, root/sink và anchor PoC; duyệt hoặc sửa nhãn trong ledger trước khi promotion. Không chạy lại compile/PoC trong phạm vi này.",
-      "review_request": "Chờ review source, line, PoC và category. Ghi yêu cầu sửa vào comment PR hoặc commit file PR_REVIEW.md trên nhánh PR; assistant sẽ xử lý trong vòng kiểm tra 10 phút đến 08:00."
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json."
     },
     {
       "sample_id": "eth_0xf91546835f756da0c10cfa0cda95b15577b84aa7.sol",
@@ -230,7 +230,7 @@
       },
       "confidence": "high",
       "next_action": "Reviewer kiểm tra đúng source hash, root/sink và anchor PoC; duyệt hoặc sửa nhãn trong ledger trước khi promotion. Không chạy lại compile/PoC trong phạm vi này.",
-      "review_request": "Chờ review source, line, PoC và category. Ghi yêu cầu sửa vào comment PR hoặc commit file PR_REVIEW.md trên nhánh PR; assistant sẽ xử lý trong vòng kiểm tra 10 phút đến 08:00.",
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json.",
       "related_context": [
         407
       ],
@@ -270,12 +270,315 @@
       },
       "confidence": "medium",
       "next_action": "Reviewer kiểm tra đúng source hash, root/sink và anchor PoC; duyệt hoặc sửa nhãn trong ledger trước khi promotion. Không chạy lại compile/PoC trong phạm vi này.",
-      "review_request": "Chờ review source, line, PoC và category. Ghi yêu cầu sửa vào comment PR hoặc commit file PR_REVIEW.md trên nhánh PR; assistant sẽ xử lý trong vòng kiểm tra 10 phút đến 08:00.",
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json.",
       "related_context": [
         430,
         449
       ],
       "library_address": "0xa657491c1e7f16adb39b9b60e87bbb8d93988bc3"
+    },
+    {
+      "sample_id": "eth_0x3561081260186e69369e6c32f280836554292e08.sol",
+      "project": "N00d Token",
+      "disposition": "proposed",
+      "category": "reentrancy",
+      "category_status": "supported",
+      "proposed_lines": [
+        754,
+        756
+      ],
+      "root_lines": [
+        754,
+        756
+      ],
+      "sink_lines": [
+        754
+      ],
+      "poc_markers": [
+        "Bar.enter(enterAmount);",
+        "Bar.leave(Xn00d.balanceOf(address(this)));",
+        "function tokensToSend("
+      ],
+      "root_cause": "enter mint shares trước khi ERC777 transferFrom tăng balance underlying; tokensToSend callback reenter khi totalSupply đã tăng mà totalSushi chưa tăng, làm mint quá nhiều shares.",
+      "static_poc_path": "Flash n00d -> Bar.enter -> shares mint754 -> sushi.transferFrom756 -> ERC777 tokensToSend -> enter lặp hai lần -> outer unwind nhận token -> leave rút underlying -> trả flashswap.",
+      "counterevidence": "Mint shares trước call không tương đương CEI an toàn: tỷ lệ share/underlying dùng hai biến bị cập nhật lệch nhau. Callback ở transferFrom ERC777, không phải _mint ERC20. leave burn trước transfer không sửa enter.",
+      "missing_evidence": "Chưa replay/so runtime mới; PoC dùng balance fork đã có liquidity và ERC1820 hooks; nhánh totalShares>0/totalSushi>0 là điều kiện cụ thể.",
+      "source_binding": {
+        "status": "direct_static",
+        "source_address": "0x3561081260186e69369e6c32f280836554292e08",
+        "fork_block": 15826379,
+        "evidence": "Exact address used in saved PoC and matching source/config snapshot; only static binding, no new historical runtime equality query."
+      },
+      "confidence": "high",
+      "next_action": "Reviewer đối chiếu source, root/sink, controls, PoC call path và missing_evidence; duyệt/sửa ledger trước promotion. Không compile hoặc chạy exploit trong phạm vi này.",
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json."
+    },
+    {
+      "sample_id": "eth_0xd3c41c85be295607e8ea5c58487ec5894300ee67.sol",
+      "project": "uniclyNFT",
+      "disposition": "proposed",
+      "category": "reentrancy",
+      "category_status": "supported",
+      "proposed_lines": [
+        1585,
+        1592
+      ],
+      "root_lines": [
+        1585
+      ],
+      "sink_lines": [
+        1592
+      ],
+      "poc_markers": [
+        "PointFarm.deposit(0, 0);",
+        "function onERC1155Received(",
+        "PointShop.redeem(address(uJENNY), 0);"
+      ],
+      "root_cause": "deposit thưởng points bằng ERC1155 _mint có callback trước khi cập nhật rewardDebt; callback deposit(0,0) lại nhận cùng pending, tăng points để đổi NFT.",
+      "static_poc_path": "Deposit uJENNY -> đợi blocks tạo pending -> deposit(0,0) -> _mint1585 -> onERC1155Received -> deposit(0,0) lặp -> rewardDebt1592 cập nhật sau -> PointShop.redeem.",
+      "counterevidence": "updatePool chạy trước mint nhưng user.rewardDebt chưa đổi; callback thấy cùng accrued pending dù pool.lastRewardBlock đã cập nhật. Hàm emergencyWithdraw reset state trước transfer là đường khác an toàn, không phủ deposit.",
+      "missing_evidence": "Chưa replay/runtime mới; PoC chuẩn bị stake, đợi đến block18149401 và cần NFT đang có trong PointShop. withdraw có sibling _mint1605 trước rewardDebt1611 nhưng supplied PoC withdraw sau khi rewardDebt đã settle nên không gọi đó là instance PoC-covered.",
+      "source_binding": {
+        "status": "direct_static",
+        "source_address": "0xd3c41c85be295607e8ea5c58487ec5894300ee67",
+        "fork_block": 18133171,
+        "evidence": "Exact address used in saved PoC and matching source/config snapshot; only static binding, no new historical runtime equality query."
+      },
+      "confidence": "high",
+      "next_action": "Reviewer đối chiếu source, root/sink, controls, PoC call path và missing_evidence; duyệt/sửa ledger trước promotion. Không compile hoặc chạy exploit trong phạm vi này.",
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json.",
+      "source_only_instances": [
+        {
+          "lines": [
+            1605,
+            1611
+          ],
+          "poc_covered": false,
+          "claim": "withdraw sibling mints pending before rewardDebt update; independent source-side issue not exercised with positive pending in supplied final withdraw."
+        }
+      ]
+    },
+    {
+      "sample_id": "base_0x6a0b87d6b74f7d5c92722f6a11714dbeda9f3895.sol",
+      "project": "CloberDEX",
+      "disposition": "proposed",
+      "category": "reentrancy",
+      "category_status": "supported",
+      "proposed_lines": [
+        4019,
+        4024,
+        4025
+      ],
+      "root_lines": [
+        4019
+      ],
+      "sink_lines": [
+        4024,
+        4025,
+        4028,
+        4031
+      ],
+      "poc_markers": [
+        "rebalancerContract.open(bookKeyA,bookKeyB,\"1\",address(this));",
+        "rebalancerContract.burn(poolKey, rebalancerWETH, 0, 0);",
+        "IRebalancer(rebalancer).burn(key,rebalancerWETH,0,0);"
+      ],
+      "root_cause": "Rebalancer burn gọi strategy.burnHook sau khi burn LP shares nhưng trước khi cập nhật pool reserves. Strategy do pool creator chọn reenter burn, dùng supply đã giảm với reserves cũ để rút dư và outer ghi đè state stale.",
+      "static_poc_path": "Morpho flash WETH -> open pool fakeToken/WETH strategy=attacker -> mint LP -> burn -> _burnLP4018 -> burnHook4019 -> attacker burn lần nữa -> reserves4024/4025/transfer4028/4031.",
+      "counterevidence": "selfOnly và bookManager lock bảo vệ callback caller nhưng đường public burn hợp lệ đi qua lockAcquired; chúng không đồng bộ reserves với LP supply trước strategy callback. LP đã burn trước callback vẫn chưa đủ.",
+      "missing_evidence": "Chưa replay/runtime mới; PoC cần quyền tạo pool/strategy và lượng LP hợp lệ, dùng fake token kiểm soát và flash WETH. Không suy mọi external hook đều là arbitrary access-control bug.",
+      "source_binding": {
+        "status": "direct_static",
+        "source_address": "0x6a0b87d6b74f7d5c92722f6a11714dbeda9f3895",
+        "fork_block": 23514450,
+        "evidence": "Exact address used in saved PoC and matching source/config snapshot; only static binding, no new historical runtime equality query."
+      },
+      "confidence": "high",
+      "next_action": "Reviewer đối chiếu source, root/sink, controls, PoC call path và missing_evidence; duyệt/sửa ledger trước promotion. Không compile hoặc chạy exploit trong phạm vi này.",
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json."
+    },
+    {
+      "sample_id": "poly_0x9c80a455ecaca7025a45f5fa3b85fd6a462a447b.sol",
+      "project": "Libertify",
+      "disposition": "proposed",
+      "category": "reentrancy",
+      "category_status": "supported",
+      "proposed_lines": [
+        3040,
+        3270,
+        3290
+      ],
+      "root_lines": [
+        3040,
+        3270
+      ],
+      "sink_lines": [
+        3278,
+        3290,
+        3299
+      ],
+      "poc_markers": [
+        "LibertiVault.deposit(0.001 ether, address(this), callData);",
+        "IAggregationExecutor caller = IAggregationExecutor(address(this));",
+        "fallback() external payable",
+        "LibertiVault.exit();"
+      ],
+      "root_cause": "deposit cache NAV trước external 1inch userSwap; attacker làm executor callback reenter deposit, tăng totalSupply. Outer đọc supply sau callback nhưng vẫn chia NAV cũ để mint quá nhiều shares.",
+      "static_poc_path": "Aave flash USDT -> deposit cache nav3040 -> _deposit userSwap3270 -> router call2846 -> executor fallback -> deposit lồng -> outer supply3278 -> shares3290/nav stale -> _mint3299 -> exit.",
+      "counterevidence": "userSwap kiểm tra tokens, amount, dstReceiver nhưng không chặn caller executor reentrancy. _swap kiểm tra success và bubble revert, nên không phải unchecked_low_level_calls. Callback trong PoC chạy fallback thực, callBytes mẫu đã comment không được tính là executed code.",
+      "missing_evidence": "Chưa replay/runtime mới; cần 1inch executor route hợp lệ, invariant tạo swap, assets nằm trong min/max deposit và source clock/priceFeed fork phù hợp. PoC trả USDT vào router chứ không chỉ return true không có token.",
+      "source_binding": {
+        "status": "direct_static",
+        "source_address": "0x9c80a455ecaca7025a45f5fa3b85fd6a462a447b",
+        "fork_block": 44941584,
+        "evidence": "Exact address used in saved PoC and matching source/config snapshot; only static binding, no new historical runtime equality query."
+      },
+      "confidence": "high",
+      "next_action": "Reviewer đối chiếu source, root/sink, controls, PoC call path và missing_evidence; duyệt/sửa ledger trước promotion. Không compile hoặc chạy exploit trong phạm vi này.",
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json."
+    },
+    {
+      "sample_id": "opt_0x5499178919c79086fd580d6c5f332a4253244d91.sol",
+      "project": "NBLGAME",
+      "disposition": "proposed",
+      "category": "reentrancy",
+      "category_status": "supported",
+      "proposed_lines": [
+        1914,
+        1927,
+        1929
+      ],
+      "root_lines": [
+        1914
+      ],
+      "sink_lines": [
+        1921,
+        1927,
+        1929
+      ],
+      "poc_markers": [
+        "NblNftStake.withdrawNft(0);",
+        "NBF.transferFrom(address(this), address(NblNftStake), 737);",
+        "NblNftStake.depositNft(737, 0);"
+      ],
+      "root_cause": "withdrawNft safeTransfer NFT trước khi xóa NFT id và amount stake. Receiver callback gửi NFT về rồi withdraw lại trong khi slot vẫn còn amount cũ; trả NBL hai lần từ cùng stake.",
+      "static_poc_path": "Stake NFT737 + flash NBL -> depositNbl -> withdrawNft -> safeTransfer1914 -> callback chuyển NFT về -> withdrawNft lần2 -> NBL payout1921 -> callback redeposit NFT -> outer payout với amount cached -> clear1927/1929.",
+      "counterevidence": "require tokenid>0 và slot index chỉ kiểm tra state chưa được xóa. Việc NFT đã chuyển ra được attacker khắc phục bằng transferFrom gửi lại trước lần rút lồng; không được bỏ bước này khỏi đường exploit.",
+      "missing_evidence": "Chưa replay/runtime mới; PoC prank chuyển NFT từ attack contract lịch sử sang helper để mô hình hóa quyền sở hữu, cần vốn flash đủ NBL và slot unlock. Không dùng việc prank làm bằng chứng attacker có thể lấy NFT bất kỳ.",
+      "source_binding": {
+        "status": "direct_static",
+        "source_address": "0x5499178919c79086fd580d6c5f332a4253244d91",
+        "fork_block": 115293068,
+        "evidence": "Exact address used in saved PoC and matching source/config snapshot; only static binding, no new historical runtime equality query."
+      },
+      "confidence": "high",
+      "next_action": "Reviewer đối chiếu source, root/sink, controls, PoC call path và missing_evidence; duyệt/sửa ledger trước promotion. Không compile hoặc chạy exploit trong phạm vi này.",
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json."
+    },
+    {
+      "sample_id": "base_0xd6a7cfa86a41b8f40b8dfeb987582a479eb10693.sol",
+      "project": "Bizness",
+      "disposition": "hold_compile",
+      "category": "reentrancy",
+      "category_status": "supported",
+      "proposed_lines": [],
+      "root_lines": [
+        2103,
+        2144
+      ],
+      "sink_lines": [
+        2070,
+        2104,
+        2107
+      ],
+      "poc_markers": [
+        "locker.splitLock{value: 0.011 ether}",
+        "withdrawLock(lockId);",
+        "receive() external payable"
+      ],
+      "root_cause": "splitLock hoàn phí ETH qua _feeHandler trước khi giảm amount original lock. Beneficiary callback withdrawLock rút toàn bộ original; outer tiếp tục tạo lock mới chứa gần nguyên amount, claim tiếp vào tài sản chung.",
+      "static_poc_path": "transferLock helper -> splitLock2103 -> _feeHandler refund2144 -> receive -> withdrawLock2070 đánh withdrawn=true2066 -> outer amount-=newAmount2104, tạo lock2107 dù original đã withdrawn.",
+      "counterevidence": "withdrawLock đặt withdrawn=true trước token transfer và có beneficiary check thật; lỗi là cross-function reentrancy từ splitLock chưa đánh dấu/giảm state trước refund, không phải withdrawLock tự gọi lại. supplied PoC gọi proxy80b9, target lưu d6a7 chỉ ở header.",
+      "missing_evidence": "Compile cũ đúng hash ghi missing_compiler0.8.26, không export. Cần giữ bằng chứng proxy0x80b9 -> source0xd6a7 tại block24282213; peer report nói đã xác minh nhưng chưa có raw packet đọc lại. Giữ ngoài đề xuất dù source path hỗ trợ reentrancy.",
+      "source_binding": {
+        "status": "peer_reported_historical_relation",
+        "caller_address": "0x80b9c9c883e376c4aa43d72413ab1bd6a64a0654",
+        "source_address": "0xd6a7cfa86a41b8f40b8dfeb987582a479eb10693",
+        "fork_block": 24282213,
+        "evidence": "Antigravity branch report historical_bindings_expansion.json reports relation; not treated as fresh RPC by this assistant."
+      },
+      "confidence": "medium",
+      "next_action": "Reviewer đối chiếu source, root/sink, controls, PoC call path và missing_evidence; duyệt/sửa ledger trước promotion. Không compile hoặc chạy exploit trong phạm vi này.",
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json."
+    },
+    {
+      "sample_id": "eth_0x52d69c67536f55efefe02941868e5e762538dbd6.sol",
+      "project": "Game",
+      "disposition": "hold_compile",
+      "category": "reentrancy",
+      "category_status": "supported",
+      "proposed_lines": [],
+      "root_lines": [
+        426,
+        436
+      ],
+      "sink_lines": [
+        428,
+        429
+      ],
+      "poc_markers": [
+        "Game.makeBid{value: bid}();",
+        "uint256 badBid = Game.newBidEtherMin() + 1;",
+        "makeBadBid();"
+      ],
+      "root_cause": "makeBid refund bidAddress/bidEther cũ qua unrestricted-gas call trước khi ghi bidder/bid mới; current winner nhận refund có thể reenter với badBid rẻ và nhận lại bidEther cũ nhiều lần.",
+      "static_poc_path": "Bid ban đầu -> makeBadBid(newBidEtherMin+1) -> makeBid _sendEther426 -> low-level call436 -> receive makeBadBid lặp <=109 -> mỗi frame đọc bidEther cũ, chỉ update428/429 sau callback.",
+      "counterevidence": "require(msg.value>newBidEtherMin) tồn tại nhưng helper đáp ứng với bid rẻ do công thức420 không cộng old bid. Call success được kiểm tra437, nên không nhận unchecked-call; guard đó không chặn reentrancy.",
+      "missing_evidence": "Compile cũ exact-source chưa passed (xem saved compile row), không compile lại nên giữ ngoài export. Chưa replay/runtime mới; cần đang là bidder có bid đủ lớn và contract có ETH để refund lặp.",
+      "source_binding": {
+        "status": "direct_static",
+        "source_address": "0x52d69c67536f55efefe02941868e5e762538dbd6",
+        "fork_block": 19213946,
+        "evidence": "Exact address used in saved PoC and matching source/config snapshot; only static binding, no new historical runtime equality query."
+      },
+      "confidence": "medium",
+      "next_action": "Reviewer đối chiếu source, root/sink, controls, PoC call path và missing_evidence; duyệt/sửa ledger trước promotion. Không compile hoặc chạy exploit trong phạm vi này.",
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json."
+    },
+    {
+      "sample_id": "arb_0x34b666992fcce34669940ab6b017fe11e5750799.sol",
+      "project": "CitadelFinance",
+      "disposition": "reject_current_claim",
+      "category": "reentrancy",
+      "category_status": "rejected",
+      "proposed_lines": [],
+      "root_lines": [
+        757
+      ],
+      "sink_lines": [
+        759,
+        774
+      ],
+      "poc_markers": [
+        "CitadelRedeem.redeem(1, 0, redeemAmount, 1);",
+        "WETHToUSDC(borrowedWETHAmount);",
+        "USDCToWETH(USDC.balanceOf(address(this)));"
+      ],
+      "root_cause": "PoC thao túng spot WETH/USDC trước khi redeem fixed-rate CIT sang WETH; getAmountsOut tại757 dùng reserve vừa bị đổi nên treasury trả dư WETH.",
+      "static_poc_path": "Stake CIT fixed rate -> flash WETH -> bán WETH vào spot pool -> redeem(underlying=1,token=0,rate=1) -> getCITInUSD -> spot getAmountsOut757 -> treasury.distributeRedeem774 -> đảo swap trả flash.",
+      "counterevidence": "redeem có nonReentrant tại715 và supplied PoC không reenter CitadelRedeem; uniswapV3FlashCallback chỉ là callback vốn vay, không tự chứng minh lỗi reentrancy. Nhãn cũ715 là header; không nhận category reentrancy hiện tại.",
+      "missing_evidence": "Cần chốt taxonomy oracle/price manipulation thay thế; chưa auto gán arithmetic/front_running. Source+PoC hỗ trợ price manipulation nhưng không có exploit replay hoặc runtime equality query mới.",
+      "source_binding": {
+        "status": "direct_static",
+        "source_address": "0x34b666992fcce34669940ab6b017fe11e5750799",
+        "fork_block": 174659183,
+        "evidence": "Exact address used in saved PoC and matching source/config snapshot; only static binding, no new historical runtime equality query."
+      },
+      "confidence": "medium",
+      "next_action": "Loại claim reentrancy khỏi đề xuất hiện tại; reviewer chốt price-oracle manipulation taxonomy và rà cùng nhóm oracle đang hold ở PR2. Giữ ID/source/PoC để đối chiếu.",
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json."
     }
-  ]
+  ],
+  "session_status": "stopped_after_deadline_discovery; proposals pending review",
+  "monitoring_receipt": "report/evidence_expansion_2026-12-06/monitoring_receipt.json"
 }

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "requested_interval_minutes": 10,
+  "requested_deadline_local": "2026-12-06T08:00:00+07:00",
+  "requested_deadline_utc": "2026-12-06T01:00:00Z",
+  "observed_poll_count": 3,
+  "observed_poll_times_utc": [
+    "2026-12-05T20:59:00.872Z",
+    "2026-12-05T21:09:00.874Z",
+    "2026-12-05T21:19:00.876Z"
+  ],
+  "last_scheduled_poll_utc": "2026-12-05T21:19:00.876Z",
+  "interval_coverage_status": "incomplete",
+  "unverified_window": "After scheduled poll 2026-12-06 04:19 +07 through requested deadline 08:00 +07; no continuous 10-minute polling claim is made.",
+  "monitor_process_terminal_result": {
+    "rounds": 3,
+    "finished_at_utc": "2026-12-06T02:37:34.632Z"
+  },
+  "deadline_overrun_discovered_utc": "2026-12-06T02:45:27Z",
+  "action": "Stop opening additional candidate reviews; finish publishing already reviewed cases and perform a final PR reconciliation.",
+  "final_reconciliation_at_utc": "2026-12-06T02:46:23Z",
+  "final_pr_heads_before_publication": {
+    "1": "f0708a9d1c6ea466e845f1f349f7414fcc9a7042",
+    "2": "32c3e834ab3a08d0d1a976499ed3cd5cd2aa7c92",
+    "3": "1bcfe6e3c36a50120f4917dd68c7dc0bc5272d16"
+  },
+  "human_feedback_remaining": "PR2 requests for complete historical RPC evidence remain pending; no new human PR comments found in final reconciliation.",
+  "handled_review_commit": "b656e1dbcc61fa39e89aa419e5714f8aa9a1bef5",
+  "human_approved": false,
+  "compile_rerun": false,
+  "exploit_replayed": false,
+  "promoted": false
+}

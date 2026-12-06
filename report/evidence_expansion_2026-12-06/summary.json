@@ -5,7 +5,7 @@
   "inputs_file": "report/evidence_expansion_2026-12-06/inputs.json.gz",
   "inputs_sha256": "b9482532c69fd3f4ab7a8d057f77b9bd0a9467fb749b5ed8c6c854a761f0d80e",
   "decisions_file": "labels/expansion_review_2026-12-06.json",
-  "decisions_sha256": "45eee10c642b4391870877aa585289f63874eff14218a391bc92bf8b40030cd7",
+  "decisions_sha256": "0916d0a04755fcd5807656ff8faa0ae686d1bf08a0d88e6ac136898eb3dcc0fd",
   "summary": {
     "all_package_identities": 313,
     "additional_scope": 251,
@@ -15,16 +15,18 @@
     "poc_git_blob_matches_cached_tree": 313,
     "cached_notion_pages_by_identity": 241,
     "source_snapshot_integrity_checked": 313,
-    "semantically_reviewed_additional": 7,
-    "additional_proposed": 6,
-    "proposed_label_positions": 10,
+    "semantically_reviewed_additional": 15,
+    "additional_proposed": 11,
+    "proposed_label_positions": 23,
     "sections": {
-      "awaiting_static_review": 203,
+      "awaiting_static_review": 195,
       "excluded_reference": 7,
       "hold_category": 1,
+      "hold_compile": 2,
       "needs_target_or_flattened_labels": 41,
       "prior_55_in_PR2": 55,
-      "proposed": 6
+      "proposed": 11,
+      "reject_current_claim": 1
     },
     "saved_compile_statuses": {
       "not_recorded_for_exact_source": 41,

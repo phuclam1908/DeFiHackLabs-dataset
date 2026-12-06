@@ -21,7 +21,7 @@ INPUTS = REPORT / "inputs.json.gz"
 DECISIONS = Path("labels/expansion_review_2026-12-06.json")
 BUNDLES = Path("dataset_bundles_2026-12-05")
 GT = BUNDLES / "ground_truth_expansion_proposed.json"
-DISPOSITIONS = {"proposed", "hold_binding", "hold_category", "hold_source", "hold_poc_path", "reject_current_claim"}
+DISPOSITIONS = {"proposed", "hold_binding", "hold_category", "hold_source", "hold_compile", "hold_poc_path", "reject_current_claim"}
 
 
 def sha(raw):

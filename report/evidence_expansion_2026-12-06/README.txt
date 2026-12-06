@@ -39,6 +39,8 @@ proposed: được ủng hộ qua đường gọi tĩnh đã đọc, còn chờ 
 hold_binding: chưa nối caller/proxy/module tới source đúng tại block.
 hold_category: lỗi/PoC có căn cứ nhưng category hoặc vai trò root chưa chốt.
 hold_source: source mục tiêu hoặc phiên bản cần làm rõ/thay thế.
+hold_compile: claim có căn cứ tĩnh nhưng thiếu compile pass cho đúng source;
+  không đồng nghĩa source chắc chắn compile lỗi hoặc claim sai.
 hold_poc_path: chưa nối được toàn bộ đường gọi với PoC supplied.
 reject_current_claim: có phản chứng đối với nhãn hiện tại; không phải safe.
 
@@ -68,10 +70,14 @@ REVIEW VÀ CHỈNH SỬA
 
 Mỗi mẫu reviewed có review_request, missing_evidence và next_action. Reviewer
 kiểm tra source hash + vị trí root/sink + control + PoC anchors + category.
-Ghi comment PR hoặc commit PR_REVIEW.md vào đúng nhánh PR. Assistant kiểm tra
-commit/comment mới mỗi 10 phút trong phiên làm việc đến 08:00 ngày 2026-12-06
-giờ Việt Nam, rồi sửa và commit tiếp vào PR theo yêu cầu đã kiểm tra.
-Không coi việc hết thời gian chờ hoặc không có comment là human approval.
+Ghi comment PR hoặc commit PR_REVIEW.md vào đúng nhánh PR.
+
+Lịch yêu cầu: kiểm tra commit/comment mỗi 10 phút đến 08:00 2026-12-06 +07.
+Thực tế chỉ ghi nhận 3 lần vào 03:59, 04:09 và 04:19. Không có bằng chứng
+kiểm tra liên tục từ sau 04:19 đến 08:00; lịch này chưa thực hiện đầy đủ.
+monitor_observations.jsonl và monitoring_receipt.json lưu đúng quan sát và
+lần đối chiếu PR cuối lúc 09:46. Đã dừng rà thêm khi phát hiện quá deadline;
+chỉ đóng gói các mẫu đã đọc. Không coi hết thời gian/không comment là approval.
 
 Chạy từ repository root, không cần cache bên ngoài sau khi đã capture:
 
