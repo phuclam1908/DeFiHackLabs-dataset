@@ -2,6 +2,8 @@
 
 ## Trạng thái mới nhất
 
+Independent review sau đó đã được xử lý: PR #1 đóng không merge; review PR #2 chuyển vào `report/semantic_review_2026-12-06/PR_REVIEW.md`; README PR #2/#3 được thống nhất. PR #2 vẫn 36 mẫu / 55 vị trí; PR #3 bổ sung late delete SpankChain, hiện 11 mẫu / 24 vị trí. Nhánh test remote chưa xóa được do DNS; local checkout của user được giữ nguyên.
+
 User đã cung cấp hai báo cáo độc lập cho 22 + 33 mẫu, sau đó yêu cầu triển khai đề xuất và tạo PR để review. Phần lịch sử bên dưới giữ nguyên nội dung tại thời điểm ghi; các câu “đang chờ rà 33”, “chưa xuất báo cáo” và nhãn đề xuất cũ không còn mô tả trạng thái mới nhất.
 
 - Baseline dữ liệu: `1e9a20a54884a1d934fd1d2bfa08338572a5ee3a`. Nhánh đề xuất: `review/semantic-proposal-2026-12-06`, base PR: `review/dataset-bundles-2026-12-05`.

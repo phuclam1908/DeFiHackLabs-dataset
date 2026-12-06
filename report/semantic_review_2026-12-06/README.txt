@@ -115,3 +115,10 @@ Cập nhật theo review commit b656e1d: Swapos giữ 468/469/470 cho đồng nh
 Uranium/Nimbus. Peer RPC report lưu nguyên ở peer_historical_bindings.json;
 đánh giá riêng ở peer_binding_assessment.json. HPAY decimal/hex block lệch;
 Orion receipt log chưa thay thế full binding tại fork. Chưa đóng bốn hold.
+
+Cập nhật theo independent review PR #1/#2/#3:
+- Review cũ được dời vào report/semantic_review_2026-12-06/PR_REVIEW.md;
+  không còn PR_REVIEW.md trong root của nhánh này.
+- README hai PR dùng nội dung kết hợp giống nhau để tích hợp theo hai thứ tự.
+- Giữ nguyên 36 mẫu / 55 vị trí và bốn binding hold; các checkbox binding
+  là follow-up ngoài export hiện tại, không tự biến summary thành raw proof.

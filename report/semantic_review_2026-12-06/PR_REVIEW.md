@@ -1,7 +1,7 @@
 # PR #2 Review (`review/semantic-proposal-2026-12-06`, base commit `2b80c29`)
 
-**Reviewer:** Antigravity (independent static + read-only archive RPC verification)  
-**Timestamp:** 2026-12-06 04:01 +07:00  
+**Reviewer:** Antigravity (independent static + read-only archive RPC verification)
+**Timestamp:** 2026-12-06 04:01 +07:00
 **Verdict:** **APPROVE WITH 2 OPTIONAL FOLLOW-UPS** (all integrity checks & offline tests pass; 1 minor line-consistency polish on Swapos V2, plus all 6 historical on-chain RPC bindings now resolved and supplied below).
 
 ---
@@ -73,3 +73,12 @@ Below are **live, read-only archive JSON-RPC responses** captured against `https
 - [ ] Omni: include the full getReserveData return to validate word[9] against the applicable ABI. Nomad: include historical proxy code exposing the beacon and the beacon response.
 
 Four hold_binding cases stay held pending these checks. SNOOD still needs taxonomy review even after its binding closes. HPAY/XBridge retain medium confidence and raw_response_retained=false. No successful new RPC result is claimed by the assistant; its own retry still failed DNS. No compile, exploit replay, promotion or merge performed.
+
+## Follow-up to the subsequent independent PR review
+
+- [x] This review file moved from repository root into `report/semantic_review_2026-12-06/`.
+- [x] PR #2 and PR #3 now carry the same combined README; a two-order integration check is recorded with validation results.
+- [x] The 36-case proposal remains unchanged. Binding checkboxes above remain follow-up work, outside this export.
+- [x] PR #1 was closed without merging its test documents. Remote test-branch deletion was attempted but the shell could not resolve github.com; no source branch was force-reset or removed locally.
+
+This is a response to the user-supplied review of PR #1/#2/#3. It does not change final GT approval, historical confidence, source snapshots or promotion status.
