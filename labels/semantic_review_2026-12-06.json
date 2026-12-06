@@ -1,0 +1,1565 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "1e9a20a54884a1d934fd1d2bfa08338572a5ee3a",
+  "review_date": "2026-12-06",
+  "review_method": "Static source, saved Notion/PoC snapshots and historical evidence; no compiler run or exploit replay.",
+  "human_approved": false,
+  "expected_counts": {
+    "total": 55,
+    "proposed": 36,
+    "pending": 19,
+    "proposed_from_final_33": 17,
+    "proposed_from_difference_22": 19
+  },
+  "locked_inputs": {
+    "dataset_bundles_2026-12-05/01_verified/final.json": "6973bf2975172ebd4a2b287cb47c42ba37a42fe90dae8d1fc8d79307972a25ac",
+    "dataset_bundles_2026-12-05/01_verified/ground_truth_body_only.json": "2e0e162ec33e0bc33c239bb203f86aac3316b40d915644f76176fd51a97ffe19",
+    "dataset_bundles_2026-12-05/01_verified/ground_truth_with_declarations.json": "26eeeb2a0329baf6756b5f7139aeb13e9fb10a7dcbf694d8152360168d01ed8b",
+    "dataset_bundles_2026-12-05/01_verified/manifest.json": "56762ff61b406126c07752f3958ea56c49fad434023e7a31f2ec6ac3964a4900",
+    "dataset_bundles_2026-12-05/01_verified/compile_report.csv": "6a89d7fe60fb02c01bb3b0390d54fdc6e8f1975365b152d7acec10591106dbde",
+    "dataset_bundles_2026-12-05/01_verified/final_reviews.json": "54872aebf671e86f3226e3d7cc2de46efce97d27093098e39e1799fae08cc8c1",
+    "smartbugs_format/notion_marked_evidence/inputs.json": "4e460091be49b0f869a4970a8d761939af0f32f3be62a148ed70ba293240b614",
+    "smartbugs_format/notion_marked_evidence/provenance.json": "14bc4425c952daf47b675bda70a3ae79e354a45eec30a4aa69ddd19a769d05b1",
+    "smartbugs_format/notion_marked_evidence/external_verification_20.json": "2469eb3646ba00771ba19711d5c50479ffb219ce3a1fb5be809f90c1f547cacf",
+    "smartbugs_format/notion_marked_evidence/external_verification_20_responses.json.gz": "f1ce6ffb0c6ddcbdc091dab7941130a733922df1f40a2569f646b77d6c12a6ee"
+  },
+  "cases": [
+    {
+      "project": "PredyFinance",
+      "status": "proposed",
+      "proposed_lines": [
+        7194,
+        7217
+      ],
+      "root_lines": [
+        7217
+      ],
+      "sink_lines": [
+        7217
+      ],
+      "root_cause": "Trade callback có thể vào supply khi trade chưa giữ guard dùng chung.",
+      "static_call_path": "trade → predyTradeAfterCallback → take/supply → withdraw",
+      "poc_markers": [
+        "predyPool.trade(",
+        "predyPool.supply("
+      ],
+      "counterevidence": "supply có nonReentrant; không mô tả là mọi hàm đều thiếu guard.",
+      "proof_gap": "",
+      "sample_id": "arb_0x7b8b944ab2f24c829504a7a6d70fce5298f2147c.sol",
+      "cohort": "difference_22",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR.",
+      "context_lines": [
+        7194
+      ]
+    },
+    {
+      "project": "CAROLProtocol",
+      "status": "proposed",
+      "proposed_lines": [
+        973
+      ],
+      "root_lines": [
+        973
+      ],
+      "sink_lines": [
+        995
+      ],
+      "root_cause": "Callback nhận ETH có thể đổi reserve trước bước tính lượng LP cần rút.",
+      "static_call_path": "sell → router.swapExactTokensForETH → receive/AMM swap → getTokenLiquidity → removeLiquidityETH",
+      "poc_markers": [
+        "CAROLProtocol.sell.selector",
+        "CAROLToWETH(amountIn)"
+      ],
+      "counterevidence": "Balance user đã giảm trước callback; lỗi liên quan reserve của AMM, không phải rút lại cùng balance user.",
+      "proof_gap": "",
+      "sample_id": "base_0x26fe408bbd7a490feb056da8e2d1e007938e5685.sol",
+      "cohort": "final_33",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR."
+    },
+    {
+      "project": "TSURU",
+      "status": "proposed",
+      "proposed_lines": [
+        1854,
+        1858
+      ],
+      "root_lines": [
+        1854
+      ],
+      "sink_lines": [
+        1858
+      ],
+      "root_cause": "Callback chấp nhận caller lạ rồi mint mà không nhận ERC1155.",
+      "static_call_path": "onERC1155Received trực tiếp → nhánh caller lạ → _safeMint",
+      "poc_markers": [
+        "wrapper.onERC1155Received("
+      ],
+      "counterevidence": "id check và nonReentrant không xác thực nguồn callback.",
+      "proof_gap": "",
+      "sample_id": "base_0x75ac62ea5d058a7f88f0c3a5f8f73195277c93da.sol",
+      "cohort": "difference_22",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR."
+    },
+    {
+      "project": "GYMNetwork",
+      "status": "proposed",
+      "proposed_lines": [
+        1868
+      ],
+      "root_lines": [
+        1868
+      ],
+      "sink_lines": [
+        1868
+      ],
+      "root_cause": "depositFromOtherContract thiếu onlyBank, credit deposit không nhận token.",
+      "static_call_path": "depositFromOtherContract → _autoDeposit → withdraw",
+      "poc_markers": [
+        "gympool.depositFromOtherContract("
+      ],
+      "counterevidence": "isPoolActive có guard trạng thái; lịch sử proxy dùng implementation cũ đã có ext20.",
+      "proof_gap": "",
+      "sample_id": "bsc_0x0288fba0bf19072d30490a0f3c81cd9b0634258a.sol",
+      "cohort": "difference_22",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR."
+    },
+    {
+      "project": "PancakeHunny",
+      "status": "hold_taxonomy",
+      "proposed_lines": [],
+      "root_lines": [
+        2970
+      ],
+      "sink_lines": [
+        2977
+      ],
+      "root_cause": "Tính reward từ toàn bộ balance minter, bao gồm token donation.",
+      "static_call_path": "donate CAKE → cakeVault.getReward → mintFor → balanceOf-based contribution",
+      "poc_markers": [
+        "cake.transfer(hunnyMinter",
+        "cakeVault.getReward()"
+      ],
+      "counterevidence": "mintFor có onlyMinter; PoC đi qua Vault.",
+      "proof_gap": "Chưa duyệt donation accounting vào arithmetic của profile này.",
+      "sample_id": "bsc_0x109ea28dbdea5e6ec126fbc8c33845dfe812a300.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Review category and proposed root/sink locations against the stated export policy."
+    },
+    {
+      "project": "SpaceGodzilla",
+      "status": "hold_taxonomy",
+      "proposed_lines": [],
+      "root_lines": [
+        1233
+      ],
+      "sink_lines": [
+        1220,
+        1248
+      ],
+      "root_cause": "Caller kích hoạt treasury liquidity ở giá bị thao túng; giao thoa visibility và economics.",
+      "static_call_path": "swapTokensForOther → đẩy giá → swapAndLiquifyStepv1 → swap ngược",
+      "poc_markers": [
+        "ISpaceGodzilla(SpaceGodzilla).swapTokensForOther(",
+        "ISpaceGodzilla(SpaceGodzilla).swapAndLiquifyStepv1()"
+      ],
+      "counterevidence": "Stepv1 truyền đúng thứ tự token/USDT; LP về tokenOwner, không về attacker.",
+      "proof_gap": "Giữ hold category cùng template MBC/Burner.",
+      "sample_id": "bsc_0x2287c04a15bb11ad1358ba5702c1c95e2d13a5e0.sol",
+      "cohort": "difference_22",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Review category and proposed root/sink locations against the stated export policy."
+    },
+    {
+      "project": "RFB",
+      "status": "proposed",
+      "proposed_lines": [
+        416
+      ],
+      "root_lines": [
+        416
+      ],
+      "sink_lines": [
+        420,
+        426
+      ],
+      "root_cause": "Randomness dùng block context và balance có thể chọn lọc kết quả bằng revert.",
+      "static_call_path": "flashLoan → try this.check → buy/sell → chỉ giữ lần có lời",
+      "poc_markers": [
+        "try this.check",
+        "require(address(this).balance - BNBBalance > 0)"
+      ],
+      "counterevidence": "PoC thử tối đa 50 lần; đọc code không chứng minh lần chạy cụ thể thành công.",
+      "proof_gap": "",
+      "sample_id": "bsc_0x26f1457f067bf26881f311833391b52ca871a4b5.sol",
+      "cohort": "final_33",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR."
+    },
+    {
+      "project": "SellToken01",
+      "status": "proposed",
+      "proposed_lines": [
+        562
+      ],
+      "root_lines": [
+        562
+      ],
+      "sink_lines": [
+        585
+      ],
+      "root_cause": "Public addLiquidity tự đưa token do attacker kiểm soát vào allowlist.",
+      "static_call_path": "addLiquidity → listToken=true → sell token/pair giả",
+      "poc_markers": [
+        "StakingRewards.addLiquidity(",
+        "StakingRewards.sell("
+      ],
+      "counterevidence": "562 đã là body marker; chỉ bỏ header 547.",
+      "proof_gap": "",
+      "sample_id": "bsc_0x274b3e185c9c8f4ddef79cb9a8dc0d94f73a7675.sol",
+      "cohort": "difference_22",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR."
+    },
+    {
+      "project": "HEALTH",
+      "status": "hold_lines_and_taxonomy",
+      "proposed_lines": [],
+      "root_lines": [
+        794,
+        800
+      ],
+      "sink_lines": [
+        797,
+        803
+      ],
+      "root_cause": "Cập nhật mốc thời gian theo một chu kỳ cho phép lặp đốt pair qua transfer 0.",
+      "static_call_path": "buy → lặp transfer(self,0) → burn pair/sync → sell",
+      "poc_markers": [
+        "HEALTH_TOKEN.transfer(address(this), 0)"
+      ],
+      "counterevidence": "Transfer 0 tự nó hợp lệ; 796–798 là sink, không phải toàn bộ root.",
+      "proof_gap": "Cần duyệt taxonomy và nhãn root [794,800]; giữ 803 như sink.",
+      "sample_id": "bsc_0x32b166e082993af6598a89397e82e123ca44e74e.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Review category and proposed root/sink locations against the stated export policy."
+    },
+    {
+      "project": "RL Token",
+      "status": "hold_taxonomy",
+      "proposed_lines": [],
+      "root_lines": [
+        263
+      ],
+      "sink_lines": [
+        248
+      ],
+      "root_cause": "Reward dựa vào balance LP tức thời của người dùng thay vì lịch sử nắm giữ.",
+      "static_call_path": "flashLoan LP → luân chuyển LP qua contract con → distributeAirdrop",
+      "poc_markers": [
+        "RLL.distributeAirdrop(address(this))",
+        "Pair.transfer(contractAddress[i]"
+      ],
+      "counterevidence": "PoC có giai đoạn tạo account và warp thời gian trước flashloan.",
+      "proof_gap": "Reward accounting chưa được đưa vào profile arithmetic xuất lần này.",
+      "sample_id": "bsc_0x335ddce3f07b0bdafc03f56c1b30d3b269366666.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Review category and proposed root/sink locations against the stated export policy."
+    },
+    {
+      "project": "MBC",
+      "status": "hold_taxonomy",
+      "proposed_lines": [],
+      "root_lines": [
+        1263
+      ],
+      "sink_lines": [
+        1267
+      ],
+      "root_cause": "Public helper chi treasury để thêm liquidity ở giá bị attacker dịch chuyển.",
+      "static_call_path": "swap → swapAndLiquifyStepv1 → addLiquidity → swap ngược",
+      "poc_markers": [
+        "MBC.swapAndLiquifyStepv1()"
+      ],
+      "counterevidence": "Stepv1 truyền đúng thứ tự hai token; _isAddLiquidityV1 còn giúp tránh automatic swap khi thoát.",
+      "proof_gap": "Chưa chốt một category cho permissionless liquidity + slippage/business logic.",
+      "sample_id": "bsc_0x4e87880a72f6896e7e0a635a5838ffc89b13bd17.sol",
+      "cohort": "difference_22",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Review category and proposed root/sink locations against the stated export policy."
+    },
+    {
+      "project": "NeverFall",
+      "status": "hold_taxonomy",
+      "proposed_lines": [],
+      "root_lines": [
+        1144
+      ],
+      "sink_lines": [
+        1147,
+        1151
+      ],
+      "root_cause": "Tính lượng LP được rút từ balance NF trong pair bị attacker thao túng.",
+      "static_call_path": "buy → swap USDT/NF tới creator → sell → removeLiquidity",
+      "poc_markers": [
+        "INeverFall(neverFall).buy(",
+        "INeverFall(neverFall).sell("
+      ],
+      "counterevidence": "Một transaction không tự loại trừ mọi nghĩa của sandwich/slippage; pipeline cũ gộp các nghĩa này.",
+      "proof_gap": "Chưa chốt front_running theo profile; không suy từ số transaction.",
+      "sample_id": "bsc_0x5abde8b434133c98c36f4b21476791d95d888bf5.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Review category and proposed root/sink locations against the stated export policy."
+    },
+    {
+      "project": "AurumNodePool (AUR)",
+      "status": "proposed",
+      "proposed_lines": [
+        572,
+        576
+      ],
+      "root_lines": [
+        572,
+        576
+      ],
+      "sink_lines": [
+        502
+      ],
+      "root_cause": "Hai setter thay giá node và reward không kiểm tra owner.",
+      "static_call_path": "changeNodePrice → createNode → changeRewardPerNode → claimNodeReward",
+      "poc_markers": [
+        "AurumNodePool.changeNodePrice(",
+        "AurumNodePool.changeRewardPerNode("
+      ],
+      "counterevidence": "Các setter quản trị khác có onlyOwner; hai vị trí là hai instance trong một contract.",
+      "proof_gap": "",
+      "sample_id": "bsc_0x70678291bddfd95498d1214be368e19e882f7614.sol",
+      "cohort": "difference_22",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR.",
+      "instances": [
+        {
+          "id": "node_price",
+          "lines": [
+            572
+          ],
+          "poc_covered": true
+        },
+        {
+          "id": "node_reward",
+          "lines": [
+            576
+          ],
+          "poc_covered": true
+        }
+      ]
+    },
+    {
+      "project": "PancakeBunny",
+      "status": "hold_taxonomy",
+      "proposed_lines": [],
+      "root_lines": [
+        888
+      ],
+      "sink_lines": [
+        888
+      ],
+      "root_cause": "Định giá LP bằng spot reserve có thể bị flashloan thao túng.",
+      "static_call_path": "Vault.getReward → minter → PriceCalculatorBSCV1.valueOfAsset",
+      "poc_markers": [
+        "flip.getReward()",
+        "WBNBUSDTv1.swap("
+      ],
+      "counterevidence": "Đã có historical caller/proxy binding trong ext20; 891 là nhánh đối xứng của source.",
+      "proof_gap": "Spot-price oracle chưa được đưa vào profile arithmetic xuất lần này.",
+      "sample_id": "bsc_0x81ef2bc1e02fee5414e46accc6ae14d833eebba0.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Review category and proposed root/sink locations against the stated export policy."
+    },
+    {
+      "project": "CS Token",
+      "status": "hold_taxonomy",
+      "proposed_lines": [],
+      "root_lines": [
+        708,
+        740
+      ],
+      "sink_lines": [
+        747,
+        751
+      ],
+      "root_cause": "sellAmount của giao dịch trước được dùng để đốt balance pair ở lần transfer sau.",
+      "static_call_path": "sell 3000 → transfer(self,2) → sync → repeat",
+      "poc_markers": [
+        "CS.transfer(address(this), 2)"
+      ],
+      "counterevidence": "Source có reset sellAmount tại 741; lỗi là thời điểm sử dụng state, không phải hoàn toàn thiếu reset.",
+      "proof_gap": "Chưa duyệt state accounting vào arithmetic.",
+      "sample_id": "bsc_0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Review category and proposed root/sink locations against the stated export policy."
+    },
+    {
+      "project": "Poolz",
+      "status": "proposed",
+      "proposed_lines": [
+        1194
+      ],
+      "root_lines": [
+        1194
+      ],
+      "sink_lines": [
+        1158,
+        1070
+      ],
+      "root_cause": "Phép cộng tổng _StartAmount bị overflow, tiền vào ít hơn credit các pool.",
+      "static_call_path": "CreateMassPools → getArraySum overflow → CreatePool → WithdrawToken",
+      "poc_markers": [
+        "poolzpool.CreateMassPools(",
+        "overflow_data = type(uint256).max"
+      ],
+      "counterevidence": "1158 là call site Notion, giữ làm seed anchor; thao tác cộng thực nằm ở 1194.",
+      "proof_gap": "",
+      "sample_id": "bsc_0x8bfaa473a899439d8e07bf86a8c6ce5de42fe54b.sol",
+      "cohort": "final_33",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR.",
+      "context_lines": [
+        1158
+      ]
+    },
+    {
+      "project": "LegendaryMoneyMonNft",
+      "status": "proposed",
+      "proposed_lines": [
+        943
+      ],
+      "root_lines": [
+        933,
+        943
+      ],
+      "sink_lines": [
+        892
+      ],
+      "root_cause": "Chấp nhận ecrecover trả zero khi admin cũng là zero.",
+      "static_call_path": "forged signature → verify → recoverSigner == admin → cliamRewred transfer",
+      "poc_markers": [
+        "require(NFT.admin() == address(0)",
+        "NFT.cliamRewred("
+      ],
+      "counterevidence": "Cần admin == address(0); PoC kiểm tra điều kiện này, chưa chạy assertion trong lượt rà.",
+      "proof_gap": "",
+      "sample_id": "bsc_0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6.sol",
+      "cohort": "final_33",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR."
+    },
+    {
+      "project": "Uranium",
+      "status": "proposed",
+      "proposed_lines": [
+        471,
+        472,
+        473
+      ],
+      "root_lines": [
+        473
+      ],
+      "sink_lines": [
+        461,
+        462
+      ],
+      "root_cause": "Scale balance 10000 nhưng vế invariant dùng 1000**2.",
+      "static_call_path": "factory.getPair → small transfer → swap phần lớn reserve",
+      "poc_markers": [
+        "factory.getPair(",
+        "pair.swap("
+      ],
+      "counterevidence": "Lỗi công thức K, không phải integer overflow; profile này nhận AMM invariant scaling.",
+      "proof_gap": "",
+      "sample_id": "bsc_0x9b9bad4c6513e0ff3fb77c739359d59601c7caff.sol",
+      "cohort": "final_33",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR."
+    },
+    {
+      "project": "NGFS",
+      "status": "proposed",
+      "proposed_lines": [
+        1132,
+        1169
+      ],
+      "root_lines": [
+        1132
+      ],
+      "sink_lines": [
+        1169
+      ],
+      "root_cause": "Bootstrap quyền proxy không xác thực caller, sau đó caller chiếm library quyền mint.",
+      "static_call_path": "delegateCallReserves → setProxySync → reserveMultiSync",
+      "poc_markers": [
+        ".delegateCallReserves()",
+        ".setProxySync(address(this))",
+        ".reserveMultiSync(address(this), balance)"
+      ],
+      "counterevidence": "reserveMultiSync có guard ở 1166; 1169 được gắn vai trò sink, root là 1132.",
+      "proof_gap": "",
+      "sample_id": "bsc_0xa608985f5b40cdf6862bec775207f84280a91e3a.sol",
+      "cohort": "difference_22",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR."
+    },
+    {
+      "project": "DYNA",
+      "status": "hold_taxonomy",
+      "proposed_lines": [],
+      "root_lines": [
+        519
+      ],
+      "sink_lines": [
+        546
+      ],
+      "root_cause": "Deposit thêm principal không chốt reward/time trước khi tăng vốn.",
+      "static_call_path": "deposit nhỏ → warp 7 ngày → flashloan/deposit thêm → redeem",
+      "poc_markers": [
+        "StakingRewardList[i].deposit(amount)",
+        "StakingRewardList[i].withdraw(amount)"
+      ],
+      "counterevidence": "PoC chuẩn bị 200 staking accounts trước thời điểm vay.",
+      "proof_gap": "Staking time accounting chưa được đưa vào arithmetic của profile.",
+      "sample_id": "bsc_0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Review category and proposed root/sink locations against the stated export policy."
+    },
+    {
+      "project": "Thunder Brawl",
+      "status": "proposed",
+      "proposed_lines": [
+        265
+      ],
+      "root_lines": [
+        265
+      ],
+      "sink_lines": [
+        263,
+        267
+      ],
+      "root_cause": "Callback nhận NFT xảy ra trước khi xóa winners.",
+      "static_call_path": "claimReward → sendReward → NFT callback → claimReward",
+      "poc_markers": [
+        "houseWallet.claimReward(",
+        "function onERC721Received("
+      ],
+      "counterevidence": "Không cần reenter qua ETH transfer; callback ERC721 là đường liên quan.",
+      "proof_gap": "",
+      "sample_id": "bsc_0xae191ca19f0f8e21d754c6cab99107ed62b6fe53.sol",
+      "cohort": "final_33",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR."
+    },
+    {
+      "project": "DPC",
+      "status": "hold_taxonomy",
+      "proposed_lines": [],
+      "root_lines": [
+        1235,
+        1276
+      ],
+      "sink_lines": [
+        1289
+      ],
+      "root_cause": "getClaimQuota đã cộng oldClaimQuota nhưng caller lại cộng oldClaimQuota lần nữa.",
+      "static_call_path": "stake → warp → lặp claimStakeLp → claimDpcAirdrop",
+      "poc_markers": [
+        "DPC.claimStakeLp(",
+        "DPC.claimDpcAirdrop("
+      ],
+      "counterevidence": "Recurrence là oldQ mới = 2*oldQ + reward mới; không khẳng định chính xác nhân 2^9 khi oldQ ban đầu bằng 0.",
+      "proof_gap": "Double-counting cần duyệt rõ trong chính sách arithmetic mở rộng.",
+      "sample_id": "bsc_0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Review category and proposed root/sink locations against the stated export policy."
+    },
+    {
+      "project": "BIGFI",
+      "status": "reject_current_category",
+      "proposed_lines": [],
+      "root_lines": [
+        951,
+        952,
+        953
+      ],
+      "sink_lines": [
+        953
+      ],
+      "root_cause": "Burn trộn nominal/reflection và giảm _tTotal mà không cập nhật _rTotal.",
+      "static_call_path": "burn → thay rate reflection → pair.sync → swap",
+      "poc_markers": [
+        "BIGFI.burn(",
+        "Pair.sync()"
+      ],
+      "counterevidence": "_addr là msg.sender nhưng không bảo đảm chỉ đốt đúng nominal balance của caller; mọi holder có thể bị đổi balance.",
+      "proof_gap": "Không nhận access_control cho claim hiện tại; chưa tự gán arithmetic.",
+      "sample_id": "bsc_0xd3d4b46db01c006fb165879f343fc13174a1ceeb.sol",
+      "cohort": "difference_22",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Review category and proposed root/sink locations against the stated export policy."
+    },
+    {
+      "project": "Rikkei Finance",
+      "status": "proposed",
+      "proposed_lines": [
+        2917
+      ],
+      "root_lines": [
+        2917
+      ],
+      "sink_lines": [
+        2917
+      ],
+      "root_cause": "Caller bất kỳ có thể thay feed được oracle tin cậy.",
+      "static_call_path": "setOracleData → getUnderlyingPrice → borrow",
+      "poc_markers": [
+        "simplePriceOracle.setOracleData("
+      ],
+      "counterevidence": "Không có role guard trên setter; tác động cần lending market dùng oracle đó.",
+      "proof_gap": "",
+      "sample_id": "bsc_0xd55f01b4b51b7f48912cd8ca3cdd8070a1a9dba5.sol",
+      "cohort": "difference_22",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR."
+    },
+    {
+      "project": "XSURGE",
+      "status": "proposed",
+      "proposed_lines": [
+        592,
+        597
+      ],
+      "root_lines": [
+        592
+      ],
+      "sink_lines": [
+        597,
+        628
+      ],
+      "root_cause": "Callback mua lại trước khi nguồn cung của lần sell được giảm.",
+      "static_call_path": "sell → receive attacker → token.receive/purchase → hoàn tất sell",
+      "poc_markers": [
+        "surge.sell(",
+        "msg.sender == Surge_Address"
+      ],
+      "counterevidence": "sell có nonReentrant; callback đi vào receive/purchase chưa dùng cùng guard, không gọi lại sell.",
+      "proof_gap": "",
+      "sample_id": "bsc_0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21.sol",
+      "cohort": "final_33",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR."
+    },
+    {
+      "project": "Zeed Finance",
+      "status": "hold_taxonomy",
+      "proposed_lines": [],
+      "root_lines": [
+        863,
+        866,
+        869
+      ],
+      "sink_lines": [
+        863,
+        866,
+        869
+      ],
+      "root_cause": "Cộng nguyên rewardFee cho cả ba pair thay vì ba phần phân bổ.",
+      "static_call_path": "transfer → _takeReward → vòng skim các pair",
+      "poc_markers": [
+        "usdtYeedPair.skim(",
+        "hoYeedPair.skim("
+      ],
+      "counterevidence": "SafeMath không bảo vệ lỗi chọn sai đại lượng reward.",
+      "proof_gap": "Phải duyệt miscalculation/accounting rộng trước khi thêm vào arithmetic.",
+      "sample_id": "bsc_0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Review category and proposed root/sink locations against the stated export policy."
+    },
+    {
+      "project": "HPAY",
+      "status": "proposed",
+      "proposed_lines": [
+        3750,
+        3751
+      ],
+      "root_lines": [
+        3750,
+        3751
+      ],
+      "sink_lines": [
+        3750,
+        3751
+      ],
+      "root_cause": "Thay staking/reward token tùy ý để ghi stake giả rồi rút tài sản thật.",
+      "static_call_path": "setToken(fake) → stake → setToken(HPAY) → withdraw",
+      "poc_markers": [
+        "BONUS.setToken("
+      ],
+      "counterevidence": "Proxy binding đã quan sát trong RESUME nhưng raw response chưa lưu.",
+      "proof_gap": "Cần thu lại raw historical binding để receipt mạnh hơn; proposal không phải promotion receipt.",
+      "sample_id": "bsc_0xe9bc03ef08e991a99f1bd095a8590499931dcc30.sol",
+      "cohort": "difference_22",
+      "confidence": "medium",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR."
+    },
+    {
+      "project": "SafeMoon",
+      "status": "proposed",
+      "proposed_lines": [
+        1735
+      ],
+      "root_lines": [
+        1735
+      ],
+      "sink_lines": [
+        1735
+      ],
+      "root_cause": "Public burn cho phép truyền địa chỉ from bất kỳ mà không kiểm tra quyền/allowance.",
+      "static_call_path": "testBurn → burn(pair,amount) → sync/swap",
+      "poc_markers": [
+        "sfmoon.burn("
+      ],
+      "counterevidence": "Dùng implementation 0xeb11… tại block testBurn 26864889, khác block testMint.",
+      "proof_gap": "",
+      "sample_id": "bsc_0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a.sol",
+      "cohort": "difference_22",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR."
+    },
+    {
+      "project": "MetaDragon",
+      "status": "proposed",
+      "proposed_lines": [
+        978
+      ],
+      "root_lines": [
+        978
+      ],
+      "sink_lines": [
+        1117,
+        1118
+      ],
+      "root_cause": "Nhánh transform bỏ qua xác thực quyền sở hữu NFT.",
+      "static_call_path": "transfer(to token,tokenId) → _update → transform → burn NFT/mint ERC20",
+      "poc_markers": [
+        "abi.encodeWithSignature(\"transfer(address,uint256)\""
+      ],
+      "counterevidence": "1116 là comment, không được xuất như một dòng câu lệnh; 979 và 1117–1118 là anchors bổ sung.",
+      "proof_gap": "",
+      "sample_id": "bsc_0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f.sol",
+      "cohort": "final_33",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR.",
+      "context_lines": [
+        979,
+        1117,
+        1118
+      ]
+    },
+    {
+      "project": "SATX",
+      "status": "reject_current_category",
+      "proposed_lines": [],
+      "root_lines": [
+        986
+      ],
+      "sink_lines": [
+        1025
+      ],
+      "root_cause": "Nhánh bot chuyển token nhưng thiếu return, tiếp tục lần chuyển thứ hai.",
+      "static_call_path": "flashswap → skim → _transfer bot branch → fall-through transfer → sync",
+      "poc_markers": [
+        "pair_WBNB_SATX.skim(attacker)",
+        "pair_WBNB_SATX.sync()"
+      ],
+      "counterevidence": "Không nhận access_control cho claim này; missing-return/control-flow là root.",
+      "proof_gap": "Cần taxonomy ngoài nhãn access_control hiện tại.",
+      "sample_id": "bsc_0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Review category and proposed root/sink locations against the stated export policy."
+    },
+    {
+      "project": "SushiSwap",
+      "status": "proposed",
+      "proposed_lines": [
+        1209,
+        1241
+      ],
+      "root_lines": [
+        1209
+      ],
+      "sink_lines": [
+        1241
+      ],
+      "root_cause": "Callback tin pool lấy từ route do attacker cung cấp rồi tiêu allowance victim.",
+      "static_call_path": "processRoute → lastCalledPool=pool → fake pool callback → safeTransferFrom",
+      "poc_markers": [
+        "processor.processRoute(",
+        "processor.uniswapV3SwapCallback("
+      ],
+      "counterevidence": "Callback có check msg.sender == lastCalledPool; root là giá trị tin cậy do route attacker đặt.",
+      "proof_gap": "",
+      "sample_id": "eth_0x044b75f554b886a065b9567891e45c79542d7357.sol",
+      "cohort": "difference_22",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR."
+    },
+    {
+      "project": "DODO",
+      "status": "proposed",
+      "proposed_lines": [
+        1427,
+        1428
+      ],
+      "root_lines": [
+        1427,
+        1428
+      ],
+      "sink_lines": [
+        1427,
+        1428
+      ],
+      "root_cause": "init có thể gọi lại để đổi token giữa flashloan và kiểm tra repayment.",
+      "static_call_path": "flashLoan callback → init(fake tokens) → repayment check",
+      "poc_markers": [
+        "dvm.flashLoan(",
+        "dvm.init("
+      ],
+      "counterevidence": "base != quote check không ngăn re-init.",
+      "proof_gap": "",
+      "sample_id": "eth_0x051ebd717311350f1684f89335bed4abd083a2b6.sol",
+      "cohort": "difference_22",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR."
+    },
+    {
+      "project": "XBridge",
+      "status": "proposed",
+      "proposed_lines": [
+        1328
+      ],
+      "root_lines": [
+        1328
+      ],
+      "sink_lines": [
+        1529
+      ],
+      "root_cause": "Listing theo chain pair ghi đè owner toàn cục của token đã có.",
+      "static_call_path": "listToken(STC,STC,new chains) → overwrite tokenOwner → withdrawTokens",
+      "poc_markers": [
+        "xbridge.listToken",
+        "xbridge.withdrawTokens("
+      ],
+      "counterevidence": "PoC base và corr cùng STC nên chỉ đi qua 1328. 1330–1331 là nhánh source liên quan.",
+      "proof_gap": "Raw response cho implementation() mới chỉ được ghi chú trong RESUME.",
+      "sample_id": "eth_0x354cca2f55dde182d36fe34d673430e226a3cb8c.sol",
+      "cohort": "difference_22",
+      "confidence": "medium",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR.",
+      "source_only_instances": [
+        {
+          "id": "unequal_token_branches",
+          "lines": [
+            1330,
+            1331
+          ],
+          "poc_covered": false,
+          "claim": "Related tokenOwner writes; supplied PoC takes equal-token branch at 1328."
+        }
+      ]
+    },
+    {
+      "project": "Uerii",
+      "status": "proposed",
+      "proposed_lines": [
+        491
+      ],
+      "root_lines": [
+        491
+      ],
+      "sink_lines": [
+        491
+      ],
+      "root_cause": "Mint không kiểm tra minter role hoặc giới hạn phát hành.",
+      "static_call_path": "mint lặp → bán token",
+      "poc_markers": [
+        "UERII_TOKEN.mint()"
+      ],
+      "counterevidence": "Tác động cần token có thị trường; không dựa riêng vào tên mint.",
+      "proof_gap": "",
+      "sample_id": "eth_0x418c24191ae947a78c99fdc0e45a1f96afb254be.sol",
+      "cohort": "difference_22",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR."
+    },
+    {
+      "project": "Orion Protocol",
+      "status": "hold_binding",
+      "proposed_lines": [],
+      "root_lines": [
+        1351
+      ],
+      "sink_lines": [
+        1437
+      ],
+      "root_cause": "Token callback reenter depositAsset trong chuỗi swap có thể làm lệch accounting.",
+      "static_call_path": "Exchange.swapThroughOrionPool → module._doSwapTokens → ATK.transfer → depositAsset",
+      "poc_markers": [
+        "Orion.swapThroughOrionPool(",
+        "exp.call(abi.encodeWithSignature(\"deposit()\"))"
+      ],
+      "counterevidence": "1351 là wrapper; cần xác định contract chứa control/state lỗi và link module đúng.",
+      "proof_gap": "Chưa chứng minh Exchange 0xb559… dùng module 0x420a… tại block 16542147.",
+      "sample_id": "eth_0x420a50a62b17c18b36c64478784536ba980feac8.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Resolve historical caller/proxy/module binding and retain actual responses."
+    },
+    {
+      "project": "GoodDollar",
+      "status": "proposed",
+      "proposed_lines": [
+        8579,
+        8589
+      ],
+      "root_lines": [
+        8579
+      ],
+      "sink_lines": [
+        8589
+      ],
+      "root_cause": "Untrusted staking callback thay reserve trước khi mintUBI dùng snapshot balance cũ.",
+      "static_call_path": "collectInterest → malicious collectUBIInterest → reserve buy → mintUBI",
+      "poc_markers": [
+        "GoodFundManager.collectInterest(",
+        "function collectUBIInterest("
+      ],
+      "counterevidence": "Cross-contract reentrancy; không cần reenter chính collectInterest. Có ext20 historical binding.",
+      "proof_gap": "",
+      "sample_id": "eth_0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929.sol",
+      "cohort": "difference_22",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR."
+    },
+    {
+      "project": "Burner",
+      "status": "hold_lines_and_taxonomy",
+      "proposed_lines": [],
+      "root_lines": [
+        1347,
+        1354
+      ],
+      "sink_lines": [
+        1347,
+        1354
+      ],
+      "root_cause": "Treasury swap cho phép minConversionRate = 1 trong hai nhánh ETH/ERC20.",
+      "static_call_path": "bơm giá PNT → convertAndBurn ETH/WBTC/USDT → bán PNT",
+      "poc_markers": [
+        "burner_.convertAndBurn(tokens)",
+        "vm.deal(address(this), 70 ether)"
+      ],
+      "counterevidence": "PoC mô phỏng vốn vay bằng vm.deal, không gọi flashloan thật.",
+      "proof_gap": "Bổ sung nhánh 1354; giữ hold nghĩa front_running/sandwich/slippage.",
+      "sample_id": "eth_0x4d4d05e1205e3a412ae1469c99e0d954113aa76f.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Review category and proposed root/sink locations against the stated export policy."
+    },
+    {
+      "project": "Omni NFT",
+      "status": "hold_binding",
+      "proposed_lines": [],
+      "root_lines": [
+        5029
+      ],
+      "sink_lines": [
+        5029
+      ],
+      "root_cause": "Callback safeTransferFrom trong burn mở đường reentry vào pool.",
+      "static_call_path": "pool.withdrawERC721 → nToken.burn → underlying ERC721 callback → pool borrow/liquidation",
+      "poc_markers": [
+        "pool.withdrawERC721(",
+        "pool.borrow(",
+        "pool.liquidationERC721("
+      ],
+      "counterevidence": "burn có onlyPool; biến NToken trong PoC thực ra trỏ underlying Doodles, không phải bằng chứng implementation.",
+      "proof_gap": "Cần nối Pool → nToken proxy/module → source 0x4e21… tại block 15114361 và kiểm tra state/control ở Pool.",
+      "sample_id": "eth_0x4e21f48add00e579b774cdad1656c6625c280381.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Resolve historical caller/proxy/module binding and retain actual responses."
+    },
+    {
+      "project": "Sandbox LAND",
+      "status": "proposed",
+      "proposed_lines": [
+        546,
+        547
+      ],
+      "root_lines": [
+        546
+      ],
+      "sink_lines": [
+        547
+      ],
+      "root_cause": "Public _burn so sánh hai địa chỉ đều do caller chọn thay vì xác thực caller/ownerOf.",
+      "static_call_path": "_burn(victim,victim,id) → sửa owner/counter",
+      "poc_markers": [
+        "Land._burn("
+      ],
+      "counterevidence": "require(from == owner) không phải xác thực msg.sender.",
+      "proof_gap": "",
+      "sample_id": "eth_0x50f5474724e0ee42d9a4e711ccfb275809fd6d4a.sol",
+      "cohort": "difference_22",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR."
+    },
+    {
+      "project": "Bancor Protocol",
+      "status": "proposed",
+      "proposed_lines": [
+        549
+      ],
+      "root_lines": [
+        549
+      ],
+      "sink_lines": [
+        549
+      ],
+      "root_cause": "Public transferFrom helper cho caller bất kỳ dùng allowance cấp cho Bancor.",
+      "static_call_path": "safeTransferFrom(victim,attacker) → execute → token.transferFrom",
+      "poc_markers": [
+        "bancorContract.safeTransferFrom("
+      ],
+      "counterevidence": "Cần victim đã approve Bancor và có balance. 522/535 là các instance source-only khác, không coi là đã được PoC này thực thi.",
+      "proof_gap": "",
+      "sample_id": "eth_0x5f58058c0ec971492166763c8c22632b583f667f.sol",
+      "cohort": "difference_22",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR.",
+      "source_only_instances": [
+        {
+          "id": "safeApprove",
+          "lines": [
+            522
+          ],
+          "poc_covered": false,
+          "claim": "Public helper can approve contract-held tokens for arbitrary spender."
+        },
+        {
+          "id": "safeTransfer",
+          "lines": [
+            535
+          ],
+          "poc_covered": false,
+          "claim": "Public helper can transfer contract-held tokens to arbitrary recipient."
+        }
+      ]
+    },
+    {
+      "project": "Parity",
+      "status": "proposed",
+      "proposed_lines": [
+        222
+      ],
+      "root_lines": [
+        222
+      ],
+      "sink_lines": [
+        110,
+        111,
+        227
+      ],
+      "root_cause": "Library chưa init cho phép caller tự trở thành owner rồi kill.",
+      "static_call_path": "initWallet → initMultiowned → kill",
+      "poc_markers": [
+        "WalletLibrary.initWallet(",
+        "WalletLibrary.kill("
+      ],
+      "counterevidence": "221 chỉ đặt daylimit; xét semantics lịch sử 2017, không suy từ SELFDESTRUCT hiện tại.",
+      "proof_gap": "",
+      "sample_id": "eth_0x863df6bfa4469f3ead0be8f9f2aae51c91a907b4.sol",
+      "cohort": "difference_22",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR."
+    },
+    {
+      "project": "Swapos V2",
+      "status": "proposed",
+      "proposed_lines": [
+        468,
+        469,
+        470
+      ],
+      "root_lines": [
+        468,
+        469,
+        470
+      ],
+      "sink_lines": [
+        458,
+        459
+      ],
+      "root_cause": "Scale balance 10000 nhưng invariant vẫn dùng 1000**2.",
+      "static_call_path": "transfer nhỏ → swap lượng lớn",
+      "poc_markers": [
+        "swapPos.swap("
+      ],
+      "counterevidence": "468–469 là các toán hạng scale; giữ 470 làm root chính. Uniform line policy after independent review: include both 10000-scaled adjustments and the mismatched 1000**2 invariant, as Uranium/Nimbus.",
+      "proof_gap": "",
+      "sample_id": "eth_0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f.sol",
+      "cohort": "final_33",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR."
+    },
+    {
+      "project": "LuckeyTiger",
+      "status": "proposed",
+      "proposed_lines": [
+        1438
+      ],
+      "root_lines": [
+        1438
+      ],
+      "sink_lines": [
+        1425
+      ],
+      "root_cause": "Randomness từ difficulty/timestamp có thể dự đoán và chọn thời điểm mint.",
+      "static_call_path": "đoán RNG → publicMint lặp trong block thuận lợi",
+      "poc_markers": [
+        "keccak256(abi.encodePacked(block.difficulty",
+        "abi.encodeWithSignature(\"publicMint()\")"
+      ],
+      "counterevidence": "PoC dùng vm.deal và vm.warp; không diễn giải thành trạng thái lịch sử đã replay.",
+      "proof_gap": "",
+      "sample_id": "eth_0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967.sol",
+      "cohort": "final_33",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR."
+    },
+    {
+      "project": "Umbrella Network",
+      "status": "proposed",
+      "proposed_lines": [
+        1541
+      ],
+      "root_lines": [
+        1541
+      ],
+      "sink_lines": [
+        1543
+      ],
+      "root_cause": "Withdraw không kiểm tra balance, phép trừ unsigned bị underflow.",
+      "static_call_path": "withdraw → _withdraw → balance underflow → transfer LP",
+      "poc_markers": [
+        "StakingRewards.withdraw("
+      ],
+      "counterevidence": "nonReentrant không ngăn phép trừ số học không kiểm tra.",
+      "proof_gap": "",
+      "sample_id": "eth_0xb3fb1d01b07a706736ca175f827e4f56021b85de.sol",
+      "cohort": "final_33",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR."
+    },
+    {
+      "project": "Nomad Bridge",
+      "status": "hold_binding",
+      "proposed_lines": [],
+      "root_lines": [
+        2056
+      ],
+      "sink_lines": [
+        2063
+      ],
+      "root_cause": "Root zero được chấp nhận khiến message chưa prove vẫn qua kiểm tra.",
+      "static_call_path": "Replica.process → acceptableRoot(messages[hash]) → handle",
+      "poc_markers": [
+        "Replica.process(_message)"
+      ],
+      "counterevidence": "1986 là cấu hình tạo điều kiện; không giả định được tham số _committedRoot chỉ từ source.",
+      "proof_gap": "PoC ghi proxy và logic, nhưng chưa có binding/state lịch sử tại block 15259100 trong evidence hiện có.",
+      "sample_id": "eth_0xb92336759618f55bd0f8313bd843604592e27bd8.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Resolve historical caller/proxy/module binding and retain actual responses.",
+      "context_lines": [
+        1986
+      ]
+    },
+    {
+      "project": "Nimbus Platform",
+      "status": "proposed",
+      "proposed_lines": [
+        406,
+        407,
+        408
+      ],
+      "root_lines": [
+        408
+      ],
+      "sink_lines": [
+        392,
+        399
+      ],
+      "root_cause": "Hai vế invariant dùng scale 10000 và 1000 không nhất quán.",
+      "static_call_path": "swap flash callback → trả lại phần nhỏ → invariant sai vẫn qua",
+      "poc_markers": [
+        "IUniswapV2Pair(pair).swap(",
+        "amount0 / 10"
+      ],
+      "counterevidence": "Lỗi invariant scaling, không phải overflow.",
+      "proof_gap": "",
+      "sample_id": "eth_0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1.sol",
+      "cohort": "final_33",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR."
+    },
+    {
+      "project": "Beauty Chain",
+      "status": "proposed",
+      "proposed_lines": [
+        258
+      ],
+      "root_lines": [
+        258
+      ],
+      "sink_lines": [
+        264
+      ],
+      "root_cause": "cnt * _value overflow làm giảm amount kiểm tra nhưng vẫn credit đủ từng receiver.",
+      "static_call_path": "batchTransfer 2 receivers với value gần 2^255",
+      "poc_markers": [
+        "bec.batchTransfer("
+      ],
+      "counterevidence": "Giữ đánh giá theo compiler/lịch sử 2018, không theo checked arithmetic của Solidity mới.",
+      "proof_gap": "",
+      "sample_id": "eth_0xc5d105e63711398af9bbff092d4b6769c82f793d.sol",
+      "cohort": "final_33",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR."
+    },
+    {
+      "project": "Templedao",
+      "status": "proposed",
+      "proposed_lines": [
+        1171,
+        1172
+      ],
+      "root_lines": [
+        1171
+      ],
+      "sink_lines": [
+        1172
+      ],
+      "root_cause": "Tin oldStaking do caller chọn rồi credit stake không nhận LP.",
+      "static_call_path": "migrateStake(fake oldStaking) → migrateWithdraw no-op → credit → withdraw",
+      "poc_markers": [
+        "StaxLPStaking.migrateStake("
+      ],
+      "counterevidence": "onlyMigrator ở hàm khác không bảo vệ migrateStake.",
+      "proof_gap": "",
+      "sample_id": "eth_0xd2869042e12a3506100af1d192b5b04d65137941.sol",
+      "cohort": "difference_22",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR."
+    },
+    {
+      "project": "Rari Capital",
+      "status": "proposed",
+      "proposed_lines": [
+        2335
+      ],
+      "root_lines": [
+        2335
+      ],
+      "sink_lines": [
+        2338,
+        2340
+      ],
+      "root_cause": "Gửi ETH trước khi ghi khoản vay cho phép exitMarket trong callback.",
+      "static_call_path": "borrow → doTransferOut → receive/exitMarket → update debt",
+      "poc_markers": [
+        "fETH_127.borrow(",
+        "rari_Comptroller.exitMarket("
+      ],
+      "counterevidence": "Đã có binding fETH proxy → historical CEtherDelegate trong ext20; không gọi lại cùng hàm borrow.",
+      "proof_gap": "",
+      "sample_id": "eth_0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf.sol",
+      "cohort": "final_33",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR."
+    },
+    {
+      "project": "Cover Protocol",
+      "status": "hold_lines_and_taxonomy",
+      "proposed_lines": [],
+      "root_lines": [
+        716
+      ],
+      "sink_lines": [
+        723,
+        728
+      ],
+      "root_cause": "Copy Pool memory trước updatePool rồi dùng accRewardsPerToken cũ.",
+      "static_call_path": "deposit → memory Pool → updatePool → claim/writeoff bằng dữ liệu cũ → claimRewards",
+      "poc_markers": [
+        "bs.deposit(",
+        "bs.claimRewards("
+      ],
+      "counterevidence": "ClaimRewards copy sau update; bonusToken trong deposit cũng đọc sau update. 696,703,704,729 không chứng minh lỗi stale đang xét.",
+      "proof_gap": "Cần sửa label [716,728] với context 723 và duyệt taxonomy cached-state accounting.",
+      "sample_id": "eth_0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Review category and proposed root/sink locations against the stated export policy.",
+      "not_supported_for_stale_cache_claim": [
+        696,
+        703,
+        704,
+        729
+      ]
+    },
+    {
+      "project": "SNOOD",
+      "status": "hold_binding",
+      "proposed_lines": [],
+      "root_lines": [
+        2183
+      ],
+      "sink_lines": [
+        1736
+      ],
+      "root_cause": "Đổi amount nominal qua _getStandardAmount trước check allowance có thể chia thành zero.",
+      "static_call_path": "transferFrom → _spendAllowance với amount/rate → allowance zero vẫn qua → _send",
+      "poc_markers": [
+        "SNOOD.transferFrom(",
+        "uniLP.sync()"
+      ],
+      "counterevidence": "2219 là phép chia; helper tự nó không chứng minh mọi caller sai. Không đồng nhất mọi reflection bug với BIGFI.",
+      "proof_gap": "Thiếu binding proxy 0xD457… → 0xeac2… tại block 14983660; taxonomy unit conversion/precision cũng chưa chốt.",
+      "sample_id": "eth_0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf.sol",
+      "cohort": "final_33",
+      "confidence": "medium",
+      "category_review": "not_approved",
+      "next_action": "Resolve historical caller/proxy/module binding and retain actual responses.",
+      "context_lines": [
+        2219
+      ]
+    },
+    {
+      "project": "88mph",
+      "status": "proposed",
+      "proposed_lines": [
+        1097
+      ],
+      "root_lines": [
+        1097
+      ],
+      "sink_lines": [
+        1097
+      ],
+      "root_cause": "init có thể gọi lại để thay owner NFT.",
+      "static_call_path": "init(newOwner) → _transferOwnership → mint/burn",
+      "poc_markers": [
+        "mphNFT.init(",
+        "mphNFT.mint("
+      ],
+      "counterevidence": "_transferOwnership không có guard ẩn bảo vệ caller; newOwner cần khác zero.",
+      "proof_gap": "",
+      "sample_id": "eth_0xf0b7de03134857391d8d43ed48e20edf21461097.sol",
+      "cohort": "difference_22",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR."
+    },
+    {
+      "project": "Akutar NFT",
+      "status": "proposed",
+      "proposed_lines": [
+        602,
+        603,
+        617
+      ],
+      "root_lines": [
+        602,
+        603,
+        617
+      ],
+      "sink_lines": [
+        602,
+        620
+      ],
+      "root_cause": "Hai lỗi DoS độc lập: push refund có thể revert và điều kiện counter khóa tiền dự án.",
+      "static_call_path": "testDOSAttack/processRefunds + testclaimProjectFunds",
+      "poc_markers": [
+        "function testDOSAttack()",
+        "akutarNft.processRefunds()",
+        "akutarNft.claimProjectFunds()"
+      ],
+      "counterevidence": "602–603 là nhãn hỗ trợ bởi PoC/source bổ sung; Notion seed hiện có chỉ là 617.",
+      "proof_gap": "",
+      "sample_id": "eth_0xf42c318dbfbaab0eee040279c6a2588fa01a961d.sol",
+      "cohort": "final_33",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR.",
+      "instances": [
+        {
+          "id": "push_refund_dos",
+          "lines": [
+            602,
+            603
+          ],
+          "poc_covered": true,
+          "annotation_origin": "additional_static_poc_review"
+        },
+        {
+          "id": "project_funds_lock",
+          "lines": [
+            617
+          ],
+          "poc_covered": true,
+          "annotation_origin": "saved_notion_marker"
+        }
+      ]
+    },
+    {
+      "project": "HundredFinance",
+      "status": "proposed",
+      "proposed_lines": [
+        1869
+      ],
+      "root_lines": [
+        1869
+      ],
+      "sink_lines": [
+        1913,
+        1914,
+        1922
+      ],
+      "root_cause": "redeemUnderlying làm tròn số shares bị burn xuống sau donation inflation.",
+      "static_call_path": "mint shares rất nhỏ → donation → borrow → redeemUnderlying",
+      "poc_markers": [
+        "hWBTC.redeemUnderlying(",
+        "WBTC.transfer(address(hWBTC), donationAmount)"
+      ],
+      "counterevidence": "Có historical hWBTC.implementation binding trong ext20; cần điều kiện thị trường và lượng shares nhỏ như PoC.",
+      "proof_gap": "",
+      "sample_id": "opt_0x7100cbca885905f922a19006cf7fd5d0e1bbb26c.sol",
+      "cohort": "final_33",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR."
+    },
+    {
+      "project": "Sonne Finance",
+      "status": "proposed",
+      "proposed_lines": [
+        1481
+      ],
+      "root_lines": [
+        1481
+      ],
+      "sink_lines": [
+        1513,
+        1514,
+        1522
+      ],
+      "root_cause": "Redeem chia làm tròn xuống trong thị trường mới có rất ít shares.",
+      "static_call_path": "execute listing → mint 2 wei shares → donate VELO → borrow → redeemUnderlying",
+      "poc_markers": [
+        "redeemUnderlying(Velo_amount_of_soVelo_after_transfer - 1)",
+        "transfer(soVELO, VeloAmountOfthis)"
+      ],
+      "counterevidence": "1246–1247 là cả biểu thức exchange rate; giữ làm annotation/context, chọn 1481 cho root rounding.",
+      "proof_gap": "",
+      "sample_id": "opt_0xe3b81318b1b6776f0877c3770afddff97b9f5fe5.sol",
+      "cohort": "final_33",
+      "confidence": "high_static",
+      "category_review": "proposal_under_policy",
+      "next_action": "Review the proposed statement labels and evidence in the PR.",
+      "context_lines": [
+        1246,
+        1247
+      ]
+    }
+  ],
+  "review_updates": [
+    {
+      "feedback_commit": "b656e1dbcc61fa39e89aa419e5714f8aa9a1bef5",
+      "change": "Swapos V2 470 -> 468,469,470; 36 cases unchanged, 55 positions.",
+      "bindings": "Peer report retained with explicit gaps; four bindings remain held."
+    }
+  ]
+}

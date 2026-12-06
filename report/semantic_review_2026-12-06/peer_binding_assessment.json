@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "source_commit": "28f9c6a",
+  "source_path": "report/expansion_2026-12-06/historical_bindings_01_verified.json",
+  "source_sha256": "0bfc485150328c6513d98ae8948d3b3b0764a7b3a86d4b81334b7d5a6936d359",
+  "origin": "Independent Antigravity reviewer report, supplied via workspace and PR_REVIEW.md; imported unchanged. Not raw JSON-RPC envelopes captured by this assistant.",
+  "review_feedback_commit": "b656e1dbcc61fa39e89aa419e5714f8aa9a1bef5",
+  "observed_checks": {
+    "HPAY": {
+      "reported_decimal_block": 22280853,
+      "reported_hex_block": "0x153fcf5",
+      "reported_hex_as_decimal": 22281461,
+      "correct_hex_for_reported_decimal": "0x153fa95",
+      "consistent": false
+    },
+    "SNOOD": {
+      "reported_slot_word_matches_source": true,
+      "raw_request_response_retained": false
+    },
+    "Omni NFT": {
+      "reported_slot_word_matches_source": true,
+      "missing": "Full reserve getter result and ABI decode of claimed word[9]; raw request/response and historical bytecode evidence."
+    },
+    "Nomad Bridge": {
+      "reported_beacon_slot_word_matches_source": true,
+      "missing": "Raw historical proxy code showing embedded beacon, beacon storage/call result and code at fork."
+    },
+    "Orion Protocol": {
+      "receipt_log_proves": "Reported participation of PoolFunctionality in attack transaction at 16542148.",
+      "does_not_yet_prove": "Full Exchange-to-module binding at PoC fork 16542147; receipt log alone does not show which call site or module getter produced the attack path.",
+      "missing": "Raw receipt plus Exchange module getter at fork or call trace / equivalent source-bound historical evidence."
+    },
+    "XBridge": {
+      "reported_implementation_result_matches_source": true,
+      "raw_request_response_retained": false
+    }
+  },
+  "disposition": "Retain reviewer-supplied observations; do not claim fresh successful queries or raw_response_retained=true. Keep four hold_binding cases until evidence gaps close. HPAY/XBridge remain notes-based confidence medium.",
+  "next_action": "Reviewer asked to add complete RPC request/response records with block consistency and caller/module chain. Swapos line consistency correction applied separately.",
+  "compile_rerun": false,
+  "exploit_replayed": false,
+  "human_approved": false
+}

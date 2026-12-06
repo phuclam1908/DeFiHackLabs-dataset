@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "baseline_schema_path_source_hash_checks": "passed",
+  "source_and_poc_snapshots_checked": 55,
+  "saved_compile_rows_checked": 55,
+  "proposed_body_labels_checked": 55,
+  "proposal_schema": "exact five-field SmartBugs schema",
+  "identity": "chain/address, never basename",
+  "compile_rerun": false,
+  "exploit_replayed": false,
+  "final_and_snapshots_changed": false,
+  "commands": [
+    "python3 -B _tools/build_semantic_proposal.py --check",
+    "python3 -B dataset_bundles_2026-12-05/01_verified/verify.py"
+  ],
+  "binding_limitations": "report/semantic_review_2026-12-06/binding_attempts.json"
+}

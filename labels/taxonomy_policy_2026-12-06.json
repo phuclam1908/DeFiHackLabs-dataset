@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "profile": "static-proposal-v1",
+  "review_date": "2026-12-06",
+  "human_approved": false,
+  "status": "proposed_for_PR_review",
+  "arithmetic": {
+    "included": [
+      "integer overflow/underflow",
+      "security-relevant precision/rounding or truncation",
+      "AMM invariant scaling mismatch (10000 vs 1000**2)"
+    ],
+    "held_for_explicit_review": [
+      "reward double-counting",
+      "incorrect reward allocation",
+      "reflection unit/accounting errors",
+      "donation or spot-price oracle valuation",
+      "stale state/memory cache",
+      "deposit time or cooldown accounting"
+    ],
+    "note": "Operational dataset profile, broader than original DASP-3 overflow/underflow. Not a claim that held arithmetic/accounting defects can never belong to an expanded math category."
+  },
+  "front_running": {
+    "included": "Requires a supported transaction-ordering or explicitly agreed sandwich/slippage claim.",
+    "held": "Atomic price manipulation alone does not establish or defeat the category. NeverFall, Burner and treasury helpers stay held until a common convention is approved."
+  },
+  "access_control": {
+    "included": "An attacker crosses a demonstrated authorization or caller-authentication boundary with supported security impact.",
+    "not_sufficient": "A function being public alone. BIGFI and SATX are not exported under inherited access_control labels."
+  },
+  "line_policy": {
+    "numbering": "1-based lines of the exact hashed flattened Solidity file.",
+    "selection": "Root/control statements and security-sensitive sinks supported by the reviewed static call path; preserve original annotation anchors separately.",
+    "excluded": [
+      "function signatures/parameter headers",
+      "comments and blank lines",
+      "unexecuted alternate branches presented as PoC-covered",
+      "correct propagation statements presented as independent bugs"
+    ],
+    "coverage": "GT is not an exhaustive negative label set. Source-only related instances are reported separately.",
+    "origin": "Revised lines are assistant static-review proposals, not fabricated Notion annotations or dynamic traces."
+  },
+  "release_policy": {
+    "final_json_changed": false,
+    "snapshots_changed": false,
+    "promotion_performed": false,
+    "compile_rerun": false,
+    "exploit_replayed": false,
+    "historical_compile": "Saved solc_ok rows apply only when source hash and compiler metadata match.",
+    "binding_flag": "uses_implementation retains its source-selection meaning. Caller/proxy/module relationships are recorded separately with block, method and evidence strength."
+  },
+  "references": [
+    "https://mimoo.github.io/dasp/#item-3",
+    "crawl.py:CATEGORIES",
+    "RESUME.md (historical review notes)"
+  ]
+}

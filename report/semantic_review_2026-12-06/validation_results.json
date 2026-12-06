@@ -1,0 +1,49 @@
+{
+  "test_count": 8,
+  "test_output": "test_duplicate_or_missing_identity_is_rejected (test_semantic_proposal.SemanticProposalTests.test_duplicate_or_missing_identity_is_rejected) ... ok\ntest_export_is_disjoint_from_all_held_cases (test_semantic_proposal.SemanticProposalTests.test_export_is_disjoint_from_all_held_cases) ... ok\ntest_header_and_commented_out_auth_are_never_body_labels (test_semantic_proposal.SemanticProposalTests.test_header_and_commented_out_auth_are_never_body_labels) ... ok\ntest_held_case_cannot_silently_acquire_export_lines (test_semantic_proposal.SemanticProposalTests.test_held_case_cannot_silently_acquire_export_lines) ... ok\ntest_locked_input_changes_are_rejected_before_export (test_semantic_proposal.SemanticProposalTests.test_locked_input_changes_are_rejected_before_export) ... ok\ntest_missing_poc_evidence_is_rejected (test_semantic_proposal.SemanticProposalTests.test_missing_poc_evidence_is_rejected) ... ok\ntest_multiple_findings_and_source_only_branches_are_distinguished (test_semantic_proposal.SemanticProposalTests.test_multiple_findings_and_source_only_branches_are_distinguished) ... ok\ntest_reproduction_has_no_promotion_or_baseline_writes (test_semantic_proposal.SemanticProposalTests.test_reproduction_has_no_promotion_or_baseline_writes) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 5.535s\n\nOK\n",
+  "check": {
+    "chunk_id": "5408d2",
+    "wall_time_seconds": 1.4412409990000001,
+    "exit_code": 0,
+    "original_token_count": 103,
+    "output": "{\"result\": \"passed\", \"total\": 55, \"proposed\": 36, \"pending\": 19, \"proposed_from_final_33\": 17, \"proposed_from_difference_22\": 19, \"statuses\": {\"hold_binding\": 4, \"hold_lines_and_taxonomy\": 3, \"hold_taxonomy\": 10, \"proposed\": 36, \"reject_current_category\": 2}, \"categories\": {\"access_control\": 19, \"arithmetic\": 8, \"bad_randomness\": 2, \"denial_of_service\": 1, \"reentrancy\": 6}, \"proposed_label_positions\": 55}\n"
+  },
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-06T03:24:54.268393+00:00",
+  "scope": "Offline review-follow-up validation; no compile, exploit replay, source mutation or merge.",
+  "integration_check": "integration_check.json",
+  "validated_files_sha256": {
+    "HANDOFF_README.md": "d107871b448d7e4bb34374477aae2127ed14809a62817b4bb80390e085b331ce",
+    "README.md": "3acbd9aeab9db89bac38f107c06dbc7c737445ab7942250496dbebce8c3fea15",
+    "RESUME.md": "8c88a8eeb6ef69153755195942b3276523cc6f3b85f55424898618b24e1442ca",
+    "_tools/build_semantic_proposal.py": "5507db1add1fbe222a73dd328c73052b35c5a7fcea4222d474025786295ff721",
+    "dataset_bundles_2026-12-05/01_verified/ground_truth_proposed_36.json": "354f753461cec0f70b52069de4077718f68e6022515da48fbe100b77620d0a5e",
+    "dataset_bundles_2026-12-05/01_verified/proposal_manifest_2026-12-06.json": "b70ed2214289efab88f6c1ae08a46cde01f0f1bfac7fa53f4251c8ed031fe958",
+    "labels/semantic_review_2026-12-06.json": "0051e5d5656f45be0a860beaf3d8840ee066d55d010a15201c8af9779645da8f",
+    "labels/taxonomy_policy_2026-12-06.json": "ab2a79c28451af445a411c85e19783bca74d18b73044f05d2ac973ea9dc74d26",
+    "report/semantic_review_2026-12-06/PR_REVIEW.md": "f46a2f607e5dbf9b3583752afdc72d20e0c84f4f3c10d61ca397dcaa7d5a4cb5",
+    "report/semantic_review_2026-12-06/README.txt": "3fd1e4c025e0ed68d0b2c6ba0e946e4370766e4b0dc12fcb86c81549219e6e13",
+    "report/semantic_review_2026-12-06/binding_attempts.json": "6ffee9f014bac3675fe06ea72232a8eb8f22481168593ccbcd07e26e363464df",
+    "report/semantic_review_2026-12-06/integration_check.json": "f1b313c6d837ea085a1a800ac6039daa0545a67573dab04e65262979cf2eede6",
+    "report/semantic_review_2026-12-06/peer_binding_assessment.json": "f717b021c4385e74e709ee22b9feb0292c8ef536eeb2d5fd359bdf5e47057a67",
+    "report/semantic_review_2026-12-06/peer_historical_bindings.json": "0bfc485150328c6513d98ae8948d3b3b0764a7b3a86d4b81334b7d5a6936d359",
+    "report/semantic_review_2026-12-06/pending_review.json": "79e547e774fcb13da8b65087830e2242839822533f91e3b7c88ad159a65a4f5d",
+    "report/semantic_review_2026-12-06/review.csv": "80e93d759508110610aa23205f5732b6957bd0255b0a95d91f636e075c2bf967",
+    "report/semantic_review_2026-12-06/review.json": "6f73ae7f095bd0da58ef74d07a9ddd8af4014a9be07d8c70ba07ebbbf0bfff39",
+    "report/semantic_review_2026-12-06/verification.json": "cc3fd7706839723636d2b698c3c007036da78e346f55d946590ba7de9ac1058a",
+    "tests/test_semantic_proposal.py": "a7cd5104e1164b0dd1dea0a612a2c30b3fabd27d45d33f608d2e9dba9b89e726"
+  },
+  "test_exit_code": 0,
+  "test_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_semantic_proposal.py",
+    "-v"
+  ]
+}
