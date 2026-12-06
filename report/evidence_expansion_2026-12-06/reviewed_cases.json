@@ -1,0 +1,1803 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "1e9a20a54884a1d934fd1d2bfa08338572a5ee3a",
+  "human_approved": false,
+  "inputs_file": "report/evidence_expansion_2026-12-06/inputs.json.gz",
+  "inputs_sha256": "b9482532c69fd3f4ab7a8d057f77b9bd0a9467fb749b5ed8c6c854a761f0d80e",
+  "decisions_file": "labels/expansion_review_2026-12-06.json",
+  "decisions_sha256": "deaeaf8627074549c2917f1ec5ba25006f7ac688ae2700e5a3ffb7a407bfc691",
+  "taxonomy_policy_file": "labels/expansion_taxonomy_policy_2026-12-06.json",
+  "taxonomy_policy_sha256": "1dcb52208c354ff27eb8c02c611ad28d3616ecd95a3ec8981b1d614d73463058",
+  "summary": {
+    "all_package_identities": 313,
+    "additional_scope": 251,
+    "prior_55_separate_PR2": 55,
+    "excluded_reference": 7,
+    "poc_snapshots_available": 313,
+    "poc_git_blob_matches_cached_tree": 313,
+    "cached_notion_pages_by_identity": 241,
+    "source_snapshot_integrity_checked": 313,
+    "semantically_reviewed_additional": 15,
+    "additional_proposed": 11,
+    "proposed_label_positions": 24,
+    "sections": {
+      "awaiting_static_review": 195,
+      "excluded_reference": 7,
+      "hold_category": 1,
+      "hold_compile": 2,
+      "needs_target_or_flattened_labels": 41,
+      "prior_55_in_PR2": 55,
+      "proposed": 11,
+      "reject_current_claim": 1
+    },
+    "saved_compile_statuses": {
+      "not_recorded_for_exact_source": 41,
+      "saved_failed_or_unavailable": 44,
+      "saved_passed": 228
+    }
+  },
+  "compile_rerun": false,
+  "exploit_replayed": false,
+  "promoted": false,
+  "cases": [
+    {
+      "sample_id": "arb_0x34b666992fcce34669940ab6b017fe11e5750799.sol",
+      "project": "CitadelFinance",
+      "disposition": "reject_current_claim",
+      "category": "reentrancy",
+      "category_status": "rejected",
+      "proposed_lines": [],
+      "root_lines": [
+        757
+      ],
+      "sink_lines": [
+        759,
+        774
+      ],
+      "poc_markers": [
+        "CitadelRedeem.redeem(1, 0, redeemAmount, 1);",
+        "WETHToUSDC(borrowedWETHAmount);",
+        "USDCToWETH(USDC.balanceOf(address(this)));"
+      ],
+      "root_cause": "PoC thao túng spot WETH/USDC trước khi redeem fixed-rate CIT sang WETH; getAmountsOut tại757 dùng reserve vừa bị đổi nên treasury trả dư WETH.",
+      "static_poc_path": "Stake CIT fixed rate -> flash WETH -> bán WETH vào spot pool -> redeem(underlying=1,token=0,rate=1) -> getCITInUSD -> spot getAmountsOut757 -> treasury.distributeRedeem774 -> đảo swap trả flash.",
+      "counterevidence": "redeem có nonReentrant tại715 và supplied PoC không reenter CitadelRedeem; uniswapV3FlashCallback chỉ là callback vốn vay, không tự chứng minh lỗi reentrancy. Nhãn cũ715 là header; không nhận category reentrancy hiện tại.",
+      "missing_evidence": "Cần chốt taxonomy oracle/price manipulation thay thế; chưa auto gán arithmetic/front_running. Source+PoC hỗ trợ price manipulation nhưng không có exploit replay hoặc runtime equality query mới.",
+      "source_binding": {
+        "status": "direct_static",
+        "source_address": "0x34b666992fcce34669940ab6b017fe11e5750799",
+        "fork_block": 174659183,
+        "evidence": "Exact address used in saved PoC and matching source/config snapshot; only static binding, no new historical runtime equality query."
+      },
+      "confidence": "medium",
+      "next_action": "Loại claim reentrancy khỏi đề xuất hiện tại; reviewer chốt price-oracle manipulation taxonomy và rà cùng nhóm oracle đang hold ở PR2. Giữ ID/source/PoC để đối chiếu.",
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json.",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/reentrancy/arb/0x34b666992fcce34669940ab6b017fe11e5750799/CITRedeem.sol",
+      "source_sha256": "d82b89099d0e10c3f1171f6e2d76376334f925461c39f7359087c347dc7e260b",
+      "original_locations": [
+        {
+          "category": "reentrancy",
+          "line": 715,
+          "text": "    function redeem(uint256 underlying, uint256 token, uint256 amount, uint8 rate) public nonReentrant {",
+          "in_function_header": true
+        }
+      ],
+      "source_evidence": [
+        {
+          "line": 757,
+          "text": "                uint[] memory a = camelotRouter.getAmountsOut(_amount / 1e12, path); // result in 18 decimal"
+        },
+        {
+          "line": 759,
+          "text": "                amountInUnderlying = a[1];"
+        },
+        {
+          "line": 774,
+          "text": "        treasury.distributeRedeem(tokenAddy, amountInUnderlying, msg.sender);"
+        }
+      ],
+      "poc_key": "src/test/2024-01/CitadelFinance_exp.sol",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-01/CitadelFinance_exp.sol",
+      "poc_sha256": "e62991399439fa99c5366132f45495ed3778a53761188c543efb13b79da4ec86",
+      "poc_evidence": [
+        {
+          "marker": "CitadelRedeem.redeem(1, 0, redeemAmount, 1);",
+          "matches": [
+            {
+              "line": 133,
+              "text": "CitadelRedeem.redeem(1, 0, redeemAmount, 1);"
+            }
+          ]
+        },
+        {
+          "marker": "WETHToUSDC(borrowedWETHAmount);",
+          "matches": [
+            {
+              "line": 108,
+              "text": "WETHToUSDC(borrowedWETHAmount);"
+            }
+          ]
+        },
+        {
+          "marker": "USDCToWETH(USDC.balanceOf(address(this)));",
+          "matches": [
+            {
+              "line": 138,
+              "text": "USDCToWETH(USDC.balanceOf(address(this)));"
+            }
+          ]
+        }
+      ],
+      "notion_page_id": "ad69ed55-e970-48b7-8b0a-2365845af491",
+      "poc_fork_anchors": [
+        {
+          "line": 56,
+          "text": "vm.createSelectFork(\"arbitrum\", 174_659_183);"
+        }
+      ],
+      "human_approved": false,
+      "exploit_replayed": false,
+      "compile_rerun": false,
+      "promoted": false
+    },
+    {
+      "sample_id": "base_0x6a0b87d6b74f7d5c92722f6a11714dbeda9f3895.sol",
+      "project": "CloberDEX",
+      "disposition": "proposed",
+      "category": "reentrancy",
+      "category_status": "supported",
+      "proposed_lines": [
+        4019,
+        4024,
+        4025
+      ],
+      "root_lines": [
+        4019
+      ],
+      "sink_lines": [
+        4024,
+        4025,
+        4028,
+        4031
+      ],
+      "poc_markers": [
+        "rebalancerContract.open(bookKeyA,bookKeyB,\"1\",address(this));",
+        "rebalancerContract.burn(poolKey, rebalancerWETH, 0, 0);",
+        "IRebalancer(rebalancer).burn(key,rebalancerWETH,0,0);"
+      ],
+      "root_cause": "Rebalancer burn gọi strategy.burnHook sau khi burn LP shares nhưng trước khi cập nhật pool reserves. Strategy do pool creator chọn reenter burn, dùng supply đã giảm với reserves cũ để rút dư và outer ghi đè state stale.",
+      "static_poc_path": "Morpho flash WETH -> open pool fakeToken/WETH strategy=attacker -> mint LP -> burn -> _burnLP4018 -> burnHook4019 -> attacker burn lần nữa -> reserves4024/4025/transfer4028/4031.",
+      "counterevidence": "selfOnly và bookManager lock bảo vệ callback caller nhưng đường public burn hợp lệ đi qua lockAcquired; chúng không đồng bộ reserves với LP supply trước strategy callback. LP đã burn trước callback vẫn chưa đủ.",
+      "missing_evidence": "Chưa replay/runtime mới; PoC cần quyền tạo pool/strategy và lượng LP hợp lệ, dùng fake token kiểm soát và flash WETH. Không suy mọi external hook đều là arbitrary access-control bug.",
+      "source_binding": {
+        "status": "direct_static",
+        "source_address": "0x6a0b87d6b74f7d5c92722f6a11714dbeda9f3895",
+        "fork_block": 23514450,
+        "evidence": "Exact address used in saved PoC and matching source/config snapshot; only static binding, no new historical runtime equality query."
+      },
+      "confidence": "high",
+      "next_action": "Reviewer đối chiếu source, root/sink, controls, PoC call path và missing_evidence; duyệt/sửa ledger trước promotion. Không compile hoặc chạy exploit trong phạm vi này.",
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json.",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/reentrancy/base/0x6a0b87d6b74f7d5c92722f6a11714dbeda9f3895/Rebalancer.sol",
+      "source_sha256": "86ef50b88132e5b3f5230a708b2da74ab156d0721d42c69b9746d701022fcad9",
+      "original_locations": [
+        {
+          "category": "reentrancy",
+          "line": 3942,
+          "text": "    function burn(bytes32 key, uint256 amount, uint256 minAmountA, uint256 minAmountB)",
+          "in_function_header": true
+        }
+      ],
+      "source_evidence": [
+        {
+          "line": 4019,
+          "text": "        pool.strategy.burnHook(msg.sender, key, burnAmount, supply);"
+        },
+        {
+          "line": 4024,
+          "text": "        pool.reserveA = _settleCurrency(bookKeyA.quote, reserveA) - withdrawalA;"
+        },
+        {
+          "line": 4025,
+          "text": "        pool.reserveB = _settleCurrency(bookKeyA.base, reserveB) - withdrawalB;"
+        },
+        {
+          "line": 4028,
+          "text": "            bookKeyA.quote.transfer(user, withdrawalA);"
+        },
+        {
+          "line": 4031,
+          "text": "            bookKeyA.base.transfer(user, withdrawalB);"
+        }
+      ],
+      "poc_key": "src/test/2024-12/CloberDEX_exp.sol",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-12/CloberDEX_exp.sol",
+      "poc_sha256": "1400dec5e6f044678d667bed02c51ceb82a4aed09e0643eaed0d99e2b34a8144",
+      "poc_evidence": [
+        {
+          "marker": "rebalancerContract.open(bookKeyA,bookKeyB,\"1\",address(this));",
+          "matches": [
+            {
+              "line": 148,
+              "text": "bytes32 poolKey = rebalancerContract.open(bookKeyA,bookKeyB,\"1\",address(this));"
+            }
+          ]
+        },
+        {
+          "marker": "rebalancerContract.burn(poolKey, rebalancerWETH, 0, 0);",
+          "matches": [
+            {
+              "line": 158,
+              "text": "rebalancerContract.burn(poolKey, rebalancerWETH, 0, 0);"
+            }
+          ]
+        },
+        {
+          "marker": "IRebalancer(rebalancer).burn(key,rebalancerWETH,0,0);",
+          "matches": [
+            {
+              "line": 167,
+              "text": "IRebalancer(rebalancer).burn(key,rebalancerWETH,0,0);"
+            }
+          ]
+        }
+      ],
+      "notion_page_id": "1c972927-4113-8012-a0c6-f81d5cf9c2bf",
+      "poc_fork_anchors": [
+        {
+          "line": 82,
+          "text": "vm.createSelectFork(\"base\", blocknumToForkFrom);"
+        },
+        {
+          "line": 98,
+          "text": "vm.createSelectFork(\"base\", blocknumToForkFrom + 1);"
+        }
+      ],
+      "human_approved": false,
+      "exploit_replayed": false,
+      "compile_rerun": false,
+      "promoted": false
+    },
+    {
+      "sample_id": "base_0xd6a7cfa86a41b8f40b8dfeb987582a479eb10693.sol",
+      "project": "Bizness",
+      "disposition": "hold_compile",
+      "category": "reentrancy",
+      "category_status": "supported",
+      "proposed_lines": [],
+      "root_lines": [
+        2103,
+        2144
+      ],
+      "sink_lines": [
+        2070,
+        2104,
+        2107
+      ],
+      "poc_markers": [
+        "locker.splitLock{value: 0.011 ether}",
+        "withdrawLock(lockId);",
+        "receive() external payable"
+      ],
+      "root_cause": "splitLock hoàn phí ETH qua _feeHandler trước khi giảm amount original lock. Beneficiary callback withdrawLock rút toàn bộ original; outer tiếp tục tạo lock mới chứa gần nguyên amount, claim tiếp vào tài sản chung.",
+      "static_poc_path": "transferLock helper -> splitLock2103 -> _feeHandler refund2144 -> receive -> withdrawLock2070 đánh withdrawn=true2066 -> outer amount-=newAmount2104, tạo lock2107 dù original đã withdrawn.",
+      "counterevidence": "withdrawLock đặt withdrawn=true trước token transfer và có beneficiary check thật; lỗi là cross-function reentrancy từ splitLock chưa đánh dấu/giảm state trước refund, không phải withdrawLock tự gọi lại. supplied PoC gọi proxy80b9, target lưu d6a7 chỉ ở header.",
+      "missing_evidence": "Compile cũ đúng hash ghi missing_compiler0.8.26, không export. Cần giữ bằng chứng proxy0x80b9 -> source0xd6a7 tại block24282213; peer report nói đã xác minh nhưng chưa có raw packet đọc lại. Giữ ngoài đề xuất dù source path hỗ trợ reentrancy.",
+      "source_binding": {
+        "status": "peer_reported_historical_relation",
+        "caller_address": "0x80b9c9c883e376c4aa43d72413ab1bd6a64a0654",
+        "source_address": "0xd6a7cfa86a41b8f40b8dfeb987582a479eb10693",
+        "fork_block": 24282213,
+        "evidence": "Antigravity branch report historical_bindings_expansion.json reports relation; not treated as fresh RPC by this assistant."
+      },
+      "confidence": "medium",
+      "next_action": "Reviewer đối chiếu source, root/sink, controls, PoC call path và missing_evidence; duyệt/sửa ledger trước promotion. Không compile hoặc chạy exploit trong phạm vi này.",
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json.",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/reentrancy/base/0xd6a7cfa86a41b8f40b8dfeb987582a479eb10693/Locker.sol",
+      "source_sha256": "3d0dee99b4a0a7dce9f222a0fd1184c7cc8b4e22ebe7ee622357013b183c2a91",
+      "original_locations": [
+        {
+          "category": "reentrancy",
+          "line": 2094,
+          "text": "    function splitLock(uint256 _id, uint256 _newAmount, uint256 _newUnlockTime) external payable whenNotPaused returns (uint256 _splitId) {",
+          "in_function_header": true
+        }
+      ],
+      "source_evidence": [
+        {
+          "line": 2070,
+          "text": "            IERC20(_lock.token).safeTransfer(_lock.beneficiary, _lock.amount);"
+        },
+        {
+          "line": 2103,
+          "text": "        _feeHandler(_whitelist);"
+        },
+        {
+          "line": 2104,
+          "text": "        _lock.amount -= _newAmount;"
+        },
+        {
+          "line": 2107,
+          "text": "        locks[_splitId] = Lock({"
+        },
+        {
+          "line": 2144,
+          "text": "            (bool _success, ) = payable(_msgSender()).call{value: msg.value - _f}(\"\");"
+        }
+      ],
+      "poc_key": "src/test/2024-12/Bizness_exp.sol",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-12/Bizness_exp.sol",
+      "poc_sha256": "18fbb819c13768b8c770e212d72fb4533fee598b7c81030cfebfea32bc3e03d4",
+      "poc_evidence": [
+        {
+          "marker": "locker.splitLock{value: 0.011 ether}",
+          "matches": [
+            {
+              "line": 46,
+              "text": "uint256 newSplitId = locker.splitLock{value: 0.011 ether}(lockId, lockBefore.amount - 1, 1735353747);"
+            }
+          ]
+        },
+        {
+          "marker": "withdrawLock(lockId);",
+          "matches": [
+            {
+              "line": 65,
+              "text": "withdrawLock(lockId);"
+            }
+          ]
+        },
+        {
+          "marker": "receive() external payable",
+          "matches": [
+            {
+              "line": 62,
+              "text": "receive() external payable {"
+            }
+          ]
+        }
+      ],
+      "notion_page_id": null,
+      "poc_fork_anchors": [
+        {
+          "line": 31,
+          "text": "vm.createSelectFork(\"base\", blocknumToForkFrom);"
+        }
+      ],
+      "human_approved": false,
+      "exploit_replayed": false,
+      "compile_rerun": false,
+      "promoted": false
+    },
+    {
+      "sample_id": "bsc_0x1f8336aef584795e282fece8de356babd7734c59.sol",
+      "project": "ATMBlindBox",
+      "disposition": "proposed",
+      "category": "bad_randomness",
+      "category_status": "supported",
+      "proposed_lines": [
+        157
+      ],
+      "root_lines": [
+        157
+      ],
+      "sink_lines": [
+        163,
+        165,
+        173
+      ],
+      "poc_markers": [
+        "helper.placeLargeBet(largeBetAmount);",
+        "keccak256(abi.encodePacked(block.prevrandao, expectedBetId, block.timestamp))",
+        "helper.settleBet(expectedBetId);"
+      ],
+      "root_cause": "Khi blockhash N+2 hết hạn và cache bằng 0, settle dùng entropy hiện tại có thể tính trước; bettor có thể đợi rồi chọn thời điểm settle cho parity thắng.",
+      "static_poc_path": "ATM transfer(DEAD) -> token hook onBlindBoxEntry -> bet N+2; helper đợi 818 block rồi settleBet -> _trySettle -> fallback hash 157 -> so parity 165 -> payout 173.",
+      "counterevidence": "onlyATM bảo vệ ghi bet, miner exclusion chỉ so tx.origin với coinbase; cả hai không tạo entropy bất ngờ cho public settle. PoC cố định prevrandao/timestamp bằng cheatcode, không phải chứng minh attacker tự đặt prevrandao trên chain.",
+      "missing_evidence": "Chưa replay; chưa đối chiếu runtime tại fork. Cần cache hash mục tiêu còn 0, pool DEAD đủ payout và bettor có thể chọn thời điểm; PoC có mô phỏng funding/clock/randomness.",
+      "source_binding": {
+        "status": "direct_static",
+        "source_address": "0x1f8336aef584795e282fece8de356babd7734c59",
+        "fork_block": 87517071,
+        "evidence": "PoC invokes the exact source address or routes token operations through the exact address; flattened source and saved source metadata agree. No new runtime bytecode equality query."
+      },
+      "confidence": "medium",
+      "next_action": "Reviewer kiểm tra đúng source hash, root/sink và anchor PoC; duyệt hoặc sửa nhãn trong ledger trước khi promotion. Không chạy lại compile/PoC trong phạm vi này.",
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json.",
+      "randomness_instance": {
+        "kind": "predictable_game_outcome",
+        "selection_lines": [
+          157
+        ],
+        "balance_overwrite_lines": [],
+        "attacker_control": "Caller computes a same-transaction outcome or selects a delayed settlement time using public block inputs.",
+        "security_impact": "Attacker chooses winning bet outcome/timing before payout."
+      },
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/bad_randomness/bsc/0x1f8336aef584795e282fece8de356babd7734c59/BlindBoxV2.sol",
+      "source_sha256": "4f317badb17e2e20f6f7fdbb0a4977507d8ba7ddef0ae85d0fbb5bd3b7aa1e74",
+      "original_locations": [
+        {
+          "category": "bad_randomness",
+          "line": 131,
+          "text": "    function settle(uint256 betId) external {",
+          "in_function_header": true
+        }
+      ],
+      "source_evidence": [
+        {
+          "line": 157,
+          "text": "                hash = keccak256(abi.encodePacked(block.prevrandao, betId, block.timestamp));"
+        },
+        {
+          "line": 163,
+          "text": "        uint256 resultDigit = uint256(hash) % 16; // 0-15"
+        },
+        {
+          "line": 165,
+          "text": "        bool won = (resultParity == bet.oddDigit);"
+        },
+        {
+          "line": 173,
+          "text": "            IATMToken(atmToken).internalTransferFrom(DEAD, bet.user, payout);"
+        }
+      ],
+      "poc_key": "src/test/2026-03/ATMBlindBox_exp.sol",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-03/ATMBlindBox_exp.sol",
+      "poc_sha256": "8e77729a00d8c3e151b419c26eb4e8240e2df5b5d87ae861c60a4b1175f6f269",
+      "poc_evidence": [
+        {
+          "marker": "helper.placeLargeBet(largeBetAmount);",
+          "matches": [
+            {
+              "line": 75,
+              "text": "helper.placeLargeBet(largeBetAmount);"
+            }
+          ]
+        },
+        {
+          "marker": "keccak256(abi.encodePacked(block.prevrandao, expectedBetId, block.timestamp))",
+          "matches": [
+            {
+              "line": 91,
+              "text": "bytes32 fallbackHash = keccak256(abi.encodePacked(block.prevrandao, expectedBetId, block.timestamp));"
+            }
+          ]
+        },
+        {
+          "marker": "helper.settleBet(expectedBetId);",
+          "matches": [
+            {
+              "line": 96,
+              "text": "helper.settleBet(expectedBetId);"
+            }
+          ]
+        }
+      ],
+      "notion_page_id": null,
+      "poc_fork_anchors": [
+        {
+          "line": 49,
+          "text": "vm.createSelectFork(\"bsc\", forkBlock);"
+        }
+      ],
+      "human_approved": false,
+      "exploit_replayed": false,
+      "compile_rerun": false,
+      "promoted": false
+    },
+    {
+      "sample_id": "bsc_0x71e3056aa4985de9f5441f079e6c74454a3c95f0.sol",
+      "project": "RedKeysCoin",
+      "disposition": "proposed",
+      "category": "bad_randomness",
+      "category_status": "supported",
+      "proposed_lines": [
+        212
+      ],
+      "root_lines": [
+        212
+      ],
+      "sink_lines": [
+        183,
+        198
+      ],
+      "poc_markers": [
+        "randomNumber(counter + 1)",
+        "game.playGame(betResultExpectation, 2, 1e9);",
+        "counter + block.timestamp + block.prevrandao"
+      ],
+      "root_cause": "playGame tăng counter rồi hash các giá trị block và msg.sender có thể biết trong cùng transaction; helper tính counter+1 trước và chỉ cược parity thắng.",
+      "static_poc_path": "game.counter -> helper randomNumber(counter+1) -> game.playGame -> counter++ 180 -> randomNumber 212 -> so choice 196 -> payout 198.",
+      "counterevidence": "nonReentrant chỉ chặn callback, không bảo vệ entropy. Các phép cộng/trừ RNG không chứng minh overflow/underflow; bỏ category arithmetic kế thừa, giữ riêng bad_randomness.",
+      "missing_evidence": "Chưa replay hoặc kiểm tra runtime mới; nguồn Notion và PoC đều hỗ trợ weak RNG, không khẳng định mọi tham số ratio đều bị helper hiện tại khai thác.",
+      "source_binding": {
+        "status": "direct_static",
+        "source_address": "0x71e3056aa4985de9f5441f079e6c74454a3c95f0",
+        "fork_block": 39079951,
+        "evidence": "PoC invokes the exact source address or routes token operations through the exact address; flattened source and saved source metadata agree. No new runtime bytecode equality query."
+      },
+      "confidence": "high",
+      "next_action": "Reviewer kiểm tra đúng source hash, root/sink và anchor PoC; duyệt hoặc sửa nhãn trong ledger trước khi promotion. Không chạy lại compile/PoC trong phạm vi này.",
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json.",
+      "category_changes": {
+        "removed": [
+          "arithmetic"
+        ],
+        "retained": [
+          "bad_randomness"
+        ]
+      },
+      "randomness_instance": {
+        "kind": "predictable_game_outcome",
+        "selection_lines": [
+          212
+        ],
+        "balance_overwrite_lines": [],
+        "attacker_control": "Caller computes a same-transaction outcome or selects a delayed settlement time using public block inputs.",
+        "security_impact": "Attacker chooses winning bet outcome/timing before payout."
+      },
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/arithmetic/bsc/0x71e3056aa4985de9f5441f079e6c74454a3c95f0/RedKeysGame.sol",
+      "source_sha256": "9b1dfccc4e089d4e073dbdbdb4f269841239c4f67886226c0251468c5ad00dad",
+      "original_locations": [
+        {
+          "category": "arithmetic",
+          "line": 211,
+          "text": "    function randomNumber() internal view returns (uint256) {",
+          "in_function_header": true
+        },
+        {
+          "category": "bad_randomness",
+          "line": 211,
+          "text": "    function randomNumber() internal view returns (uint256) {",
+          "in_function_header": true
+        }
+      ],
+      "source_evidence": [
+        {
+          "line": 183,
+          "text": "        uint16 _betResult = uint16(randomNumber()) % ratio;"
+        },
+        {
+          "line": 198,
+          "text": "            redKeysToken.transfer(msg.sender, earned);"
+        },
+        {
+          "line": 212,
+          "text": "        uint256 seed = uint256("
+        }
+      ],
+      "poc_key": "src/test/2024-05/RedKeysCoin_exp.sol",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-05/RedKeysCoin_exp.sol",
+      "poc_sha256": "31dd0a7a07d250b43833561af68bebf8e1bdb98e46375cbe48d3397f3484d5bc",
+      "poc_evidence": [
+        {
+          "marker": "randomNumber(counter + 1)",
+          "matches": [
+            {
+              "line": 52,
+              "text": "uint16 betResultExpectation = uint16(randomNumber(counter + 1)) % 2;"
+            }
+          ]
+        },
+        {
+          "marker": "game.playGame(betResultExpectation, 2, 1e9);",
+          "matches": [
+            {
+              "line": 55,
+              "text": "game.playGame(betResultExpectation, 2, 1e9);"
+            }
+          ]
+        },
+        {
+          "marker": "counter + block.timestamp + block.prevrandao",
+          "matches": [
+            {
+              "line": 66,
+              "text": "counter + block.timestamp + block.prevrandao"
+            }
+          ]
+        }
+      ],
+      "notion_page_id": "96c38c42-0cce-46b4-a64b-ea8f98eae797",
+      "poc_fork_anchors": [
+        {
+          "line": 34,
+          "text": "vm.createSelectFork(\"bsc\", blocknumToForkFrom);"
+        }
+      ],
+      "human_approved": false,
+      "exploit_replayed": false,
+      "compile_rerun": false,
+      "promoted": false
+    },
+    {
+      "sample_id": "bsc_0x80121da952a74c06adc1d7f85a237089b57af347.sol",
+      "project": "FFIST",
+      "disposition": "proposed",
+      "category": "bad_randomness",
+      "category_status": "supported",
+      "proposed_lines": [
+        353,
+        357,
+        358
+      ],
+      "root_lines": [
+        353,
+        357
+      ],
+      "sink_lines": [
+        358
+      ],
+      "poc_markers": [
+        "uint160(address(this)) ^ (uint160(FFIST.lastAirdropAddress())",
+        "FFIST.transfer(to, 0);",
+        "Uni_Pair_V2(Pair).sync();"
+      ],
+      "root_cause": "Seed airdrop là XOR các địa chỉ caller/chosen recipient và lastAirdropAddress|block.number; attacker giải ngược recipient để airdropAddress thành pair. Gán =1 ghi đè toàn bộ balance pair.",
+      "static_poc_path": "Buy FFIST -> chọn to = attacker XOR (last|block) XOR pair -> transfer(to,0) -> _transfer 291 -> _airdrop seed353/address357 -> balance[pair]=1 tại358 -> sync -> bán FFIST.",
+      "counterevidence": "Check balance>=amount không cản transfer 0; airdrop chỉ loại feeWhiteList, không xác thực địa chỉ balance bị overwrite. Đây không phải random game: predictable address selection kết hợp destructive overwrite là điều kiện cụ thể.",
+      "missing_evidence": "Chưa replay/runtime mới; cần điều kiện caller/recipient không feeWhiteList và pair/market đang trade. Source và PoC cùng biểu thức giải XOR; taxonomy bad_randomness cần reviewer xác nhận cho airdrop địa chỉ.",
+      "source_binding": {
+        "status": "direct_static",
+        "source_address": "0x80121da952a74c06adc1d7f85a237089b57af347",
+        "fork_block": 30113117,
+        "evidence": "PoC invokes the exact source address or routes token operations through the exact address; flattened source and saved source metadata agree. No new runtime bytecode equality query."
+      },
+      "confidence": "high",
+      "next_action": "Reviewer kiểm tra đúng source hash, root/sink và anchor PoC; duyệt hoặc sửa nhãn trong ledger trước khi promotion. Không chạy lại compile/PoC trong phạm vi này.",
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json.",
+      "randomness_instance": {
+        "kind": "predictable_airdrop_recipient_with_balance_overwrite",
+        "selection_lines": [
+          353,
+          357
+        ],
+        "balance_overwrite_lines": [
+          358
+        ],
+        "attacker_control": "Chosen transfer recipient / skim recipient lets attacker invert the public seed and target the LP address.",
+        "security_impact": "Deterministic recipient selection targets a destructive balance assignment, replacing the LP token balance with 1 before reserve sync and extraction.",
+        "joint_root_cause": true
+      },
+      "taxonomy_review_note": "Included only under the explicit proposed selection-with-overwrite profile; this is not a claim that deterministic hashing or an ordinary public transfer alone is bad randomness.",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/bad_randomness/bsc/0x80121da952a74c06adc1d7f85a237089b57af347/GoldCoin.sol",
+      "source_sha256": "1eb055dd453fe66bfee0a538c8536b33d2e13d7b21b578a7f9c4c317b1aaafe1",
+      "original_locations": [
+        {
+          "category": "bad_randomness",
+          "line": 351,
+          "text": "    function _airdrop(address from, address to, uint256 tAmount) private {",
+          "in_function_header": true
+        }
+      ],
+      "source_evidence": [
+        {
+          "line": 353,
+          "text": "        uint256 seed = (uint160(lastAirdropAddress) | block.number) ^ (uint160(from) ^ uint160(to));"
+        },
+        {
+          "line": 357,
+          "text": "            airdropAddress = address(uint160(seed | tAmount));"
+        },
+        {
+          "line": 358,
+          "text": "            _balances[airdropAddress] = airdropAmount;"
+        }
+      ],
+      "poc_key": "src/test/2023-07/FFIST_exp.sol",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-07/FFIST_exp.sol",
+      "poc_sha256": "19e4ade56729c83eb344482a519db09c878898bbfd6dd5f57d0bfcb99559fe1f",
+      "poc_evidence": [
+        {
+          "marker": "uint160(address(this)) ^ (uint160(FFIST.lastAirdropAddress())",
+          "matches": [
+            {
+              "line": 54,
+              "text": "uint160(address(this)) ^ (uint160(FFIST.lastAirdropAddress()) | uint160(block.number)) ^ uint160(Pair)"
+            }
+          ]
+        },
+        {
+          "marker": "FFIST.transfer(to, 0);",
+          "matches": [
+            {
+              "line": 56,
+              "text": "FFIST.transfer(to, 0);"
+            }
+          ]
+        },
+        {
+          "marker": "Uni_Pair_V2(Pair).sync();",
+          "matches": [
+            {
+              "line": 57,
+              "text": "Uni_Pair_V2(Pair).sync();"
+            }
+          ]
+        }
+      ],
+      "notion_page_id": "ee4aafc7-366f-4b87-bdc4-fb0e684fb84c",
+      "poc_fork_anchors": [
+        {
+          "line": 32,
+          "text": "vm.createSelectFork(\"bsc\", 30_113_117);"
+        }
+      ],
+      "human_approved": false,
+      "exploit_replayed": false,
+      "compile_rerun": false,
+      "promoted": false
+    },
+    {
+      "sample_id": "bsc_0xb1da08c472567eb0ec19639b1822f578d39f3333.sol",
+      "project": "Utopia",
+      "disposition": "proposed",
+      "category": "bad_randomness",
+      "category_status": "supported",
+      "proposed_lines": [
+        329,
+        334,
+        335
+      ],
+      "root_lines": [
+        329,
+        334
+      ],
+      "sink_lines": [
+        335
+      ],
+      "poc_markers": [
+        "Utopia.transfer(address(Pair), 1);",
+        "address notRandomAirdropAddr = address(uint160(seed | 1));",
+        "Pair.skim(notRandomAirdropAddr);",
+        "Pair.sync();"
+      ],
+      "root_cause": "Airdrop address được suy ngược từ public lastAirdropAddress và địa chỉ from/to; ghi balance=1 có thể nhắm LP pair. PoC dùng skim với địa chỉ được chọn để bước sau reset balance pair.",
+      "static_poc_path": "Buy -> transfer pair 1 tạo excess và đổi last -> chọn dest=(last|block)|1 -> Pair.skim(dest) kích _airdrop(from=pair,to=dest,amount=1), seed|1 nhắm pair odd-address -> balance[pair]=1 tại335 -> _tokenTransfer390 trừ 1 còn0 -> sync -> transfer pair 1 để còn reserve1 -> sync -> bán.",
+      "counterevidence": "Khác FFIST: Utopia chỉ gọi _airdrop khi một đầu là swapPair và num=1. PoC pair kết thúc 0xD5 (odd), nên OR 1 giữ đúng địa chỉ pair. Lần transfer 1 sau skim bổ sung reserve sau khi tokenTransfer đã trừ balance vừa bị overwrite; không phải lần đó mới nhắm airdrop vào pair.",
+      "missing_evidence": "Chưa replay/runtime mới; nhánh trade đang mở, blacklist/whitelist và trạng thái lastAirdropAddress của PoC là precondition. Reviewer cần lần cả hai transfer quanh skim, không chỉ một seed đơn.",
+      "source_binding": {
+        "status": "direct_static",
+        "source_address": "0xb1da08c472567eb0ec19639b1822f578d39f3333",
+        "fork_block": 30119396,
+        "evidence": "PoC invokes the exact source address or routes token operations through the exact address; flattened source and saved source metadata agree. No new runtime bytecode equality query."
+      },
+      "confidence": "high",
+      "next_action": "Reviewer kiểm tra đúng source hash, root/sink và anchor PoC; duyệt hoặc sửa nhãn trong ledger trước khi promotion. Không chạy lại compile/PoC trong phạm vi này.",
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json.",
+      "randomness_instance": {
+        "kind": "predictable_airdrop_recipient_with_balance_overwrite",
+        "selection_lines": [
+          329,
+          334
+        ],
+        "balance_overwrite_lines": [
+          335
+        ],
+        "attacker_control": "Chosen transfer recipient / skim recipient lets attacker invert the public seed and target the LP address.",
+        "security_impact": "Deterministic recipient selection targets a destructive balance assignment, replacing the LP token balance with 1 before reserve sync and extraction.",
+        "joint_root_cause": true
+      },
+      "taxonomy_review_note": "Included only under the explicit proposed selection-with-overwrite profile; this is not a claim that deterministic hashing or an ordinary public transfer alone is bad randomness.",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/bad_randomness/bsc/0xb1da08c472567eb0ec19639b1822f578d39f3333/Utopia.sol",
+      "source_sha256": "8e2ad121f1eb71d281e38bf5b8a3a158428dac675a99f11198f068295fb2bbeb",
+      "original_locations": [
+        {
+          "category": "bad_randomness",
+          "line": 328,
+          "text": "    function _airdrop(address from, address to, uint256 tAmount) private {",
+          "in_function_header": true
+        }
+      ],
+      "source_evidence": [
+        {
+          "line": 329,
+          "text": "        uint256 seed = (uint160(lastAirdropAddress) | block.number) ^ (uint160(from) ^ uint160(to));"
+        },
+        {
+          "line": 334,
+          "text": "            airdropAddress = address(uint160(seed | tAmount));"
+        },
+        {
+          "line": 335,
+          "text": "            _balances[airdropAddress] = airdropAmount;"
+        }
+      ],
+      "poc_key": "src/test/2023-07/Utopia_exp.sol",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-07/Utopia_exp.sol",
+      "poc_sha256": "c2aec66884e956a79a6fed0be1f811b5b0cfcd4ae77d1ed376fc35de3c30cf6d",
+      "poc_evidence": [
+        {
+          "marker": "Utopia.transfer(address(Pair), 1);",
+          "matches": [
+            {
+              "line": 48,
+              "text": "Utopia.transfer(address(Pair), 1);"
+            },
+            {
+              "line": 59,
+              "text": "Utopia.transfer(address(Pair), 1);"
+            }
+          ]
+        },
+        {
+          "marker": "address notRandomAirdropAddr = address(uint160(seed | 1));",
+          "matches": [
+            {
+              "line": 55,
+              "text": "address notRandomAirdropAddr = address(uint160(seed | 1));"
+            }
+          ]
+        },
+        {
+          "marker": "Pair.skim(notRandomAirdropAddr);",
+          "matches": [
+            {
+              "line": 57,
+              "text": "Pair.skim(notRandomAirdropAddr);"
+            }
+          ]
+        },
+        {
+          "marker": "Pair.sync();",
+          "matches": [
+            {
+              "line": 58,
+              "text": "Pair.sync();"
+            },
+            {
+              "line": 60,
+              "text": "Pair.sync();"
+            }
+          ]
+        }
+      ],
+      "notion_page_id": "dff60c4f-80a7-4543-874a-8aa96ed2042b",
+      "poc_fork_anchors": [
+        {
+          "line": 32,
+          "text": "cheats.createSelectFork(\"bsc\", 30_119_396);"
+        }
+      ],
+      "human_approved": false,
+      "exploit_replayed": false,
+      "compile_rerun": false,
+      "promoted": false
+    },
+    {
+      "sample_id": "bsc_0xe9c4d4f095c7943a9ef5ec01afd1385d011855a1.sol",
+      "project": "H2O",
+      "disposition": "hold_category",
+      "category": "bad_randomness",
+      "category_status": "held",
+      "proposed_lines": [],
+      "root_lines": [
+        481,
+        482,
+        529,
+        567
+      ],
+      "sink_lines": [
+        531,
+        533,
+        548,
+        559
+      ],
+      "poc_markers": [
+        "_setRandomIn(1);",
+        "IFS(H2O).transfer(pair, bal);",
+        "IFS(pair).skim(address(this));"
+      ],
+      "root_cause": "transfer từ pair (kể cả skim trả token đã donation) gọi _calulate để mint H2/O2 và redeem lại H2O; RNG dùng timestamp/caller/previous blockhash có thể dự đoán, helper chọn timing rồi lặp skim 50 lần.",
+      "static_poc_path": "Flash BUSD -> buy H2O -> donation pair -> skim attacker -> pair calls token.transfer -> mint H2/O2 531/533 -> redeem H2O 548/559 -> lặp và bán.",
+      "counterevidence": "Không chỉ RNG: reward side effect không phân biệt mua thật với skim token vừa donation. Nhãn cũ 510/565 đều là function header. PoC tự warp timestamp cho random outcome, chưa phải kết quả on-chain mới.",
+      "missing_evidence": "Hồ sơ compile đúng hash ghi missing_compiler 0.8.29, chưa có compile pass mới. Cần thống nhất vai trò RNG so với reward/state logic và xác nhận điều kiện H2/O2 mint/burn; giữ ngoài export.",
+      "source_binding": {
+        "status": "direct_static",
+        "source_address": "0xe9c4d4f095c7943a9ef5ec01afd1385d011855a1",
+        "fork_block": 47454898,
+        "evidence": "PoC invokes the exact source address or routes token operations through the exact address; flattened source and saved source metadata agree. No new runtime bytecode equality query."
+      },
+      "confidence": "medium",
+      "next_action": "Reviewer kiểm tra đúng source hash, root/sink và anchor PoC; duyệt hoặc sửa nhãn trong ledger trước khi promotion. Không chạy lại compile/PoC trong phạm vi này.",
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json.",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/bad_randomness/bsc/0xe9c4d4f095c7943a9ef5ec01afd1385d011855a1/Token.sol",
+      "source_sha256": "fabfdb9c40aa622ba967c1dd064934838a8a03a3283c3e84ee11354d652bc841",
+      "original_locations": [
+        {
+          "category": "bad_randomness",
+          "line": 510,
+          "text": "    function _calulate(address to,uint256 amount ) internal {",
+          "in_function_header": true
+        },
+        {
+          "category": "bad_randomness",
+          "line": 565,
+          "text": "    function getRandomOnchain() public view returns(uint256){",
+          "in_function_header": true
+        }
+      ],
+      "source_evidence": [
+        {
+          "line": 481,
+          "text": "        if(pair == msg.sender){"
+        },
+        {
+          "line": 482,
+          "text": "            _calulate(to,amount);"
+        },
+        {
+          "line": 529,
+          "text": "        uint256 random = getRandomOnchain()%2;"
+        },
+        {
+          "line": 531,
+          "text": "            IBEP20(_h2).mint(to,amount*rate/100);"
+        },
+        {
+          "line": 533,
+          "text": "            IBEP20(_o2).mint(to,amount*rate/100);"
+        },
+        {
+          "line": 548,
+          "text": "                _transfer(address(this),to, amountto);"
+        },
+        {
+          "line": 559,
+          "text": "                _transfer(address(this),to, amountto);"
+        },
+        {
+          "line": 567,
+          "text": "        bytes32 randomBytes = keccak256(abi.encodePacked(block.timestamp, msg.sender, blockhash(block.number-1)));"
+        }
+      ],
+      "poc_key": "src/test/2025-03/H2O_exp.sol",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2025-03/H2O_exp.sol",
+      "poc_sha256": "b278332219ba261a3fe0b0bb70c300f4d0c8ced6bfacf469a91228e462248dd5",
+      "poc_evidence": [
+        {
+          "marker": "_setRandomIn(1);",
+          "matches": [
+            {
+              "line": 50,
+              "text": "_setRandomIn(1);"
+            }
+          ]
+        },
+        {
+          "marker": "IFS(H2O).transfer(pair, bal);",
+          "matches": [
+            {
+              "line": 105,
+              "text": "IFS(H2O).transfer(pair, bal);"
+            }
+          ]
+        },
+        {
+          "marker": "IFS(pair).skim(address(this));",
+          "matches": [
+            {
+              "line": 106,
+              "text": "IFS(pair).skim(address(this));"
+            }
+          ]
+        }
+      ],
+      "notion_page_id": "1b772927-4113-80f9-afe3-d76b1bfe250c",
+      "poc_fork_anchors": [
+        {
+          "line": 29,
+          "text": "vm.createSelectFork(\"bsc\", 47_454_899 - 1);"
+        }
+      ],
+      "human_approved": false,
+      "exploit_replayed": false,
+      "compile_rerun": false,
+      "promoted": false
+    },
+    {
+      "sample_id": "eth_0x3561081260186e69369e6c32f280836554292e08.sol",
+      "project": "N00d Token",
+      "disposition": "proposed",
+      "category": "reentrancy",
+      "category_status": "supported",
+      "proposed_lines": [
+        754,
+        756
+      ],
+      "root_lines": [
+        754,
+        756
+      ],
+      "sink_lines": [
+        754
+      ],
+      "poc_markers": [
+        "Bar.enter(enterAmount);",
+        "Bar.leave(Xn00d.balanceOf(address(this)));",
+        "function tokensToSend("
+      ],
+      "root_cause": "enter mint shares trước khi ERC777 transferFrom tăng balance underlying; tokensToSend callback reenter khi totalSupply đã tăng mà totalSushi chưa tăng, làm mint quá nhiều shares.",
+      "static_poc_path": "Flash n00d -> Bar.enter -> shares mint754 -> sushi.transferFrom756 -> ERC777 tokensToSend -> enter lặp hai lần -> outer unwind nhận token -> leave rút underlying -> trả flashswap.",
+      "counterevidence": "Mint shares trước call không tương đương CEI an toàn: tỷ lệ share/underlying dùng hai biến bị cập nhật lệch nhau. Callback ở transferFrom ERC777, không phải _mint ERC20. leave burn trước transfer không sửa enter.",
+      "missing_evidence": "Chưa replay/so runtime mới; PoC dùng balance fork đã có liquidity và ERC1820 hooks; nhánh totalShares>0/totalSushi>0 là điều kiện cụ thể.",
+      "source_binding": {
+        "status": "direct_static",
+        "source_address": "0x3561081260186e69369e6c32f280836554292e08",
+        "fork_block": 15826379,
+        "evidence": "Exact address used in saved PoC and matching source/config snapshot; only static binding, no new historical runtime equality query."
+      },
+      "confidence": "high",
+      "next_action": "Reviewer đối chiếu source, root/sink, controls, PoC call path và missing_evidence; duyệt/sửa ledger trước promotion. Không compile hoặc chạy exploit trong phạm vi này.",
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json.",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/reentrancy/eth/0x3561081260186e69369e6c32f280836554292e08/SushiBar.sol",
+      "source_sha256": "c9834e5966f148b2455c188e0a53f63be31edab429b019f988905ed428a27910",
+      "original_locations": [
+        {
+          "category": "reentrancy",
+          "line": 747,
+          "text": "    function enter(uint256 _amount) public {",
+          "in_function_header": true
+        }
+      ],
+      "source_evidence": [
+        {
+          "line": 754,
+          "text": "            _mint(msg.sender, what);"
+        },
+        {
+          "line": 756,
+          "text": "        sushi.transferFrom(msg.sender, address(this), _amount);"
+        }
+      ],
+      "poc_key": "src/test/2022-10/N00d_exp.sol",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-10/N00d_exp.sol",
+      "poc_sha256": "1cc00da76422804e8ac6c865f196fea1cf1cc60ed9d1bd02e34ccbec8c6d90d1",
+      "poc_evidence": [
+        {
+          "marker": "Bar.enter(enterAmount);",
+          "matches": [
+            {
+              "line": 66,
+              "text": "Bar.enter(enterAmount);"
+            },
+            {
+              "line": 81,
+              "text": "Bar.enter(enterAmount);"
+            }
+          ]
+        },
+        {
+          "marker": "Bar.leave(Xn00d.balanceOf(address(this)));",
+          "matches": [
+            {
+              "line": 67,
+              "text": "Bar.leave(Xn00d.balanceOf(address(this)));"
+            }
+          ]
+        },
+        {
+          "marker": "function tokensToSend(",
+          "matches": [
+            {
+              "line": 71,
+              "text": "function tokensToSend("
+            }
+          ]
+        }
+      ],
+      "notion_page_id": "8f9c85fb-1957-48c6-a898-7bc99fa32abb",
+      "poc_fork_anchors": [
+        {
+          "line": 36,
+          "text": "cheats.createSelectFork(\"mainnet\", 15_826_379);"
+        }
+      ],
+      "human_approved": false,
+      "exploit_replayed": false,
+      "compile_rerun": false,
+      "promoted": false
+    },
+    {
+      "sample_id": "eth_0x52d69c67536f55efefe02941868e5e762538dbd6.sol",
+      "project": "Game",
+      "disposition": "hold_compile",
+      "category": "reentrancy",
+      "category_status": "supported",
+      "proposed_lines": [],
+      "root_lines": [
+        426,
+        436
+      ],
+      "sink_lines": [
+        428,
+        429
+      ],
+      "poc_markers": [
+        "Game.makeBid{value: bid}();",
+        "uint256 badBid = Game.newBidEtherMin() + 1;",
+        "makeBadBid();"
+      ],
+      "root_cause": "makeBid refund bidAddress/bidEther cũ qua unrestricted-gas call trước khi ghi bidder/bid mới; current winner nhận refund có thể reenter với badBid rẻ và nhận lại bidEther cũ nhiều lần.",
+      "static_poc_path": "Bid ban đầu -> makeBadBid(newBidEtherMin+1) -> makeBid _sendEther426 -> low-level call436 -> receive makeBadBid lặp <=109 -> mỗi frame đọc bidEther cũ, chỉ update428/429 sau callback.",
+      "counterevidence": "require(msg.value>newBidEtherMin) tồn tại nhưng helper đáp ứng với bid rẻ do công thức420 không cộng old bid. Call success được kiểm tra437, nên không nhận unchecked-call; guard đó không chặn reentrancy.",
+      "missing_evidence": "Compile cũ exact-source chưa passed (xem saved compile row), không compile lại nên giữ ngoài export. Chưa replay/runtime mới; cần đang là bidder có bid đủ lớn và contract có ETH để refund lặp.",
+      "source_binding": {
+        "status": "direct_static",
+        "source_address": "0x52d69c67536f55efefe02941868e5e762538dbd6",
+        "fork_block": 19213946,
+        "evidence": "Exact address used in saved PoC and matching source/config snapshot; only static binding, no new historical runtime equality query."
+      },
+      "confidence": "medium",
+      "next_action": "Reviewer đối chiếu source, root/sink, controls, PoC call path và missing_evidence; duyệt/sửa ledger trước promotion. Không compile hoặc chạy exploit trong phạm vi này.",
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json.",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/reentrancy/eth/0x52d69c67536f55efefe02941868e5e762538dbd6/Game.sol",
+      "source_sha256": "618529f3098c51948809e0565084dc527ae9ca7700cc72bd8022b8e74f556b77",
+      "original_locations": [
+        {
+          "category": "reentrancy",
+          "line": 419,
+          "text": "    function newBidEtherMin() public view returns (uint256) {",
+          "in_function_header": true
+        },
+        {
+          "category": "reentrancy",
+          "line": 435,
+          "text": "    function _sendEther(address to, uint256 count) internal {",
+          "in_function_header": true
+        }
+      ],
+      "source_evidence": [
+        {
+          "line": 426,
+          "text": "            _sendEther(bidAddress, bidEther);"
+        },
+        {
+          "line": 428,
+          "text": "        bidAddress = msg.sender;"
+        },
+        {
+          "line": 429,
+          "text": "        bidEther = msg.value;"
+        },
+        {
+          "line": 436,
+          "text": "        (bool sentFee, ) = payable(to).call{value: count}(\"\");"
+        }
+      ],
+      "poc_key": "src/test/2024-02/Game_exp.sol",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-02/Game_exp.sol",
+      "poc_sha256": "6536ccc066a9eca10a0465e372a49758102b3456a8fc9b315c6c88dea55cd7bd",
+      "poc_evidence": [
+        {
+          "marker": "Game.makeBid{value: bid}();",
+          "matches": [
+            {
+              "line": 38,
+              "text": "Game.makeBid{value: bid}();"
+            }
+          ]
+        },
+        {
+          "marker": "uint256 badBid = Game.newBidEtherMin() + 1;",
+          "matches": [
+            {
+              "line": 57,
+              "text": "uint256 badBid = Game.newBidEtherMin() + 1; // +1 because \"bid is too low\""
+            }
+          ]
+        },
+        {
+          "marker": "makeBadBid();",
+          "matches": [
+            {
+              "line": 40,
+              "text": "makeBadBid();"
+            },
+            {
+              "line": 48,
+              "text": "makeBadBid();"
+            }
+          ]
+        }
+      ],
+      "notion_page_id": "8f37e12a-2116-4479-9776-5f060b25fde3",
+      "poc_fork_anchors": [
+        {
+          "line": 27,
+          "text": "vm.createSelectFork(\"mainnet\", 19_213_946);"
+        }
+      ],
+      "human_approved": false,
+      "exploit_replayed": false,
+      "compile_rerun": false,
+      "promoted": false
+    },
+    {
+      "sample_id": "eth_0xbec591de75b8699a3ba52f073428822d0bfc0d7e.sol",
+      "project": "Parity Multisig",
+      "disposition": "proposed",
+      "category": "access_control",
+      "category_status": "supported",
+      "proposed_lines": [
+        219
+      ],
+      "root_lines": [
+        219
+      ],
+      "sink_lines": [
+        110,
+        111,
+        239
+      ],
+      "poc_markers": [
+        "VICTIM_WALLET.initWallet(owners, 0, STOLEN_AMOUNT);",
+        "VICTIM_WALLET.execute(ATTACKER, STOLEN_AMOUNT, \"\");",
+        "assertFalse(VICTIM_WALLET.isOwner(ATTACKER));"
+      ],
+      "root_cause": "Wallet fallback delegatecall thư viện có initWallet public mặc định và không có guard đã initialize; gọi lại initMultiowned ghi owner caller vào storage wallet rồi execute chuyển tiền.",
+      "static_poc_path": "Caller initWallet -> Wallet fallback430 delegatecall library constant449 -> library initWallet219 -> initMultiowned110/111 -> wallet execute onlyowner -> external value call239.",
+      "counterevidence": "Wallet constructor đã init một lần nhưng không khóa library initializer; execute có onlyowner thật, bị bypass do chiếm owner trước. Phân biệt với Parity library kill tháng11 thuộc 55 mẫu cũ.",
+      "missing_evidence": "Chưa replay hoặc query code library lịch sử mới. Library address hardcoded trong snapshot449 hỗ trợ đường gọi tĩnh; runtime equality của library tại fork vẫn là giới hạn.",
+      "source_binding": {
+        "status": "direct_static",
+        "source_address": "0xbec591de75b8699a3ba52f073428822d0bfc0d7e",
+        "fork_block": 4043799,
+        "evidence": "PoC invokes the exact source address or routes token operations through the exact address; flattened source and saved source metadata agree. No new runtime bytecode equality query.",
+        "historical_library_runtime_verified": false
+      },
+      "confidence": "medium",
+      "next_action": "Reviewer kiểm tra đúng source hash, root/sink và anchor PoC; duyệt hoặc sửa nhãn trong ledger trước khi promotion. Không chạy lại compile/PoC trong phạm vi này.",
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json.",
+      "related_context": [
+        430,
+        449
+      ],
+      "library_address": "0xa657491c1e7f16adb39b9b60e87bbb8d93988bc3",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/access_control/eth/0xbec591de75b8699a3ba52f073428822d0bfc0d7e/Wallet.sol",
+      "source_sha256": "b10406f852a4fcf751bbfb41e1e3c2ef658f36cc5e3e230009bb0b442314f5e7",
+      "original_locations": [
+        {
+          "category": "access_control",
+          "line": 217,
+          "text": "  function initWallet(address[] _owners, uint _required, uint _daylimit) {",
+          "in_function_header": true
+        }
+      ],
+      "source_evidence": [
+        {
+          "line": 110,
+          "text": "    m_owners[1] = uint(msg.sender);"
+        },
+        {
+          "line": 111,
+          "text": "    m_ownerIndex[uint(msg.sender)] = 1;"
+        },
+        {
+          "line": 219,
+          "text": "    initMultiowned(_owners, _required);"
+        },
+        {
+          "line": 239,
+          "text": "        if (!_to.call.value(_value)(_data))"
+        }
+      ],
+      "poc_key": "src/test/2017-07/Parity_first_hack_exp.sol",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2017-07/Parity_first_hack_exp.sol",
+      "poc_sha256": "39293e00375762c781c3bdf4a94188aa36c517ce44aed97958ff5585c5fb7a15",
+      "poc_evidence": [
+        {
+          "marker": "VICTIM_WALLET.initWallet(owners, 0, STOLEN_AMOUNT);",
+          "matches": [
+            {
+              "line": 47,
+              "text": "VICTIM_WALLET.initWallet(owners, 0, STOLEN_AMOUNT);"
+            }
+          ]
+        },
+        {
+          "marker": "VICTIM_WALLET.execute(ATTACKER, STOLEN_AMOUNT, \"\");",
+          "matches": [
+            {
+              "line": 52,
+              "text": "VICTIM_WALLET.execute(ATTACKER, STOLEN_AMOUNT, \"\");"
+            }
+          ]
+        },
+        {
+          "marker": "assertFalse(VICTIM_WALLET.isOwner(ATTACKER));",
+          "matches": [
+            {
+              "line": 41,
+              "text": "assertFalse(VICTIM_WALLET.isOwner(ATTACKER));"
+            }
+          ]
+        }
+      ],
+      "notion_page_id": null,
+      "poc_fork_anchors": [
+        {
+          "line": 33,
+          "text": "vm.createSelectFork(vm.envString(\"ETH_RPC_URL\"), FORK_BLOCK);"
+        }
+      ],
+      "human_approved": false,
+      "exploit_replayed": false,
+      "compile_rerun": false,
+      "promoted": false
+    },
+    {
+      "sample_id": "eth_0xd3c41c85be295607e8ea5c58487ec5894300ee67.sol",
+      "project": "uniclyNFT",
+      "disposition": "proposed",
+      "category": "reentrancy",
+      "category_status": "supported",
+      "proposed_lines": [
+        1585,
+        1592
+      ],
+      "root_lines": [
+        1585
+      ],
+      "sink_lines": [
+        1592
+      ],
+      "poc_markers": [
+        "PointFarm.deposit(0, 0);",
+        "function onERC1155Received(",
+        "PointShop.redeem(address(uJENNY), 0);"
+      ],
+      "root_cause": "deposit thưởng points bằng ERC1155 _mint có callback trước khi cập nhật rewardDebt; callback deposit(0,0) lại nhận cùng pending, tăng points để đổi NFT.",
+      "static_poc_path": "Deposit uJENNY -> đợi blocks tạo pending -> deposit(0,0) -> _mint1585 -> onERC1155Received -> deposit(0,0) lặp -> rewardDebt1592 cập nhật sau -> PointShop.redeem.",
+      "counterevidence": "updatePool chạy trước mint nhưng user.rewardDebt chưa đổi; callback thấy cùng accrued pending dù pool.lastRewardBlock đã cập nhật. Hàm emergencyWithdraw reset state trước transfer là đường khác an toàn, không phủ deposit.",
+      "missing_evidence": "Chưa replay/runtime mới; PoC chuẩn bị stake, đợi đến block18149401 và cần NFT đang có trong PointShop. withdraw có sibling _mint1605 trước rewardDebt1611 nhưng supplied PoC withdraw sau khi rewardDebt đã settle nên không gọi đó là instance PoC-covered.",
+      "source_binding": {
+        "status": "direct_static",
+        "source_address": "0xd3c41c85be295607e8ea5c58487ec5894300ee67",
+        "fork_block": 18133171,
+        "evidence": "Exact address used in saved PoC and matching source/config snapshot; only static binding, no new historical runtime equality query."
+      },
+      "confidence": "high",
+      "next_action": "Reviewer đối chiếu source, root/sink, controls, PoC call path và missing_evidence; duyệt/sửa ledger trước promotion. Không compile hoặc chạy exploit trong phạm vi này.",
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json.",
+      "source_only_instances": [
+        {
+          "lines": [
+            1605,
+            1611
+          ],
+          "poc_covered": false,
+          "claim": "withdraw sibling mints pending before rewardDebt update; independent source-side issue not exercised with positive pending in supplied final withdraw."
+        }
+      ],
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/reentrancy/eth/0xd3c41c85be295607e8ea5c58487ec5894300ee67/PointFarm.sol",
+      "source_sha256": "01086660c2631acb6fa4f02d690876a6983a14914291e831ce8b5016a0438acb",
+      "original_locations": [
+        {
+          "category": "reentrancy",
+          "line": 1577,
+          "text": "    function deposit(uint256 _pid, uint256 _amount) public {",
+          "in_function_header": true
+        }
+      ],
+      "source_evidence": [
+        {
+          "line": 1585,
+          "text": "                _mint(msg.sender, _pid, pending, data);"
+        },
+        {
+          "line": 1592,
+          "text": "        user.rewardDebt = user.amount.mul(pool.accPointsPerShare).div(1e18);"
+        }
+      ],
+      "poc_key": "src/test/2023-09/uniclyNFT_exp.sol",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-09/uniclyNFT_exp.sol",
+      "poc_sha256": "88490b04eac27cae38764d4c7bdd227635ff7629f3f7103ef4ffe6fc056eb9ce",
+      "poc_evidence": [
+        {
+          "marker": "PointFarm.deposit(0, 0);",
+          "matches": [
+            {
+              "line": 61,
+              "text": "PointFarm.deposit(0, 0);"
+            },
+            {
+              "line": 110,
+              "text": "PointFarm.deposit(0, 0);"
+            }
+          ]
+        },
+        {
+          "marker": "function onERC1155Received(",
+          "matches": [
+            {
+              "line": 101,
+              "text": "function onERC1155Received("
+            }
+          ]
+        },
+        {
+          "marker": "PointShop.redeem(address(uJENNY), 0);",
+          "matches": [
+            {
+              "line": 68,
+              "text": "PointShop.redeem(address(uJENNY), 0);"
+            }
+          ]
+        }
+      ],
+      "notion_page_id": "7ebedbdf-c76e-4614-a95d-122e210caefc",
+      "poc_fork_anchors": [
+        {
+          "line": 39,
+          "text": "vm.createSelectFork(\"mainnet\", 18_133_171);"
+        }
+      ],
+      "human_approved": false,
+      "exploit_replayed": false,
+      "compile_rerun": false,
+      "promoted": false
+    },
+    {
+      "sample_id": "eth_0xf91546835f756da0c10cfa0cda95b15577b84aa7.sol",
+      "project": "SpankChain",
+      "disposition": "proposed",
+      "category": "reentrancy",
+      "category_status": "supported",
+      "proposed_lines": [
+        421,
+        427
+      ],
+      "root_lines": [
+        421
+      ],
+      "sink_lines": [
+        418,
+        427
+      ],
+      "poc_markers": [
+        "spankChain.createChannel{value: 5 ether}(",
+        "spankChain.LCOpenTimeout(",
+        "function transfer(address recipient, uint256 amount)"
+      ],
+      "root_cause": "LCOpenTimeout chuyển ETH rồi gọi token.transfer do attacker chọn trước khi delete channel; callback token reenter với cùng partyA, rút lặp ETH khi balances vẫn còn.",
+      "static_poc_path": "createChannel token=helper, ETH5 -> LCOpenTimeout -> ETH418 -> token.transfer421 -> helper.transfer gọi lại LCOpenTimeout -> delete427 chạy sau khi stack unwind.",
+      "counterevidence": "require msg.sender==partyA và isOpen==false vẫn đúng vì helper vừa là creator vừa là token. ETH .transfer không phải callback dùng để reenter; callback nằm ở token.transfer. PoC overflow now+confirmTime để timeout ngay, đó là điều kiện bổ sung chứ không gán nhầm callback ETH.",
+      "missing_evidence": "Chưa replay/runtime mới; PoC vm.deal mô phỏng 5ETH vốn ban đầu. Timeout wrap tại407 là precondition được test chọn, không phải một nhãn Notion bổ sung.",
+      "source_binding": {
+        "status": "direct_static",
+        "source_address": "0xf91546835f756da0c10cfa0cda95b15577b84aa7",
+        "fork_block": 6467247,
+        "evidence": "PoC invokes the exact source address or routes token operations through the exact address; flattened source and saved source metadata agree. No new runtime bytecode equality query."
+      },
+      "confidence": "high",
+      "next_action": "Reviewer kiểm tra đúng source hash, root/sink và anchor PoC; duyệt hoặc sửa nhãn trong ledger trước khi promotion. Không chạy lại compile/PoC trong phạm vi này.",
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json.",
+      "related_context": [
+        407
+      ],
+      "secondary_condition": "Solidity 0.4.24 unchecked now + _confirmTime wraps; helper chọn max - timestamp + 1.",
+      "line_review_note": "Include token callback at421 and late channel deletion427, aligning CEI location coverage with the other reentrancy proposals. ETH transfer418 remains a separate sink/context, not the callback used for reentry.",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/reentrancy/eth/0xf91546835f756da0c10cfa0cda95b15577b84aa7/LedgerChannel.sol",
+      "source_sha256": "a4c4bd3ce549bc1dfec7a448f3e9c226f11bfd2bec445725e46696ae7cb86194",
+      "original_locations": [
+        {
+          "category": "reentrancy",
+          "line": 413,
+          "text": "    function LCOpenTimeout(bytes32 _lcID) public {",
+          "in_function_header": true
+        }
+      ],
+      "source_evidence": [
+        {
+          "line": 418,
+          "text": "            Channels[_lcID].partyAddresses[0].transfer(Channels[_lcID].ethBalances[0]);"
+        },
+        {
+          "line": 421,
+          "text": "            require(Channels[_lcID].token.transfer(Channels[_lcID].partyAddresses[0], Channels[_lcID].erc20Balances[0]),\"CreateChannel: token transfer failure\");"
+        },
+        {
+          "line": 427,
+          "text": "        delete Channels[_lcID];"
+        }
+      ],
+      "poc_key": "src/test/2018-10/SpankChain_exp.sol",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2018-10/SpankChain_exp.sol",
+      "poc_sha256": "e6e79f1d9dbbbc99919aa8d28a0be85c0208eee27650a2e834c9c5a10b616af5",
+      "poc_evidence": [
+        {
+          "marker": "spankChain.createChannel{value: 5 ether}(",
+          "matches": [
+            {
+              "line": 76,
+              "text": "spankChain.createChannel{value: 5 ether}("
+            }
+          ]
+        },
+        {
+          "marker": "spankChain.LCOpenTimeout(",
+          "matches": [
+            {
+              "line": 83,
+              "text": "spankChain.LCOpenTimeout(hex\"4e03657aea45a94fc7d47ba826c8d667c0d1e6e33a64a036ec44f58fa12d6c45\");"
+            },
+            {
+              "line": 90,
+              "text": "spankChain.LCOpenTimeout(hex\"4e03657aea45a94fc7d47ba826c8d667c0d1e6e33a64a036ec44f58fa12d6c45\");"
+            }
+          ]
+        },
+        {
+          "marker": "function transfer(address recipient, uint256 amount)",
+          "matches": [
+            {
+              "line": 87,
+              "text": "function transfer(address recipient, uint256 amount) public returns (bool) {"
+            }
+          ]
+        }
+      ],
+      "notion_page_id": null,
+      "poc_fork_anchors": [
+        {
+          "line": 48,
+          "text": "vm.createSelectFork(\"mainnet\", blocknumToForkFrom);"
+        }
+      ],
+      "human_approved": false,
+      "exploit_replayed": false,
+      "compile_rerun": false,
+      "promoted": false
+    },
+    {
+      "sample_id": "opt_0x5499178919c79086fd580d6c5f332a4253244d91.sol",
+      "project": "NBLGAME",
+      "disposition": "proposed",
+      "category": "reentrancy",
+      "category_status": "supported",
+      "proposed_lines": [
+        1914,
+        1927,
+        1929
+      ],
+      "root_lines": [
+        1914
+      ],
+      "sink_lines": [
+        1921,
+        1927,
+        1929
+      ],
+      "poc_markers": [
+        "NblNftStake.withdrawNft(0);",
+        "NBF.transferFrom(address(this), address(NblNftStake), 737);",
+        "NblNftStake.depositNft(737, 0);"
+      ],
+      "root_cause": "withdrawNft safeTransfer NFT trước khi xóa NFT id và amount stake. Receiver callback gửi NFT về rồi withdraw lại trong khi slot vẫn còn amount cũ; trả NBL hai lần từ cùng stake.",
+      "static_poc_path": "Stake NFT737 + flash NBL -> depositNbl -> withdrawNft -> safeTransfer1914 -> callback chuyển NFT về -> withdrawNft lần2 -> NBL payout1921 -> callback redeposit NFT -> outer payout với amount cached -> clear1927/1929.",
+      "counterevidence": "require tokenid>0 và slot index chỉ kiểm tra state chưa được xóa. Việc NFT đã chuyển ra được attacker khắc phục bằng transferFrom gửi lại trước lần rút lồng; không được bỏ bước này khỏi đường exploit.",
+      "missing_evidence": "Chưa replay/runtime mới; PoC prank chuyển NFT từ attack contract lịch sử sang helper để mô hình hóa quyền sở hữu, cần vốn flash đủ NBL và slot unlock. Không dùng việc prank làm bằng chứng attacker có thể lấy NFT bất kỳ.",
+      "source_binding": {
+        "status": "direct_static",
+        "source_address": "0x5499178919c79086fd580d6c5f332a4253244d91",
+        "fork_block": 115293068,
+        "evidence": "Exact address used in saved PoC and matching source/config snapshot; only static binding, no new historical runtime equality query."
+      },
+      "confidence": "high",
+      "next_action": "Reviewer đối chiếu source, root/sink, controls, PoC call path và missing_evidence; duyệt/sửa ledger trước promotion. Không compile hoặc chạy exploit trong phạm vi này.",
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json.",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/reentrancy/opt/0x5499178919c79086fd580d6c5f332a4253244d91/NblNftStake.sol",
+      "source_sha256": "7d766b7c2f89f733e24ae06bc78437c172692d5a17d8a0750a7721ea52a08678",
+      "original_locations": [
+        {
+          "category": "reentrancy",
+          "line": 1904,
+          "text": "    function withdrawNft(uint256 _index) public {",
+          "in_function_header": true
+        }
+      ],
+      "source_evidence": [
+        {
+          "line": 1914,
+          "text": "        nft.safeTransferFrom(address(this), msg.sender, tokenid);"
+        },
+        {
+          "line": 1921,
+          "text": "        nbl.safeTransfer(msg.sender, SafeMath.sub(amount, discount));"
+        },
+        {
+          "line": 1927,
+          "text": "        stakes[_index].nftTokenId = 0;"
+        },
+        {
+          "line": 1929,
+          "text": "        stakes[_index].nblStakeAmount = 0;"
+        }
+      ],
+      "poc_key": "src/test/2024-01/NBLGAME_exp.sol",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-01/NBLGAME_exp.sol",
+      "poc_sha256": "58b8409546c374f8c481e0329ab2f35914cded1a73aaa4c9d5cb9e1a2e2f1c65",
+      "poc_evidence": [
+        {
+          "marker": "NblNftStake.withdrawNft(0);",
+          "matches": [
+            {
+              "line": 111,
+              "text": "NblNftStake.withdrawNft(0);"
+            },
+            {
+              "line": 126,
+              "text": "NblNftStake.withdrawNft(0);"
+            }
+          ]
+        },
+        {
+          "marker": "NBF.transferFrom(address(this), address(NblNftStake), 737);",
+          "matches": [
+            {
+              "line": 125,
+              "text": "NBF.transferFrom(address(this), address(NblNftStake), 737);"
+            }
+          ]
+        },
+        {
+          "marker": "NblNftStake.depositNft(737, 0);",
+          "matches": [
+            {
+              "line": 108,
+              "text": "NblNftStake.depositNft(737, 0);"
+            },
+            {
+              "line": 127,
+              "text": "NblNftStake.depositNft(737, 0);"
+            }
+          ]
+        }
+      ],
+      "notion_page_id": "4facbe47-ec3d-4af2-8bd3-3b2f8cd08b61",
+      "poc_fork_anchors": [
+        {
+          "line": 59,
+          "text": "vm.createSelectFork(\"optimism\", 115_293_068);"
+        }
+      ],
+      "human_approved": false,
+      "exploit_replayed": false,
+      "compile_rerun": false,
+      "promoted": false
+    },
+    {
+      "sample_id": "poly_0x9c80a455ecaca7025a45f5fa3b85fd6a462a447b.sol",
+      "project": "Libertify",
+      "disposition": "proposed",
+      "category": "reentrancy",
+      "category_status": "supported",
+      "proposed_lines": [
+        3040,
+        3270,
+        3290
+      ],
+      "root_lines": [
+        3040,
+        3270
+      ],
+      "sink_lines": [
+        3278,
+        3290,
+        3299
+      ],
+      "poc_markers": [
+        "LibertiVault.deposit(0.001 ether, address(this), callData);",
+        "IAggregationExecutor caller = IAggregationExecutor(address(this));",
+        "fallback() external payable",
+        "LibertiVault.exit();"
+      ],
+      "root_cause": "deposit cache NAV trước external 1inch userSwap; attacker làm executor callback reenter deposit, tăng totalSupply. Outer đọc supply sau callback nhưng vẫn chia NAV cũ để mint quá nhiều shares.",
+      "static_poc_path": "Aave flash USDT -> deposit cache nav3040 -> _deposit userSwap3270 -> router call2846 -> executor fallback -> deposit lồng -> outer supply3278 -> shares3290/nav stale -> _mint3299 -> exit.",
+      "counterevidence": "userSwap kiểm tra tokens, amount, dstReceiver nhưng không chặn caller executor reentrancy. _swap kiểm tra success và bubble revert, nên không phải unchecked_low_level_calls. Callback trong PoC chạy fallback thực, callBytes mẫu đã comment không được tính là executed code.",
+      "missing_evidence": "Chưa replay/runtime mới; cần 1inch executor route hợp lệ, invariant tạo swap, assets nằm trong min/max deposit và source clock/priceFeed fork phù hợp. PoC trả USDT vào router chứ không chỉ return true không có token.",
+      "source_binding": {
+        "status": "direct_static",
+        "source_address": "0x9c80a455ecaca7025a45f5fa3b85fd6a462a447b",
+        "fork_block": 44941584,
+        "evidence": "Exact address used in saved PoC and matching source/config snapshot; only static binding, no new historical runtime equality query."
+      },
+      "confidence": "high",
+      "next_action": "Reviewer đối chiếu source, root/sink, controls, PoC call path và missing_evidence; duyệt/sửa ledger trước promotion. Không compile hoặc chạy exploit trong phạm vi này.",
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json.",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/reentrancy/poly/0x9c80a455ecaca7025a45f5fa3b85fd6a462a447b/LibertiVault.sol",
+      "source_sha256": "c3e37de3a02f776968af3a53e8c2418eba806fe6dbe558c7b3e9e9cd3edc6c92",
+      "original_locations": [
+        {
+          "category": "reentrancy",
+          "line": 3035,
+          "text": "    function deposit(",
+          "in_function_header": true
+        }
+      ],
+      "source_evidence": [
+        {
+          "line": 3040,
+          "text": "        uint256 nav = getNavInNumeraire(MathUpgradeable.Rounding.Up);"
+        },
+        {
+          "line": 3270,
+          "text": "            returnAmount = userSwap("
+        },
+        {
+          "line": 3278,
+          "text": "        uint256 supply = totalSupply();"
+        },
+        {
+          "line": 3290,
+          "text": "            shares = supply.mulDiv("
+        },
+        {
+          "line": 3299,
+          "text": "        _mint(receiver, shares - feeAmount);"
+        }
+      ],
+      "poc_key": "src/test/2023-07/Libertify_exp.sol",
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-07/Libertify_exp.sol",
+      "poc_sha256": "99ea34252bb6530be59435e7b3390670b984b9b891d6d036f55c53aa9104813e",
+      "poc_evidence": [
+        {
+          "marker": "LibertiVault.deposit(0.001 ether, address(this), callData);",
+          "matches": [
+            {
+              "line": 97,
+              "text": "LibertiVault.deposit(0.001 ether, address(this), callData);"
+            },
+            {
+              "line": 110,
+              "text": "//         LibertiVault.deposit(0.001 ether, address(this), callData); // re-enter the 'deposit()' during callBytes() call to manipulate the totalSupply , mint more share"
+            },
+            {
+              "line": 119,
+              "text": "LibertiVault.deposit(0.001 ether, address(this), callData); // re-enter the 'deposit()' during callBytes() call to manipulate the totalSupply , mint more share"
+            }
+          ]
+        },
+        {
+          "marker": "IAggregationExecutor caller = IAggregationExecutor(address(this));",
+          "matches": [
+            {
+              "line": 126,
+              "text": "IAggregationExecutor caller = IAggregationExecutor(address(this));"
+            }
+          ]
+        },
+        {
+          "marker": "fallback() external payable",
+          "matches": [
+            {
+              "line": 115,
+              "text": "fallback() external payable {"
+            }
+          ]
+        },
+        {
+          "marker": "LibertiVault.exit();",
+          "matches": [
+            {
+              "line": 99,
+              "text": "LibertiVault.exit();"
+            }
+          ]
+        }
+      ],
+      "notion_page_id": "15984211-b1d2-4e95-b5a0-d1d64c349a2e",
+      "poc_fork_anchors": [
+        {
+          "line": 59,
+          "text": "vm.createSelectFork(\"polygon\", 44_941_584);"
+        }
+      ],
+      "human_approved": false,
+      "exploit_replayed": false,
+      "compile_rerun": false,
+      "promoted": false
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-06T03:23:43.132675+00:00",
+  "method": "Actual git merge-tree --write-tree on two synthetic tips from shared baseline, in both orders; no ref or branch updated by this check.",
+  "baseline_commit": "1e9a20a54884a1d934fd1d2bfa08338572a5ee3a",
+  "input_trees_before_validation_receipts": {
+    "PR2": "9da1260be884459482827192dc5e518e4748f485",
+    "PR3": "f040054a8e391db9f6dcd3f95017470a70070aee"
+  },
+  "synthetic_commits": {
+    "PR2": "151b1351a9a53559178f40cd7b61113ce380a732",
+    "PR3": "34fd900b34b8c5c3f957ef33867ad135558cf6d4"
+  },
+  "order_PR2_then_PR3": "passed",
+  "order_PR3_then_PR2": "passed",
+  "merged_tree_identical": true,
+  "merged_tree_before_receipts": "e008a78ad66e9325b3e7baaea7005feeec147bac",
+  "modified_path_intersection": [
+    "README.md"
+  ],
+  "readme_sha256_both_branches": "3acbd9aeab9db89bac38f107c06dbc7c737445ab7942250496dbebce8c3fea15",
+  "catalog": {
+    "PR2": 36,
+    "PR3": 11,
+    "intersection": 0,
+    "combined": 47
+  },
+  "proposal_positions": {
+    "PR2": 55,
+    "PR3": 24,
+    "combined": 79
+  },
+  "note": "Receipt and validation log files are subsequently written only in the two disjoint report namespaces. No new merge, source movement, compilation or exploit execution is performed."
+}

@@ -1,0 +1,169 @@
+[
+  {
+    "name": "Rebalancer.sol",
+    "path": "02_ai_labels_need_verification/contracts/reentrancy/base/0x6a0b87d6b74f7d5c92722f6a11714dbeda9f3895/Rebalancer.sol",
+    "pragma": "0.8.25",
+    "source": "https://basescan.org/address/0x6a0b87d6b74f7d5c92722f6a11714dbeda9f3895#code",
+    "vulnerabilities": [
+      {
+        "category": "reentrancy",
+        "lines": [
+          4019,
+          4024,
+          4025
+        ]
+      }
+    ]
+  },
+  {
+    "name": "BlindBoxV2.sol",
+    "path": "02_ai_labels_need_verification/contracts/bad_randomness/bsc/0x1f8336aef584795e282fece8de356babd7734c59/BlindBoxV2.sol",
+    "pragma": "0.8.19",
+    "source": "https://bscscan.com/address/0x1f8336aef584795e282fece8de356babd7734c59#code",
+    "vulnerabilities": [
+      {
+        "category": "bad_randomness",
+        "lines": [
+          157
+        ]
+      }
+    ]
+  },
+  {
+    "name": "RedKeysGame.sol",
+    "path": "03_missing_evidence_manual_review/contracts/arithmetic/bsc/0x71e3056aa4985de9f5441f079e6c74454a3c95f0/RedKeysGame.sol",
+    "pragma": "0.8.19",
+    "source": "https://bscscan.com/address/0x71e3056aa4985de9f5441f079e6c74454a3c95f0#code",
+    "vulnerabilities": [
+      {
+        "category": "bad_randomness",
+        "lines": [
+          212
+        ]
+      }
+    ]
+  },
+  {
+    "name": "GoldCoin.sol",
+    "path": "03_missing_evidence_manual_review/contracts/bad_randomness/bsc/0x80121da952a74c06adc1d7f85a237089b57af347/GoldCoin.sol",
+    "pragma": "0.8.17",
+    "source": "https://bscscan.com/address/0x80121da952a74c06adc1d7f85a237089b57af347#code",
+    "vulnerabilities": [
+      {
+        "category": "bad_randomness",
+        "lines": [
+          353,
+          357,
+          358
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Utopia.sol",
+    "path": "03_missing_evidence_manual_review/contracts/bad_randomness/bsc/0xb1da08c472567eb0ec19639b1822f578d39f3333/Utopia.sol",
+    "pragma": "0.8.19",
+    "source": "https://bscscan.com/address/0xb1da08c472567eb0ec19639b1822f578d39f3333#code",
+    "vulnerabilities": [
+      {
+        "category": "bad_randomness",
+        "lines": [
+          329,
+          334,
+          335
+        ]
+      }
+    ]
+  },
+  {
+    "name": "SushiBar.sol",
+    "path": "02_ai_labels_need_verification/contracts/reentrancy/eth/0x3561081260186e69369e6c32f280836554292e08/SushiBar.sol",
+    "pragma": "0.6.12",
+    "source": "https://etherscan.io/address/0x3561081260186e69369e6c32f280836554292e08#code",
+    "vulnerabilities": [
+      {
+        "category": "reentrancy",
+        "lines": [
+          754,
+          756
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Wallet.sol",
+    "path": "02_ai_labels_need_verification/contracts/access_control/eth/0xbec591de75b8699a3ba52f073428822d0bfc0d7e/Wallet.sol",
+    "pragma": "0.4.9",
+    "source": "https://etherscan.io/address/0xbec591de75b8699a3ba52f073428822d0bfc0d7e#code",
+    "vulnerabilities": [
+      {
+        "category": "access_control",
+        "lines": [
+          219
+        ]
+      }
+    ]
+  },
+  {
+    "name": "PointFarm.sol",
+    "path": "02_ai_labels_need_verification/contracts/reentrancy/eth/0xd3c41c85be295607e8ea5c58487ec5894300ee67/PointFarm.sol",
+    "pragma": "0.6.12",
+    "source": "https://etherscan.io/address/0xd3c41c85be295607e8ea5c58487ec5894300ee67#code",
+    "vulnerabilities": [
+      {
+        "category": "reentrancy",
+        "lines": [
+          1585,
+          1592
+        ]
+      }
+    ]
+  },
+  {
+    "name": "LedgerChannel.sol",
+    "path": "02_ai_labels_need_verification/contracts/reentrancy/eth/0xf91546835f756da0c10cfa0cda95b15577b84aa7/LedgerChannel.sol",
+    "pragma": "0.4.24",
+    "source": "https://etherscan.io/address/0xf91546835f756da0c10cfa0cda95b15577b84aa7#code",
+    "vulnerabilities": [
+      {
+        "category": "reentrancy",
+        "lines": [
+          421,
+          427
+        ]
+      }
+    ]
+  },
+  {
+    "name": "NblNftStake.sol",
+    "path": "03_missing_evidence_manual_review/contracts/reentrancy/opt/0x5499178919c79086fd580d6c5f332a4253244d91/NblNftStake.sol",
+    "pragma": "0.8.18",
+    "source": "https://optimistic.etherscan.io/address/0x5499178919c79086fd580d6c5f332a4253244d91#code",
+    "vulnerabilities": [
+      {
+        "category": "reentrancy",
+        "lines": [
+          1914,
+          1927,
+          1929
+        ]
+      }
+    ]
+  },
+  {
+    "name": "LibertiVault.sol",
+    "path": "02_ai_labels_need_verification/contracts/reentrancy/poly/0x9c80a455ecaca7025a45f5fa3b85fd6a462a447b/LibertiVault.sol",
+    "pragma": "0.8.17",
+    "source": "https://polygonscan.com/address/0x9c80a455ecaca7025a45f5fa3b85fd6a462a447b#code",
+    "vulnerabilities": [
+      {
+        "category": "reentrancy",
+        "lines": [
+          3040,
+          3270,
+          3290
+        ]
+      }
+    ]
+  }
+]

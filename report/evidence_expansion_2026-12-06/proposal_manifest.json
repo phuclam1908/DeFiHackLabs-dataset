@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "1e9a20a54884a1d934fd1d2bfa08338572a5ee3a",
+  "human_approved": false,
+  "inputs_file": "report/evidence_expansion_2026-12-06/inputs.json.gz",
+  "inputs_sha256": "b9482532c69fd3f4ab7a8d057f77b9bd0a9467fb749b5ed8c6c854a761f0d80e",
+  "decisions_file": "labels/expansion_review_2026-12-06.json",
+  "decisions_sha256": "deaeaf8627074549c2917f1ec5ba25006f7ac688ae2700e5a3ffb7a407bfc691",
+  "taxonomy_policy_file": "labels/expansion_taxonomy_policy_2026-12-06.json",
+  "taxonomy_policy_sha256": "1dcb52208c354ff27eb8c02c611ad28d3616ecd95a3ec8981b1d614d73463058",
+  "summary": {
+    "all_package_identities": 313,
+    "additional_scope": 251,
+    "prior_55_separate_PR2": 55,
+    "excluded_reference": 7,
+    "poc_snapshots_available": 313,
+    "poc_git_blob_matches_cached_tree": 313,
+    "cached_notion_pages_by_identity": 241,
+    "source_snapshot_integrity_checked": 313,
+    "semantically_reviewed_additional": 15,
+    "additional_proposed": 11,
+    "proposed_label_positions": 24,
+    "sections": {
+      "awaiting_static_review": 195,
+      "excluded_reference": 7,
+      "hold_category": 1,
+      "hold_compile": 2,
+      "needs_target_or_flattened_labels": 41,
+      "prior_55_in_PR2": 55,
+      "proposed": 11,
+      "reject_current_claim": 1
+    },
+    "saved_compile_statuses": {
+      "not_recorded_for_exact_source": 41,
+      "saved_failed_or_unavailable": 44,
+      "saved_passed": 228
+    }
+  },
+  "compile_rerun": false,
+  "exploit_replayed": false,
+  "promoted": false,
+  "role": "Unapproved expansion proposal; no final GT promotion",
+  "ground_truth_file": "dataset_bundles_2026-12-05/ground_truth_expansion_proposed.json",
+  "ground_truth_sha256": "1c34d4d7c7d98e2f5c49523db92b5a9e955c7bb2903dc85fbe80975019ebdff2"
+}

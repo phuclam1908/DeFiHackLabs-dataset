@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "profile": "static-expansion-proposal-v1.1",
+  "status": "explicit_proposed_dataset_convention_for_review",
+  "human_approved": false,
+  "bad_randomness": {
+    "included_kinds": [
+      "predictable_game_outcome",
+      "predictable_airdrop_recipient_with_balance_overwrite"
+    ],
+    "selection_rule": "The attacker can predict or steer a selection intended to resist such control, and the reviewed PoC/source path demonstrates a concrete financial impact.",
+    "game_scope": "Predictable wager outcome or caller-selectable delayed settlement using public block inputs, as ATMBlindBox and RedKeysCoin.",
+    "airdrop_scope": "FFIST/Utopia combine invertible public recipient selection with destructive balance overwrite. Both the selection lines and the overwrite line must be labeled and preserved as a joint root cause.",
+    "airdrop_required_evidence": [
+      "attacker-controlled recipient or transfer inputs can target the LP address",
+      "selection expression and overwritten account are connected on the supplied static PoC path",
+      "the victim balance is assigned a fixed value rather than safely crediting an ordinary reward",
+      "reserve sync and asset extraction are supported by the supplied PoC path"
+    ],
+    "not_sufficient": [
+      "a hash, XOR or public block field appears in the source",
+      "a normal permissionless transfer exists",
+      "an accounting error exists without the demonstrated predictable selection path"
+    ],
+    "scope_note": "This is an explicit operational dataset convention. It does not claim a universal DASP interpretation or classify the overwrite as a standalone randomness primitive. A gambling-only evaluation must filter out the airdrop kind."
+  },
+  "line_policy": {
+    "numbering": "Exact hashed flattened Solidity, 1-based executable body statements.",
+    "reentrancy": "Record callback and causally relevant delayed state writes; SpankChain uses 421 and 427. Other context/sinks remain separate.",
+    "source_paths": "An inherited directory category can differ from the proposed JSON category. Relocation is a separate reviewed promotion step; do not rename source during this proposal."
+  },
+  "binding_policy": {
+    "direct_static_is_not_runtime_proof": true,
+    "parity_july_2017": "Keep medium confidence while historical runtime equality of the hardcoded library at block 4043799 is not established. Failed probes never upgrade confidence."
+  },
+  "release_policy": {
+    "human_approval_or_promotion_inferred": false,
+    "compile_rerun": false,
+    "exploit_replayed": false,
+    "final_or_source_changed": false
+  }
+}
