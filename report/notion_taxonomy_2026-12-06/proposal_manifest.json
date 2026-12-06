@@ -10,7 +10,7 @@
   "policy_file": "labels/notion_taxonomy_policy_2026-12-06.json",
   "policy_sha256": "fb661a511be2d6eca38a4a5bc605135d8e64fb781f927c2b5026ea082e0b3c8b",
   "decisions_file": "labels/notion_taxonomy_review_2026-12-06.json",
-  "decisions_sha256": "36e42a5d0175258db56c9661fc7e67a5c76dc6a309fda44f9088dff373fd205c",
+  "decisions_sha256": "bbeeb31a63d44113eca6b37c49501b92e6cd8807dd56f57846a13e0ad06438d9",
   "historical_bindings_file": "report/notion_taxonomy_2026-12-06/historical_bindings_raw.json",
   "historical_bindings_sha256": "832883a6f9e57188d0c827a5c42ff910d42ff09e35f5fb5af1b60857bbe4e3d6",
   "legacy_bindings_file": "report/notion_taxonomy_2026-12-06/legacy_binding_relations.json",

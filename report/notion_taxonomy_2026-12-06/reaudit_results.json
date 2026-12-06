@@ -148,9 +148,15 @@
       },
       "now": "hold_binding",
       "reason": "PoC executes 0x757c2d1ef0942f7a1b9fc1e618aea3a6f3441a3c; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 54056707."
+    },
+    {
+      "project": "DualPools",
+      "sample_id": "bsc_0x5e5e28029ef37fc97ffb763c4ac1f532bbd4c7a2.sol",
+      "status_unchanged": "hold_binding",
+      "reason": "Correct stale imported wording: a cached PoC exists; missing evidence is the source/caller/root-cause binding, not snapshot availability."
     }
   ],
-  "manual_check_csv_sha256": "225460af335e03f99c2d627ab8a0c019714f98d28c25d5b6f000d4aded95075c",
+  "manual_check_csv_sha256": "015a839fa594283a8636ae7b06f62b96dba8dd152dd9e6a2d436cdf69e1625f5",
   "human_approved": false,
   "compile_rerun": false,
   "exploit_replayed": false,

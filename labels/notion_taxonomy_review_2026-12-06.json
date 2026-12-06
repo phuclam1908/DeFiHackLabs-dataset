@@ -2162,20 +2162,21 @@
       "root_lines": [],
       "sink_lines": [],
       "context_lines": [],
-      "root_cause": "Unitroller.sol (0x5e5e2802) has no matched PoC in cache and AI lines point only to view getters (4432, 4442, 5692) and admin _supportMarket (5181).",
+      "root_cause": "A cached PoC snapshot is present and hash-bound, but its vulnerable call path has not been reconstructed against this Unitroller source. Original AI locations are view getters (4432, 4442, 5692) and admin _supportMarket (5181); retain hold_binding pending implementation-slot evidence and a source-level root-cause path.",
       "static_call_path": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
       "poc_markers": [],
-      "counterevidence": "Unitroller.sol (0x5e5e2802) has no matched PoC in cache and AI lines point only to view getters (4432, 4442, 5692) and admin _supportMarket (5181).",
+      "counterevidence": "A cached PoC snapshot is present and hash-bound, but its vulnerable call path has not been reconstructed against this Unitroller source. Original AI locations are view getters (4432, 4442, 5692) and admin _supportMarket (5181); retain hold_binding pending implementation-slot evidence and a source-level root-cause path.",
       "historical_binding_ref": null,
-      "note": "Unitroller.sol (0x5e5e2802) has no matched PoC in cache and AI lines point only to view getters (4432, 4442, 5692) and admin _supportMarket (5181).",
+      "note": "A cached PoC snapshot is present and hash-bound, but its vulnerable call path has not been reconstructed against this Unitroller source. Original AI locations are view getters (4432, 4442, 5692) and admin _supportMarket (5181); retain hold_binding pending implementation-slot evidence and a source-level root-cause path.",
       "audit_origin": {
         "file": "report/notion_taxonomy_2026-12-06/imported_audits/non_export_53.json",
         "sample_id": "bsc_0x5e5e28029ef37fc97ffb763c4ac1f532bbd4c7a2.sol",
         "imported_status": "hold_binding",
         "reviewer": "Prior paused independent audit; continuation validates source/line/PoC and recorded constraints."
       },
-      "evidence_gap": "Unitroller.sol (0x5e5e2802) has no matched PoC in cache and AI lines point only to view getters (4432, 4442, 5692) and admin _supportMarket (5181).",
-      "not_a_negative_label": true
+      "evidence_gap": "A cached PoC snapshot is present and hash-bound, but its vulnerable call path has not been reconstructed against this Unitroller source. Original AI locations are view getters (4432, 4442, 5692) and admin _supportMarket (5181); retain hold_binding pending implementation-slot evidence and a source-level root-cause path.",
+      "not_a_negative_label": true,
+      "prior_imported_note": "Unitroller.sol (0x5e5e2802) has no matched PoC in cache and AI lines point only to view getters (4432, 4442, 5692) and admin _supportMarket (5181)."
     },
     {
       "sample_id": "bsc_0x65f11b2de17c4af7a8f70858d6ccb63aac215697.sol",
@@ -9232,6 +9233,12 @@
         },
         "now": "hold_binding",
         "reason": "PoC executes 0x757c2d1ef0942f7a1b9fc1e618aea3a6f3441a3c; historical relationship to the saved source implementation is not established by retained raw evidence at fork block 54056707."
+      },
+      {
+        "project": "DualPools",
+        "sample_id": "bsc_0x5e5e28029ef37fc97ffb763c4ac1f532bbd4c7a2.sol",
+        "status_unchanged": "hold_binding",
+        "reason": "Correct stale imported wording: a cached PoC exists; missing evidence is the source/caller/root-cause binding, not snapshot availability."
       }
     ]
   }
