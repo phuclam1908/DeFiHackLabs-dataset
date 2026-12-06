@@ -1,0 +1,1332 @@
+{
+  "schema_version": 1,
+  "method": "read_only_archive_json_rpc_envelopes",
+  "transactions_sent": 0,
+  "exploits_replayed": false,
+  "record_count": 19,
+  "records": [
+    {
+      "sample_id": "eth_0xb92336759618f55bd0f8313bd843604592e27bd8.sol",
+      "project": "Nomad Bridge",
+      "chain": "eth",
+      "rpc_endpoint": "https://eth.drpc.org",
+      "observed_at_utc": "2026-12-06T05:01:34Z",
+      "block_number": 15259100,
+      "block_hex": "0xe8d5dc",
+      "relation_kind": "upgrade_beacon_proxy_to_implementation",
+      "entrypoint_address": "0x5d94309e5a0090b165fa4181519701637b6daeba",
+      "beacon_address": "0x0876dfe4acae0e1c0a43302716483f5752298b71",
+      "expected_source_address": "0xb92336759618f55bd0f8313bd843604592e27bd8",
+      "resolved_address": "0xb92336759618f55bd0f8313bd843604592e27bd8",
+      "binding_match": true,
+      "implementation_code": {
+        "address": "0xb92336759618f55bd0f8313bd843604592e27bd8",
+        "length_bytes": 11780,
+        "sha256": "f415a15e213a9bdbd612bbba8f526c31cf791386d4c034fb726c87e59ab5f4d3"
+      },
+      "envelopes": [
+        {
+          "step": "proxy_bytecode_embeds_beacon",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "eth_getCode",
+            "params": [
+              "0x5d94309e5a0090b165fa4181519701637b6daeba",
+              "0xe8d5dc"
+            ]
+          },
+          "response": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": "0x60806040523661001357610011610017565b005b6100115b61002761002261002f565b61005f565b565b3b151590565b600061005a7f0000000000000000000000000876dfe4acae0e1c0a43302716483f5752298b71610083565b905090565b3660008037600080366000845af43d6000803e80801561007e573d6000f35b3d6000fd5b6040516000908190819073ffffffffffffffffffffffffffffffffffffffff85169082818181855afa9150503d80600081146100db576040519150601f19603f3d011682016040523d82523d6000602084013e6100e0565b606091505b509150915081819061018a576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825283818151815260200191508051906020019080838360005b8381101561014f578181015183820152602001610137565b50505050905090810190601f16801561017c5780820380516001836020036101000a031916815260200191505b509250505060405180910390fd5b508080602001905160208110156101a057600080fd5b505194935050505056fea164736f6c6343000706000a"
+          }
+        },
+        {
+          "step": "beacon_slot0_implementation",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "eth_getStorageAt",
+            "params": [
+              "0x0876dfe4acae0e1c0a43302716483f5752298b71",
+              "0x0",
+              "0xe8d5dc"
+            ]
+          },
+          "response": {
+            "id": 2,
+            "jsonrpc": "2.0",
+            "result": "0x000000000000000000000000b92336759618f55bd0f8313bd843604592e27bd8"
+          }
+        },
+        {
+          "step": "beacon_fallback_implementation",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "eth_call",
+            "params": [
+              {
+                "to": "0x0876dfe4acae0e1c0a43302716483f5752298b71",
+                "data": "0x"
+              },
+              "0xe8d5dc"
+            ]
+          },
+          "response": {
+            "id": 3,
+            "jsonrpc": "2.0",
+            "result": "0x000000000000000000000000b92336759618f55bd0f8313bd843604592e27bd8"
+          }
+        },
+        {
+          "step": "proxy_confirmAt_zero",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 4,
+            "method": "eth_call",
+            "params": [
+              {
+                "to": "0x5d94309e5a0090b165fa4181519701637b6daeba",
+                "data": "0x71bfb7b80000000000000000000000000000000000000000000000000000000000000000"
+              },
+              "0xe8d5dc"
+            ]
+          },
+          "response": {
+            "id": 4,
+            "jsonrpc": "2.0",
+            "result": "0x0000000000000000000000000000000000000000000000000000000000000001"
+          }
+        },
+        {
+          "step": "proxy_acceptableRoot_zero",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 5,
+            "method": "eth_call",
+            "params": [
+              {
+                "to": "0x5d94309e5a0090b165fa4181519701637b6daeba",
+                "data": "0xa3f81d680000000000000000000000000000000000000000000000000000000000000000"
+              },
+              "0xe8d5dc"
+            ]
+          },
+          "response": {
+            "id": 5,
+            "jsonrpc": "2.0",
+            "result": "0x0000000000000000000000000000000000000000000000000000000000000001"
+          }
+        },
+        {
+          "step": "implementation_code",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 6,
+            "method": "eth_getCode",
+            "params": [
+              "0xb92336759618f55bd0f8313bd843604592e27bd8",
+              "0xe8d5dc"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 6,
+            "result_summary": {
+              "code_length_bytes": 11780,
+              "code_sha256": "f415a15e213a9bdbd612bbba8f526c31cf791386d4c034fb726c87e59ab5f4d3",
+              "code_prefix_hex": "0x608060405234801561001057600080fd5b50600436106101a35760003560e01c"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "eth_0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf.sol",
+      "project": "SNOOD",
+      "chain": "eth",
+      "rpc_endpoint": "https://eth.drpc.org",
+      "observed_at_utc": "2026-12-06T05:01:34Z",
+      "block_number": 14983660,
+      "block_hex": "0xe4a1ec",
+      "relation_kind": "eip1967_proxy_to_implementation",
+      "entrypoint_address": "0xd45740ab9ec920bedbd9bab2e863519e59731941",
+      "storage_slot": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+      "expected_source_address": "0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf",
+      "resolved_address": "0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf",
+      "binding_match": true,
+      "implementation_code": {
+        "address": "0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf",
+        "length_bytes": 16389,
+        "sha256": "4df96e3aef1557a3dceb7ac911aefac562a91ad04ec560df7f981c01ff930de2"
+      },
+      "envelopes": [
+        {
+          "step": "proxy_storage_slot",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "eth_getStorageAt",
+            "params": [
+              "0xd45740ab9ec920bedbd9bab2e863519e59731941",
+              "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+              "0xe4a1ec"
+            ]
+          },
+          "response": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": "0x000000000000000000000000eac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf"
+          }
+        },
+        {
+          "step": "implementation_code",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "eth_getCode",
+            "params": [
+              "0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf",
+              "0xe4a1ec"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "result_summary": {
+              "code_length_bytes": 16389,
+              "code_sha256": "4df96e3aef1557a3dceb7ac911aefac562a91ad04ec560df7f981c01ff930de2",
+              "code_prefix_hex": "0x6080604052600436106103505760003560e01c806384e5eed0116101c6578063"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "eth_0x4e21f48add00e579b774cdad1656c6625c280381.sol",
+      "project": "Omni NFT",
+      "chain": "eth",
+      "rpc_endpoint": "https://eth.drpc.org",
+      "observed_at_utc": "2026-12-06T05:01:36Z",
+      "block_number": 15114361,
+      "block_hex": "0xe6a079",
+      "relation_kind": "pool_getReserveData_word9_to_ntoken_eip1967_impl",
+      "entrypoint_address": "0xebe72cdafebc1abf26517dd64b28762df77912a9",
+      "decoded_ntoken_proxy": "0x218615c78104e16b5f17764d35b905b638fe4a92",
+      "expected_source_address": "0x4e21f48add00e579b774cdad1656c6625c280381",
+      "resolved_address": "0x4e21f48add00e579b774cdad1656c6625c280381",
+      "binding_match": true,
+      "implementation_code": {
+        "address": "0x4e21f48add00e579b774cdad1656c6625c280381",
+        "length_bytes": 23870,
+        "sha256": "42a3cd14c1854dafda9fc2ceb3ebc59acabd6b58c0a1a85be4bb516b53b164cc"
+      },
+      "envelopes": [
+        {
+          "step": "pool_getReserveData_doodles",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "eth_call",
+            "params": [
+              {
+                "to": "0xebe72cdafebc1abf26517dd64b28762df77912a9",
+                "data": "0x35ea6a750000000000000000000000008a90cab2b38dba80c64b7734e58ee1db38b8992e"
+              },
+              "0xe6a079"
+            ]
+          },
+          "response": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": "0x000000000000000000000000000000000000000000000000010029041b580bb80000000000000000000000000000000000000000033b2e3c9fd0803ce800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000033b2e3c9fd0803ce8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000062caa7d900000000000000000000000000000000000000000000000000000000000000090000000000000000000000000000000000000000000000000000000000000001000000000000000000000000218615c78104e16b5f17764d35b905b638fe4a920000000000000000000000009e8187ca763d06a31260f8218ce27282872545c600000000000000000000000042f6339b5e4bc225090428a913992f466160f681000000000000000000000000aec57139f3d3c595929e14e576207eec008e91130000000000000000000000000000000000000000000000000000000000000000"
+          }
+        },
+        {
+          "step": "ntoken_proxy_eip1967_impl_slot",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "eth_getStorageAt",
+            "params": [
+              "0x218615c78104e16b5f17764d35b905b638fe4a92",
+              "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+              "0xe6a079"
+            ]
+          },
+          "response": {
+            "id": 2,
+            "jsonrpc": "2.0",
+            "result": "0x0000000000000000000000004e21f48add00e579b774cdad1656c6625c280381"
+          }
+        },
+        {
+          "step": "implementation_code",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "eth_getCode",
+            "params": [
+              "0x4e21f48add00e579b774cdad1656c6625c280381",
+              "0xe6a079"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "result_summary": {
+              "code_length_bytes": 23870,
+              "code_sha256": "42a3cd14c1854dafda9fc2ceb3ebc59acabd6b58c0a1a85be4bb516b53b164cc",
+              "code_prefix_hex": "0x608060405234801561001057600080fd5b506004361061032b5760003560e01c"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "eth_0x420a50a62b17c18b36c64478784536ba980feac8.sol",
+      "project": "Orion Protocol",
+      "chain": "eth",
+      "rpc_endpoint": "https://eth.drpc.org",
+      "observed_at_utc": "2026-12-06T05:01:38Z",
+      "block_number": 16542147,
+      "block_hex": "0xfc69c3",
+      "relation_kind": "exchange_proxy_module_getter_and_tx_receipt",
+      "entrypoint_address": "0xb5599f568d3f3e6113b286d010d2bca40a7745aa",
+      "exchange_implementation": "0x98a877bb507f19eb43130b688f522a13885cf604",
+      "expected_source_address": "0x420a50a62b17c18b36c64478784536ba980feac8",
+      "resolved_address": "0x420a50a62b17c18b36c64478784536ba980feac8",
+      "binding_match": true,
+      "implementation_code": {
+        "address": "0x420a50a62b17c18b36c64478784536ba980feac8",
+        "length_bytes": 17260,
+        "sha256": "1204d9b5ccaf41d9cf1f09ed921a4db8c0305accc294bd25a517963c2b64fb76"
+      },
+      "envelopes": [
+        {
+          "step": "exchange_proxy_eip1967_impl_slot",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "eth_getStorageAt",
+            "params": [
+              "0xb5599f568d3f3e6113b286d010d2bca40a7745aa",
+              "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+              "0xfc69c3"
+            ]
+          },
+          "response": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": "0x00000000000000000000000098a877bb507f19eb43130b688f522a13885cf604"
+          }
+        },
+        {
+          "step": "exchange_proxy_poolFunctionality_getter",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "eth_call",
+            "params": [
+              {
+                "to": "0xb5599f568d3f3e6113b286d010d2bca40a7745aa",
+                "data": "0xcd118f80"
+              },
+              "0xfc69c3"
+            ]
+          },
+          "response": {
+            "id": 2,
+            "jsonrpc": "2.0",
+            "result": "0x000000000000000000000000420a50a62b17c18b36c64478784536ba980feac8"
+          }
+        },
+        {
+          "step": "attack_tx_receipt_filtered_logs",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "eth_getTransactionReceipt",
+            "params": [
+              "0xa6f63fcb6bec8818864d96a5b1bb19e8bd85ee37b2cc916412e720988440b2aa"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "result_summary": {
+              "transactionHash": "0xa6f63fcb6bec8818864d96a5b1bb19e8bd85ee37b2cc916412e720988440b2aa",
+              "blockNumber": "0xfc69c4",
+              "status": "0x1",
+              "to": "0x5061f7e6dfc1a867d945d0ec39ea2a33f772380a",
+              "total_logs": 26,
+              "matching_poolFunctionality_logs": [
+                {
+                  "address": "0x420a50a62b17c18b36c64478784536ba980feac8",
+                  "topics": [
+                    "0x6cea247822cc220200c559ac8275982608dbf8d8448dea1c08ec3d4fffab219c"
+                  ],
+                  "data": "0x000000000000000000000000837962b686fd5a407fb4e5f92e8be86a230484bd000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000dac17f958d2ee523a2206206994597c13d831ec700000000000000000000000000000000000000000000000000000000000000640000000000000000000000000000000000000000000000000000000000000064000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000296594ad5390000000000000000000000005fa0060fcfea35b31f7a5f6025f0ff399b98edf1",
+                  "blockHash": "0x762cdf835c2feaf5f38dbffe367b8a0e7ebd28790f62c2214caabaedf485f0d7",
+                  "blockNumber": "0xfc69c4",
+                  "blockTimestamp": "0x63dbdd33",
+                  "transactionHash": "0xa6f63fcb6bec8818864d96a5b1bb19e8bd85ee37b2cc916412e720988440b2aa",
+                  "transactionIndex": "0x1",
+                  "logIndex": "0x28",
+                  "removed": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "step": "module_code",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 4,
+            "method": "eth_getCode",
+            "params": [
+              "0x420a50a62b17c18b36c64478784536ba980feac8",
+              "0xfc69c3"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 4,
+            "result_summary": {
+              "code_length_bytes": 17260,
+              "code_sha256": "1204d9b5ccaf41d9cf1f09ed921a4db8c0305accc294bd25a517963c2b64fb76",
+              "code_prefix_hex": "0x6080604052600436106100e05760003560e01c8063a25a58171161007f578063"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "bsc_0xe9bc03ef08e991a99f1bd095a8590499931dcc30.sol",
+      "project": "HPAY",
+      "chain": "bsc",
+      "rpc_endpoint": "https://bsc-mainnet.public.blastapi.io",
+      "observed_at_utc": "2026-12-06T05:01:39Z",
+      "block_number": 22280853,
+      "block_hex": "0x153fa95",
+      "relation_kind": "eip1967_proxy_to_implementation",
+      "entrypoint_address": "0xf8bc1434f3c5a7af0be18c00c675f7b034a002f0",
+      "storage_slot": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+      "expected_source_address": "0xe9bc03ef08e991a99f1bd095a8590499931dcc30",
+      "resolved_address": "0xe9bc03ef08e991a99f1bd095a8590499931dcc30",
+      "binding_match": true,
+      "implementation_code": {
+        "address": "0xe9bc03ef08e991a99f1bd095a8590499931dcc30",
+        "length_bytes": 12583,
+        "sha256": "509ecb72d8d6cc5f60b7a81099f829e80027c5125a825b679d2889054d4b3550"
+      },
+      "envelopes": [
+        {
+          "step": "proxy_storage_slot",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "eth_getStorageAt",
+            "params": [
+              "0xf8bc1434f3c5a7af0be18c00c675f7b034a002f0",
+              "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+              "0x153fa95"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": "0x000000000000000000000000e9bc03ef08e991a99f1bd095a8590499931dcc30"
+          }
+        },
+        {
+          "step": "implementation_code",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "eth_getCode",
+            "params": [
+              "0xe9bc03ef08e991a99f1bd095a8590499931dcc30",
+              "0x153fa95"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "result_summary": {
+              "code_length_bytes": 12583,
+              "code_sha256": "509ecb72d8d6cc5f60b7a81099f829e80027c5125a825b679d2889054d4b3550",
+              "code_prefix_hex": "0x608060405234801561001057600080fd5b50600436106104275760003560e01c"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "eth_0x354cca2f55dde182d36fe34d673430e226a3cb8c.sol",
+      "project": "XBridge",
+      "chain": "eth",
+      "rpc_endpoint": "https://eth.drpc.org",
+      "observed_at_utc": "2026-12-06T05:01:41Z",
+      "block_number": 19723700,
+      "block_hex": "0x12cf5b4",
+      "relation_kind": "custom_implementation_getter_proxy",
+      "entrypoint_address": "0x47ddb6a433b76117a98fbeab5320d8b67d468e31",
+      "expected_source_address": "0x354cca2f55dde182d36fe34d673430e226a3cb8c",
+      "resolved_address": "0x354cca2f55dde182d36fe34d673430e226a3cb8c",
+      "binding_match": true,
+      "implementation_code": {
+        "address": "0x354cca2f55dde182d36fe34d673430e226a3cb8c",
+        "length_bytes": 21623,
+        "sha256": "0555e9041185d06c8f2d481cd0b5926d8566086144e708dffd2a26ed278a88c9"
+      },
+      "envelopes": [
+        {
+          "step": "proxy_implementation_getter",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "eth_call",
+            "params": [
+              {
+                "to": "0x47ddb6a433b76117a98fbeab5320d8b67d468e31",
+                "data": "0x5c60da1b"
+              },
+              "0x12cf5b4"
+            ]
+          },
+          "response": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": "0x000000000000000000000000354cca2f55dde182d36fe34d673430e226a3cb8c"
+          }
+        },
+        {
+          "step": "implementation_code",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "eth_getCode",
+            "params": [
+              "0x354cca2f55dde182d36fe34d673430e226a3cb8c",
+              "0x12cf5b4"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "result_summary": {
+              "code_length_bytes": 21623,
+              "code_sha256": "0555e9041185d06c8f2d481cd0b5926d8566086144e708dffd2a26ed278a88c9",
+              "code_prefix_hex": "0x60806040526004361015610018575b3661369357613693565b60003560e01c80"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "eth_0xbec591de75b8699a3ba52f073428822d0bfc0d7e.sol",
+      "project": "Parity Multisig",
+      "chain": "eth",
+      "rpc_endpoint": "https://eth.drpc.org",
+      "observed_at_utc": "2026-12-06T05:01:42Z",
+      "block_number": 4043799,
+      "block_hex": "0x3db417",
+      "relation_kind": "wallet_embeds_hardcoded_delegatecall_library",
+      "entrypoint_address": "0xbec591de75b8699a3ba52f073428822d0bfc0d7e",
+      "hardcoded_library_address": "0xa657491c1e7f16adb39b9b60e87bbb8d93988bc3",
+      "expected_source_address": "0xbec591de75b8699a3ba52f073428822d0bfc0d7e",
+      "resolved_address": "0xbec591de75b8699a3ba52f073428822d0bfc0d7e",
+      "binding_match": true,
+      "implementation_code": {
+        "address": "0xa657491c1e7f16adb39b9b60e87bbb8d93988bc3",
+        "length_bytes": 5848,
+        "sha256": "66d584a5ad096836998bdeaeebfb7bc799ced61533909a5663dc3415fb164ed6"
+      },
+      "wallet_code": {
+        "address": "0xbec591de75b8699a3ba52f073428822d0bfc0d7e",
+        "length_bytes": 925,
+        "sha256": "5a27d728bcd77f1866ddd85535e5f0b6ac3050927a74c1d9e3c94396785c257d"
+      },
+      "envelopes": [
+        {
+          "step": "wallet_code_embeds_library",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "eth_getCode",
+            "params": [
+              "0xbec591de75b8699a3ba52f073428822d0bfc0d7e",
+              "0x3db417"
+            ]
+          },
+          "response": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": "0x606060405236156100725763ffffffff60e060020a6000350416632f54bf6e811461012d5780634123cb6b1461015d578063523750931461017f578063659010e7146101a1578063746c9171146101c3578063c2cf7326146101e5578063c41a360a14610218578063f1736d8614610247575b61012b5b60003411156100c75760408051600160a060020a033316815234602082015281517fe1fffcc4923d04b559f4d29a8bfc6cda04eb5b0d3c460751c2402c5c5cc9109c929181900390910190a1610127565b60003611156101275773a657491c1e7f16adb39b9b60e87bbb8d93988bc3600160a060020a0316600036600060405160200152604051808383808284378201915050925050506020604051808303818560325a03f4151561012457fe5b50505b5b5b565b005b341561013557fe5b610149600160a060020a0360043516610269565b604080519115158252519081900360200190f35b341561016557fe5b61016d6102cd565b60408051918252519081900360200190f35b341561018757fe5b61016d6102d3565b60408051918252519081900360200190f35b34156101a957fe5b61016d6102d9565b60408051918252519081900360200190f35b34156101cb57fe5b61016d6102df565b60408051918252519081900360200190f35b34156101ed57fe5b610149600435600160a060020a03602435166102e5565b604080519115158252519081900360200190f35b341561022057fe5b61022b60043561034a565b60408051600160a060020a039092168252519081900360200190f35b341561024f57fe5b61016d61036b565b60408051918252519081900360200190f35b600073a657491c1e7f16adb39b9b60e87bbb8d93988bc3600160a060020a0316600036600060405160200152604051808383808284378201915050925050506020604051808303818560325a03f415156102bf57fe5b50506040515190505b919050565b60015481565b60045481565b60035481565b60005481565b600073a657491c1e7f16adb39b9b60e87bbb8d93988bc3600160a060020a0316600036600060405160200152604051808383808284378201915050925050506020604051808303818560325a03f4151561033b57fe5b50506040515190505b92915050565b6000600560018301610100811061035d57fe5b0160005b505490505b919050565b600254815600a165627a7a723058204a75c2f5c8009054bd9e9998e8bb6f4bca0b201484709f357b482793957c47130029"
+          }
+        },
+        {
+          "step": "hardcoded_wallet_library_code",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "eth_getCode",
+            "params": [
+              "0xa657491c1e7f16adb39b9b60e87bbb8d93988bc3",
+              "0x3db417"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "result_summary": {
+              "code_length_bytes": 5848,
+              "code_sha256": "66d584a5ad096836998bdeaeebfb7bc799ced61533909a5663dc3415fb164ed6",
+              "code_prefix_hex": "0x606060405236156101015763ffffffff60e060020a600035041663173825d981"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "arb_0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b.sol",
+      "project": "Rico",
+      "chain": "arb",
+      "rpc_endpoint": "https://arbitrum-one.public.blastapi.io",
+      "observed_at_utc": "2026-12-06T05:01:43Z",
+      "block_number": 202973712,
+      "block_hex": "0xc192210",
+      "relation_kind": "diamond_loupe_facetAddresses_to_facet",
+      "entrypoint_address": "0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b",
+      "expected_source_address": "0xc6d7b37fe18a3dd007f9b1c3b339b8c6043b3ccf",
+      "resolved_address": "0xc6d7b37fe18a3dd007f9b1c3b339b8c6043b3ccf",
+      "binding_match": true,
+      "implementation_code": {
+        "address": "0xc6d7b37fe18a3dd007f9b1c3b339b8c6043b3ccf",
+        "length_bytes": 13585,
+        "sha256": "2200f93fa8dd4a047ce6867e7dfb5bd4154d918247d33acca4a6d2049b7d54d9"
+      },
+      "envelopes": [
+        {
+          "step": "diamond_facetAddresses",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "eth_call",
+            "params": [
+              {
+                "to": "0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b",
+                "data": "0x52ef6b2c"
+              },
+              "0xc192210"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000005000000000000000000000000598c6c1cd9459f882530fc9d7da438cb74c6cb3b0000000000000000000000008dfb233ef877dd5a260a52eced01a0f7e160b7b2000000000000000000000000c6d7b37fe18a3dd007f9b1c3b339b8c6043b3ccf0000000000000000000000008a2f77fd4c2f0cbb55f1e5da9bb9ca887e0f2cdf000000000000000000000000254834c73e3070a674ea8059be3c813694070f06"
+          }
+        },
+        {
+          "step": "facet_implementation_code",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "eth_getCode",
+            "params": [
+              "0xc6d7b37fe18a3dd007f9b1c3b339b8c6043b3ccf",
+              "0xc192210"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "result_summary": {
+              "code_length_bytes": 13585,
+              "code_sha256": "2200f93fa8dd4a047ce6867e7dfb5bd4154d918247d33acca4a6d2049b7d54d9",
+              "code_prefix_hex": "0x60806040526004361061016a5760003560e01c80635ed03e57116100cb578063"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "avax_0xc007f27b757a782c833c568f5851ae1dfe0e6ec7.sol",
+      "project": "Platypusdefi",
+      "chain": "avax",
+      "rpc_endpoint": "https://api.avax.network/ext/bc/C/rpc",
+      "observed_at_utc": "2026-12-06T05:01:46Z",
+      "block_number": 26343613,
+      "block_hex": "0x191f8bd",
+      "relation_kind": "eip1967_proxy_to_implementation",
+      "entrypoint_address": "0xfF6934aAC9C94E1C39358D4fDCF70aeca77D0AB0",
+      "storage_slot": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+      "expected_source_address": "0xc007f27b757a782c833c568f5851ae1dfe0e6ec7",
+      "resolved_address": "0xc007f27b757a782c833c568f5851ae1dfe0e6ec7",
+      "binding_match": true,
+      "implementation_code": {
+        "address": "0xc007f27b757a782c833c568f5851ae1dfe0e6ec7",
+        "length_bytes": 15186,
+        "sha256": "76abd080271ad9a77125c68357d76deb8ac606104f8e5547b7510a11f08393f3"
+      },
+      "envelopes": [
+        {
+          "step": "proxy_storage_slot",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "eth_getStorageAt",
+            "params": [
+              "0xfF6934aAC9C94E1C39358D4fDCF70aeca77D0AB0",
+              "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+              "0x191f8bd"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": "0x000000000000000000000000c007f27b757a782c833c568f5851ae1dfe0e6ec7"
+          }
+        },
+        {
+          "step": "implementation_code",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "eth_getCode",
+            "params": [
+              "0xc007f27b757a782c833c568f5851ae1dfe0e6ec7",
+              "0x191f8bd"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "result_summary": {
+              "code_length_bytes": 15186,
+              "code_sha256": "76abd080271ad9a77125c68357d76deb8ac606104f8e5547b7510a11f08393f3",
+              "code_prefix_hex": "0x608080604052600436101561001357600080fd5b60003560e01c908163011268"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "bsc_0x7bacb1c805cbbf7c4f74556a4b34fde7793d0887.sol",
+      "project": "OpenLeverage",
+      "chain": "bsc",
+      "rpc_endpoint": "https://bsc-mainnet.public.blastapi.io",
+      "observed_at_utc": "2026-12-06T05:01:48Z",
+      "block_number": 32820951,
+      "block_hex": "0x1f4ced7",
+      "relation_kind": "custom_implementation_getter_proxy",
+      "entrypoint_address": "0x7bacb1c805cbbf7c4f74556a4b34fde7793d0887",
+      "expected_source_address": "0x3d11015d9044cabbb2504448e37f20d0d56e36f8",
+      "resolved_address": "0x3d11015d9044cabbb2504448e37f20d0d56e36f8",
+      "binding_match": true,
+      "implementation_code": {
+        "address": "0x3d11015d9044cabbb2504448e37f20d0d56e36f8",
+        "length_bytes": 9959,
+        "sha256": "35ebbb99b2acab11a700d9382a291c42b5db488cc215846528267bbda4696992"
+      },
+      "envelopes": [
+        {
+          "step": "proxy_implementation_getter",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "eth_call",
+            "params": [
+              {
+                "to": "0x7bacb1c805cbbf7c4f74556a4b34fde7793d0887",
+                "data": "0x5c60da1b"
+              },
+              "0x1f4ced7"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": "0x0000000000000000000000003d11015d9044cabbb2504448e37f20d0d56e36f8"
+          }
+        },
+        {
+          "step": "implementation_code",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "eth_getCode",
+            "params": [
+              "0x3d11015d9044cabbb2504448e37f20d0d56e36f8",
+              "0x1f4ced7"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "result_summary": {
+              "code_length_bytes": 9959,
+              "code_sha256": "35ebbb99b2acab11a700d9382a291c42b5db488cc215846528267bbda4696992",
+              "code_prefix_hex": "0x6080604052600436106101815760003560e01c8063a461ae17116100d1578063"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "bsc_0xa386f30853a7eb7e6a25ec8389337a5c6973421d.sol",
+      "project": "Paraluni",
+      "chain": "bsc",
+      "rpc_endpoint": "https://bsc-mainnet.public.blastapi.io",
+      "observed_at_utc": "2026-12-06T05:01:54Z",
+      "block_number": 16008280,
+      "block_hex": "0xf44458",
+      "relation_kind": "custom_implementation_getter_proxy",
+      "entrypoint_address": "0x633fa755a83b015cccdc451f82c57ea0bd32b4b4",
+      "expected_source_address": "0xa386f30853a7eb7e6a25ec8389337a5c6973421d",
+      "resolved_address": "0xa386f30853a7eb7e6a25ec8389337a5c6973421d",
+      "binding_match": true,
+      "implementation_code": {
+        "address": "0xa386f30853a7eb7e6a25ec8389337a5c6973421d",
+        "length_bytes": 23894,
+        "sha256": "e8f72cfa0dd02a7c1fabd5e8144402acb8eef4b14a90205b714acbf9001069cf"
+      },
+      "envelopes": [
+        {
+          "step": "proxy_implementation_getter",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "eth_call",
+            "params": [
+              {
+                "to": "0x633fa755a83b015cccdc451f82c57ea0bd32b4b4",
+                "data": "0x5c60da1b"
+              },
+              "0xf44458"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": "0x000000000000000000000000a386f30853a7eb7e6a25ec8389337a5c6973421d"
+          }
+        },
+        {
+          "step": "implementation_code",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "eth_getCode",
+            "params": [
+              "0xa386f30853a7eb7e6a25ec8389337a5c6973421d",
+              "0xf44458"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "result_summary": {
+              "code_length_bytes": 23894,
+              "code_sha256": "e8f72cfa0dd02a7c1fabd5e8144402acb8eef4b14a90205b714acbf9001069cf",
+              "code_prefix_hex": "0x6080604052600436106103c35760003560e01c806362af4c5e116101f2578063"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "bsc_0xd511096a73292a7419a94354d4c1c73e8a3cd851.sol",
+      "project": "wKeyDao",
+      "chain": "bsc",
+      "rpc_endpoint": "https://bsc-mainnet.public.blastapi.io",
+      "observed_at_utc": "2026-12-06T05:01:55Z",
+      "block_number": 47469059,
+      "block_hex": "0x2d45203",
+      "relation_kind": "eip1967_proxy_to_implementation",
+      "entrypoint_address": "0xd511096a73292a7419a94354d4c1c73e8a3cd851",
+      "storage_slot": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+      "expected_source_address": "0xc39c54868a4f842b02a99339f4a57a44efc310b8",
+      "resolved_address": "0xc39c54868a4f842b02a99339f4a57a44efc310b8",
+      "binding_match": true,
+      "implementation_code": {
+        "address": "0xc39c54868a4f842b02a99339f4a57a44efc310b8",
+        "length_bytes": 8640,
+        "sha256": "6a71597d1233e4f56e794badfce3cd96a6f3c3ca5a131e85655e099f4b0bc226"
+      },
+      "envelopes": [
+        {
+          "step": "proxy_storage_slot",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "eth_getStorageAt",
+            "params": [
+              "0xd511096a73292a7419a94354d4c1c73e8a3cd851",
+              "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+              "0x2d45203"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": "0x000000000000000000000000c39c54868a4f842b02a99339f4a57a44efc310b8"
+          }
+        },
+        {
+          "step": "implementation_code",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "eth_getCode",
+            "params": [
+              "0xc39c54868a4f842b02a99339f4a57a44efc310b8",
+              "0x2d45203"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "result_summary": {
+              "code_length_bytes": 8640,
+              "code_sha256": "6a71597d1233e4f56e794badfce3cd96a6f3c3ca5a131e85655e099f4b0bc226",
+              "code_prefix_hex": "0x608060405234801561001057600080fd5b50600436106101d95760003560e01c"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "eth_0x1ee09a2caa0813a5183f90f5a6d0e4871f4c6002.sol",
+      "project": "ZkLinkNova",
+      "chain": "eth",
+      "rpc_endpoint": "https://eth.drpc.org",
+      "observed_at_utc": "2026-12-06T05:01:57Z",
+      "block_number": 26294187,
+      "block_hex": "0x19137ab",
+      "relation_kind": "eip1967_proxy_to_implementation",
+      "entrypoint_address": "0x1ee09a2caa0813a5183f90f5a6d0e4871f4c6002",
+      "storage_slot": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+      "expected_source_address": "0x7a0bb4805ecb7fd3c8dabbe4afa0e91cb1761e34",
+      "resolved_address": "0x7a0bb4805ecb7fd3c8dabbe4afa0e91cb1761e34",
+      "binding_match": true,
+      "implementation_code": {
+        "address": "0x7a0bb4805ecb7fd3c8dabbe4afa0e91cb1761e34",
+        "length_bytes": 9495,
+        "sha256": "bc250006e1d3abef9629288b0278777ee95db9358a0dd522b56a89bc0dcea3b8"
+      },
+      "envelopes": [
+        {
+          "step": "proxy_storage_slot",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "eth_getStorageAt",
+            "params": [
+              "0x1ee09a2caa0813a5183f90f5a6d0e4871f4c6002",
+              "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+              "0x19137ab"
+            ]
+          },
+          "response": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": "0x0000000000000000000000007a0bb4805ecb7fd3c8dabbe4afa0e91cb1761e34"
+          }
+        },
+        {
+          "step": "implementation_code",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "eth_getCode",
+            "params": [
+              "0x7a0bb4805ecb7fd3c8dabbe4afa0e91cb1761e34",
+              "0x19137ab"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "result_summary": {
+              "code_length_bytes": 9495,
+              "code_sha256": "bc250006e1d3abef9629288b0278777ee95db9358a0dd522b56a89bc0dcea3b8",
+              "code_prefix_hex": "0x60806040526004361015610011575f80fd5b5f803560e01c806304291b561461"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "eth_0x2a2b195558cf89aa617979ce28880bbf7e17bc45.sol",
+      "project": "DEPUSDT_LEVUSDC",
+      "chain": "eth",
+      "rpc_endpoint": "https://eth.drpc.org",
+      "observed_at_utc": "2026-12-06T05:02:04Z",
+      "block_number": 17484161,
+      "block_hex": "0x10ac981",
+      "relation_kind": "eip1967_proxy_to_implementation",
+      "entrypoint_address": "0x2a2b195558cf89aa617979ce28880bbf7e17bc45",
+      "storage_slot": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+      "expected_source_address": "0x27c55a6bd85e79c70c9b2caa003d55a2ece01565",
+      "resolved_address": "0x27c55a6bd85e79c70c9b2caa003d55a2ece01565",
+      "binding_match": true,
+      "implementation_code": {
+        "address": "0x27c55a6bd85e79c70c9b2caa003d55a2ece01565",
+        "length_bytes": 20840,
+        "sha256": "48424166f34789d5bdae7e309b3acd4433f4d9e42893959604f2d7391927d78f"
+      },
+      "envelopes": [
+        {
+          "step": "proxy_storage_slot",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "eth_getStorageAt",
+            "params": [
+              "0x2a2b195558cf89aa617979ce28880bbf7e17bc45",
+              "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+              "0x10ac981"
+            ]
+          },
+          "response": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": "0x00000000000000000000000027c55a6bd85e79c70c9b2caa003d55a2ece01565"
+          }
+        },
+        {
+          "step": "implementation_code",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "eth_getCode",
+            "params": [
+              "0x27c55a6bd85e79c70c9b2caa003d55a2ece01565",
+              "0x10ac981"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "result_summary": {
+              "code_length_bytes": 20840,
+              "code_sha256": "48424166f34789d5bdae7e309b3acd4433f4d9e42893959604f2d7391927d78f",
+              "code_prefix_hex": "0x608060405234801561001057600080fd5b50600436106103995760003560e01c"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "eth_0x2c7112245fc4af701ebf90399264a7e89205dad4.sol",
+      "project": "FILX DN404",
+      "chain": "eth",
+      "rpc_endpoint": "https://eth.drpc.org",
+      "observed_at_utc": "2026-12-06T05:02:20Z",
+      "block_number": 19196685,
+      "block_hex": "0x124eb0d",
+      "relation_kind": "eip1967_proxy_to_implementation",
+      "entrypoint_address": "0x2c7112245fc4af701ebf90399264a7e89205dad4",
+      "storage_slot": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+      "expected_source_address": "0xe58acb560fc33e283ab70c700a0f2eed0e333e0a",
+      "resolved_address": "0xe58acb560fc33e283ab70c700a0f2eed0e333e0a",
+      "binding_match": true,
+      "implementation_code": {
+        "address": "0xe58acb560fc33e283ab70c700a0f2eed0e333e0a",
+        "length_bytes": 17660,
+        "sha256": "e0d39c65066916bee0d02a5553c2397df447347c462c657465bfe7b11e1a0d70"
+      },
+      "envelopes": [
+        {
+          "step": "proxy_storage_slot",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "eth_getStorageAt",
+            "params": [
+              "0x2c7112245fc4af701ebf90399264a7e89205dad4",
+              "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+              "0x124eb0d"
+            ]
+          },
+          "response": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": "0x000000000000000000000000e58acb560fc33e283ab70c700a0f2eed0e333e0a"
+          }
+        },
+        {
+          "step": "implementation_code",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "eth_getCode",
+            "params": [
+              "0xe58acb560fc33e283ab70c700a0f2eed0e333e0a",
+              "0x124eb0d"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "result_summary": {
+              "code_length_bytes": 17660,
+              "code_sha256": "e0d39c65066916bee0d02a5553c2397df447347c462c657465bfe7b11e1a0d70",
+              "code_prefix_hex": "0x608060405234801561001057600080fd5b50600436106101cf5760003560e01c"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "eth_0x33e690aea97e4ef25f0d140f1bf044d663091daf.sol",
+      "project": "Dexible",
+      "chain": "eth",
+      "rpc_endpoint": "https://eth.drpc.org",
+      "observed_at_utc": "2026-12-06T05:02:22Z",
+      "block_number": 16646022,
+      "block_hex": "0xfdff86",
+      "relation_kind": "custom_slot_proxy_to_implementation",
+      "entrypoint_address": "0xde62e1b0edaa55aac5ffbe21984d321706418024",
+      "storage_slot": "0x21b00fb42ba9970a2143fc9fb216ce19c58db008c8d83ff3a715bbc79598d7f0",
+      "expected_source_address": "0x33e690aea97e4ef25f0d140f1bf044d663091daf",
+      "resolved_address": "0x33e690aea97e4ef25f0d140f1bf044d663091daf",
+      "binding_match": true,
+      "implementation_code": {
+        "address": "0x33e690aea97e4ef25f0d140f1bf044d663091daf",
+        "length_bytes": 18475,
+        "sha256": "efa889c201d7a0ffd04b9b2fda57ca6e5be9b58f249fa35e72fcbf53ffac6c40"
+      },
+      "envelopes": [
+        {
+          "step": "proxy_storage_slot",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "eth_getStorageAt",
+            "params": [
+              "0xde62e1b0edaa55aac5ffbe21984d321706418024",
+              "0x21b00fb42ba9970a2143fc9fb216ce19c58db008c8d83ff3a715bbc79598d7f0",
+              "0xfdff86"
+            ]
+          },
+          "response": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": "0x000000000000000000093a8033e690aea97e4ef25f0d140f1bf044d663091daf"
+          }
+        },
+        {
+          "step": "implementation_code",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "eth_getCode",
+            "params": [
+              "0x33e690aea97e4ef25f0d140f1bf044d663091daf",
+              "0xfdff86"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "result_summary": {
+              "code_length_bytes": 18475,
+              "code_sha256": "efa889c201d7a0ffd04b9b2fda57ca6e5be9b58f249fa35e72fcbf53ffac6c40",
+              "code_prefix_hex": "0x60806040526004361061017b5760003560e01c806376a13636116100cc578063"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "eth_0x3541499cda8ca51b24724bb8e7ce569727406e04.sol",
+      "project": "BBT Token",
+      "chain": "eth",
+      "rpc_endpoint": "https://eth.drpc.org",
+      "observed_at_utc": "2026-12-06T05:02:25Z",
+      "block_number": 19417822,
+      "block_hex": "0x1284ade",
+      "relation_kind": "eip1967_proxy_to_implementation",
+      "entrypoint_address": "0x3541499cda8ca51b24724bb8e7ce569727406e04",
+      "storage_slot": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+      "expected_source_address": "0x74463ed91bfa45bca06d59e8b383a89709842f69",
+      "resolved_address": "0x74463ed91bfa45bca06d59e8b383a89709842f69",
+      "binding_match": true,
+      "implementation_code": {
+        "address": "0x74463ed91bfa45bca06d59e8b383a89709842f69",
+        "length_bytes": 4253,
+        "sha256": "42c10b06974cb216b4c3906085ee471517c24df297140b6fa778f34a72a36db3"
+      },
+      "envelopes": [
+        {
+          "step": "proxy_storage_slot",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "eth_getStorageAt",
+            "params": [
+              "0x3541499cda8ca51b24724bb8e7ce569727406e04",
+              "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+              "0x1284ade"
+            ]
+          },
+          "response": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": "0x00000000000000000000000074463ed91bfa45bca06d59e8b383a89709842f69"
+          }
+        },
+        {
+          "step": "implementation_code",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "eth_getCode",
+            "params": [
+              "0x74463ed91bfa45bca06d59e8b383a89709842f69",
+              "0x1284ade"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "result_summary": {
+              "code_length_bytes": 4253,
+              "code_sha256": "42c10b06974cb216b4c3906085ee471517c24df297140b6fa778f34a72a36db3",
+              "code_prefix_hex": "0x608060405234801561001057600080fd5b50600436106101005760003560e01c"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "eth_0xff1f2b4adb9df6fc8eafecdcbf96a2b351680455.sol",
+      "project": "Aztec Connect",
+      "chain": "eth",
+      "rpc_endpoint": "https://eth.drpc.org",
+      "observed_at_utc": "2026-12-06T05:02:26Z",
+      "block_number": 25300000,
+      "block_hex": "0x1820c20",
+      "relation_kind": "eip1967_proxy_to_implementation",
+      "entrypoint_address": "0xff1f2b4adb9df6fc8eafecdcbf96a2b351680455",
+      "storage_slot": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+      "expected_source_address": "0x7d657ddcf7e2a5fd118dc8a6ddc3dc308adc2728",
+      "resolved_address": "0x7d657ddcf7e2a5fd118dc8a6ddc3dc308adc2728",
+      "binding_match": true,
+      "implementation_code": {
+        "address": "0x7d657ddcf7e2a5fd118dc8a6ddc3dc308adc2728",
+        "length_bytes": 23599,
+        "sha256": "f96650ddaae6d72d22ebcbe9f4645df1aa8da6326c87727947a9129e9ac602ff"
+      },
+      "envelopes": [
+        {
+          "step": "proxy_storage_slot",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "eth_getStorageAt",
+            "params": [
+              "0xff1f2b4adb9df6fc8eafecdcbf96a2b351680455",
+              "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+              "0x1820c20"
+            ]
+          },
+          "response": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": "0x0000000000000000000000007d657ddcf7e2a5fd118dc8a6ddc3dc308adc2728"
+          }
+        },
+        {
+          "step": "implementation_code",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "eth_getCode",
+            "params": [
+              "0x7d657ddcf7e2a5fd118dc8a6ddc3dc308adc2728",
+              "0x1820c20"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "result_summary": {
+              "code_length_bytes": 23599,
+              "code_sha256": "f96650ddaae6d72d22ebcbe9f4645df1aa8da6326c87727947a9129e9ac602ff",
+              "code_prefix_hex": "0x6080604052600436106103975760003560e01c80638666c0a9116101dc578063"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "poly_0x5d53c9f5017198333c625840306d7544516618e4.sol",
+      "project": "FireBirdPair",
+      "chain": "poly",
+      "rpc_endpoint": "https://polygon.drpc.org",
+      "observed_at_utc": "2026-12-06T05:02:27Z",
+      "block_number": 48149137,
+      "block_hex": "0x2deb291",
+      "relation_kind": "custom_implementation_getter_proxy",
+      "entrypoint_address": "0x5d53c9f5017198333c625840306d7544516618e4",
+      "expected_source_address": "0xd01224268a0f2ff5659a14af96051701070a1211",
+      "resolved_address": "0xd01224268a0f2ff5659a14af96051701070a1211",
+      "binding_match": true,
+      "implementation_code": {
+        "address": "0xd01224268a0f2ff5659a14af96051701070a1211",
+        "length_bytes": 23042,
+        "sha256": "e491c57e540617d1d7a306d95638c70b3e2167c07bc6fcb6a573e573816c6792"
+      },
+      "envelopes": [
+        {
+          "step": "proxy_implementation_getter",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "eth_call",
+            "params": [
+              {
+                "to": "0x5d53c9f5017198333c625840306d7544516618e4",
+                "data": "0x5c60da1b"
+              },
+              "0x2deb291"
+            ]
+          },
+          "response": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": "0x000000000000000000000000d01224268a0f2ff5659a14af96051701070a1211"
+          }
+        },
+        {
+          "step": "implementation_code",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "eth_getCode",
+            "params": [
+              "0xd01224268a0f2ff5659a14af96051701070a1211",
+              "0x2deb291"
+            ]
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "result_summary": {
+              "code_length_bytes": 23042,
+              "code_sha256": "e491c57e540617d1d7a306d95638c70b3e2167c07bc6fcb6a573e573816c6792",
+              "code_prefix_hex": "0x6080604052600436106104985760003560e01c80637e8fa56c11610260578063"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
