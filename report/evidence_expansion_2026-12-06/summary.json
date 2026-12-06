@@ -5,7 +5,9 @@
   "inputs_file": "report/evidence_expansion_2026-12-06/inputs.json.gz",
   "inputs_sha256": "b9482532c69fd3f4ab7a8d057f77b9bd0a9467fb749b5ed8c6c854a761f0d80e",
   "decisions_file": "labels/expansion_review_2026-12-06.json",
-  "decisions_sha256": "0916d0a04755fcd5807656ff8faa0ae686d1bf08a0d88e6ac136898eb3dcc0fd",
+  "decisions_sha256": "deaeaf8627074549c2917f1ec5ba25006f7ac688ae2700e5a3ffb7a407bfc691",
+  "taxonomy_policy_file": "labels/expansion_taxonomy_policy_2026-12-06.json",
+  "taxonomy_policy_sha256": "1dcb52208c354ff27eb8c02c611ad28d3616ecd95a3ec8981b1d614d73463058",
   "summary": {
     "all_package_identities": 313,
     "additional_scope": 251,
@@ -17,7 +19,7 @@
     "source_snapshot_integrity_checked": 313,
     "semantically_reviewed_additional": 15,
     "additional_proposed": 11,
-    "proposed_label_positions": 23,
+    "proposed_label_positions": 24,
     "sections": {
       "awaiting_static_review": 195,
       "excluded_reference": 7,

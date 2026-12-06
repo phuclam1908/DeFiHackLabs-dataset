@@ -128,7 +128,8 @@
       {
         "category": "reentrancy",
         "lines": [
-          421
+          421,
+          427
         ]
       }
     ]

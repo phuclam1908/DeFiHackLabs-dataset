@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "review_origin": "User-supplied independent read-only review of PR1 f0708a9d, PR2 32c3e834, PR3 9820ddd1",
+  "decisions": {
+    "spankchain": "421 -> 421,427; same PoC callback instance and delayed deletion, no source mutation.",
+    "FFIST_and_Utopia": "Retained under explicit proposed airdrop-selection-with-balance-overwrite convention; not inferred canonical DASP approval.",
+    "Parity_July_2017": "Medium confidence retained; library runtime equality remains unverified.",
+    "RedKeysGame_path": "Inherited arithmetic path remains; bad_randomness is authoritative proposed JSON category. No physical relocation during proposal.",
+    "README": "Identical combined README on both proposal branches; integration check required.",
+    "final": "Existing final.json, source snapshots, manifest and bucket assignments unchanged."
+  },
+  "human_approved": false,
+  "compile_rerun": false,
+  "exploit_replayed": false,
+  "promoted": false
+}

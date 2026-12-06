@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "project": "Parity Multisig July 2017",
+  "purpose": "Optional read-only historical library code probe requested in independent review. A nonempty code result alone would not prove compiled-runtime equality.",
+  "endpoint": "https://eth.drpc.org",
+  "request": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "eth_getCode",
+    "params": [
+      "0xa657491c1e7f16adb39b9b60e87bbb8d93988bc3",
+      "0x3db417"
+    ]
+  },
+  "observed_at_utc": "2026-12-06T03:17:01.508797+00:00",
+  "historical_library_runtime_verified": false,
+  "confidence_upgrade": false,
+  "compile_rerun": false,
+  "exploit_replayed": false,
+  "request_completed": false,
+  "error_type": "URLError",
+  "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+}

@@ -2,11 +2,23 @@
 
 Source smart contract đã verify từ Etherscan, phân tích Notion DeFi Hacks Analysis và PoC của SunWeb3Sec/DeFiHackLabs. Dữ liệu gốc có 325 dòng, 307 contract duy nhất thuộc 283 vụ; 187 dòng bị bỏ qua tương ứng 166 vụ. Lọc theo 9 loại lỗi; `short_addresses` chưa có mẫu.
 
-## Rà mở rộng evidence — 2026-12-06
+## Hồ sơ rà source–line–PoC — 2026-12-06
 
-Bảng [inventory 313 ID](report/evidence_expansion_2026-12-06/inventory.csv) phân biệt source, PoC, Notion, hồ sơ compile và phần đã rà ngữ nghĩa. Phạm vi mới là **251 ID** ngoài 55 ID ở [PR #2](https://github.com/phuclam1908/DeFiHackLabs-dataset/pull/2) và 7 reference. Số đã rà sâu, đề xuất giữ và phần còn thiếu nằm ở [summary](report/evidence_expansion_2026-12-06/summary.json); không dùng số có cache làm số đã xác minh lỗ hổng.
+Hai PR đề xuất tách khỏi GT đang dùng, cùng dựa trên baseline `1e9a20a`:
 
-Đọc [hướng dẫn review](report/evidence_expansion_2026-12-06/README.txt), [từng mẫu đã rà](report/evidence_expansion_2026-12-06/reviewed_cases.json) và [GT đề xuất mở rộng](dataset_bundles_2026-12-05/ground_truth_expansion_proposed.json). Mọi đề xuất chờ review; source, final và các bucket gốc giữ nguyên. Phiên đã dừng sau khi phát hiện quá mốc 08:00; lịch kiểm tra 10 phút chưa có coverage đầy đủ, xem [receipt thực tế](report/evidence_expansion_2026-12-06/monitoring_receipt.json). Không compile lại hoặc replay exploit.
+| Hồ sơ | Mẫu đã rà sâu | Mẫu đề xuất | Vị trí đề xuất | Chưa xuất |
+|---|---:|---:|---:|---:|
+| [PR #2: bộ 01_verified](https://github.com/phuclam1908/DeFiHackLabs-dataset/pull/2/files) | 55 | 36 | 55 | 19 |
+| [PR #3: rà mở rộng](https://github.com/phuclam1908/DeFiHackLabs-dataset/pull/3/files) | 15 | 11 | 24 | 4 |
+| Tổng ID độc lập | 70 | 47 | 79 | 23 |
+
+PR #2 có `ground_truth_proposed_36.json` và hồ sơ 55 mẫu trong `report/semantic_review_2026-12-06/`. Review đã lưu tại `report/semantic_review_2026-12-06/PR_REVIEW.md`; bốn binding còn mở không thuộc export 36 mẫu. PR #3 có `ground_truth_expansion_proposed.json`, matrix 313 ID và hồ sơ từng mẫu trong `report/evidence_expansion_2026-12-06/`. Các liên kết PR ở bảng dẫn đến file của từng nhánh, kể cả khi chỉ một PR đã được tích hợp.
+
+Cả 313 ID có PoC khớp cached Git blob; 241 ID có Notion cache. Đây là toàn vẹn snapshot, không phải 313 mẫu đã rà ngữ nghĩa. Phạm vi mở rộng còn 236/251 ID chưa rà sâu: 195 có nhãn ứng viên, 41 cần target/flattened labels. Bảy reference giữ riêng.
+
+Các đề xuất giữ đúng tên và bytes source, số dòng 1-based và schema SmartBugs; `final.json` vẫn là 33 mẫu. Root/sink, nhãn Notion gốc, PoC anchors, phản chứng và phần thiếu được ghi riêng. Chưa promote, compile lại hoặc replay exploit. FFIST/Utopia được nhận dưới quy ước đề xuất rõ ràng về predictable airdrop recipient kết hợp overwrite balance; Parity tháng 7/2017 giữ confidence medium do thiếu runtime proof của library lịch sử.
+
+Phiên rà theo lịch đã dừng. Coverage 10 phút trước đó không đầy đủ; PR #3 giữ log thật và `monitoring_receipt.json`. Các số liệu ở phần lịch sử bên dưới thuộc lần bàn giao trước.
 
 ## Lịch sử kiểm tra — 2026-12-05
 

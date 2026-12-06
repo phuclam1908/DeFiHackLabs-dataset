@@ -19,6 +19,7 @@ import runpy
 REPORT = Path("report/evidence_expansion_2026-12-06")
 INPUTS = REPORT / "inputs.json.gz"
 DECISIONS = Path("labels/expansion_review_2026-12-06.json")
+POLICY = Path("labels/expansion_taxonomy_policy_2026-12-06.json")
 BUNDLES = Path("dataset_bundles_2026-12-05")
 GT = BUNDLES / "ground_truth_expansion_proposed.json"
 DISPOSITIONS = {"proposed", "hold_binding", "hold_category", "hold_source", "hold_compile", "hold_poc_path", "reject_current_claim"}
@@ -51,7 +52,9 @@ def build(root, ledger=None):
     root = Path(root).resolve()
     snapshot = load_inputs(root)
     ledger = copy.deepcopy(ledger) if ledger is not None else json.loads((root / DECISIONS).read_text())
+    policy = json.loads((root / POLICY).read_text())
     require(ledger["human_approved"] is False, "Proposal must not claim human approval")
+    require(policy["human_approved"] is False, "Taxonomy convention is a proposal, not inferred approval")
     require(ledger["inputs_sha256"] == sha((root / INPUTS).read_bytes()), "Captured evidence changed")
     for relative, digest in snapshot["locked_baseline_inputs"].items():
         require(sha((root / relative).read_bytes()) == digest, "Baseline input changed: " + relative)
@@ -170,6 +173,17 @@ def build(root, ledger=None):
                 require(decision["source_binding"]["status"] in {"direct_static", "saved_historical_relation"}, "Unresolved source binding cannot export")
                 require(decision["category_status"] == "supported", "Unsettled category cannot export")
                 require(decision["category"] in runtime["CATEGORIES"], "Unknown proposed category")
+                if decision["category"] == "bad_randomness":
+                    instance = decision.get("randomness_instance", {})
+                    kind = instance.get("kind")
+                    require(kind in policy["bad_randomness"]["included_kinds"], "Missing/unsupported randomness instance kind")
+                    require(bool(instance.get("attacker_control")) and bool(instance.get("security_impact")), "Missing randomness control/impact evidence")
+                    selection = instance.get("selection_lines", [])
+                    require(bool(selection) and set(selection) <= set(selected), "Randomness selection lines must be exported")
+                    if kind == "predictable_airdrop_recipient_with_balance_overwrite":
+                        overwrite = instance.get("balance_overwrite_lines", [])
+                        require(bool(overwrite) and set(overwrite) <= set(selected) and instance.get("joint_root_cause") is True,
+                                "Airdrop proposal needs both selection and balance-overwrite evidence")
                 entry = {"name": meta["original_source_filename"],
                          "path": bucket + "/" + meta["contract_path"], "pragma": meta["compiler"]["version"],
                          "source": meta["expected_source"], "vulnerabilities": [{"category": decision["category"], "lines": selected}]}
@@ -201,6 +215,7 @@ def build(root, ledger=None):
     common = {"schema_version": 1, "baseline_commit": snapshot["baseline_commit"], "human_approved": False,
               "inputs_file": str(INPUTS), "inputs_sha256": sha((root / INPUTS).read_bytes()),
               "decisions_file": str(DECISIONS), "decisions_sha256": sha((root / DECISIONS).read_bytes()),
+              "taxonomy_policy_file": str(POLICY), "taxonomy_policy_sha256": sha((root / POLICY).read_bytes()),
               "summary": summary, "compile_rerun": False, "exploit_replayed": False, "promoted": False}
     out = io.StringIO(newline="")
     fields = ["sample_id", "project", "bucket", "section", "primary_source_path", "source_snapshot_hashes_match",

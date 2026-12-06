@@ -73,6 +73,14 @@ class ExpansionReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Captured evidence changed"):
             module.build(ROOT, ledger)
 
+    def test_airdrop_kind_requires_selection_and_balance_overwrite_evidence(self):
+        for project in ("FFIST", "Utopia"):
+            with self.subTest(project=project):
+                ledger, case = self.changed(project)
+                case["randomness_instance"]["balance_overwrite_lines"] = []
+                with self.assertRaisesRegex(ValueError, "both selection and balance-overwrite"):
+                    module.build(ROOT, ledger)
+
     def test_category_correction_and_baseline_separation(self):
         gt = json.loads(self.outputs[module.GT])
         redkeys = next(e for e in gt if "0x71e3056aa4985de9f5441f079e6c74454a3c95f0" in e["path"])

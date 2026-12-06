@@ -39,7 +39,16 @@
       },
       "confidence": "medium",
       "next_action": "Reviewer kiểm tra đúng source hash, root/sink và anchor PoC; duyệt hoặc sửa nhãn trong ledger trước khi promotion. Không chạy lại compile/PoC trong phạm vi này.",
-      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json."
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json.",
+      "randomness_instance": {
+        "kind": "predictable_game_outcome",
+        "selection_lines": [
+          157
+        ],
+        "balance_overwrite_lines": [],
+        "attacker_control": "Caller computes a same-transaction outcome or selects a delayed settlement time using public block inputs.",
+        "security_impact": "Attacker chooses winning bet outcome/timing before payout."
+      }
     },
     {
       "sample_id": "bsc_0x71e3056aa4985de9f5441f079e6c74454a3c95f0.sol",
@@ -82,6 +91,15 @@
         "retained": [
           "bad_randomness"
         ]
+      },
+      "randomness_instance": {
+        "kind": "predictable_game_outcome",
+        "selection_lines": [
+          212
+        ],
+        "balance_overwrite_lines": [],
+        "attacker_control": "Caller computes a same-transaction outcome or selects a delayed settlement time using public block inputs.",
+        "security_impact": "Attacker chooses winning bet outcome/timing before payout."
       }
     },
     {
@@ -119,7 +137,21 @@
       },
       "confidence": "high",
       "next_action": "Reviewer kiểm tra đúng source hash, root/sink và anchor PoC; duyệt hoặc sửa nhãn trong ledger trước khi promotion. Không chạy lại compile/PoC trong phạm vi này.",
-      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json."
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json.",
+      "randomness_instance": {
+        "kind": "predictable_airdrop_recipient_with_balance_overwrite",
+        "selection_lines": [
+          353,
+          357
+        ],
+        "balance_overwrite_lines": [
+          358
+        ],
+        "attacker_control": "Chosen transfer recipient / skim recipient lets attacker invert the public seed and target the LP address.",
+        "security_impact": "Deterministic recipient selection targets a destructive balance assignment, replacing the LP token balance with 1 before reserve sync and extraction.",
+        "joint_root_cause": true
+      },
+      "taxonomy_review_note": "Included only under the explicit proposed selection-with-overwrite profile; this is not a claim that deterministic hashing or an ordinary public transfer alone is bad randomness."
     },
     {
       "sample_id": "bsc_0xb1da08c472567eb0ec19639b1822f578d39f3333.sol",
@@ -157,7 +189,21 @@
       },
       "confidence": "high",
       "next_action": "Reviewer kiểm tra đúng source hash, root/sink và anchor PoC; duyệt hoặc sửa nhãn trong ledger trước khi promotion. Không chạy lại compile/PoC trong phạm vi này.",
-      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json."
+      "review_request": "Chờ reviewer đối chiếu riêng source hash, root/sink, controls, đường gọi PoC và category của mẫu này. Comment PR hoặc commit PR_REVIEW.md vào nhánh PR để sửa trong phiên tiếp theo. Lịch 10 phút của phiên vừa qua không có coverage đầy đủ; xem monitoring_receipt.json.",
+      "randomness_instance": {
+        "kind": "predictable_airdrop_recipient_with_balance_overwrite",
+        "selection_lines": [
+          329,
+          334
+        ],
+        "balance_overwrite_lines": [
+          335
+        ],
+        "attacker_control": "Chosen transfer recipient / skim recipient lets attacker invert the public seed and target the LP address.",
+        "security_impact": "Deterministic recipient selection targets a destructive balance assignment, replacing the LP token balance with 1 before reserve sync and extraction.",
+        "joint_root_cause": true
+      },
+      "taxonomy_review_note": "Included only under the explicit proposed selection-with-overwrite profile; this is not a claim that deterministic hashing or an ordinary public transfer alone is bad randomness."
     },
     {
       "sample_id": "bsc_0xe9c4d4f095c7943a9ef5ec01afd1385d011855a1.sol",
@@ -204,7 +250,8 @@
       "category": "reentrancy",
       "category_status": "supported",
       "proposed_lines": [
-        421
+        421,
+        427
       ],
       "root_lines": [
         421
@@ -234,7 +281,8 @@
       "related_context": [
         407
       ],
-      "secondary_condition": "Solidity 0.4.24 unchecked now + _confirmTime wraps; helper chọn max - timestamp + 1."
+      "secondary_condition": "Solidity 0.4.24 unchecked now + _confirmTime wraps; helper chọn max - timestamp + 1.",
+      "line_review_note": "Include token callback at421 and late channel deletion427, aligning CEI location coverage with the other reentrancy proposals. ETH transfer418 remains a separate sink/context, not the callback used for reentry."
     },
     {
       "sample_id": "eth_0xbec591de75b8699a3ba52f073428822d0bfc0d7e.sol",
@@ -266,7 +314,8 @@
         "status": "direct_static",
         "source_address": "0xbec591de75b8699a3ba52f073428822d0bfc0d7e",
         "fork_block": 4043799,
-        "evidence": "PoC invokes the exact source address or routes token operations through the exact address; flattened source and saved source metadata agree. No new runtime bytecode equality query."
+        "evidence": "PoC invokes the exact source address or routes token operations through the exact address; flattened source and saved source metadata agree. No new runtime bytecode equality query.",
+        "historical_library_runtime_verified": false
       },
       "confidence": "medium",
       "next_action": "Reviewer kiểm tra đúng source hash, root/sink và anchor PoC; duyệt hoặc sửa nhãn trong ledger trước khi promotion. Không chạy lại compile/PoC trong phạm vi này.",
@@ -580,5 +629,15 @@
     }
   ],
   "session_status": "stopped_after_deadline_discovery; proposals pending review",
-  "monitoring_receipt": "report/evidence_expansion_2026-12-06/monitoring_receipt.json"
+  "monitoring_receipt": "report/evidence_expansion_2026-12-06/monitoring_receipt.json",
+  "review_followup": {
+    "source": "User-supplied independent PR review of heads32c3e834 and9820ddd1",
+    "spankchain_lines": [
+      421,
+      427
+    ],
+    "taxonomy_policy_file": "labels/expansion_taxonomy_policy_2026-12-06.json",
+    "parity_runtime_status": "Not verified; medium confidence retained. Read-only probe result recorded separately.",
+    "redkeys_path": "Old arithmetic directory retained intentionally; proposed category remains bad_randomness; promotion must relocate via its reviewed workflow."
+  }
 }

@@ -90,3 +90,26 @@ khi reviewer chỉ sửa decision ledger. Các bộ cũ dùng verify.py không -
 
 Đợt đầu ưu tiên random-selection/gambling và callback/initialization có PoC
 rõ. Số đã đọc ngữ nghĩa nằm ở summary, không dùng 313 như số đã rà source sâu.
+
+FOLLOW-UP THEO INDEPENDENT REVIEW
+
+SpankChain xuất [421, 427]: token.transfer callback và late channel delete.
+Đề xuất mở rộng vẫn 11 mẫu, nay 24 vị trí; 36 mẫu PR #2 không đổi. Tổng
+hai PR là 47 ID / 79 vị trí đề xuất, chưa phải approved/final GT.
+
+Policy tại labels/expansion_taxonomy_policy_2026-12-06.json chấp nhận hai
+nhóm bad_randomness: predictable game outcome và predictable airdrop
+recipient kết hợp balance overwrite. FFIST/Utopia giữ cả selection và
+overwrite làm joint root cause; hash/XOR/public transfer riêng lẻ không đủ.
+Mỗi mẫu lưu kind, attacker control, impact và selection/overwrite lines.
+Đây là quy ước dataset đề xuất, không khẳng định phân loại DASP duy nhất;
+đánh giá chỉ RNG game có thể lọc loại airdrop bằng kind đã ghi.
+
+Parity tháng7/2017 giữ confidence medium. parity_library_probe.json ghi
+đúng kết quả probe read-only; không có runtime equality mới được xác nhận
+và không nâng confidence. RedKeys vẫn dùng category bad_randomness trong
+JSON, nhưng source giữ folder arithmetic cũ. Chỉ workflow promotion có
+review/compile receipt mới di chuyển source; proposal không tự đổi folder.
+
+README hai PR hiện giống nhau để tránh conflict khi tích hợp hai thứ tự;
+kiểm tra thực tế được ghi trong integration validation.
