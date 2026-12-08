@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-08T19:51:53.035077+00:00",
+  "scope": "Artifact reproduction and 265-ID coverage/hash validation after manual static review; not runtime vulnerability validation.",
+  "results": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "_tools/build_manual_gt_review.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.279,
+      "stdout": "{\"result\": \"passed\", \"check_only\": true, \"total_ids\": 265, \"static_supported_dataset_ids\": 114, \"not_ready_ids\": 151, \"source_claim_verdicts\": {\"confirmed\": 140, \"needs_review\": 120, \"not_actionable\": 5}, \"claim_supported_but_dataset_incomplete\": 26, \"original_final33_members\": 33, \"original_final33_static_ready\": 28, \"original_final33_not_ready\": 5, \"prior_proposed160_static_ready\": 110, \"rescued_from_nonproposed\": 4, \"prior_proposed160_not_ready\": 50, \"reviewed_category_changes\": 13, \"supported_poc_groups\": 112, \"function_or_modifier_gt_entries\": 150, \"reviewed_findings\": 116, \"formal_v2_confirmation_receipts_added\": 0, \"human_or_independent_approvals_added\": 0, \"new_compilations\": 0, \"new_exploit_replays\": 0, \"new_rpc_requests\": 0}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "_tools/build_dataset_v2.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 6.607,
+      "stdout": "{\"result\": \"passed\", \"cases\": 243, \"contracts\": 265, \"findings\": 161, \"evidence\": 1486, \"assessments\": 265, \"statement_proposed_contracts\": 160, \"statement_proposed_positions\": 328, \"root_statement_contracts\": 160, \"function_proposed_contracts\": 160, \"function_proposed_entries\": 209, \"multi_contract_or_multiple_target_groups\": 29, \"confirmed_findings\": 0, \"held_findings\": 0, \"confirmed_statement_contracts\": 0, \"historical_baseline33\": 33}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "_tools/audit_evidence_chain.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 14.075,
+      "stdout": "Auditing 1/265: GMX\nAuditing 25/265: SubQuerySettings\nAuditing 50/265: YDT\nAuditing 75/265: Chainge\nAuditing 100/265: YSDAO\nAuditing 125/265: MetaDragon\nAuditing 150/265: LQDX\nAuditing 175/265: MIM_Spell\nAuditing 200/265: BaoCommunity\nAuditing 225/265: Auctus\nAuditing 250/265: BitBay\n{\"result\": \"passed\", \"schema_version\": 1, \"scope_cases\": 265, \"scope_buckets\": [\"01_verified\", \"02_ai_labels_need_verification\", \"03_missing_evidence_manual_review\"], \"scope\": \"Notion descriptions/annotations and GitHub PoC links -> retained test -> verified source -> source location, plus source packaging/deployment/logic scope.\", \"source_snapshot\": \"report/evidence_expansion_2026-12-06/inputs.json.gz\", \"source_snapshot_sha256\": \"b9482532c69fd3f4ab7a8d057f77b9bd0a9467fb749b5ed8c6c854a761f0d80e\", \"notion_snapshot_present\": 200, \"notion_url_present\": 200, \"notion_collection_rows_checked_for_missing_links\": 734, \"cases_with_additional_collection_candidates\": 2, \"notion_location_levels\": {\"function\": 134, \"unspecified\": 82, \"statement_and_function\": 3, \"statement\": 46}, \"notion_poc_link_resolved\": 197, \"poc_integrity_passed\": 265, \"poc_paths_exist_at_live_commit\": 265, \"poc_live_blob_equals_saved\": 265, \"poc_live_commit\": \"def3b01fd63d10013dcb24da03d7ed64b19d199a\", \"poc_live_checked_at\": \"2026-12-08 18:10:34 UTC\", \"source_integrity_passed\": 265, \"cases_with_notion_images_not_inspected\": 57, \"mapping_statuses\": {\"explicit_location_not_mapped\": 5, \"function_mapping_in_target_or_base\": 103, \"no_explicit_location_in_retained_notion\": 82, \"partial_explicit_annotation_mapping\": 1, \"all_explicit_annotations_mapped\": 70, \"function_selector_needs_abi_resolution\": 1, \"function_mapping_only_in_other_owner\": 3}, \"source_layouts\": {\"multi_file\": 158, \"single_file\": 107}, \"single_file_with_multiple_contract_definitions\": 103, \"architectures\": {\"direct_target_in_current_metadata\": 216, \"proxy_or_implementation_relation_needs_historical_proof\": 19, \"historical_indirect_relation_retained\": 27, \"target_with_external_library_annotation\": 1, \"proxy_stub_without_selected_logic\": 2}, \"logic_scopes\": {\"multi_contract_logic\": 26, \"single_target_logic_in_current_static_review\": 153, \"not_established_from_retained_review\": 46, \"unresolved_vulnerable_target\": 25, \"offchain_or_privileged_key_issue\": 2, \"secondary_or_duplicate_target_needs_role_review\": 13}, \"evidence_chain_complete_at_retained_location_level\": 146, \"distinct_poc_incidents\": 243, \"incidents_with_multiple_selected_target_ids\": 14, \"in_final33\": 33, \"in_pr2_proposal36\": 36, \"notion_live_checked\": false, \"compiler_run\": false, \"exploit_replayed\": false, \"rpc_queried\": false, \"ground_truth_changed\": false, \"rules\": {\"function_is_valid_evidence\": \"A Notion statement identifying a vulnerable function is retained as function-level evidence. It is not rejected merely for being a header annotation.\", \"raw_vs_flat\": \"Raw original line/file and flattened line are distinct. External #L references retain their original file/address and are not copied blindly into flattened GT.\", \"strict_markers\": \"Unique token matches, explicit owner scope and stored reviewed exceptions are recorded separately. Ambiguous matches are not auto-labeled.\", \"source_layout\": \"Number of verified source files, not number of deployed contracts. A single .sol may contain multiple contract/library/interface declarations.\", \"logic_scope\": \"Scope of retained static assessment; ordinary token/router calls and attacker callbacks alone do not make a flaw multi-contract. Proxy/library architecture and same-incident target counts are separate fields.\", \"no_notion\": \"No retained Notion content is a coverage gap, not proof that a public page does not exist.\", \"prior_dispositions\": \"Prior reject/hold/exclusion statuses are recorded as evidence context, not newly applied GT edits. Excluded duplicate incident IDs stay visible for multi-contract assembly.\", \"chain_is_not_a_ground_truth_verdict\": \"Text evidence can map correctly while the inherited vulnerability claim is contradicted or the target is wrong. Consult description_semantics_from_prior_review and current_pr4_disposition. The complete-chain field is not a new approved dataset.\"}}\n",
+      "stderr": ""
+    }
+  ],
+  "all_passed": true,
+  "independent_artifact_checks": {
+    "ids": 265,
+    "ready_ids": 114,
+    "findings": 116,
+    "function_or_modifier_locations": 150,
+    "final33_ready": 28,
+    "unapproved_flags_preserved": true,
+    "negative_labels_absent": true,
+    "previous_source_gt_and_canonical_files_changed": []
+  },
+  "existing_tracked_files_changed": [
+    "DATASET_V2_REVIEW.md"
+  ],
+  "validated_files_sha256": {
+    "report/manual_gt_2026-12-09/CATALOG.md": "8451b14c4dabedb5c560894071f577ae9ad4abfe16fb38328e634f2124b9e2b2",
+    "report/manual_gt_2026-12-09/README.md": "ad3afbb5082eb1945d73392fcd1a718aef4d9851d0d7c86e25a6294e62e94b29",
+    "report/manual_gt_2026-12-09/cases_265.csv": "3709007e80a683454737099c2bb8e73dcea3798c22eb86bbf24329d4076a0a34",
+    "report/manual_gt_2026-12-09/component_cases.json": "b3c739f216c33588162f7992f67fd0fed32e49a98164f754eedeb23071a98c01",
+    "report/manual_gt_2026-12-09/decisions.json": "ce08a104fb299fed470876739f64c9884c29d70cc4ebce513282d38d40d8e014",
+    "report/manual_gt_2026-12-09/manifest.json": "714ed0b451e140446be9a127c4ba4c781c552e1d9663c8faaed8a2fe712c4964",
+    "report/manual_gt_2026-12-09/not_ready_151.csv": "67da8c9fcb292a53d182dd7b66890d68da9f3ab990cae05350075ffa0e16a86e",
+    "report/manual_gt_2026-12-09/ready_114.csv": "376ce6be3ee99a5a42e25412147414d0e61842db3b17c18b3c0172446d2f6159",
+    "report/manual_gt_2026-12-09/review.json": "1cc15c40cf0e9dfd74b66783ec6ab9d077174c8eb958bda2da1036c19bb8fa58",
+    "report/manual_gt_2026-12-09/review_265.xlsx": "d352c0365c5fce85cd8f8aa2b3c5278385aa251307229253d26476772f093a87",
+    "report/manual_gt_2026-12-09/reviewed_function_gt.json": "1ad292fe743f73162fa7c2004a6073f8959f2fe06474b847ad5aad205b43920a",
+    "report/manual_gt_2026-12-09/summary.json": "2905b469932e420ce9c49e65ea052e21ce7cafb1138d7b019834971bee5acda9",
+    "_tools/build_manual_gt_review.py": "e153d0f86506400efeb55ced0517cd474dc25bec8da6e7877885bd0580b91ede",
+    "DATASET_V2_REVIEW.md": "64061e4f289868529bfb40668a260cd2cf67edcda50ab1ca62517bef8927e6e0"
+  },
+  "new_compilation": false,
+  "new_rpc": false,
+  "new_exploit_replay": false,
+  "independent_review_performed": false,
+  "previous_49_unit_tests": "Not rerun: prior exporter/workflow implementation and inputs remain unchanged; see report/dataset_v2_2026-12-09/validation_results.json for that historical result."
+}

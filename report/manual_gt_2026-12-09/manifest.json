@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "summary": {
+    "total_ids": 265,
+    "static_supported_dataset_ids": 114,
+    "not_ready_ids": 151,
+    "source_claim_verdicts": {
+      "confirmed": 140,
+      "needs_review": 120,
+      "not_actionable": 5
+    },
+    "claim_supported_but_dataset_incomplete": 26,
+    "original_final33_members": 33,
+    "original_final33_static_ready": 28,
+    "original_final33_not_ready": 5,
+    "prior_proposed160_static_ready": 110,
+    "rescued_from_nonproposed": 4,
+    "prior_proposed160_not_ready": 50,
+    "reviewed_category_changes": 13,
+    "supported_poc_groups": 112,
+    "function_or_modifier_gt_entries": 150,
+    "reviewed_findings": 116,
+    "formal_v2_confirmation_receipts_added": 0,
+    "human_or_independent_approvals_added": 0,
+    "new_compilations": 0,
+    "new_exploit_replays": 0,
+    "new_rpc_requests": 0
+  },
+  "inputs_sha256": {
+    "report/evidence_chain_2026-12-09/audit.json": "b257791e2ce86da22e9077034f17603a7e06b450fc36295bdb2ba45d92a28145",
+    "report/notion_taxonomy_2026-12-06/review.json": "7c9b6bacfaf0a073482190134d1f848d8ec243282302dc50279cec2a08469ccc",
+    "report/evidence_expansion_2026-12-06/inputs.json.gz": "b9482532c69fd3f4ab7a8d057f77b9bd0a9467fb749b5ed8c6c854a761f0d80e",
+    "dataset_v2/dataset.json": "e3c6fbbd68f2d3e7e97c68c3f4f898984ae6e15409b78d1e20bb92aeb2908280",
+    "dataset_v2/policy.json": "5b237eace6630f070cdde275f9f2882db405a5238c3f26ce97d0a8e96796a072",
+    "_tools/solidity_locations.py": "23ecf097d64ae2318e2728c8a7eda96b4631c99761572d27df39af26b9155392",
+    "dataset_bundles_2026-12-05/01_verified/final.json": "6973bf2975172ebd4a2b287cb47c42ba37a42fe90dae8d1fc8d79307972a25ac",
+    "report/manual_gt_2026-12-09/decisions.json": "ce08a104fb299fed470876739f64c9884c29d70cc4ebce513282d38d40d8e014",
+    "_tools/build_manual_gt_review.py": "e153d0f86506400efeb55ced0517cd474dc25bec8da6e7877885bd0580b91ede"
+  },
+  "outputs_sha256": {
+    "report/manual_gt_2026-12-09/review.json": "1cc15c40cf0e9dfd74b66783ec6ab9d077174c8eb958bda2da1036c19bb8fa58",
+    "report/manual_gt_2026-12-09/summary.json": "2905b469932e420ce9c49e65ea052e21ce7cafb1138d7b019834971bee5acda9",
+    "report/manual_gt_2026-12-09/cases_265.csv": "3709007e80a683454737099c2bb8e73dcea3798c22eb86bbf24329d4076a0a34",
+    "report/manual_gt_2026-12-09/ready_114.csv": "376ce6be3ee99a5a42e25412147414d0e61842db3b17c18b3c0172446d2f6159",
+    "report/manual_gt_2026-12-09/not_ready_151.csv": "67da8c9fcb292a53d182dd7b66890d68da9f3ab990cae05350075ffa0e16a86e",
+    "report/manual_gt_2026-12-09/reviewed_function_gt.json": "1ad292fe743f73162fa7c2004a6073f8959f2fe06474b847ad5aad205b43920a",
+    "report/manual_gt_2026-12-09/component_cases.json": "b3c739f216c33588162f7992f67fd0fed32e49a98164f754eedeb23071a98c01",
+    "report/manual_gt_2026-12-09/review_265.xlsx": "d352c0365c5fce85cd8f8aa2b3c5278385aa251307229253d26476772f093a87",
+    "report/manual_gt_2026-12-09/CATALOG.md": "8451b14c4dabedb5c560894071f577ae9ad4abfe16fb38328e634f2124b9e2b2"
+  },
+  "all_source_hashes_verified": 265,
+  "all_poc_hashes_verified": 265,
+  "approval_receipts_modified": false,
+  "original_final33_modified": false,
+  "sources_modified": false
+}

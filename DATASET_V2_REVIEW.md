@@ -1,5 +1,7 @@
 # Dataset v2: hồ sơ vụ hack, source và ground truth để review
 
+**Cập nhật sau rà tay đủ 265 ID:** [kết quả 114 đủ checklist GT tĩnh, 151 chưa đủ](report/manual_gt_2026-12-09/README.md). Có [Excel](report/manual_gt_2026-12-09/review_265.xlsx), [danh sách 114](report/manual_gt_2026-12-09/ready_114.csv) và [GT cấp hàm đã rà](report/manual_gt_2026-12-09/reviewed_function_gt.json). Đây là lượt review của một Codex reviewer; formal v2 approval và replay vẫn chưa thực hiện. Các số 160/328 bên dưới mô tả snapshot proposal trước lượt rà này.
+
 Dataset hiện có nhiều snapshot annotation và nhiều proposal dùng policy khác nhau. PR này đưa chúng vào một cấu trúc có thể truy vết **vụ/PoC → contract/phiên bản source → finding → vị trí → bằng chứng → quyết định review**, đồng thời đóng gói bảng kiểm cho đủ 265 ID.
 
 Đây là bản **đề xuất để người dùng review**. Bộ 33 trong `final.json` và các GT/source cũ được giữ nguyên. PR này không nhận là đã chứng nhận GT cho toàn bộ 265 contract.
