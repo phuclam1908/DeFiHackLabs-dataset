@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-12-08T20:55:23.482373+00:00",
+  "evidence_local_commit": "b57674e634573d43313066104ac2b39250c6bb07",
+  "evidence_remote_commit": "d1a2a476ba855dfc833859e8b78d47a82eda0edf",
+  "checks": [
+    {
+      "command": "python3 -B _tools/build_manual_gt_review.py --check",
+      "result": "passed"
+    },
+    {
+      "command": "python3 -B _tools/build_dataset_v2.py --check",
+      "result": "passed"
+    },
+    {
+      "command": "python3 -B _tools/audit_evidence_chain.py --check",
+      "result": "passed"
+    },
+    {
+      "command": "python3 -B _tools/build_round2_gt_report.py --check",
+      "result": "passed"
+    },
+    {
+      "check": "Separate CSV/JSON/workbook totals,primary partition,hashes,pointers,GT membership/ranges,zero approvals and no protected tracked changes",
+      "result": "passed"
+    }
+  ],
+  "counts": {
+    "total_source_ids": 265,
+    "static_package_ready": 114,
+    "not_ready": 151,
+    "source_claim_unresolved": 120,
+    "source_claim_supported_conditional": 140,
+    "source_claim_supplied_claim_defeated": 5,
+    "supported_claim_but_incomplete": 26,
+    "ready_reported_incident_context": 113,
+    "ready_alert_demo": 1,
+    "ready_provisional_poc_groups": 112,
+    "all_provisional_poc_groups": 243,
+    "reviewed_findings": 116,
+    "function_or_modifier_locations": 150,
+    "function_locations": 149,
+    "modifier_locations": 1,
+    "source_hash_ok": 265,
+    "notion_present": 200,
+    "saved_compile_passed": 222,
+    "poc_retained_blob_match": 265,
+    "notion_missing": 65,
+    "notion_explicit_locator": 183,
+    "notion_present_no_explicit_locator": 17,
+    "notion_poc_retained_resolved": 197,
+    "notion_poc_reviewer_resolved": 1,
+    "notion_without_poc_link": 2,
+    "notion_images_uninspected_ids": 57,
+    "single_file": 107,
+    "multi_file": 158,
+    "single_file_with_multiple_contract_definitions": 103,
+    "recorded_component_consumer_gap": 50,
+    "static_thb_graph_ids": 2,
+    "fixture_methods_present_ids": 137,
+    "ready_fixture_methods_present_ids": 54,
+    "status_changed": 0,
+    "formal_confirmed": 0,
+    "independent_review_completed": 0,
+    "human_approved": 0,
+    "runtime_replayed": 0,
+    "statement_gt_approved_in_round2": 0,
+    "new_compilations": 0,
+    "new_rpc_requests": 0,
+    "new_exploit_executions": 0,
+    "live_notion_reads": 0
+  },
+  "manifest_sha256": "eb26399dd05967de952497d780e9839e0c18d9b7392504d40c1ffcc8f1213126",
+  "first_pass_and_canonical_source_baselines_unchanged": true,
+  "no_exploit_compiler_or_rpc_run": true,
+  "unit_tests_rerun": false,
+  "meaning": "Artifact consistency only, not validation of runtime or independent ground truth."
+}

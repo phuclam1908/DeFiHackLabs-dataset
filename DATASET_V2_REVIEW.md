@@ -1,6 +1,8 @@
 # Dataset v2: hồ sơ vụ hack, source và ground truth để review
 
-**Cập nhật sau rà tay đủ 265 ID:** [kết quả 114 đủ checklist GT tĩnh, 151 chưa đủ](report/manual_gt_2026-12-09/README.md). Có [Excel](report/manual_gt_2026-12-09/review_265.xlsx), [danh sách 114](report/manual_gt_2026-12-09/ready_114.csv) và [GT cấp hàm đã rà](report/manual_gt_2026-12-09/reviewed_function_gt.json). Đây là lượt review của một Codex reviewer; formal v2 approval và replay vẫn chưa thực hiện. Các số 160/328 bên dưới mô tả snapshot proposal trước lượt rà này.
+**Cập nhật vòng hai trên đủ 265 ID:** [báo cáo và thống kê chi tiết](report/manual_gt_round2_2026-12-09/README.md), [Excel 19 sheet](report/manual_gt_round2_2026-12-09/statistics_265.xlsx), [bảng 265 dòng](report/manual_gt_round2_2026-12-09/cases_265.csv) và [GT cấp hàm đề xuất](report/manual_gt_round2_2026-12-09/ready_function_gt.json). Giữ **114 hồ sơ GT tĩnh đề xuất / 151 chưa đủ**; **formal confirmed vẫn 0**. Vòng hai cùng Codex reviewer, không phải independent approval. 114 gồm 113 hồ sơ có reported incident context và 1 LQDX alert/demo; chưa xác minh runtime các incident này.
+
+Vòng hai đính chính giải thích timelock của DxSale, bổ sung giả định fixture LuckeyTiger, chia 151 ID thành bảy nhóm blocker chính và giữ các gap chồng lấp riêng. [Vòng một](report/manual_gt_2026-12-09/README.md) được giữ nguyên để truy vết; dùng giải thích corrected của vòng hai. Các số 160/328 bên dưới mô tả snapshot proposal trước hai lượt rà, không phải bộ GT đã duyệt.
 
 Dataset hiện có nhiều snapshot annotation và nhiều proposal dùng policy khác nhau. PR này đưa chúng vào một cấu trúc có thể truy vết **vụ/PoC → contract/phiên bản source → finding → vị trí → bằng chứng → quyết định review**, đồng thời đóng gói bảng kiểm cho đủ 265 ID.
 
