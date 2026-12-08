@@ -1,0 +1,65 @@
+{
+  "instructions": "Template only; not loaded. Copy actual generated IDs, source lines and evidence after review. Never copy false checks into a confirmed receipt.",
+  "schema_version": 1,
+  "additional_findings": [
+    {
+      "sample_id": "REPLACE_WITH_EXISTING_SAMPLE_ID",
+      "finding_key": "stable_manual_claim_name",
+      "category": "access_control",
+      "root_cause": "REPLACE_WITH_CODE_SUPPORTED_CLAIM",
+      "preconditions": "REPLACE_WITH_INCIDENT_STATE_AND_ATTACKER_CAPABILITIES",
+      "counterevidence": "REPLACE_WITH_GUARDS_AND_ALTERNATIVE_EXPLANATIONS_CHECKED",
+      "call_path": "REPLACE_WITH_SUPPORTED_ENTRY_TO_ROOT_TO_IMPACT_PATH",
+      "evidence_notes": ["REPLACE_WITH_EXACT_SOURCE_NOTION_POC_REFERENCES"],
+      "locations": [{"level": "function", "line": 1, "roles": ["root"], "scored": true}]
+    }
+  ],
+  "finding_updates": [
+    {
+      "finding_id": "REPLACE_WITH_GENERATED_FINDING_ID",
+      "preconditions": "REPLACE_WITH_ADJUDICATED_PRECONDITIONS",
+      "evidence_notes": ["REPLACE_WITH_REVIEW_EVIDENCE"],
+      "disposition": "held"
+    }
+  ],
+  "case_reviews": [
+    {
+      "case_id": "REPLACE_WITH_GENERATED_CASE_ID",
+      "reviewer": "REVIEWER_A",
+      "independent_reviewer": "REVIEWER_B",
+      "selected_tests": [],
+      "historical_blocks": [],
+      "evidence_notes": ["REPLACE_WITH_INCIDENT_IDENTITY_AND_POC_TEST_SCOPE_EVIDENCE"],
+      "checks": {"incident_identity_verified": false}
+    }
+  ],
+  "component_packages": [
+    {
+      "case_id": "REPLACE_WITH_GENERATED_CASE_ID",
+      "reviewer": "REVIEWER_A",
+      "independent_reviewer": "REVIEWER_B",
+      "evidence_notes": ["REPLACE_WITH_COMPONENT_ROLES_AND_HISTORICAL_RELATION_PROOFS"],
+      "checks": {"sources_verified": false, "historical_relationships_verified": false, "call_edges_verified": false},
+      "nodes": [
+        {
+          "node_id": "target",
+          "contract_id": "REPLACE_WITH_GENERATED_CONTRACT_VERSION_ID",
+          "chain": "eth",
+          "address": "0x1111111111111111111111111111111111111111",
+          "role": "REPLACE_WITH_COMPONENT_ROLE",
+          "source_path": "REPLACE_WITH_REPOSITORY_RELATIVE_SOURCE_PATH",
+          "source_sha256": "REPLACE_WITH_SOURCE_SHA256",
+          "evidence_refs": [{"kind": "verified_source", "path": "REPLACE_WITH_EVIDENCE_PATH", "json_pointer": null}]
+        }
+      ],
+      "edges": [
+        {
+          "from": "target",
+          "to": "REPLACE_WITH_ANOTHER_NODE_ID",
+          "call": "REPLACE_WITH_EXACT_CALL_EDGE",
+          "evidence_refs": [{"kind": "historical_relation", "path": "REPLACE_WITH_EVIDENCE_PATH", "json_pointer": "/REPLACE_WITH_POINTER"}]
+        }
+      ]
+    }
+  ]
+}

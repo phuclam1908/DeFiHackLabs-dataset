@@ -1,0 +1,1540 @@
+{
+  "status": "proposed_components_incomplete",
+  "cases": [
+    {
+      "case_id": "case_03dc331b1b3adfb9c16130a3",
+      "project_names": [
+        "GMX"
+      ],
+      "contract_ids": [
+        "arb:0x09f77e8a13de9a35a7231028187e9fd5db8a2acb:sha256:797b09f11a3df346c9df8f4a376cd220eef621a9328fd856581a39fc3f27b679",
+        "arb:0x489ee077994b6658eafa855c308275ead8097c4a:sha256:ade526e1e37bfa852858f30be6acc0bf6dfca78433b50347cf26f190eae52fdc",
+        "arb:0x75e42e6f01baf1d6022bea862a28774a9f8a4a0c:sha256:10c404bfa53a89aaf628c035acb885bd0e030b49b8802a1800e125f78a36e77e"
+      ],
+      "grouping_basis": "shared_retained_poc_path",
+      "incident_identity_verified": false,
+      "poc": {
+        "path": "src/test/2025-07/gmx_exp.sol",
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2025-07/gmx_exp.sol",
+        "sha256": "e5e92db0258766a014848c80508e6f7e456ef558b4c00d6ed76f240ee0542c30",
+        "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+        "tree_observed_at": "2026-12-08 18:10:34 UTC",
+        "exploit_replayed": false
+      },
+      "notion_urls": [
+        "https://web3sec.notion.site/38372927411381b59f90ced18915ece4"
+      ],
+      "scope": "multi_contract_candidate",
+      "component_package_complete": false,
+      "component_requirements": [
+        {
+          "sample_id": "arb_0x09f77e8a13de9a35a7231028187e9fd5db8a2acb.sol",
+          "description": "OrderBook, PositionManager và Vault phối hợp; trạng thái short-price nằm ở Vault.",
+          "status": "requires_component_and_call_edge_review"
+        },
+        {
+          "sample_id": "arb_0x489ee077994b6658eafa855c308275ead8097c4a.sol",
+          "description": "OrderBook, PositionManager và Vault phối hợp; trạng thái short-price nằm ở Vault.",
+          "status": "requires_component_and_call_edge_review"
+        },
+        {
+          "sample_id": "arb_0x75e42e6f01baf1d6022bea862a28774a9f8a4a0c.sol",
+          "description": "OrderBook, PositionManager và Vault phối hợp; trạng thái short-price nằm ở Vault.",
+          "status": "requires_component_and_call_edge_review"
+        }
+      ],
+      "call_path_assessments": [
+        {
+          "contract_id": "arb:0x09f77e8a13de9a35a7231028187e9fd5db8a2acb:sha256:797b09f11a3df346c9df8f4a376cd220eef621a9328fd856581a39fc3f27b679",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        },
+        {
+          "contract_id": "arb:0x489ee077994b6658eafa855c308275ead8097c4a:sha256:ade526e1e37bfa852858f30be6acc0bf6dfca78433b50347cf26f190eae52fdc",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        },
+        {
+          "contract_id": "arb:0x75e42e6f01baf1d6022bea862a28774a9f8a4a0c:sha256:10c404bfa53a89aaf628c035acb885bd0e030b49b8802a1800e125f78a36e77e",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        }
+      ],
+      "evidence_ids": [
+        "evidence_237adecb7758777b7f7660f4",
+        "evidence_2ede9173fbc9cbc3f020f023",
+        "evidence_5262ff2d19a0299d4970a388",
+        "evidence_6b9cedf58adf9cf90d23f686",
+        "evidence_7077c895f32d5f8cbc0a46ef",
+        "evidence_8ce85fad529adc8767568051",
+        "evidence_a338158f9d8fc5e060256daf",
+        "evidence_b154b83ed572f72494592b8a",
+        "evidence_d1f96ba1e302c5023b29695f",
+        "evidence_d934d37804946ab405520ee1",
+        "evidence_e3cc666baf9464c430786a8f",
+        "evidence_e7ba379384ceac165d23b3f5",
+        "evidence_ebfca26bc57f7646ba65a80a",
+        "evidence_ecd00619b6032e516ded0d19"
+      ],
+      "grouping_review_note": "Shared PoC is a grouping seed. A test file may cover several attacks/blocks; review case identity and component roles before splitting evaluation data."
+    },
+    {
+      "case_id": "case_08962dc3000eeeb9819e8ddf",
+      "project_names": [
+        "BabySwap"
+      ],
+      "contract_ids": [
+        "bsc:0x5c9f1a9ced41ccc5dcecda5afc317b72f1e49636:sha256:bea44e431bfb6b654577386efd680ff9a60d40af41d75ba7369a28f25b96e450"
+      ],
+      "grouping_basis": "shared_retained_poc_path",
+      "incident_identity_verified": false,
+      "poc": {
+        "path": "src/test/2022-10/BabySwap_exp.sol",
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2022-10/BabySwap_exp.sol",
+        "sha256": "16a6366093079df0ae62e56a5fe6feab735d3fc2eec4a6a61b071107a3796a69",
+        "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+        "tree_observed_at": "2026-12-08 18:10:34 UTC",
+        "exploit_replayed": false
+      },
+      "notion_urls": [
+        "https://web3sec.notion.site/1c015d69d7434649bd7bdbb8898f8d6b"
+      ],
+      "scope": "multi_contract_candidate",
+      "component_package_complete": false,
+      "component_requirements": [
+        {
+          "sample_id": "bsc_0x5c9f1a9ced41ccc5dcecda5afc317b72f1e49636.sol",
+          "description": "Phải kiểm BabySwapRouter; SwapMining có onlyRouter.",
+          "status": "requires_component_and_call_edge_review"
+        }
+      ],
+      "call_path_assessments": [
+        {
+          "contract_id": "bsc:0x5c9f1a9ced41ccc5dcecda5afc317b72f1e49636:sha256:bea44e431bfb6b654577386efd680ff9a60d40af41d75ba7369a28f25b96e450",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        }
+      ],
+      "evidence_ids": [
+        "evidence_00ddeef3ba52a8d48c6c42db",
+        "evidence_0b68d769c803cad537fa1d3f",
+        "evidence_278c14715c2f7805c67e8a20",
+        "evidence_62f8d9f9f2693656886fb923",
+        "evidence_d0831a0515cc41565fdac396",
+        "evidence_e5810c5a2cea91472df2ff2c"
+      ],
+      "grouping_review_note": "Shared PoC is a grouping seed. A test file may cover several attacks/blocks; review case identity and component roles before splitting evaluation data."
+    },
+    {
+      "case_id": "case_1231db305c0835de6c8c6ab0",
+      "project_names": [
+        "Revest Finance"
+      ],
+      "contract_ids": [
+        "eth:0x2320a28f52334d62622cc2eafa15de55f9987ed9:sha256:39d64b562e6777ce7fc4c27cca318394b43fa5cabdffe8be57cef7ee12db569d"
+      ],
+      "grouping_basis": "shared_retained_poc_path",
+      "incident_identity_verified": false,
+      "poc": {
+        "path": "src/test/2022-03/Revest_exp.sol",
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2022-03/Revest_exp.sol",
+        "sha256": "46b9e755db3871c6cbf2e2bbcaf4c47ac9170ccbc6ffc52dc548379195e141ea",
+        "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+        "tree_observed_at": "2026-12-08 18:10:34 UTC",
+        "exploit_replayed": false
+      },
+      "notion_urls": [
+        "https://web3sec.notion.site/1c972927411380049109d7cb370944ea"
+      ],
+      "scope": "multi_contract_candidate",
+      "component_package_complete": false,
+      "component_requirements": [
+        {
+          "sample_id": "eth_0x2320a28f52334d62622cc2eafa15de55f9987ed9.sol",
+          "description": "Revest và FNFTHandler chia sẻ chuỗi mint/callback và cập nhật ID.",
+          "status": "requires_component_and_call_edge_review"
+        }
+      ],
+      "call_path_assessments": [
+        {
+          "contract_id": "eth:0x2320a28f52334d62622cc2eafa15de55f9987ed9:sha256:39d64b562e6777ce7fc4c27cca318394b43fa5cabdffe8be57cef7ee12db569d",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        }
+      ],
+      "evidence_ids": [
+        "evidence_076b5abbe4d495a48083d081",
+        "evidence_1045731c086947ae6d0dd28d",
+        "evidence_6271f87cdff0c589f79e64fb",
+        "evidence_887825c3cbbe0f64c2f64660",
+        "evidence_90e29df6985a28c4b61cc41a",
+        "evidence_f3821c2048dae3b5a0d69cf7"
+      ],
+      "grouping_review_note": "Shared PoC is a grouping seed. A test file may cover several attacks/blocks; review case identity and component roles before splitting evaluation data."
+    },
+    {
+      "case_id": "case_2f13061992eacaac4de87443",
+      "project_names": [
+        "MahaLend"
+      ],
+      "contract_ids": [
+        "eth:0xfd11aba71c06061f446ade4eec057179f19c23c4:sha256:17e330c907d9d9fc50e457d050d4e5e07233c7280e255e7fb2ee26134ec411bb"
+      ],
+      "grouping_basis": "shared_retained_poc_path",
+      "incident_identity_verified": false,
+      "poc": {
+        "path": "src/test/2023-11/MahaLend_exp.sol",
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2023-11/MahaLend_exp.sol",
+        "sha256": "2d19775d4c8c6f80b6dfcba9ae511e8c3cff9e08d2f80849cccd6f28ab79c4ee",
+        "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+        "tree_observed_at": "2026-12-08 18:10:34 UTC",
+        "exploit_replayed": false
+      },
+      "notion_urls": [
+        "https://web3sec.notion.site/21200ba2e5bd46f9a117ac31dac03a0e"
+      ],
+      "scope": "multi_contract_candidate",
+      "component_package_complete": false,
+      "component_requirements": [
+        {
+          "sample_id": "eth_0xfd11aba71c06061f446ade4eec057179f19c23c4.sol",
+          "description": "Burn rounding thực thi trong AToken ngoài Pool.sol.",
+          "status": "requires_component_and_call_edge_review"
+        }
+      ],
+      "call_path_assessments": [
+        {
+          "contract_id": "eth:0xfd11aba71c06061f446ade4eec057179f19c23c4:sha256:17e330c907d9d9fc50e457d050d4e5e07233c7280e255e7fb2ee26134ec411bb",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        }
+      ],
+      "evidence_ids": [
+        "evidence_356a52aa564f11c9e45c44f0",
+        "evidence_69a6815ef02a993f515a3c02",
+        "evidence_6ce00c9d5c79671689dd23f8",
+        "evidence_907881ec4b7c8f80d2a0550b",
+        "evidence_c71a7d41cad2998814595a01",
+        "evidence_e9486e2367d6066b98a5c356"
+      ],
+      "grouping_review_note": "Shared PoC is a grouping seed. A test file may cover several attacks/blocks; review case identity and component roles before splitting evaluation data."
+    },
+    {
+      "case_id": "case_2f7664b38042cf217162d505",
+      "project_names": [
+        "BurgerSwap"
+      ],
+      "contract_ids": [
+        "bsc:0x7ac55ac530f2c29659573bde0700c6758d69e677:sha256:9fe614289e07a949cb53b6eaff057c563c1f6ca0ec08051a43ac2765cb392600",
+        "bsc:0xbf6527834dbb89cdc97a79fcd62e6c08b19f8ec0:sha256:affed22c9248a0e30988725ac3757736ca0991eeab4094bf61d14bfd016ef493"
+      ],
+      "grouping_basis": "shared_retained_poc_path",
+      "incident_identity_verified": false,
+      "poc": {
+        "path": "src/test/2021-05/BurgerSwap_exp.sol",
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2021-05/BurgerSwap_exp.sol",
+        "sha256": "49e19e7f6d6dbc5624447ea1ecf0d7c690f7cc26d38d4957153519b552006492",
+        "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+        "tree_observed_at": "2026-12-08 18:10:34 UTC",
+        "exploit_replayed": false
+      },
+      "notion_urls": [],
+      "scope": "multi_contract_candidate",
+      "component_package_complete": false,
+      "component_requirements": [
+        {
+          "sample_id": "bsc_0x7ac55ac530f2c29659573bde0700c6758d69e677.sol",
+          "description": "Platform callback cho phép đổi reserve của pool trước khi outer swap dùng amounts đã tính.",
+          "status": "requires_component_and_call_edge_review"
+        },
+        {
+          "sample_id": "bsc_0xbf6527834dbb89cdc97a79fcd62e6c08b19f8ec0.sol",
+          "description": "Platform callback cho phép đổi reserve của pool trước khi outer swap dùng amounts đã tính.",
+          "status": "requires_component_and_call_edge_review"
+        }
+      ],
+      "call_path_assessments": [
+        {
+          "contract_id": "bsc:0x7ac55ac530f2c29659573bde0700c6758d69e677:sha256:9fe614289e07a949cb53b6eaff057c563c1f6ca0ec08051a43ac2765cb392600",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        },
+        {
+          "contract_id": "bsc:0xbf6527834dbb89cdc97a79fcd62e6c08b19f8ec0:sha256:affed22c9248a0e30988725ac3757736ca0991eeab4094bf61d14bfd016ef493",
+          "text": "Exploit.pancakeCall -> DemaxPlatform.swapExactTokensForTokens (L812) -> _innerTransferFrom (L832) -> FAKE_TOKEN.transferFrom -> Exploit.enter -> DemaxPlatform.swapExactTokensForTokens -> _swap (L821)",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        }
+      ],
+      "evidence_ids": [
+        "evidence_000f8aa338f128cefc37c490",
+        "evidence_04f5d23a1f14905b4cad1b88",
+        "evidence_06c4080c799f0912c93f5bb1",
+        "evidence_282669bc688c6f72625804a2",
+        "evidence_2aa01f32df7a49c3fb2bf7c0",
+        "evidence_6a7bb08ee9e7ab8e4ad67357",
+        "evidence_c8b299f7398685be82822a8a",
+        "evidence_d5909459919da54968c68ae2",
+        "evidence_f56f999dd90e0e8cfa69598e"
+      ],
+      "grouping_review_note": "Shared PoC is a grouping seed. A test file may cover several attacks/blocks; review case identity and component roles before splitting evaluation data."
+    },
+    {
+      "case_id": "case_38cf120e5639f29455a750a9",
+      "project_names": [
+        "Raft_fi"
+      ],
+      "contract_ids": [
+        "eth:0x9ab6b21cdf116f611110b048987e58894786c244:sha256:a4fab0794f82f1dd2b14802d26e8186337b907b4b059d2230147be7c4f4e589e"
+      ],
+      "grouping_basis": "shared_retained_poc_path",
+      "incident_identity_verified": false,
+      "poc": {
+        "path": "src/test/2023-11/Raft_exp.sol",
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2023-11/Raft_exp.sol",
+        "sha256": "3f5ed219e7f2d33caf93d5c31146f09d6fafab984a7a1f1c4785f42b35fdea58",
+        "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+        "tree_observed_at": "2026-12-08 18:10:34 UTC",
+        "exploit_replayed": false
+      },
+      "notion_urls": [
+        "https://web3sec.notion.site/0ce71afa66e248ff913d94b4dc6865a3"
+      ],
+      "scope": "multi_contract_candidate",
+      "component_package_complete": false,
+      "component_requirements": [
+        {
+          "sample_id": "eth_0x9ab6b21cdf116f611110b048987e58894786c244.sol",
+          "description": "ERC20Indexable rcbETH-c được triển khai riêng với PositionManager.",
+          "status": "requires_component_and_call_edge_review"
+        }
+      ],
+      "call_path_assessments": [
+        {
+          "contract_id": "eth:0x9ab6b21cdf116f611110b048987e58894786c244:sha256:a4fab0794f82f1dd2b14802d26e8186337b907b4b059d2230147be7c4f4e589e",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        }
+      ],
+      "evidence_ids": [
+        "evidence_10ef26534d3910e87e7af1c5",
+        "evidence_1b4e64621dd22c21a942583e",
+        "evidence_548dbcc3b8b22a573d6c6f01",
+        "evidence_9df2d6526519807cc6c31326",
+        "evidence_a4fd7d0be38bb0310a3f3656",
+        "evidence_d491e670a2319079adbd2809"
+      ],
+      "grouping_review_note": "Shared PoC is a grouping seed. A test file may cover several attacks/blocks; review case identity and component roles before splitting evaluation data."
+    },
+    {
+      "case_id": "case_44d1db8a9715e7791eedfd2c",
+      "project_names": [
+        "ArcadiaFi"
+      ],
+      "contract_ids": [
+        "opt:0x13c0ef5f1996b4f119e9d6c32f5e23e8dc313109:sha256:78d0c6edf4b229d933af94b845853f0655686370cc0e7ac35188c27a96d3644e",
+        "opt:0x3ae354d7e49039ccd582f1f3c9e65034ffd17bad:sha256:78d0c6edf4b229d933af94b845853f0655686370cc0e7ac35188c27a96d3644e"
+      ],
+      "grouping_basis": "shared_retained_poc_path",
+      "incident_identity_verified": false,
+      "poc": {
+        "path": "src/test/2023-07/ArcadiaFi_exp.sol",
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2023-07/ArcadiaFi_exp.sol",
+        "sha256": "ecd73db8a518479e56104dfed840ecbb5a0e29b3cef5adaafad16e872623962d",
+        "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+        "tree_observed_at": "2026-12-08 18:10:34 UTC",
+        "exploit_replayed": false
+      },
+      "notion_urls": [
+        "https://web3sec.notion.site/f0c6e259d6744d60a011bd1f6981f5c6"
+      ],
+      "scope": "multiple_targets_scope_unresolved",
+      "component_package_complete": false,
+      "component_requirements": [],
+      "call_path_assessments": [
+        {
+          "contract_id": "opt:0x13c0ef5f1996b4f119e9d6c32f5e23e8dc313109:sha256:78d0c6edf4b229d933af94b845853f0655686370cc0e7ac35188c27a96d3644e",
+          "text": "ContractTest.WETHDrain -> Vault.vaultManagementAction -> IActionBase.executeAction -> Helper1.rekt -> LendingPool.liquidateVault -> Vault.liquidateVault",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        },
+        {
+          "contract_id": "opt:0x3ae354d7e49039ccd582f1f3c9e65034ffd17bad:sha256:78d0c6edf4b229d933af94b845853f0655686370cc0e7ac35188c27a96d3644e",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        }
+      ],
+      "evidence_ids": [
+        "evidence_39cffd5642b8652ac760d81f",
+        "evidence_4f168ce537c8b342abe85528",
+        "evidence_5b488a1513926f629c7f3e36",
+        "evidence_67240c0f8782872f1a5235a4",
+        "evidence_77fceaab6cbf1fcd1a14378c",
+        "evidence_7fad2d25195b3db41d606fa1",
+        "evidence_81dae6c95203830f124d817b",
+        "evidence_8e4c2c508e6350cbe08f83a7",
+        "evidence_b033c0f78fc5cf1bd6400e60",
+        "evidence_c92e644cc748a54bd6bc6932"
+      ],
+      "grouping_review_note": "Shared PoC is a grouping seed. A test file may cover several attacks/blocks; review case identity and component roles before splitting evaluation data."
+    },
+    {
+      "case_id": "case_4914b34be66004e842867792",
+      "project_names": [
+        "ORB"
+      ],
+      "contract_ids": [
+        "bsc:0x24b6308ab84b182d0598b73d21a42f4c2bb33c18:sha256:5581c859e694acb715d166d156a01f4e5c60da81bde345060ca49efa2603f321"
+      ],
+      "grouping_basis": "shared_retained_poc_path",
+      "incident_identity_verified": false,
+      "poc": {
+        "path": "src/test/2026-09/ORB_exp.sol",
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2026-09/ORB_exp.sol",
+        "sha256": "7c0c15c2c7a30b540bbfced8dab75124b9ac1db6e73543bc3bf73ed2058736aa",
+        "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+        "tree_observed_at": "2026-12-08 18:10:34 UTC",
+        "exploit_replayed": false
+      },
+      "notion_urls": [],
+      "scope": "multi_contract_candidate",
+      "component_package_complete": false,
+      "component_requirements": [
+        {
+          "sample_id": "bsc_0x24b6308ab84b182d0598b73d21a42f4c2bb33c18.sol",
+          "description": "ORBCore callback trước Token.burnLP; trạng thái pool/token nằm ở contract khác.",
+          "status": "requires_component_and_call_edge_review"
+        }
+      ],
+      "call_path_assessments": [
+        {
+          "contract_id": "bsc:0x24b6308ab84b182d0598b73d21a42f4c2bb33c18:sha256:5581c859e694acb715d166d156a01f4e5c60da81bde345060ca49efa2603f321",
+          "text": "ORBToken.receive -> ORBCore.addPoolAndSell(account) [L510] -> _sellToken(account, sellTokenAmount) [L520, L671] -> attacker.receive() reenters -> unwinds into IToken(Token_Address).burnLP(sellBurnTax) [L674]",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        }
+      ],
+      "evidence_ids": [
+        "evidence_05fa4495ce3b0406e1cdbebc",
+        "evidence_9cfc22d286ef4fdfcb10e23f",
+        "evidence_cde0dd98b28ef40af9c0901e",
+        "evidence_ce665219287fbb0fbde10a1b",
+        "evidence_d800f5e90fc7573e0869bfed"
+      ],
+      "grouping_review_note": "Shared PoC is a grouping seed. A test file may cover several attacks/blocks; review case identity and component roles before splitting evaluation data."
+    },
+    {
+      "case_id": "case_50be2101a2d1446b38e1c8d5",
+      "project_names": [
+        "Orion Protocol"
+      ],
+      "contract_ids": [
+        "eth:0x420a50a62b17c18b36c64478784536ba980feac8:sha256:e1613fbd907be5f06e6b90b1c183f203f25121a88a7c42d302198b0fe78d364b"
+      ],
+      "grouping_basis": "shared_retained_poc_path",
+      "incident_identity_verified": false,
+      "poc": {
+        "path": "src/test/2023-02/Orion_exp.sol",
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2023-02/Orion_exp.sol",
+        "sha256": "4a140cf34f463f0fff93dbcc21c2e980393c41af203323887e025d4e2763ab6b",
+        "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+        "tree_observed_at": "2026-12-08 18:10:34 UTC",
+        "exploit_replayed": false
+      },
+      "notion_urls": [
+        "https://web3sec.notion.site/0102b3104d52439a93de79ea722d55c0"
+      ],
+      "scope": "multi_contract_candidate",
+      "component_package_complete": false,
+      "component_requirements": [
+        {
+          "sample_id": "eth_0x420a50a62b17c18b36c64478784536ba980feac8.sol",
+          "description": "Exchange gọi module swap; callback reenter depositAsset của Exchange.",
+          "status": "requires_component_and_call_edge_review"
+        }
+      ],
+      "call_path_assessments": [
+        {
+          "contract_id": "eth:0x420a50a62b17c18b36c64478784536ba980feac8:sha256:e1613fbd907be5f06e6b90b1c183f203f25121a88a7c42d302198b0fe78d364b",
+          "text": "Exchange.swapThroughOrionPool → module._doSwapTokens → ATK.transfer → depositAsset",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        }
+      ],
+      "evidence_ids": [
+        "evidence_1b8817dfd70d400442d10bd6",
+        "evidence_21756ffd0e120b18864e25e6",
+        "evidence_880e2e29eb86df2d3cf1deb8",
+        "evidence_ce319ef0154ec47e83b6f7d9",
+        "evidence_d5574ed673dfce1d2fbf22fd",
+        "evidence_e93bb9921956e6b56101ef66"
+      ],
+      "grouping_review_note": "Shared PoC is a grouping seed. A test file may cover several attacks/blocks; review case identity and component roles before splitting evaluation data."
+    },
+    {
+      "case_id": "case_5b8f91349a67e374e798abbb",
+      "project_names": [
+        "Thunder Brawl"
+      ],
+      "contract_ids": [
+        "bsc:0x72e901f1bb2bfa2339326dfb90c5cec911e2ba3c:sha256:35d5aaf1f65f461fa2dccfab856d03bb4db30a97ac3146cbe79c86b8aecce747",
+        "bsc:0xae191ca19f0f8e21d754c6cab99107ed62b6fe53:sha256:ddf18ff2c18a83a86a205f0bda82fe8405958654a3741cd3b2a3d64df856a8b0"
+      ],
+      "grouping_basis": "shared_retained_poc_path",
+      "incident_identity_verified": false,
+      "poc": {
+        "path": "src/test/2022-09/THB_exp.sol",
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2022-09/THB_exp.sol",
+        "sha256": "2bec26f07f8c44495bb01784047157dd5a6dbc865030a2e7a77c122cfd24087b",
+        "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+        "tree_observed_at": "2026-12-08 18:10:34 UTC",
+        "exploit_replayed": false
+      },
+      "notion_urls": [
+        "https://web3sec.notion.site/2e3de6dc99254ec4a52bbcdf9abc27cf"
+      ],
+      "scope": "multiple_targets_scope_unresolved",
+      "component_package_complete": false,
+      "component_requirements": [],
+      "call_path_assessments": [
+        {
+          "contract_id": "bsc:0x72e901f1bb2bfa2339326dfb90c5cec911e2ba3c:sha256:35d5aaf1f65f461fa2dccfab856d03bb4db30a97ac3146cbe79c86b8aecce747",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        },
+        {
+          "contract_id": "bsc:0xae191ca19f0f8e21d754c6cab99107ed62b6fe53:sha256:ddf18ff2c18a83a86a205f0bda82fe8405958654a3741cd3b2a3d64df856a8b0",
+          "text": "claimReward → sendReward → NFT callback → claimReward",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        }
+      ],
+      "evidence_ids": [
+        "evidence_0b6f83085377993bfcd5093a",
+        "evidence_139c84e737bc86f66acacbdb",
+        "evidence_24c050306e85aebec2dc25f9",
+        "evidence_41334399f2ac8863509833d0",
+        "evidence_520dcc971ba52ad29d0d3907",
+        "evidence_5c7a183d2002b2475396c1cc",
+        "evidence_6c3b2badaf031e87dca95edd",
+        "evidence_7eef294853b57fd00284484a",
+        "evidence_9965f521a3c4f22cff03843f",
+        "evidence_be0583bb90698b60a38b26d5"
+      ],
+      "grouping_review_note": "Shared PoC is a grouping seed. A test file may cover several attacks/blocks; review case identity and component roles before splitting evaluation data."
+    },
+    {
+      "case_id": "case_5c18d8965899c92f57009285",
+      "project_names": [
+        "SubQuerySettings"
+      ],
+      "contract_ids": [
+        "base:0x7a68b10eb116a8b71a9b6f77b32b47eb591b6ded:sha256:257124c0c66d9d538b9fef14a5f903234d5a5755bd8e6522654e13a559956364",
+        "base:0xf282737992da4217bf5f8b6ae621181e84d7d3b9:sha256:81bc0efd9f27f0a6ae3f1b256c5ac2bbb1992859327fcb7e0f7048231e2dd3dc"
+      ],
+      "grouping_basis": "shared_retained_poc_path",
+      "incident_identity_verified": false,
+      "poc": {
+        "path": "src/test/2026-04/SubQuerySettings_exp.sol",
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2026-04/SubQuerySettings_exp.sol",
+        "sha256": "226dbd67169eb400eebc60ea0844c49d267420b9d39eb147d9d191e656bdf2ec",
+        "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+        "tree_observed_at": "2026-12-08 18:10:34 UTC",
+        "exploit_replayed": false
+      },
+      "notion_urls": [],
+      "scope": "multiple_targets_scope_unresolved",
+      "component_package_complete": false,
+      "component_requirements": [],
+      "call_path_assessments": [
+        {
+          "contract_id": "base:0x7a68b10eb116a8b71a9b6f77b32b47eb591b6ded:sha256:257124c0c66d9d538b9fef14a5f903234d5a5755bd8e6522654e13a559956364",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        },
+        {
+          "contract_id": "base:0xf282737992da4217bf5f8b6ae621181e84d7d3b9:sha256:81bc0efd9f27f0a6ae3f1b256c5ac2bbb1992859327fcb7e0f7048231e2dd3dc",
+          "text": "setBatchAddress -> contractAddresses[_sq[i]] = _address[i]",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        }
+      ],
+      "evidence_ids": [
+        "evidence_0e485f2e30122180cfdb8e7a",
+        "evidence_4726ede4596f2ac445102b89",
+        "evidence_74db29f5b90d43902020366e",
+        "evidence_80b82f1494d6f9985fb2a91d",
+        "evidence_83cda0229a0ca86b058b543e",
+        "evidence_8a529e7ba2fa5306fa44ed42",
+        "evidence_915a771d8fc5372b10d8ee39",
+        "evidence_ec585d9148df72e38bda7b13",
+        "evidence_f72b1beaf96cc015f2bf6cab"
+      ],
+      "grouping_review_note": "Shared PoC is a grouping seed. A test file may cover several attacks/blocks; review case identity and component roles before splitting evaluation data."
+    },
+    {
+      "case_id": "case_8c15b2de522258e1db830ee1",
+      "project_names": [
+        "WaleCoin"
+      ],
+      "contract_ids": [
+        "bsc:0x67cea5e25903c3022ebaf99e67e1898f1de6a75e:sha256:fb645b3c776aea7fde759bc0b85100cc8829dc84c4c8e0d302ff4383d27084f0",
+        "bsc:0x904d8c8ac825b70ce893cfdb133899d21e10e8b7:sha256:fb645b3c776aea7fde759bc0b85100cc8829dc84c4c8e0d302ff4383d27084f0"
+      ],
+      "grouping_basis": "shared_retained_poc_path",
+      "incident_identity_verified": false,
+      "poc": {
+        "path": "src/test/2025-06/WaleCoin_exp.sol",
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2025-06/WaleCoin_exp.sol",
+        "sha256": "495f5347eb357d61ee2db7f2cb0d4b13ae0705c68cbdb1d33f904cd815de4b1a",
+        "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+        "tree_observed_at": "2026-12-08 18:10:34 UTC",
+        "exploit_replayed": false
+      },
+      "notion_urls": [],
+      "scope": "multiple_targets_scope_unresolved",
+      "component_package_complete": false,
+      "component_requirements": [],
+      "call_path_assessments": [
+        {
+          "contract_id": "bsc:0x67cea5e25903c3022ebaf99e67e1898f1de6a75e:sha256:fb645b3c776aea7fde759bc0b85100cc8829dc84c4c8e0d302ff4383d27084f0",
+          "text": "WaleCoinAttack.execute -> RewardsChain.initialize (L479, L502) -> RewardsChain.triggerZeusBuyback -> buyTokens -> router.swapExactETHForTokensSupportingFeeOnTransferTokens (L710)",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        },
+        {
+          "contract_id": "bsc:0x904d8c8ac825b70ce893cfdb133899d21e10e8b7:sha256:fb645b3c776aea7fde759bc0b85100cc8829dc84c4c8e0d302ff4383d27084f0",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        }
+      ],
+      "evidence_ids": [
+        "evidence_354f60df915f47dc44e264d4",
+        "evidence_39c5f8eff19279b44f33fdbc",
+        "evidence_42aa7b326aad79437af8b34b",
+        "evidence_4ffb803bf3dd0f329a67879a",
+        "evidence_51959d0d908bf6f1721feb17",
+        "evidence_64e9b71ba47891c5e6dff331",
+        "evidence_9bd7a2d4487097ef0608b700",
+        "evidence_c5f2843cc3397cd79e961712",
+        "evidence_fe9e07d7046dfb0dc91a30b9"
+      ],
+      "grouping_review_note": "Shared PoC is a grouping seed. A test file may cover several attacks/blocks; review case identity and component roles before splitting evaluation data."
+    },
+    {
+      "case_id": "case_90e8ec1c16374b1947b104fb",
+      "project_names": [
+        "Hopelend"
+      ],
+      "contract_ids": [
+        "eth:0x53fbcada1201a465740f2d64ecdf6fac425f9030:sha256:3904686e2df562800a1e060ac42ce1378855b44edd6b3c1facca6d0979f0eb97"
+      ],
+      "grouping_basis": "shared_retained_poc_path",
+      "incident_identity_verified": false,
+      "poc": {
+        "path": "src/test/2023-10/Hopelend_exp.sol",
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2023-10/Hopelend_exp.sol",
+        "sha256": "52ea73428e21e74a684c1056d9379698899f76b8fd27c7d42220c166f532231d",
+        "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+        "tree_observed_at": "2026-12-08 18:10:34 UTC",
+        "exploit_replayed": false
+      },
+      "notion_urls": [
+        "https://web3sec.notion.site/e16ce0f6f3634acc83bd954f37f98b86"
+      ],
+      "scope": "multi_contract_candidate",
+      "component_package_complete": false,
+      "component_requirements": [
+        {
+          "sample_id": "eth_0x53fbcada1201a465740f2d64ecdf6fac425f9030.sol",
+          "description": "Lỗi rounding burn ở HToken ngoài Pool.sol.",
+          "status": "requires_component_and_call_edge_review"
+        }
+      ],
+      "call_path_assessments": [
+        {
+          "contract_id": "eth:0x53fbcada1201a465740f2d64ecdf6fac425f9030:sha256:3904686e2df562800a1e060ac42ce1378855b44edd6b3c1facca6d0979f0eb97",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        }
+      ],
+      "evidence_ids": [
+        "evidence_4f5deb20e63d43dc3cbd3ed3",
+        "evidence_52b1d665069f0e62aa488348",
+        "evidence_6fa5d11f0028245c77a0b298",
+        "evidence_7ea81621cfb3f5797b46cdfc",
+        "evidence_a6603ea9b7a0bac824ae6254",
+        "evidence_fe769640f506077fda68c25f"
+      ],
+      "grouping_review_note": "Shared PoC is a grouping seed. A test file may cover several attacks/blocks; review case identity and component roles before splitting evaluation data."
+    },
+    {
+      "case_id": "case_93eaebf8ceb72331086740b2",
+      "project_names": [
+        "GoodDollar"
+      ],
+      "contract_ids": [
+        "eth:0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929:sha256:a7bf596d16bb3f63ea97ad81a93474415bcda2a946e79de63ff8bcc83dc2b4dc"
+      ],
+      "grouping_basis": "shared_retained_poc_path",
+      "incident_identity_verified": false,
+      "poc": {
+        "path": "src/test/2023-12/GoodDollar_exp.sol",
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2023-12/GoodDollar_exp.sol",
+        "sha256": "2ddcd07ca2e68e35b77917276938b2a28a9203045951d3050ecdb310b0efacba",
+        "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+        "tree_observed_at": "2026-12-08 18:10:34 UTC",
+        "exploit_replayed": false
+      },
+      "notion_urls": [
+        "https://web3sec.notion.site/e6a56f740c554977af4f9b3a67ba8619"
+      ],
+      "scope": "multi_contract_candidate",
+      "component_package_complete": false,
+      "component_requirements": [
+        {
+          "sample_id": "eth_0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929.sol",
+          "description": "FundManager callback làm thay đổi Reserve/GDX trước mintUBI.",
+          "status": "requires_component_and_call_edge_review"
+        }
+      ],
+      "call_path_assessments": [
+        {
+          "contract_id": "eth:0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929:sha256:a7bf596d16bb3f63ea97ad81a93474415bcda2a946e79de63ff8bcc83dc2b4dc",
+          "text": "collectInterest → malicious collectUBIInterest → reserve buy → mintUBI",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        }
+      ],
+      "evidence_ids": [
+        "evidence_6328f306d64cabe7db6dea58",
+        "evidence_990534a09adf9c672a50fe06",
+        "evidence_d7f17a0dda7cbee1049746d9",
+        "evidence_e8232cd5c07b1bf3f52c0352",
+        "evidence_f26796cf4a0ca6b3ca25d434"
+      ],
+      "grouping_review_note": "Shared PoC is a grouping seed. A test file may cover several attacks/blocks; review case identity and component roles before splitting evaluation data."
+    },
+    {
+      "case_id": "case_a82cbfe47fae88775237d27b",
+      "project_names": [
+        "Conic Finance 02"
+      ],
+      "contract_ids": [
+        "eth:0x369cbc5c6f139b1132d3b91b87241b37fc5b971f:sha256:f3e5616ea96a0d4e0c148d6bbb8dc7d463446de04b956635fe28b508dc511869"
+      ],
+      "grouping_basis": "shared_retained_poc_path",
+      "incident_identity_verified": false,
+      "poc": {
+        "path": "src/test/2023-07/Conic02_exp.sol",
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2023-07/Conic02_exp.sol",
+        "sha256": "cabff016f1959a777cb27cc3fd061d744ed905185d55e41eec4ab401101e2c2a",
+        "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+        "tree_observed_at": "2026-12-08 18:10:34 UTC",
+        "exploit_replayed": false
+      },
+      "notion_urls": [
+        "https://web3sec.notion.site/e0d2fe14c801437586175ea9de891987"
+      ],
+      "scope": "multi_contract_candidate",
+      "component_package_complete": false,
+      "component_requirements": [
+        {
+          "sample_id": "eth_0x369cbc5c6f139b1132d3b91b87241b37fc5b971f.sol",
+          "description": "Curve V2 pool và oracle ngoài source đích liên quan nguyên nhân.",
+          "status": "requires_component_and_call_edge_review"
+        }
+      ],
+      "call_path_assessments": [
+        {
+          "contract_id": "eth:0x369cbc5c6f139b1132d3b91b87241b37fc5b971f:sha256:f3e5616ea96a0d4e0c148d6bbb8dc7d463446de04b956635fe28b508dc511869",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        }
+      ],
+      "evidence_ids": [
+        "evidence_07537d9439baa39f2e137d0b",
+        "evidence_83bd1c4522522f2c06c9f1af",
+        "evidence_a593ce999783ae7aa37ccd2b",
+        "evidence_e125ac4bf278c8eca509ce48",
+        "evidence_f1701169801519d89ce55b32",
+        "evidence_f65f256782d3a46f963d1008"
+      ],
+      "grouping_review_note": "Shared PoC is a grouping seed. A test file may cover several attacks/blocks; review case identity and component roles before splitting evaluation data."
+    },
+    {
+      "case_id": "case_b425e6e14407b22b1219388d",
+      "project_names": [
+        "DEPUSDT_LEVUSDC"
+      ],
+      "contract_ids": [
+        "eth:0x2a2b195558cf89aa617979ce28880bbf7e17bc45:sha256:72da5505ffd5496d9bb7373e43ba7b1c6f181ee687e298fd863b3d151218ea59",
+        "eth:0x7b190a928aa76eece5cb3e0f6b3bdb24fcdd9b4f:sha256:72da5505ffd5496d9bb7373e43ba7b1c6f181ee687e298fd863b3d151218ea59"
+      ],
+      "grouping_basis": "shared_retained_poc_path",
+      "incident_identity_verified": false,
+      "poc": {
+        "path": "src/test/2023-06/DEPUSDT_LEVUSDC_exp.sol",
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2023-06/DEPUSDT_LEVUSDC_exp.sol",
+        "sha256": "88e7e01d05ef03514753474c64c9a214cc3aa042d29af9fcc1bbe4f65b29db86",
+        "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+        "tree_observed_at": "2026-12-08 18:10:34 UTC",
+        "exploit_replayed": false
+      },
+      "notion_urls": [
+        "https://web3sec.notion.site/d6783ed1864e465ea0c00ba3d0ae34c3"
+      ],
+      "scope": "multiple_targets_scope_unresolved",
+      "component_package_complete": false,
+      "component_requirements": [],
+      "call_path_assessments": [
+        {
+          "contract_id": "eth:0x2a2b195558cf89aa617979ce28880bbf7e17bc45:sha256:72da5505ffd5496d9bb7373e43ba7b1c6f181ee687e298fd863b3d151218ea59",
+          "text": "approveToken (L2087) -> safeApprove (L2088)",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        },
+        {
+          "contract_id": "eth:0x7b190a928aa76eece5cb3e0f6b3bdb24fcdd9b4f:sha256:72da5505ffd5496d9bb7373e43ba7b1c6f181ee687e298fd863b3d151218ea59",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        }
+      ],
+      "evidence_ids": [
+        "evidence_14a56cfdfea2286b7baa3cd7",
+        "evidence_29d3d027d7a11de00cb3d065",
+        "evidence_55504367981b8028eab6f926",
+        "evidence_6d91341e687882cb0a9f6c96",
+        "evidence_790861b449889cc14dc402ad",
+        "evidence_9973c2d7b4dd2681049bbd9c",
+        "evidence_a30e250959c90d5057a95e8d",
+        "evidence_eb197ef2f8b525632bbcf293",
+        "evidence_ed9ed47f48f5651b7194c683",
+        "evidence_fab800b86689558c3b6d570a"
+      ],
+      "grouping_review_note": "Shared PoC is a grouping seed. A test file may cover several attacks/blocks; review case identity and component roles before splitting evaluation data."
+    },
+    {
+      "case_id": "case_c8d193e52e1dfe8bb06e38be",
+      "project_names": [
+        "SafeDollar"
+      ],
+      "contract_ids": [
+        "poly:0x17684f4d5385fac79e75ceafc93f22d90066ed5c:sha256:d0423e96fae8a3f539d99b966ff69a1383e6e924e31cf3f4f5080e2abcd4f41f",
+        "poly:0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95:sha256:a626853733d964f9322024052c4cdab36284de71b7d75e913c54787ab90b75c9"
+      ],
+      "grouping_basis": "shared_retained_poc_path",
+      "incident_identity_verified": false,
+      "poc": {
+        "path": "src/test/2021-06/SafeDollar_exp.sol",
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2021-06/SafeDollar_exp.sol",
+        "sha256": "55394bc7c4189f27e029a4da3629120efda9c515829c1d112b9fc852852bac29",
+        "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+        "tree_observed_at": "2026-12-08 18:10:34 UTC",
+        "exploit_replayed": false
+      },
+      "notion_urls": [
+        "https://web3sec.notion.site/98eef9de488640e29eed6e77d6eee240"
+      ],
+      "scope": "multiple_targets_scope_unresolved",
+      "component_package_complete": false,
+      "component_requirements": [],
+      "call_path_assessments": [
+        {
+          "contract_id": "poly:0x17684f4d5385fac79e75ceafc93f22d90066ed5c:sha256:d0423e96fae8a3f539d99b966ff69a1383e6e924e31cf3f4f5080e2abcd4f41f",
+          "text": "ContractTest.polydexCall -> SdoRewardPool.deposit -> SdoRewardPool.withdraw -> SdoRewardPool.updatePool -> SdoRewardPool._harvestReward",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        },
+        {
+          "contract_id": "poly:0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95:sha256:a626853733d964f9322024052c4cdab36284de71b7d75e913c54787ab90b75c9",
+          "text": "SafeDollar_exp.sol calls SdoRewardPOOL(0x17684f4d5385FAc79e75CeafC93f22D90066eD5C).deposit/withdraw/pendingReward; does not target 0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        }
+      ],
+      "evidence_ids": [
+        "evidence_1385f5904385f8fa86cab890",
+        "evidence_2e023d85ea46fad7d63f6b3d",
+        "evidence_329b9e5bdbcd4e296cc5a60c",
+        "evidence_632e57ac956e6bd96fc8f0c7",
+        "evidence_6fc0bf1cd4a036ead9ec3bde",
+        "evidence_73d180f8e6bb39188936e9b1",
+        "evidence_c7c181c474c8f94867d1af96",
+        "evidence_ce057416593473d317eea19a",
+        "evidence_dcc365750817acfa167c6d06",
+        "evidence_f13d70edb86594571da58841"
+      ],
+      "grouping_review_note": "Shared PoC is a grouping seed. A test file may cover several attacks/blocks; review case identity and component roles before splitting evaluation data."
+    },
+    {
+      "case_id": "case_dc48acff4689bd35b64e875f",
+      "project_names": [
+        "Omni NFT"
+      ],
+      "contract_ids": [
+        "eth:0x4e21f48add00e579b774cdad1656c6625c280381:sha256:b8176fac924466a7262d86ed85ad6148f31745987d38e4c770401727d15313a0",
+        "eth:0x50c7a557d408a5f5a7fdbe1091831728ae7eba45:sha256:fae36a7eba1ba46751559b1a8d6750dddb735245007696dc22eca7ffa91008a8"
+      ],
+      "grouping_basis": "shared_retained_poc_path",
+      "incident_identity_verified": false,
+      "poc": {
+        "path": "src/test/2022-07/Omni_exp.sol",
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2022-07/Omni_exp.sol",
+        "sha256": "575523e5b082d7b7ebf77d887a8f30842de090019a13c225d3fc5de77989c05d",
+        "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+        "tree_observed_at": "2026-12-08 18:10:34 UTC",
+        "exploit_replayed": false
+      },
+      "notion_urls": [
+        "https://web3sec.notion.site/95af0f471c024dbd9700775d9a5598ee"
+      ],
+      "scope": "multi_contract_candidate",
+      "component_package_complete": false,
+      "component_requirements": [
+        {
+          "sample_id": "eth_0x4e21f48add00e579b774cdad1656c6625c280381.sol",
+          "description": "Pool gọi nToken.burn; NFT callback reenter borrow/liquidation của Pool.",
+          "status": "requires_component_and_call_edge_review"
+        },
+        {
+          "sample_id": "eth_0x50c7a557d408a5f5a7fdbe1091831728ae7eba45.sol",
+          "description": "Pool gọi nToken.burn; NFT callback reenter borrow/liquidation của Pool.",
+          "status": "requires_component_and_call_edge_review"
+        }
+      ],
+      "call_path_assessments": [
+        {
+          "contract_id": "eth:0x4e21f48add00e579b774cdad1656c6625c280381:sha256:b8176fac924466a7262d86ed85ad6148f31745987d38e4c770401727d15313a0",
+          "text": "pool.withdrawERC721 → nToken.burn → underlying ERC721 callback → pool borrow/liquidation",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        },
+        {
+          "contract_id": "eth:0x50c7a557d408a5f5a7fdbe1091831728ae7eba45:sha256:fae36a7eba1ba46751559b1a8d6750dddb735245007696dc22eca7ffa91008a8",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        }
+      ],
+      "evidence_ids": [
+        "evidence_211521f3b2eaf6669b51a27b",
+        "evidence_30372327be087377981e0a3f",
+        "evidence_36e91a518cc86b2b69c13d73",
+        "evidence_52a8d5a19c9bd331e9b00765",
+        "evidence_5ba6720cb2c3a7d8bab44e0e",
+        "evidence_5e3783aff2b275659f75dcd8",
+        "evidence_617ea5ac867663bfd0603bec",
+        "evidence_8bea8ee4b5e2e4c6dfdce367",
+        "evidence_ac1d9b8a1c5be291531509b2",
+        "evidence_e8429948c840cec51c3a43d3"
+      ],
+      "grouping_review_note": "Shared PoC is a grouping seed. A test file may cover several attacks/blocks; review case identity and component roles before splitting evaluation data."
+    },
+    {
+      "case_id": "case_ddfcd3fba35bcb5beaf45281",
+      "project_names": [
+        "Conic Finance"
+      ],
+      "contract_ids": [
+        "eth:0xbb787d6243a8d450659e09ea6fd82f1c859691e9:sha256:80af6e817c6a91ca81db2c315dbd174584837607ae1e03806f30e865ed59057d"
+      ],
+      "grouping_basis": "shared_retained_poc_path",
+      "incident_identity_verified": false,
+      "poc": {
+        "path": "src/test/2023-07/Conic_exp.sol",
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2023-07/Conic_exp.sol",
+        "sha256": "8c6190ff8008f2fe222cc9ee6821ace439bc2fef1021f9d93dbd8b873cfca89e",
+        "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+        "tree_observed_at": "2026-12-08 18:10:34 UTC",
+        "exploit_replayed": false
+      },
+      "notion_urls": [
+        "https://web3sec.notion.site/3fa31ef473a84e7fb5ba1db1013360c3"
+      ],
+      "scope": "multi_contract_candidate",
+      "component_package_complete": false,
+      "component_requirements": [
+        {
+          "sample_id": "eth_0xbb787d6243a8d450659e09ea6fd82f1c859691e9.sol",
+          "description": "Curve pool callback và GenericOracleV2 cung cấp virtual_price cho Conic.",
+          "status": "requires_component_and_call_edge_review"
+        }
+      ],
+      "call_path_assessments": [
+        {
+          "contract_id": "eth:0xbb787d6243a8d450659e09ea6fd82f1c859691e9:sha256:80af6e817c6a91ca81db2c315dbd174584837607ae1e03806f30e865ed59057d",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        }
+      ],
+      "evidence_ids": [
+        "evidence_0ed6ff7523e66a3420e837c9",
+        "evidence_1bcf6b6a4999ac451cc70884",
+        "evidence_21f9b96706c89c6cfc633cda",
+        "evidence_95d22830c7e40f2922af22fa",
+        "evidence_cf568722e12265932da66ccd",
+        "evidence_dce0691cec82dcd4be82bb9e"
+      ],
+      "grouping_review_note": "Shared PoC is a grouping seed. A test file may cover several attacks/blocks; review case identity and component roles before splitting evaluation data."
+    },
+    {
+      "case_id": "case_df02f41d8124646196a3e38a",
+      "project_names": [
+        "Yearn YDai"
+      ],
+      "contract_ids": [
+        "eth:0xacd43e627e64355f1861cec6d3a6688b31a6f952:sha256:8535e50bbe6540609e409ed926cc141ca89c0990aaf095c7210a7ff43e44bf56"
+      ],
+      "grouping_basis": "shared_retained_poc_path",
+      "incident_identity_verified": false,
+      "poc": {
+        "path": "src/test/2021-02/Yearn_ydai_exp.sol",
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2021-02/Yearn_ydai_exp.sol",
+        "sha256": "98b018b00ffadc4157fc34e546c3a84f3824cbb440fd0dd0352a5977be89c72b",
+        "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+        "tree_observed_at": "2026-12-08 18:10:34 UTC",
+        "exploit_replayed": false
+      },
+      "notion_urls": [],
+      "scope": "multi_contract_candidate",
+      "component_package_complete": false,
+      "component_requirements": [
+        {
+          "sample_id": "eth_0xacd43e627e64355f1861cec6d3a6688b31a6f952.sol",
+          "description": "Slippage protection thiếu trong StrategyDAICurve ngoài yVault.",
+          "status": "requires_component_and_call_edge_review"
+        }
+      ],
+      "call_path_assessments": [
+        {
+          "contract_id": "eth:0xacd43e627e64355f1861cec6d3a6688b31a6f952:sha256:8535e50bbe6540609e409ed926cc141ca89c0990aaf095c7210a7ff43e44bf56",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        }
+      ],
+      "evidence_ids": [
+        "evidence_15b528759601c196b938b4c8",
+        "evidence_1bdb42d51663f69bd7b7dd94",
+        "evidence_491d4ff343cbb23eddfd850c",
+        "evidence_a08df5a7bb0c56b7367772b9",
+        "evidence_e7ad12a3973d11746677a7b7"
+      ],
+      "grouping_review_note": "Shared PoC is a grouping seed. A test file may cover several attacks/blocks; review case identity and component roles before splitting evaluation data."
+    },
+    {
+      "case_id": "case_e23b9cd3bfbb0a51715202f2",
+      "project_names": [
+        "Sturdy Finance"
+      ],
+      "contract_ids": [
+        "eth:0x46bea99d977f269399fb3a4637077bb35f075516:sha256:435bfcd9efc6bae04fb566eaeaed0c5532b1ed8a98d61becfa95ad469c6f01d2",
+        "eth:0x9f72dc67cec672bb99e3d02cbea0a21536a2b657:sha256:75ed71b653a615766004f7bb4508bd864ab6566c50c6856cab68e38359a3bdcb"
+      ],
+      "grouping_basis": "shared_retained_poc_path",
+      "incident_identity_verified": false,
+      "poc": {
+        "path": "src/test/2023-06/Sturdy_exp.sol",
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2023-06/Sturdy_exp.sol",
+        "sha256": "f14e57c68f3693f7cb367839fe60c60be703bc7dfec09f4fbe74f23f20efe82b",
+        "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+        "tree_observed_at": "2026-12-08 18:10:34 UTC",
+        "exploit_replayed": false
+      },
+      "notion_urls": [
+        "https://web3sec.notion.site/5107c7e65b174e86a981d82cb77097e9"
+      ],
+      "scope": "multi_contract_candidate",
+      "component_package_complete": false,
+      "component_requirements": [
+        {
+          "sample_id": "eth_0x46bea99d977f269399fb3a4637077bb35f075516.sol",
+          "description": "Curve read-only reentrancy và PriceOracle ngoài LendingPool.",
+          "status": "requires_component_and_call_edge_review"
+        },
+        {
+          "sample_id": "eth_0x9f72dc67cec672bb99e3d02cbea0a21536a2b657.sol",
+          "description": "Curve read-only reentrancy và PriceOracle ngoài LendingPool.",
+          "status": "requires_component_and_call_edge_review"
+        }
+      ],
+      "call_path_assessments": [
+        {
+          "contract_id": "eth:0x46bea99d977f269399fb3a4637077bb35f075516:sha256:435bfcd9efc6bae04fb566eaeaed0c5532b1ed8a98d61becfa95ad469c6f01d2",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        },
+        {
+          "contract_id": "eth:0x9f72dc67cec672bb99e3d02cbea0a21536a2b657:sha256:75ed71b653a615766004f7bb4508bd864ab6566c50c6856cab68e38359a3bdcb",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        }
+      ],
+      "evidence_ids": [
+        "evidence_1168dfa3fec37ec01e270f09",
+        "evidence_5f752fe64259d468794c172d",
+        "evidence_64a243a39c0116bddb223bde",
+        "evidence_652f5b8cd1931518d9dd3c7c",
+        "evidence_9a72f384e16d1f95e1797c12",
+        "evidence_a6a2f87be2758f0944019916",
+        "evidence_ae55773ac41890f9d6af9b68",
+        "evidence_bc1242793789b2e43567e772",
+        "evidence_bcd99f5efd40f743048f977a",
+        "evidence_e576e8b6023c8446211826b7"
+      ],
+      "grouping_review_note": "Shared PoC is a grouping seed. A test file may cover several attacks/blocks; review case identity and component roles before splitting evaluation data."
+    },
+    {
+      "case_id": "case_e35e3c49e0c76ca1947dcaba",
+      "project_names": [
+        "XSDWETHpool"
+      ],
+      "contract_ids": [
+        "bsc:0xfadda925e10d07430f5d7461689fd90d3d81bb48:sha256:614b286a588fd38c4e6b7a63ec853eda05f6d70898a9e34dc2ff3b5405cb2b36"
+      ],
+      "grouping_basis": "shared_retained_poc_path",
+      "incident_identity_verified": false,
+      "poc": {
+        "path": "src/test/2023-09/XSDWETHpool_exp.sol",
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2023-09/XSDWETHpool_exp.sol",
+        "sha256": "ebbf1e5555f88dc60fe47c340d04c1805ba3ad514383f60535651739f2c8a37d",
+        "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+        "tree_observed_at": "2026-12-08 18:10:34 UTC",
+        "exploit_replayed": false
+      },
+      "notion_urls": [
+        "https://web3sec.notion.site/b253af48a79d43859160a8233b249335"
+      ],
+      "scope": "multi_contract_candidate",
+      "component_package_complete": false,
+      "component_requirements": [
+        {
+          "sample_id": "bsc_0xfadda925e10d07430f5d7461689fd90d3d81bb48.sol",
+          "description": "Router chuyển ETH trước XSD.burnpoolXSD; callback đổi state của XSDWETHpool.",
+          "status": "requires_component_and_call_edge_review"
+        }
+      ],
+      "call_path_assessments": [
+        {
+          "contract_id": "bsc:0xfadda925e10d07430f5d7461689fd90d3d81bb48:sha256:614b286a588fd38c4e6b7a63ec853eda05f6d70898a9e34dc2ff3b5405cb2b36",
+          "text": "ContractTest.DPPFlashLoanCall() -> Router.swapXSDForETH(...) [L4486 TransferHelper.safeTransferETH -> L1238 to.call{value}] -> ContractTest.fallback() -> XSDWETHpool.swap(...) -> return to Router.swapXSDForETH [L4490 XSD.burnpoolXSD -> L2748 _burn, L2749 sync]",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        }
+      ],
+      "evidence_ids": [
+        "evidence_1ae2b180993c9ae8feadf3a7",
+        "evidence_46bcbeb8dffbaab066083584",
+        "evidence_6cafa36fb2ca38a3571828f3",
+        "evidence_8d64ee964421728528214d20",
+        "evidence_be4726bc6869c6366886cc7f",
+        "evidence_f6d2f054a96b7fb05c9e6d5d"
+      ],
+      "grouping_review_note": "Shared PoC is a grouping seed. A test file may cover several attacks/blocks; review case identity and component roles before splitting evaluation data."
+    },
+    {
+      "case_id": "case_e409b03fc1ec7e4569ef11e7",
+      "project_names": [
+        "Rubic"
+      ],
+      "contract_ids": [
+        "eth:0x3335a88bb18fd3b6824b59af62b50ce494143333:sha256:f7ee8851901529cc9b802473b10bc5e94a4b232c5971d113107eb3d5301e7299",
+        "eth:0x33388cf69e032c6f60a420b37e44b1f5443d3333:sha256:d37b0d83d578bca452834883e1273ca726e07f700bbc2332a2453eb6f2c9ff07"
+      ],
+      "grouping_basis": "shared_retained_poc_path",
+      "incident_identity_verified": false,
+      "poc": {
+        "path": "src/test/2022-12/Rubic_exp.sol",
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2022-12/Rubic_exp.sol",
+        "sha256": "2d185816a38a1f511df3473493325a744c3d90cdc553eb96253ba1b2532c3385",
+        "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+        "tree_observed_at": "2026-12-08 18:10:34 UTC",
+        "exploit_replayed": false
+      },
+      "notion_urls": [
+        "https://web3sec.notion.site/0d602c84ea68430196823a5f5d0b77ee"
+      ],
+      "scope": "multiple_targets_scope_unresolved",
+      "component_package_complete": false,
+      "component_requirements": [],
+      "call_path_assessments": [
+        {
+          "contract_id": "eth:0x3335a88bb18fd3b6824b59af62b50ce494143333:sha256:f7ee8851901529cc9b802473b10bc5e94a4b232c5971d113107eb3d5301e7299",
+          "text": "routerCallNative (L2445) -> functionCallWithValue (L2466)",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        },
+        {
+          "contract_id": "eth:0x33388cf69e032c6f60a420b37e44b1f5443d3333:sha256:d37b0d83d578bca452834883e1273ca726e07f700bbc2332a2453eb6f2c9ff07",
+          "text": "routerCallNative (L2427) -> functionCallWithValue (L2446)",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        }
+      ],
+      "evidence_ids": [
+        "evidence_01cc9fd72449dcd12551edc2",
+        "evidence_282f7a6bd74c53e7b1b7673f",
+        "evidence_3757e2c955cb45bf96631822",
+        "evidence_5b1f9a9ed3a8d20247da89e1",
+        "evidence_8c4852d48401a87b60e2a61e",
+        "evidence_9fcdd0a6009710da7bd3a40d",
+        "evidence_a9696fb64188e9c4ddbd993f",
+        "evidence_d6a9acf9eb5733bd14bfe7e1",
+        "evidence_df52c9ff2db2d842b9d67f70",
+        "evidence_f80857fbbd84fc8c5a8028d7"
+      ],
+      "grouping_review_note": "Shared PoC is a grouping seed. A test file may cover several attacks/blocks; review case identity and component roles before splitting evaluation data."
+    },
+    {
+      "case_id": "case_eefaf51269f044f8b3775dd1",
+      "project_names": [
+        "PancakeBunny"
+      ],
+      "contract_ids": [
+        "bsc:0x81ef2bc1e02fee5414e46accc6ae14d833eebba0:sha256:5a368f0d0dec3534844c7405bdcaeb57bc1da8e46acc84a3edeeb356b7715b86",
+        "bsc:0xed1443def66e4e8901377467d449499eaba1559a:sha256:cfcb0f3fc4771c7b80ffffe6e2ed845b887e9e2df72045cebe5678a4012219bb"
+      ],
+      "grouping_basis": "shared_retained_poc_path",
+      "incident_identity_verified": false,
+      "poc": {
+        "path": "src/test/2021-05/PancakeBunny_exp.sol",
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2021-05/PancakeBunny_exp.sol",
+        "sha256": "17527a36b6a4efc3128073faf89fc83d4b6bf377e23fd6be58df837559d4f51e",
+        "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+        "tree_observed_at": "2026-12-08 18:10:34 UTC",
+        "exploit_replayed": false
+      },
+      "notion_urls": [
+        "https://web3sec.notion.site/b83b7861e5e0468298b5e3396c70547f"
+      ],
+      "scope": "multi_contract_candidate",
+      "component_package_complete": false,
+      "component_requirements": [
+        {
+          "sample_id": "bsc_0x81ef2bc1e02fee5414e46accc6ae14d833eebba0.sol",
+          "description": "Vault/Minter dùng PriceCalculator và reserve LP; cần ngữ cảnh định giá nhiều component.",
+          "status": "requires_component_and_call_edge_review"
+        },
+        {
+          "sample_id": "bsc_0xed1443def66e4e8901377467d449499eaba1559a.sol",
+          "description": "Vault/Minter dùng PriceCalculator và reserve LP; cần ngữ cảnh định giá nhiều component.",
+          "status": "requires_component_and_call_edge_review"
+        }
+      ],
+      "call_path_assessments": [
+        {
+          "contract_id": "bsc:0x81ef2bc1e02fee5414e46accc6ae14d833eebba0:sha256:5a368f0d0dec3534844c7405bdcaeb57bc1da8e46acc84a3edeeb356b7715b86",
+          "text": "Vault.getReward → minter → PriceCalculatorBSCV1.valueOfAsset",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        },
+        {
+          "contract_id": "bsc:0xed1443def66e4e8901377467d449499eaba1559a:sha256:cfcb0f3fc4771c7b80ffffe6e2ed845b887e9e2df72045cebe5678a4012219bb",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        }
+      ],
+      "evidence_ids": [
+        "evidence_17ea69dc59c5eb4f25fe9bee",
+        "evidence_2c137efa583e8c75a099cae4",
+        "evidence_2f43b79c85d898f859c1fc39",
+        "evidence_48f752d0f440446b10e5fdcb",
+        "evidence_64a2add05cd8e73def912b4c",
+        "evidence_71a6735a85e593ed2a2f76fd",
+        "evidence_a802191bec2852577f323e8b",
+        "evidence_b9a09371ecad6465a71a59c7",
+        "evidence_e6ac4dd9e9e87a642991fb40"
+      ],
+      "grouping_review_note": "Shared PoC is a grouping seed. A test file may cover several attacks/blocks; review case identity and component roles before splitting evaluation data."
+    },
+    {
+      "case_id": "case_f063e9078e8a15f6a6c0f064",
+      "project_names": [
+        "Cream Finance"
+      ],
+      "contract_ids": [
+        "eth:0x96cc0f947b6c8f4675159ea03144f8c17d5a2fc8:sha256:375252b3fce66b2082fe1302ec42665fbd3088ea5d972d8a3401bfc9ec0da035",
+        "eth:0xff20817765cb7f73d4bde2e66e067e58d11095c2:sha256:2bce26dd5d967a62421ce365bc8142b5a81b5f3fca822ea9c9a3aa219b8af806"
+      ],
+      "grouping_basis": "shared_retained_poc_path",
+      "incident_identity_verified": false,
+      "poc": {
+        "path": "src/test/2021-08/Cream_exp.sol",
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2021-08/Cream_exp.sol",
+        "sha256": "cf6b222e9adaa83d79a071d1d8656581d516cde227a22eb70711239061b58821",
+        "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+        "tree_observed_at": "2026-12-08 18:10:34 UTC",
+        "exploit_replayed": false
+      },
+      "notion_urls": [
+        "https://web3sec.notion.site/ec6ef483727a4b90b7935f8e81fee64d"
+      ],
+      "scope": "multiple_targets_scope_unresolved",
+      "component_package_complete": false,
+      "component_requirements": [],
+      "call_path_assessments": [
+        {
+          "contract_id": "eth:0x96cc0f947b6c8f4675159ea03144f8c17d5a2fc8:sha256:375252b3fce66b2082fe1302ec42665fbd3088ea5d972d8a3401bfc9ec0da035",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        },
+        {
+          "contract_id": "eth:0xff20817765cb7f73d4bde2e66e067e58d11095c2:sha256:2bce26dd5d967a62421ce365bc8142b5a81b5f3fca822ea9c9a3aa219b8af806",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        }
+      ],
+      "evidence_ids": [
+        "evidence_49f74ab9991c55b6d7a5864f",
+        "evidence_79f1ac6b7fa9d75de7646eb7",
+        "evidence_81fb657da38626a662a73f84",
+        "evidence_86181448dbd788981fdca132",
+        "evidence_8626227be870450da04d4030",
+        "evidence_93e6d26abbd4e223f9be6aeb",
+        "evidence_ce55ec43aaf72709a6747de5",
+        "evidence_d1e88973de41712c43fd00de",
+        "evidence_edcf5ab88ead48f1b5302c57",
+        "evidence_f62f1badc982d7e1172a6a03"
+      ],
+      "grouping_review_note": "Shared PoC is a grouping seed. A test file may cover several attacks/blocks; review case identity and component roles before splitting evaluation data."
+    },
+    {
+      "case_id": "case_f60b169e92fda1826269724a",
+      "project_names": [
+        "CAROLProtocol"
+      ],
+      "contract_ids": [
+        "base:0x26fe408bbd7a490feb056da8e2d1e007938e5685:sha256:f4e76394b9a48f74e567020e500b5aca3d6d6684447b7544721bbd72a4802403"
+      ],
+      "grouping_basis": "shared_retained_poc_path",
+      "incident_identity_verified": false,
+      "poc": {
+        "path": "src/test/2023-11/CAROLProtocol_exp.sol",
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2023-11/CAROLProtocol_exp.sol",
+        "sha256": "384951104f58aa96f3bb240d531f8f4c641e18e92aaca05d62538baebf2b8e77",
+        "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+        "tree_observed_at": "2026-12-08 18:10:34 UTC",
+        "exploit_replayed": false
+      },
+      "notion_urls": [
+        "https://web3sec.notion.site/3f513ef8d6394b7287c42d8d1997c61b"
+      ],
+      "scope": "multi_contract_candidate",
+      "component_package_complete": false,
+      "component_requirements": [
+        {
+          "sample_id": "base_0x26fe408bbd7a490feb056da8e2d1e007938e5685.sol",
+          "description": "Callback đổi reserve AMM trước khi CAROL tính LP cần rút.",
+          "status": "requires_component_and_call_edge_review"
+        }
+      ],
+      "call_path_assessments": [
+        {
+          "contract_id": "base:0x26fe408bbd7a490feb056da8e2d1e007938e5685:sha256:f4e76394b9a48f74e567020e500b5aca3d6d6684447b7544721bbd72a4802403",
+          "text": "sell → router.swapExactTokensForETH → receive/AMM swap → getTokenLiquidity → removeLiquidityETH",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        }
+      ],
+      "evidence_ids": [
+        "evidence_736ecb7b2d52db86fad70f8e",
+        "evidence_74271d0c94739a53c9fce229",
+        "evidence_8b4652033ea1cfa358ea8fa7",
+        "evidence_aaaedde682b05578bff24541",
+        "evidence_ce285e6d0eddad5608c3ab4e",
+        "evidence_f7280b99aebd0252b5da1522"
+      ],
+      "grouping_review_note": "Shared PoC is a grouping seed. A test file may cover several attacks/blocks; review case identity and component roles before splitting evaluation data."
+    },
+    {
+      "case_id": "case_f79cef5213e45c0b75d8385d",
+      "project_names": [
+        "OceanBPoolSideStaking"
+      ],
+      "contract_ids": [
+        "poly:0x193f1ce9108644cd4d09c769d8dcd100f2b901d6:sha256:a4990407dd75e65d073eaf8c50ceed23693a4101ecbf2de63bbabc570bc0e051",
+        "poly:0x1f5927cb77ea8449f0281ed14847a70d7a4f7053:sha256:a4990407dd75e65d073eaf8c50ceed23693a4101ecbf2de63bbabc570bc0e051",
+        "poly:0x25faf893edcef3b1c94029f01a088448669fcb9a:sha256:a4990407dd75e65d073eaf8c50ceed23693a4101ecbf2de63bbabc570bc0e051",
+        "poly:0x2dd64ba8d9b9b1bb402aa70214e1fb1d7af314a1:sha256:a4990407dd75e65d073eaf8c50ceed23693a4101ecbf2de63bbabc570bc0e051",
+        "poly:0x569c692125cf32baf19e4ce713f9cf43e4c18c2c:sha256:a4990407dd75e65d073eaf8c50ceed23693a4101ecbf2de63bbabc570bc0e051",
+        "poly:0x56a5cf2fb3f5b12e6c4bc4c0f100800d3735e522:sha256:a4990407dd75e65d073eaf8c50ceed23693a4101ecbf2de63bbabc570bc0e051",
+        "poly:0x95f57249e6dd394318025068a8bfc841ac6ec0dd:sha256:a4990407dd75e65d073eaf8c50ceed23693a4101ecbf2de63bbabc570bc0e051",
+        "poly:0xbb3051df2d3e408dae6e6daa2296bc6215f0dcfd:sha256:a4990407dd75e65d073eaf8c50ceed23693a4101ecbf2de63bbabc570bc0e051",
+        "poly:0xe7832a036da14dc3bbcec5f73a8193221e9f0da5:sha256:a4990407dd75e65d073eaf8c50ceed23693a4101ecbf2de63bbabc570bc0e051"
+      ],
+      "grouping_basis": "shared_retained_poc_path",
+      "incident_identity_verified": false,
+      "poc": {
+        "path": "src/test/2026-06/OceanBPoolSideStaking_exp.sol",
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2026-06/OceanBPoolSideStaking_exp.sol",
+        "sha256": "c7bdea9d519ac9cd425ed3353d844c252e9836ca4fbfa0067bd968cc25fe6502",
+        "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+        "tree_observed_at": "2026-12-08 18:10:34 UTC",
+        "exploit_replayed": false
+      },
+      "notion_urls": [],
+      "scope": "multiple_targets_scope_unresolved",
+      "component_package_complete": false,
+      "component_requirements": [],
+      "call_path_assessments": [
+        {
+          "contract_id": "poly:0x193f1ce9108644cd4d09c769d8dcd100f2b901d6:sha256:a4990407dd75e65d073eaf8c50ceed23693a4101ecbf2de63bbabc570bc0e051",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        },
+        {
+          "contract_id": "poly:0x1f5927cb77ea8449f0281ed14847a70d7a4f7053:sha256:a4990407dd75e65d073eaf8c50ceed23693a4101ecbf2de63bbabc570bc0e051",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        },
+        {
+          "contract_id": "poly:0x25faf893edcef3b1c94029f01a088448669fcb9a:sha256:a4990407dd75e65d073eaf8c50ceed23693a4101ecbf2de63bbabc570bc0e051",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        },
+        {
+          "contract_id": "poly:0x2dd64ba8d9b9b1bb402aa70214e1fb1d7af314a1:sha256:a4990407dd75e65d073eaf8c50ceed23693a4101ecbf2de63bbabc570bc0e051",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        },
+        {
+          "contract_id": "poly:0x569c692125cf32baf19e4ce713f9cf43e4c18c2c:sha256:a4990407dd75e65d073eaf8c50ceed23693a4101ecbf2de63bbabc570bc0e051",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        },
+        {
+          "contract_id": "poly:0x56a5cf2fb3f5b12e6c4bc4c0f100800d3735e522:sha256:a4990407dd75e65d073eaf8c50ceed23693a4101ecbf2de63bbabc570bc0e051",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        },
+        {
+          "contract_id": "poly:0x95f57249e6dd394318025068a8bfc841ac6ec0dd:sha256:a4990407dd75e65d073eaf8c50ceed23693a4101ecbf2de63bbabc570bc0e051",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        },
+        {
+          "contract_id": "poly:0xbb3051df2d3e408dae6e6daa2296bc6215f0dcfd:sha256:a4990407dd75e65d073eaf8c50ceed23693a4101ecbf2de63bbabc570bc0e051",
+          "text": "ContractTest.testExploit() -> uniswapV2Call() -> drainPool() -> BPool.joinswapExternAmountIn() [L2212 calcPoolOutGivenSingleIn -> L714, L2234 ssContract.canStake, L2253 _pushPoolShare] -> BPool.gulp() [L2476] -> BPool.exitswapPoolAmountIn() [L2276 calcSingleOutGivenPoolIn -> L744, L2333 _pushUnderlying]",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        },
+        {
+          "contract_id": "poly:0xe7832a036da14dc3bbcec5f73a8193221e9f0da5:sha256:a4990407dd75e65d073eaf8c50ceed23693a4101ecbf2de63bbabc570bc0e051",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        }
+      ],
+      "evidence_ids": [
+        "evidence_142292ed97d61f0870b99f8f",
+        "evidence_168168e502b41364a7292be7",
+        "evidence_195be71a44dea1bd93f48694",
+        "evidence_1c31d352b618e02f1e724353",
+        "evidence_1cb281fb63411875a9ab164e",
+        "evidence_2838078e83fe2e76619445f6",
+        "evidence_2aa10b3c56c4928cc93ca545",
+        "evidence_2bf3c6d5b01b419e6f06c439",
+        "evidence_3091004fdbd177f9e0aa4620",
+        "evidence_3a0414357218e61ad272bdf1",
+        "evidence_4110d5d61ec21b8908302b21",
+        "evidence_4cb7a8403bcd9b511d680c8c",
+        "evidence_509e3afe5157301b59ad2df3",
+        "evidence_5703d4e5a61047b08ffd48d4",
+        "evidence_609ec47c5f32ebd105102bdb",
+        "evidence_6c71a7416ef872abf05281e8",
+        "evidence_73e34b71190c4f018bfdb754",
+        "evidence_8481e425decaf1466f43c133",
+        "evidence_87276ec4c091c086c44e824d",
+        "evidence_8a9b727bdf5317bc21c3d39c",
+        "evidence_8ef264288053ed8d611a7f1c",
+        "evidence_a77ae50a96fccc4c6ac8cd04",
+        "evidence_aaefdaf11629efdddd63362d",
+        "evidence_bb7f451f673b261fa6cd271d",
+        "evidence_cd697e6b057c57d681a1b191",
+        "evidence_d6794963f7806bad78686c2a",
+        "evidence_de2e9cbb64af7de4bc9a5ef1",
+        "evidence_dfaa87def998f527f315f157",
+        "evidence_e158f575dec994ba031d26c9",
+        "evidence_e53bbb254256d233f700e675",
+        "evidence_e6b26c3e3ab8790a1bc16d60",
+        "evidence_eb621620eba2f0cf3d1e0272",
+        "evidence_ed9aec895a3a1a032220d350",
+        "evidence_f47b01df56fe27ebf8e33c21",
+        "evidence_fa84e95820d30c696437ae82",
+        "evidence_fafe84e305059d59d06ed0b2",
+        "evidence_fe3520082de92c7deea56e34"
+      ],
+      "grouping_review_note": "Shared PoC is a grouping seed. A test file may cover several attacks/blocks; review case identity and component roles before splitting evaluation data."
+    },
+    {
+      "case_id": "case_fa3475bfef9e1e1d879295a7",
+      "project_names": [
+        "AlpsCon"
+      ],
+      "contract_ids": [
+        "bsc:0x9b210da482217afc24074e57f6f8337fe07f0124:sha256:5f7cdc81ff6189d213ff52755713fdc19d52efd47562e2b772b2e206b49c6849"
+      ],
+      "grouping_basis": "shared_retained_poc_path",
+      "incident_identity_verified": false,
+      "poc": {
+        "path": "src/test/2026-10/AlpsCon_exp.sol",
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2026-10/AlpsCon_exp.sol",
+        "sha256": "cf8a8c6d9adccd4db7b0852de67c02c10a33c8e5bcb4a53c9bffc12c31e243bb",
+        "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+        "tree_observed_at": "2026-12-08 18:10:34 UTC",
+        "exploit_replayed": false
+      },
+      "notion_urls": [],
+      "scope": "multi_contract_candidate",
+      "component_package_complete": false,
+      "component_requirements": [
+        {
+          "sample_id": "bsc_0x9b210da482217afc24074e57f6f8337fe07f0124.sol",
+          "description": "Registry whitelist và migrate giữa V6/V9 cần nhiều component.",
+          "status": "requires_component_and_call_edge_review"
+        }
+      ],
+      "call_path_assessments": [
+        {
+          "contract_id": "bsc:0x9b210da482217afc24074e57f6f8337fe07f0124:sha256:5f7cdc81ff6189d213ff52755713fdc19d52efd47562e2b772b2e206b49c6849",
+          "text": "Not reconstructed in this imported hold/exclusion; see prior audit note and evidence gap.",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        }
+      ],
+      "evidence_ids": [
+        "evidence_3308a7c6a77dce52875e3859",
+        "evidence_55bacda1c988c5e6b5946f55",
+        "evidence_6e296e487a55ea7cbf0d9760",
+        "evidence_b59b767b4a2c8f95f421eee7",
+        "evidence_f570a058e3b1b2e251331ed0"
+      ],
+      "grouping_review_note": "Shared PoC is a grouping seed. A test file may cover several attacks/blocks; review case identity and component roles before splitting evaluation data."
+    },
+    {
+      "case_id": "case_fadbb8bdd68deb203354ab24",
+      "project_names": [
+        "Rari Capital"
+      ],
+      "contract_ids": [
+        "eth:0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf:sha256:479e25ea5797c342704433fcd47cc6b89ad2ebabaaab1dfb042a4752eadc1d41"
+      ],
+      "grouping_basis": "shared_retained_poc_path",
+      "incident_identity_verified": false,
+      "poc": {
+        "path": "src/test/2022-04/Rari_exp.sol",
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2022-04/Rari_exp.sol",
+        "sha256": "7ffa961e45cb89fd5144f62f49b8a583e25ab376ea46664620af37bcf819747e",
+        "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+        "tree_observed_at": "2026-12-08 18:10:34 UTC",
+        "exploit_replayed": false
+      },
+      "notion_urls": [
+        "https://web3sec.notion.site/9f8f506388c54105abec2af9e6018628"
+      ],
+      "scope": "multi_contract_candidate",
+      "component_package_complete": false,
+      "component_requirements": [
+        {
+          "sample_id": "eth_0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf.sol",
+          "description": "cToken chuyển ETH trước cập nhật debt; callback gọi Comptroller.exitMarket.",
+          "status": "requires_component_and_call_edge_review"
+        }
+      ],
+      "call_path_assessments": [
+        {
+          "contract_id": "eth:0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf:sha256:479e25ea5797c342704433fcd47cc6b89ad2ebabaaab1dfb042a4752eadc1d41",
+          "text": "borrow → doTransferOut → receive/exitMarket → update debt",
+          "verification": "retained_static_assessment_not_dynamic_trace"
+        }
+      ],
+      "evidence_ids": [
+        "evidence_4b276a6f0a7e59c125d14aa5",
+        "evidence_6ea2a0056234a08eab31921e",
+        "evidence_a8418de489f5281dac23ba7e",
+        "evidence_b2f7ec7da30fb94a43a4b14d",
+        "evidence_bcf5c2e5b8a0cf8b8ee4b8ed"
+      ],
+      "grouping_review_note": "Shared PoC is a grouping seed. A test file may cover several attacks/blocks; review case identity and component roles before splitting evaluation data."
+    }
+  ]
+}

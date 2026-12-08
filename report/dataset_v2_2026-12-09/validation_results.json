@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-08T19:04:00.787792+00:00",
+  "scope": "Offline 265-ID evidence-chain audit and dataset v2 workflow. No compile, RPC, exploit replay, promotion or merge.",
+  "results": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "_tools/audit_evidence_chain.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 13.944,
+      "stdout": "Auditing 1/265: GMX\nAuditing 25/265: SubQuerySettings\nAuditing 50/265: YDT\nAuditing 75/265: Chainge\nAuditing 100/265: YSDAO\nAuditing 125/265: MetaDragon\nAuditing 150/265: LQDX\nAuditing 175/265: MIM_Spell\nAuditing 200/265: BaoCommunity\nAuditing 225/265: Auctus\nAuditing 250/265: BitBay\n{\"result\": \"passed\", \"schema_version\": 1, \"scope_cases\": 265, \"scope_buckets\": [\"01_verified\", \"02_ai_labels_need_verification\", \"03_missing_evidence_manual_review\"], \"scope\": \"Notion descriptions/annotations and GitHub PoC links -> retained test -> verified source -> source location, plus source packaging/deployment/logic scope.\", \"source_snapshot\": \"report/evidence_expansion_2026-12-06/inputs.json.gz\", \"source_snapshot_sha256\": \"b9482532c69fd3f4ab7a8d057f77b9bd0a9467fb749b5ed8c6c854a761f0d80e\", \"notion_snapshot_present\": 200, \"notion_url_present\": 200, \"notion_collection_rows_checked_for_missing_links\": 734, \"cases_with_additional_collection_candidates\": 2, \"notion_location_levels\": {\"function\": 134, \"unspecified\": 82, \"statement_and_function\": 3, \"statement\": 46}, \"notion_poc_link_resolved\": 197, \"poc_integrity_passed\": 265, \"poc_paths_exist_at_live_commit\": 265, \"poc_live_blob_equals_saved\": 265, \"poc_live_commit\": \"def3b01fd63d10013dcb24da03d7ed64b19d199a\", \"poc_live_checked_at\": \"2026-12-08 18:10:34 UTC\", \"source_integrity_passed\": 265, \"cases_with_notion_images_not_inspected\": 57, \"mapping_statuses\": {\"explicit_location_not_mapped\": 5, \"function_mapping_in_target_or_base\": 103, \"no_explicit_location_in_retained_notion\": 82, \"partial_explicit_annotation_mapping\": 1, \"all_explicit_annotations_mapped\": 70, \"function_selector_needs_abi_resolution\": 1, \"function_mapping_only_in_other_owner\": 3}, \"source_layouts\": {\"multi_file\": 158, \"single_file\": 107}, \"single_file_with_multiple_contract_definitions\": 103, \"architectures\": {\"direct_target_in_current_metadata\": 216, \"proxy_or_implementation_relation_needs_historical_proof\": 19, \"historical_indirect_relation_retained\": 27, \"target_with_external_library_annotation\": 1, \"proxy_stub_without_selected_logic\": 2}, \"logic_scopes\": {\"multi_contract_logic\": 26, \"single_target_logic_in_current_static_review\": 153, \"not_established_from_retained_review\": 46, \"unresolved_vulnerable_target\": 25, \"offchain_or_privileged_key_issue\": 2, \"secondary_or_duplicate_target_needs_role_review\": 13}, \"evidence_chain_complete_at_retained_location_level\": 146, \"distinct_poc_incidents\": 243, \"incidents_with_multiple_selected_target_ids\": 14, \"in_final33\": 33, \"in_pr2_proposal36\": 36, \"notion_live_checked\": false, \"compiler_run\": false, \"exploit_replayed\": false, \"rpc_queried\": false, \"ground_truth_changed\": false, \"rules\": {\"function_is_valid_evidence\": \"A Notion statement identifying a vulnerable function is retained as function-level evidence. It is not rejected merely for being a header annotation.\", \"raw_vs_flat\": \"Raw original line/file and flattened line are distinct. External #L references retain their original file/address and are not copied blindly into flattened GT.\", \"strict_markers\": \"Unique token matches, explicit owner scope and stored reviewed exceptions are recorded separately. Ambiguous matches are not auto-labeled.\", \"source_layout\": \"Number of verified source files, not number of deployed contracts. A single .sol may contain multiple contract/library/interface declarations.\", \"logic_scope\": \"Scope of retained static assessment; ordinary token/router calls and attacker callbacks alone do not make a flaw multi-contract. Proxy/library architecture and same-incident target counts are separate fields.\", \"no_notion\": \"No retained Notion content is a coverage gap, not proof that a public page does not exist.\", \"prior_dispositions\": \"Prior reject/hold/exclusion statuses are recorded as evidence context, not newly applied GT edits. Excluded duplicate incident IDs stay visible for multi-contract assembly.\", \"chain_is_not_a_ground_truth_verdict\": \"Text evidence can map correctly while the inherited vulnerability claim is contradicted or the target is wrong. Consult description_semantics_from_prior_review and current_pr4_disposition. The complete-chain field is not a new approved dataset.\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "_tools/build_dataset_v2.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 6.686,
+      "stdout": "{\"result\": \"passed\", \"cases\": 243, \"contracts\": 265, \"findings\": 161, \"evidence\": 1486, \"assessments\": 265, \"statement_proposed_contracts\": 160, \"statement_proposed_positions\": 328, \"root_statement_contracts\": 160, \"function_proposed_contracts\": 160, \"function_proposed_entries\": 209, \"multi_contract_or_multiple_target_groups\": 29, \"confirmed_findings\": 0, \"held_findings\": 0, \"confirmed_statement_contracts\": 0, \"historical_baseline33\": 33}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "_tools/build_notion_taxonomy_proposal.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.871,
+      "stdout": "{\"result\": \"passed\", \"total\": 265, \"proposed\": 160, \"non_exported\": 105, \"reject_code_contradicts_notion\": 2, \"hold_compile\": 43, \"proposed_from_01_verified_55\": 53, \"proposed_from_expansion_15\": 12, \"proposed_from_remaining_195\": 95, \"proposed_label_positions\": 328, \"categories\": {\"access_control\": 49, \"arbitrary_call\": 17, \"bad_randomness\": 6, \"business_logic_flaw\": 10, \"dos\": 1, \"insufficient_validation\": 9, \"math\": 4, \"miscalculation\": 13, \"misconfiguration\": 1, \"precision\": 3, \"price_manipulation\": 4, \"reentrancy\": 23, \"rounding\": 1, \"sandwich\": 4, \"slippage\": 5, \"under_overflow\": 9, \"uninitialized\": 1}, \"statuses\": {\"excluded_duplicate_incident\": 16, \"excluded_duplicate_source\": 3, \"hold_binding\": 9, \"hold_compile\": 43, \"hold_scope\": 11, \"hold_taxonomy\": 3, \"proposed\": 160, \"reject_code_contradicts_notion\": 2, \"reject_offchain_key_compromise\": 2, \"reject_patched_source\": 5, \"reject_proxy_stub\": 2, \"reject_wrong_target\": 9}, \"historical_rpc_address_relations_validated\": 19, \"legacy_address_relations_validated\": 10, \"proposed_source_binding_scopes\": {\"direct_static_literal\": 132, \"retained_archive_relation\": 19, \"retained_legacy_archive_relation\": 9}, \"proposed_label_origins\": {\"notion_root_cause_fallback_domain_only_type\": 1, \"notion_type\": 61, \"notion_type_or_root_cause\": 66, \"poc_readme_no_notion_page\": 32}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "_tools/build_semantic_proposal.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.768,
+      "stdout": "{\"result\": \"passed\", \"total\": 55, \"proposed\": 36, \"pending\": 19, \"proposed_from_final_33\": 17, \"proposed_from_difference_22\": 19, \"statuses\": {\"hold_binding\": 4, \"hold_lines_and_taxonomy\": 3, \"hold_taxonomy\": 10, \"proposed\": 36, \"reject_current_category\": 2}, \"categories\": {\"access_control\": 19, \"arithmetic\": 8, \"bad_randomness\": 2, \"denial_of_service\": 1, \"reentrancy\": 6}, \"proposed_label_positions\": 55}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "_tools/build_expansion_review.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.4,
+      "stdout": "{\"result\": \"passed\", \"all_package_identities\": 313, \"additional_scope\": 251, \"prior_55_separate_PR2\": 55, \"excluded_reference\": 7, \"poc_snapshots_available\": 313, \"poc_git_blob_matches_cached_tree\": 313, \"cached_notion_pages_by_identity\": 241, \"source_snapshot_integrity_checked\": 313, \"semantically_reviewed_additional\": 15, \"additional_proposed\": 11, \"proposed_label_positions\": 24, \"sections\": {\"awaiting_static_review\": 195, \"excluded_reference\": 7, \"hold_category\": 1, \"hold_compile\": 2, \"needs_target_or_flattened_labels\": 41, \"prior_55_in_PR2\": 55, \"proposed\": 11, \"reject_current_claim\": 1}, \"saved_compile_statuses\": {\"not_recorded_for_exact_source\": 41, \"saved_failed_or_unavailable\": 44, \"saved_passed\": 228}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_dataset_v2.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 7.51,
+      "stdout": "",
+      "stderr": "test_all265_preserved_and_export_counts_do_not_double_count_findings (test_dataset_v2.DatasetTests.test_all265_preserved_and_export_counts_do_not_double_count_findings) ... ok\ntest_audit_resolves_the_real_selector_against_verified_abi (test_dataset_v2.DatasetTests.test_audit_resolves_the_real_selector_against_verified_abi) ... ok\ntest_evidence_pointers_and_repository_containment_are_checked (test_dataset_v2.DatasetTests.test_evidence_pointers_and_repository_containment_are_checked) ... ok\ntest_function_gt_is_valid_without_inventing_statement_labels (test_dataset_v2.DatasetTests.test_function_gt_is_valid_without_inventing_statement_labels) ... ok\ntest_gmx_components_are_not_removed_as_duplicates (test_dataset_v2.DatasetTests.test_gmx_components_are_not_removed_as_duplicates) ... ok\ntest_header_cannot_be_smuggled_into_statement_gt (test_dataset_v2.DatasetTests.test_header_cannot_be_smuggled_into_statement_gt) ... ok\ntest_held_findings_remain_visible_but_do_not_export_as_gt (test_dataset_v2.DatasetTests.test_held_findings_remain_visible_but_do_not_export_as_gt) ... ok\ntest_missing_notion_is_not_fabricated_as_statement_provenance (test_dataset_v2.DatasetTests.test_missing_notion_is_not_fabricated_as_statement_provenance) ... ok\ntest_multicontract_confirmation_requires_component_package (test_dataset_v2.DatasetTests.test_multicontract_confirmation_requires_component_package) ... ok\ntest_non_executable_line_cannot_be_a_statement_label (test_dataset_v2.DatasetTests.test_non_executable_line_cannot_be_a_statement_label) ... ok\ntest_source_or_incident_context_changes_invalidate_the_label (test_dataset_v2.DatasetTests.test_source_or_incident_context_changes_invalidate_the_label) ... ok\ntest_stale_or_incomplete_receipt_cannot_confirm (test_dataset_v2.DatasetTests.test_stale_or_incomplete_receipt_cannot_confirm) ... ok\ntest_two_independent_akutar_mechanisms_keep_the_original_export (test_dataset_v2.DatasetTests.test_two_independent_akutar_mechanisms_keep_the_original_export) ... ok\ntest_unapproved_exports_are_empty_and_baseline_is_unchanged (test_dataset_v2.DatasetTests.test_unapproved_exports_are_empty_and_baseline_is_unchanged) ... ok\ntest_valid_independent_receipt_and_case_review_can_confirm (test_dataset_v2.DatasetTests.test_valid_independent_receipt_and_case_review_can_confirm) ... ok\ntest_constructor_receive_and_legacy_fallback (test_dataset_v2.SourceLocationTests.test_constructor_receive_and_legacy_fallback) ... ok\ntest_ethereum_keccak_vectors_and_abi_tuple_selector (test_dataset_v2.SourceLocationTests.test_ethereum_keccak_vectors_and_abi_tuple_selector) ... ok\ntest_modifier_body_is_distinct_from_a_function_entrypoint (test_dataset_v2.SourceLocationTests.test_modifier_body_is_distinct_from_a_function_entrypoint) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 7.391s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_notion_taxonomy_proposal.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 21.953,
+      "stdout": "",
+      "stderr": "test_comments_and_padded_integer_addresses (test_notion_taxonomy_proposal.NotionTaxonomyProposalTests.test_comments_and_padded_integer_addresses) ... ok\ntest_complete_265_partition_and_160_proposals (test_notion_taxonomy_proposal.NotionTaxonomyProposalTests.test_complete_265_partition_and_160_proposals) ... ok\ntest_duplicate_or_missing_identity_is_rejected (test_notion_taxonomy_proposal.NotionTaxonomyProposalTests.test_duplicate_or_missing_identity_is_rejected) ... ok\ntest_header_and_comment_lines_are_rejected (test_notion_taxonomy_proposal.NotionTaxonomyProposalTests.test_header_and_comment_lines_are_rejected) ... ok\ntest_imported_audit_and_held_identity_cannot_be_silently_replaced (test_notion_taxonomy_proposal.NotionTaxonomyProposalTests.test_imported_audit_and_held_identity_cannot_be_silently_replaced) ... ok\ntest_legacy_relation_result_is_validated (test_notion_taxonomy_proposal.NotionTaxonomyProposalTests.test_legacy_relation_result_is_validated) ... ok\ntest_locked_baselines_untouched_and_unapproved_flags (test_notion_taxonomy_proposal.NotionTaxonomyProposalTests.test_locked_baselines_untouched_and_unapproved_flags) ... ok\ntest_missing_poc_marker_is_rejected (test_notion_taxonomy_proposal.NotionTaxonomyProposalTests.test_missing_poc_marker_is_rejected) ... ok\ntest_previous_47_cases_are_included_not_added_twice (test_notion_taxonomy_proposal.NotionTaxonomyProposalTests.test_previous_47_cases_are_included_not_added_twice) ... ok\ntest_raw_rpc_bindings_block_hex_and_all_19_targets (test_notion_taxonomy_proposal.NotionTaxonomyProposalTests.test_raw_rpc_bindings_block_hex_and_all_19_targets) ... ok\ntest_raw_rpc_result_and_request_are_checked_beyond_match_flag (test_notion_taxonomy_proposal.NotionTaxonomyProposalTests.test_raw_rpc_result_and_request_are_checked_beyond_match_flag) ... ok\ntest_rejected_and_compile_held_cannot_export_lines (test_notion_taxonomy_proposal.NotionTaxonomyProposalTests.test_rejected_and_compile_held_cannot_export_lines) ... ok\ntest_schema_paths_and_no_domain_tags_in_categories (test_notion_taxonomy_proposal.NotionTaxonomyProposalTests.test_schema_paths_and_no_domain_tags_in_categories) ... ok\ntest_unproven_indirect_callers_cannot_return_to_export (test_notion_taxonomy_proposal.NotionTaxonomyProposalTests.test_unproven_indirect_callers_cannot_return_to_export) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 21.895s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_semantic_proposal.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.169,
+      "stdout": "",
+      "stderr": "test_duplicate_or_missing_identity_is_rejected (test_semantic_proposal.SemanticProposalTests.test_duplicate_or_missing_identity_is_rejected) ... ok\ntest_export_is_disjoint_from_all_held_cases (test_semantic_proposal.SemanticProposalTests.test_export_is_disjoint_from_all_held_cases) ... ok\ntest_header_and_commented_out_auth_are_never_body_labels (test_semantic_proposal.SemanticProposalTests.test_header_and_commented_out_auth_are_never_body_labels) ... ok\ntest_held_case_cannot_silently_acquire_export_lines (test_semantic_proposal.SemanticProposalTests.test_held_case_cannot_silently_acquire_export_lines) ... ok\ntest_locked_input_changes_are_rejected_before_export (test_semantic_proposal.SemanticProposalTests.test_locked_input_changes_are_rejected_before_export) ... ok\ntest_missing_poc_evidence_is_rejected (test_semantic_proposal.SemanticProposalTests.test_missing_poc_evidence_is_rejected) ... ok\ntest_multiple_findings_and_source_only_branches_are_distinguished (test_semantic_proposal.SemanticProposalTests.test_multiple_findings_and_source_only_branches_are_distinguished) ... ok\ntest_reproduction_has_no_promotion_or_baseline_writes (test_semantic_proposal.SemanticProposalTests.test_reproduction_has_no_promotion_or_baseline_writes) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 3.120s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_expansion_review.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 7.584,
+      "stdout": "",
+      "stderr": "test_airdrop_kind_requires_selection_and_balance_overwrite_evidence (test_expansion_review.ExpansionReviewTests.test_airdrop_kind_requires_selection_and_balance_overwrite_evidence) ... ok\ntest_category_correction_and_baseline_separation (test_expansion_review.ExpansionReviewTests.test_category_correction_and_baseline_separation) ... ok\ntest_duplicate_review_identity_is_rejected (test_expansion_review.ExpansionReviewTests.test_duplicate_review_identity_is_rejected) ... ok\ntest_header_and_comment_cannot_replace_reviewed_statement (test_expansion_review.ExpansionReviewTests.test_header_and_comment_cannot_replace_reviewed_statement) ... ok\ntest_missing_poc_anchor_is_not_treated_as_evidence (test_expansion_review.ExpansionReviewTests.test_missing_poc_anchor_is_not_treated_as_evidence) ... ok\ntest_only_supported_reviewed_cases_are_exported (test_expansion_review.ExpansionReviewTests.test_only_supported_reviewed_cases_are_exported) ... ok\ntest_population_is_partitioned_without_promoting_availability (test_expansion_review.ExpansionReviewTests.test_population_is_partitioned_without_promoting_availability) ... ok\ntest_snapshot_changes_are_rejected (test_expansion_review.ExpansionReviewTests.test_snapshot_changes_are_rejected) ... ok\ntest_unresolved_binding_cannot_be_exported (test_expansion_review.ExpansionReviewTests.test_unresolved_binding_cannot_be_exported) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 7.533s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "dataset_bundles_2026-12-05/01_verified/verify.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.373,
+      "stdout": "{\"schema_path_source_hash_checks\": \"passed\", \"ground_truth_counts\": {\"ground_truth_with_declarations.json\": 55, \"ground_truth_body_only.json\": 33, \"final.json\": 33}, \"inventory_cases\": 55, \"label_scope\": \"Annotation đã đối chiếu, đã lọc các vấn đề đã biết; chưa kiểm chứng ngữ nghĩa toàn bộ\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "dataset_bundles_2026-12-05/02_ai_labels_need_verification/verify.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.12,
+      "stdout": "{\"schema_path_source_hash_checks\": \"passed\", \"ground_truth_counts\": {\"ground_truth_ai_candidates.json\": 101}, \"inventory_cases\": 101, \"label_scope\": \"Nhãn tay do AI gán, cần xác minh; không dùng như ground truth đã xác nhận\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/verify.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.114,
+      "stdout": "{\"schema_path_source_hash_checks\": \"passed\", \"ground_truth_counts\": {\"ground_truth_review_candidates.json\": 109}, \"inventory_cases\": 109, \"label_scope\": \"Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "dataset_bundles_2026-12-05/04_no_ground_truth/verify.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.178,
+      "stdout": "{\"schema_path_source_hash_checks\": \"passed\", \"ground_truth_counts\": {\"ground_truth.json\": 0}, \"inventory_cases\": 41, \"label_scope\": \"Chưa có nhãn ground truth; không phải mẫu âm tính/contract an toàn\"}\n",
+      "stderr": ""
+    }
+  ],
+  "unit_tests": 49,
+  "all_passed": true,
+  "existing_tracked_files_changed": [],
+  "validated_files_sha256": {
+    "DATASET_V2_REVIEW.md": "ece381e9f03d41a97b40ef4d1baa7240c92525a5472f351fbb8a12f1852f0bda",
+    "_tools/audit_evidence_chain.py": "421df78c9b1ed6d8ee215810d7603e0c52c469ef4afd9d38a4028744d5a4426d",
+    "_tools/build_dataset_v2.py": "1be76098495e3d450c5163a50d3ec315798e9d520c19a779a70bb04695350c8d",
+    "_tools/solidity_locations.py": "23ecf097d64ae2318e2728c8a7eda96b4631c99761572d27df39af26b9155392",
+    "dataset_v2/CATALOG.md": "067e72eaa6c124d0ff1d7ed12d434f984de8e8019fc9ec0ed12cdd374345ae26",
+    "dataset_v2/README.md": "0cde76f8c58126931805d2726d08b6fd91bca5ceef35eccd4c084c182961ee9c",
+    "dataset_v2/cases.csv": "f6dc854d0e991a165213ad962e7e7a6ab7a2d6ef72cb819e781a3411eebd98c3",
+    "dataset_v2/contracts.csv": "4ec2de96e4c29d2a87409b8c193bd4da33b72d771eda7c93cb755df6797a3950",
+    "dataset_v2/curation.example.json": "c616dca5d55a20748a5b6bd7bb673ff392910e2ca048d0e8ccd0bc64b372f3e0",
+    "dataset_v2/curation.json": "e74c5ae3bf40b88575f53c0548b6518a2f88ad869ff2ccf6cdea8c9a041e2461",
+    "dataset_v2/dataset.json": "e3c6fbbd68f2d3e7e97c68c3f4f898984ae6e15409b78d1e20bb92aeb2908280",
+    "dataset_v2/findings.csv": "0884dd67fafe0ba5a4f5af5a6a55fa90b80c25ba24f51c7a8b2102e83b1c99af",
+    "dataset_v2/manifest.json": "0441066381cb136fd247fe8a2ffa60f4822046bb657c06429bdbd2ff82d1c847",
+    "dataset_v2/policy.json": "5b237eace6630f070cdde275f9f2882db405a5238c3f26ce97d0a8e96796a072",
+    "dataset_v2/review_decisions.json": "bc8e93fa58a848c69788c1b8179b7776a17e9598e1671594f50fdebd38c5b6b1",
+    "dataset_v2/review_queue.csv": "d560894c920f650ef060e506a37288c11f6c6659d9b43cf2555a43e075d884eb",
+    "dataset_v2/review_receipt.example.json": "7c63a0a81ef62e1d4edc42466e2f6d7c06ad39e5f8eaa431bd22707b74d8abeb",
+    "dataset_v2/schema.json": "4611fc6878b3abfca2cb2fc0164c9c3588cf643a1b861c9bc2264b1ced41cfd6",
+    "dataset_v2/views/function_confirmed.json": "a308cb8d03de8ee7256d3a201ebf5f7235adfbfdf97c916c3e04c7f242a4bf93",
+    "dataset_v2/views/function_proposed.json": "36283a7c595389590cdf3d5a4ff8256bd14b11972603c30232d7c201e506b8b5",
+    "dataset_v2/views/multi_contract_proposed.json": "a5a8d280436496a497749d097d3ba2033a58f1b7fc1b9f828d1b966620563e32",
+    "dataset_v2/views/statement_confirmed.smartbugs.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "dataset_v2/views/statement_proposed.smartbugs.json": "3322ed1f79201cc6fdd4369feb5a5cdb8eefeaf64626567b5dca3f9bf041b606",
+    "dataset_v2/views/statement_roots_proposed.smartbugs.json": "61a23c2d0746f72df245a43269c9bdb4377b4555f57697a69f00baa1477b1ce0",
+    "report/evidence_chain_2026-12-09/audit.json": "b257791e2ce86da22e9077034f17603a7e06b450fc36295bdb2ba45d92a28145",
+    "report/evidence_chain_2026-12-09/build_audit.py": "53fef025bd0241a71aedb4417eaa6992995180027b37b81f1a6c65b6ae25b1af",
+    "report/evidence_chain_2026-12-09/cases_265.csv": "e13bd9ee0b93c47006c2a451407c4131ee82a7b7be3f2e681c400b3e4bb03260",
+    "report/evidence_chain_2026-12-09/evidence_chain_265.xlsx": "808f60c63ed5706a8e1922d05c2f00d32c506de914d4a9ac1ae937fed5821d10",
+    "report/evidence_chain_2026-12-09/github_poc_tree_snapshot.json": "9832a9507fe6a5e48d9a75d5884cb2d27b3970d7f99f5b822f49d060a7c9e605",
+    "report/evidence_chain_2026-12-09/incident_target_groups.csv": "1d7207619af45b9a5699816eb794447022347a1515b8a3bd9325b5dae4919395",
+    "report/evidence_chain_2026-12-09/notion_function_mappings.csv": "c335cb8246ce6ca35c0cd94972cbb02d661c43187673fcd7e940ac55aec5c0b2",
+    "report/evidence_chain_2026-12-09/notion_poc_links.csv": "ed1470ebcf887db91d64dfd09e2cf2a999e838f133bd0cefd830eeee43a6435f",
+    "report/evidence_chain_2026-12-09/notion_source_mappings.csv": "1c35b720c76b7316c56c8dfed5d76c9c8791d6a02a6dc5964371aef7fea842ef",
+    "report/evidence_chain_2026-12-09/offline_auxiliary.json.gz": "28d890a1e264e307d532bee2b59971c854d61de07f4aa953a22685a03be81ecb",
+    "report/evidence_chain_2026-12-09/source_definitions.csv": "eec8eb60ae48ba85f113c2087edd32a9c1a9204f6198862faa8fccc6e0672f4b",
+    "report/evidence_chain_2026-12-09/summary.json": "9270f709e12debc0433100f4375c04098382ec97d66b17c339672a6fe58c54e1",
+    "report/evidence_chain_2026-12-09/verification.json": "cb177f62edc93711c019031d6af43c205d145ecc0daae01d609872c0dcbcaf60",
+    "report/evidence_chain_2026-12-09/work_items.csv": "2ef6f6eeaba026a2e110fb21541102ea2b06b68df7528df9813ae4060ec58449",
+    "tests/test_dataset_v2.py": "22feb975de1bd8dc506e890b886e515f6aca732de96d83ba1743018e91e3207c"
+  },
+  "python_packages": {
+    "openpyxl": "3.1.2",
+    "jsonschema": "4.10.3"
+  },
+  "compile_rerun": false,
+  "rpc_queried": false,
+  "exploit_replayed": false,
+  "promotion_performed": false,
+  "merge_performed": false
+}

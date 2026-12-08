@@ -1,0 +1,20 @@
+{
+  "protected_inputs_checked": 281,
+  "protected_changes": [],
+  "report_hashes": {
+    "notion_poc_links.csv": "ed1470ebcf887db91d64dfd09e2cf2a999e838f133bd0cefd830eeee43a6435f",
+    "build_audit.py": "53fef025bd0241a71aedb4417eaa6992995180027b37b81f1a6c65b6ae25b1af",
+    "github_poc_tree_snapshot.json": "9832a9507fe6a5e48d9a75d5884cb2d27b3970d7f99f5b822f49d060a7c9e605",
+    "offline_auxiliary.json.gz": "28d890a1e264e307d532bee2b59971c854d61de07f4aa953a22685a03be81ecb",
+    "work_items.csv": "2ef6f6eeaba026a2e110fb21541102ea2b06b68df7528df9813ae4060ec58449",
+    "summary.json": "9270f709e12debc0433100f4375c04098382ec97d66b17c339672a6fe58c54e1",
+    "source_definitions.csv": "eec8eb60ae48ba85f113c2087edd32a9c1a9204f6198862faa8fccc6e0672f4b",
+    "notion_source_mappings.csv": "1c35b720c76b7316c56c8dfed5d76c9c8791d6a02a6dc5964371aef7fea842ef",
+    "evidence_chain_265.xlsx": "808f60c63ed5706a8e1922d05c2f00d32c506de914d4a9ac1ae937fed5821d10",
+    "incident_target_groups.csv": "1d7207619af45b9a5699816eb794447022347a1515b8a3bd9325b5dae4919395",
+    "audit.json": "b257791e2ce86da22e9077034f17603a7e06b450fc36295bdb2ba45d92a28145",
+    "notion_function_mappings.csv": "c335cb8246ce6ca35c0cd94972cbb02d661c43187673fcd7e940ac55aec5c0b2",
+    "cases_265.csv": "e13bd9ee0b93c47006c2a451407c4131ee82a7b7be3f2e681c400b3e4bb03260"
+  },
+  "checks": "265 unique IDs; all source/PoC hashes recomputed; original55 marker block/raw/flat texts checked; protected inputs unchanged"
+}
