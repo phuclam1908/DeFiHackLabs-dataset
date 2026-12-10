@@ -253,7 +253,7 @@ def build(root):
             'reviewed source/PoC target relation under recorded binding scope',
             'source controls, affected functions, mechanism/category and preconditions stated',
             'single-target root or explicitly assembled static multi-component case'],
-        'limitations':['One reviewer; no human/independent signature.',
+        'limitations':['One Codex reviewer; no human/independent signature.',
             'Static support is conditional on reported fork state and supplied fixture preconditions.',
             'Notion text/code snapshots were read; image contents were not inspected. Existing image gaps remain in the evidence-chain audit.',
             'LQDX is an alert/demo fixture with synthetic victim approval; it is not presented as a proven historical drain.',
