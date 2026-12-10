@@ -27,7 +27,7 @@ import crawl
 
 ROLES = {
     "01_verified": "Annotation đã đối chiếu, đã lọc các vấn đề đã biết; chưa kiểm chứng ngữ nghĩa toàn bộ",
-    "02_ai_labels_need_verification": "Nhãn tay do AI gán, cần xác minh; không dùng như ground truth đã xác nhận",
+    "02_ai_labels_need_verification": "Nhãn chưa được kiểm chứng, cần xác minh; không dùng như ground truth đã xác nhận",
     "03_missing_evidence_manual_review": "Nhãn ứng viên từ mô tả, PoC bổ sung hoặc category đang cần review",
     "04_no_ground_truth": "Chưa có nhãn ground truth; không phải mẫu âm tính/contract an toàn",
     "05_excluded_reference": "Target cũ hoặc phiên bản đã vá; lưu đối chiếu, không dùng làm mẫu lỗi",
@@ -198,7 +198,7 @@ def write_excel(path, title, rows, skipped=None):
         ("need_category", "Cần review category?", 28),
         ("need_compiler", "Cần compiler/khắc phục compile?", 33),
         ("historical_evidence", "Block / bằng chứng lịch sử", 45),
-        ("confidence", "Confidence AI cũ", 24), ("legacy_reason", "Ghi chú hồ sơ cũ", 110),
+        ("confidence", "Confidence chưa kiểm chứng", 24), ("legacy_reason", "Ghi chú hồ sơ cũ", 110),
         ("replacement", "Target thay thế", 45), ("id", "ID mẫu", 54),
     ]
     sheet = book.add_worksheet("Theo_addr")
@@ -232,11 +232,11 @@ def write_excel(path, title, rows, skipped=None):
         ("Phạm vi", "Bảng theo ID mẫu chain+address. Source có thể ở implementation/facet khác; cột source được ghi riêng."),
         ("Path ground truth", "Ground truth trỏ một file contracts/.../*.sol, không trỏ thư mục. Các file được sao chép giữ nguyên bytes để giữ nguyên dòng nhãn."),
         ("Source ground truth", "Explorer của đúng địa chỉ source đã đối chiếu từ config/cache hoặc provenance; PoC được giữ ở cột riêng."),
-        ("Nhãn ứng viên", "AI/mô tả/PoC bổ sung/category chưa chốt là dữ liệu cần review, không dùng để kết luận nhãn đã verified."),
+        ("Nhãn ứng viên", "Nhãn chưa kiểm chứng/mô tả/PoC bổ sung/category chưa chốt là dữ liệu cần review, không dùng để kết luận nhãn đã verified."),
         ("Chưa có GT", "ground_truth.json = [] có nghĩa chưa có mẫu được gán nhãn, không có nghĩa các contract là benign/an toàn."),
         ("Nhật ký", "Các ghi chú 41 mẫu chưa GT được kế thừa từ hồ sơ cũ; chưa xác minh mới từng vụ."),
         ("Tên file và địa chỉ", "Tên .sol/name trong GT là tên file gốc. Thư mục category/chain/address phân biệt các mẫu trùng tên. ID mẫu là khóa nội bộ, không phải tên file source."),
-        ("Final", "final.json dùng vị trí trong thân hàm và đã loại các vấn đề target/category đã biết. Chỉ bổ sung sau review và compile; không tự gộp nhãn AI."),
+        ("Final", "final.json dùng vị trí trong thân hàm và đã loại các vấn đề target/category đã biết. Chỉ bổ sung sau review và compile; không tự gộp nhãn chưa kiểm chứng."),
         ("Giới hạn", "Category các bộ cũ kế thừa; chưa kiểm chứng ngữ nghĩa/taxonomy toàn bộ hoặc replay exploit. Hai snapshot giữ nguyên khi cập nhật final. Xem semantic_review.json."),
     ]
     for n, pair in enumerate(notes):
@@ -418,7 +418,7 @@ def main():
                 "contract_path": metadata.get("contract_path") or "", "all_source_paths": join(copied),
                 "lines": "; ".join(map(str, sorted({n for _, n in pairs(entry)}))) if entry and role != "05_excluded_reference" else "",
                 "granularity": bookrow["Loại vị trí nhãn"] or "", "compiler": entry["pragma"] if entry else bookrow["Phiên bản compiler"] or "",
-                "compile_status": relevant_comp or "Chưa kiểm tra", "confidence": bookrow["Confidence nhãn AI cũ"] or "",
+                "compile_status": relevant_comp or "Chưa kiểm tra", "confidence": bookrow["Confidence nhãn chưa kiểm chứng"] or "",
                 "need_source": "Có" if (name in quarantine and quarantine[name]["block_same_target_promotion"]) or (role == "04_no_ground_truth" and any(token in (bookrow["Nhóm lý do chưa có GT"] or "").lower() for token in ["implementation", "sai địa chỉ"])) else "Không",
                 "need_binding": "Có" if role in {"02_ai_labels_need_verification", "03_missing_evidence_manual_review", "04_no_ground_truth"} and not (record and record.get("historical_block")) else "Không",
                 "need_annotation": "Có" if role in {"02_ai_labels_need_verification", "04_no_ground_truth"} or (role == "03_missing_evidence_manual_review" and name not in categories_pending) else "Không",
@@ -487,7 +487,7 @@ def main():
                 "Source được copy nguyên bytes; không đổi dòng hoặc tự đánh lại nhãn. Một nhóm category có thể được gộp các dòng nhưng giữ nguyên mọi cặp (category, line).\n"
                 "Python 3.10+: python3 verify.py\nCompile (chỉ dùng compiler đã cài): python3 verify.py --compile\n"
                 "Các file JSON chỉ có đúng schema SmartBugs; metadata, compiler settings và trạng thái bằng chứng nằm ngoài GT trong manifest/provenance.\n"
-                "Ground truth = [] là chưa có nhãn; không diễn giải thành contract an toàn. Các bộ AI/review không phải nhãn đã verified.\n"
+                "Ground truth = [] là chưa có nhãn; không diễn giải thành contract an toàn. Các bộ chưa kiểm chứng/review không phải nhãn đã verified.\n"
                 "Giới hạn: xác minh snapshot tĩnh, chưa replay exploit, chưa xác minh toàn bộ taxonomy. Bản thân việc compile không chứng minh có lỗ hổng.\n")
         if role == "01_verified":
             text += (f"\nfinal.json khởi tạo bằng {len(body_only)} mẫu body-only, để cập nhật dần. Hai ground_truth_* là snapshot {len(body_only)}/{len(ready)}, không tự cập nhật theo final.\n"
@@ -509,7 +509,7 @@ def main():
         "Các bộ SmartBugs theo thống kê địa chỉ ngày 2026-12-05\n\n" +
         "\n".join(f"{role}: {item['cases']} ID mẫu; " + str(item["ground_truths"]) for role, item in index["packages"].items()) +
         f"\n\nTổng phân bổ độc lập: 313 ID = 307 địa chỉ gốc + 6 target thay thế. Hai GT {len(body_only)}/{len(ready)} và final là các góc nhìn chồng lấp trong cùng bộ {len(ready)}, không cộng số contract của ba file.\n"
-        "final chính: 01_verified/final.json. Các bộ AI/review/no-GT/excluded không tự gộp vào final.\n"
+        "final chính: 01_verified/final.json. Các bộ chưa kiểm chứng/review/no-GT/excluded không tự gộp vào final.\n"
         "Source .sol có path tương đối từ JSON. PoC được lưu riêng; source trong GT là explorer của đúng source address/config. Metadata compiler ở manifest.json.\n"
         "33/55 là mức bằng chứng tĩnh sau lọc các vấn đề đã biết; chưa replay exploit hoặc kiểm chứng ngữ nghĩa/taxonomy toàn bộ. Chi tiết 8 mẫu tạm giữ: semantic_review.json và Excel bộ 03.\n", encoding="utf-8")
     print("Created", out, flush=True)

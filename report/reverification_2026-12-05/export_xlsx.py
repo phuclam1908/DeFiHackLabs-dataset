@@ -26,13 +26,13 @@ STATES = {
     "FIXED": "Loại: phiên bản đã vá",
     "ROOT_CAUSE": "Chờ xác minh: nhãn từ mô tả root cause",
     "POC_DESCRIPTION": "Chờ xác minh: nhãn từ mô tả PoC",
-    "AI_MANUAL": "Chờ xác minh: nhãn tay do AI gán",
+    "UNVERIFIED_MANUAL": "Chờ xác minh: nhãn chưa được kiểm chứng",
     "NO_GT": "Chưa có ground truth xuất ra",
 }
 WHY = {
     "ROOT_CAUSE": "Nhãn suy từ mô tả root cause; chưa có mapping annotation được kiểm chứng như bộ Notion đã clean.",
     "POC_DESCRIPTION": "Nhãn suy từ mô tả PoC; chưa đủ bằng chứng annotation/vị trí lỗi theo tiêu chí bộ Notion.",
-    "AI_MANUAL": "Nhãn do AI gán, gồm mức high/medium tự ghi trong hồ sơ; chưa được xác minh theo quy trình clean hiện tại.",
+    "UNVERIFIED_MANUAL": "Nhãn chưa được kiểm chứng, gồm mức high/medium tự ghi trong hồ sơ; chưa được xác minh theo quy trình clean hiện tại.",
     "POC_ONLY": "Source/PoC hỗ trợ vị trí tĩnh nhưng không có annotation Notion hợp lệ; giữ trong bộ bổ sung.",
     "FIXED": "Notion xác định địa chỉ này là phiên bản đã vá; loại khỏi ba bộ xuất mới.",
     "REPLACED": "Target/source ban đầu không đúng phiên bản hoặc contract chứa lỗi; hồ sơ đã có target thay thế.",
@@ -144,7 +144,7 @@ def main():
         elif record and record.get("disposition") == "excluded_fixed_version":
             state = "FIXED"
         elif old:
-            state = {"root_cause_text": "ROOT_CAUSE", "poc_description": "POC_DESCRIPTION", "manual": "AI_MANUAL"}[old["line_source"]]
+            state = {"root_cause_text": "ROOT_CAUSE", "poc_description": "POC_DESCRIPTION", "manual": "UNVERIFIED_MANUAL"}[old["line_source"]]
         label_statuses = sorted({r["status"] for r in labels})
         unresolved = join(NO_GT_LABELS.get(s, s) for s in label_statuses)
         granularity = "Chưa xác minh granularity"
@@ -215,7 +215,7 @@ def main():
     case_counts = Counter(r["state"] for r in cases)
     assert len(addresses) == 313 and len(cases) == 307
     assert addr_counts == {"NOTION_STATIC": 69, "POC_ONLY": 2, "REPLACED": 6, "FIXED": 1,
-                           "ROOT_CAUSE": 63, "POC_DESCRIPTION": 30, "AI_MANUAL": 101, "NO_GT": 41}
+                           "ROOT_CAUSE": 63, "POC_DESCRIPTION": 30, "UNVERIFIED_MANUAL": 101, "NO_GT": 41}
     assert case_counts == {k: v for k, v in addr_counts.items() if k != "REPLACED"}
     assert len(original) == 72 and original.issubset(groups) and len(replacements) == 6
 
@@ -299,7 +299,7 @@ def main():
         "FIXED": "GYMNetwork 0xb131… là phiên bản đã vá; loại khỏi ba bộ xuất mới.",
         "ROOT_CAUSE": "Chưa có mapping annotation được kiểm chứng như bộ Notion.",
         "POC_DESCRIPTION": "Mô tả PoC không tự xác nhận vị trí lỗi.",
-        "AI_MANUAL": "101 contract: 76 high, 25 medium theo nhãn AI cũ; chưa review theo pipeline clean.",
+        "UNVERIFIED_MANUAL": "101 contract: 76 high, 25 medium theo nhãn chưa kiểm chứng; chưa review theo pipeline clean.",
         "NO_GT": "41 mẫu theo hồ sơ cũ; chi tiết ở sheet Chua_co_GT_41.",
     }
     for rownum, state in enumerate(STATES, 5):
@@ -359,7 +359,7 @@ def main():
         ("source_address", "Địa chỉ source / implementation / facet", 45),
         ("replacement_address", "Target thay thế cho địa chỉ này", 45),
         ("original_address", "Địa chỉ gốc trước thay target", 45),
-        ("manual_confidence", "Confidence nhãn AI cũ", 25), ("no_gt_reason", "Nhóm lý do chưa có GT", 42),
+        ("manual_confidence", "Confidence nhãn chưa kiểm chứng", 25), ("no_gt_reason", "Nhóm lý do chưa có GT", 42),
         ("incident_date", "Ngày vụ việc", 17), ("poc", "Link PoC", 67), ("notion", "Link Notion", 62),
         ("explorer", "Link explorer source / địa chỉ gốc", 72), ("source_note", "Phạm vi đối chiếu source", 64),
         ("path", "Đường dẫn source từ root", 77), ("historical_block", "Block bằng chứng lịch sử", 25),

@@ -4,7 +4,7 @@
 
 Đọc [Excel19 sheet](statistics_265.xlsx), [bảng đủ265 ID](cases_265.csv), [114 ready](ready_114.csv), [151 pending](not_ready_151.csv). Mỗi dòng có chain/address, source/hash, Notion/location/mapping, PoC/blob/link, binding scope, compile snapshot, file/logic/deployment scope, category, điều kiện, gap, việc cần làm và ghi chú vòng2. [JSON chi tiết và evidence pointers](review.json) / [quyết định](decisions.json) / [manifest](manifest.json).
 
-Vòng2 cùng Codex reviewer, chưa có human/independent approval. Đọc lại265 quyết định/checklist/counterevidence; đọc source function context cho140 claims được hỗ trợ, cùng fixture controls và một số held cases quan trọng.125 cases còn lại có decisive gap đủ giữ pending; không nhận đã audit toàn bộ mỗi source. [Các function context đã kiểm](function_context_checks.json) chỉ là bằng chứng đọc, không phải statement GT. Source/Notion/PoC lấy từ snapshot đã khóa hash; không chạy exploit/compiler/RPC hoặc tải lại Notion.
+Vòng2 do một reviewer thực hiện, chưa có human/independent approval. Đọc lại265 quyết định/checklist/counterevidence; đọc source function context cho140 claims được hỗ trợ, cùng fixture controls và một số held cases quan trọng.125 cases còn lại có decisive gap đủ giữ pending; không nhận đã audit toàn bộ mỗi source. [Các function context đã kiểm](function_context_checks.json) chỉ là bằng chứng đọc, không phải statement GT. Source/Notion/PoC lấy từ snapshot đã khóa hash; không chạy exploit/compiler/RPC hoặc tải lại Notion.
 
 ## Tiêu chuẩn và đơn vị đếm
 

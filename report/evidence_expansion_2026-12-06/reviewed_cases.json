@@ -288,7 +288,7 @@
         "caller_address": "0x80b9c9c883e376c4aa43d72413ab1bd6a64a0654",
         "source_address": "0xd6a7cfa86a41b8f40b8dfeb987582a479eb10693",
         "fork_block": 24282213,
-        "evidence": "Antigravity branch report historical_bindings_expansion.json reports relation; not treated as fresh RPC by this assistant."
+        "evidence": "reviewer độc lập branch report historical_bindings_expansion.json reports relation; not treated as fresh RPC by this reviewer."
       },
       "confidence": "medium",
       "next_action": "Reviewer đối chiếu source, root/sink, controls, PoC call path và missing_evidence; duyệt/sửa ledger trước promotion. Không compile hoặc chạy exploit trong phạm vi này.",

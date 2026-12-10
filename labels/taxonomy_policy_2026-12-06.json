@@ -38,7 +38,7 @@
       "correct propagation statements presented as independent bugs"
     ],
     "coverage": "GT is not an exhaustive negative label set. Source-only related instances are reported separately.",
-    "origin": "Revised lines are assistant static-review proposals, not fabricated Notion annotations or dynamic traces."
+    "origin": "Revised lines are reviewer static-review proposals, not fabricated Notion annotations or dynamic traces."
   },
   "release_policy": {
     "final_json_changed": false,

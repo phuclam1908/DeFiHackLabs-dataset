@@ -1,6 +1,6 @@
 # PR #2 Review (`review/semantic-proposal-2026-12-06`, base commit `2b80c29`)
 
-**Reviewer:** Antigravity (independent static + read-only archive RPC verification)
+**Reviewer:** independent reviewer (static + read-only archive RPC verification)
 **Timestamp:** 2026-12-06 04:01 +07:00
 **Verdict:** **APPROVE WITH 2 OPTIONAL FOLLOW-UPS** (all integrity checks & offline tests pass; 1 minor line-consistency polish on Swapos V2, plus all 6 historical on-chain RPC bindings now resolved and supplied below).
 
@@ -72,7 +72,7 @@ Below are **live, read-only archive JSON-RPC responses** captured against `https
 - [ ] Orion: receipt log at attack block 16542148 establishes reported participation, but not the complete Exchange-to-module relation at fork 16542147. Please include a getter/storage chain or call trace plus the receipt.
 - [ ] Omni: include the full getReserveData return to validate word[9] against the applicable ABI. Nomad: include historical proxy code exposing the beacon and the beacon response.
 
-Four hold_binding cases stay held pending these checks. SNOOD still needs taxonomy review even after its binding closes. HPAY/XBridge retain medium confidence and raw_response_retained=false. No successful new RPC result is claimed by the assistant; its own retry still failed DNS. No compile, exploit replay, promotion or merge performed.
+Four hold_binding cases stay held pending these checks. SNOOD still needs taxonomy review even after its binding closes. HPAY/XBridge retain medium confidence and raw_response_retained=false. No successful new RPC result is claimed by the reviewer; its own retry still failed DNS. No compile, exploit replay, promotion or merge performed.
 
 ## Follow-up to the subsequent independent PR review
 

@@ -1,6 +1,6 @@
 # Rà tay 265 ID: 114 đủ bằng chứng GT tĩnh
 
-Đã đối chiếu riêng từng ID với claim Notion đã lưu, PoC, source/hàm liên quan, guards, điều kiện và quan hệ target. **114/265 ID đủ checklist bằng chứng tĩnh sau các sửa nhãn được ghi rõ; 151 ID chưa đủ.** Đây là kết quả một lượt đọc của Codex, chưa có reviewer độc lập và chưa chạy lại PoC.
+Đã đối chiếu riêng từng ID với claim Notion đã lưu, PoC, source/hàm liên quan, guards, điều kiện và quan hệ target. **114/265 ID đủ checklist bằng chứng tĩnh sau các sửa nhãn được ghi rõ; 151 ID chưa đủ.** Đây là kết quả một lượt đọc của reviewer, chưa có reviewer độc lập và chưa chạy lại PoC.
 
 Đọc [Excel](review_265.xlsx) hoặc [catalog 265 ID](CATALOG.md). Danh sách sử dụng được ở mức rà tĩnh: [ready_114.csv](ready_114.csv). Phần còn thiếu: [not_ready_151.csv](not_ready_151.csv). Mỗi kết luận có số dòng source/PoC, hash, điều kiện và lý do trong [review.json](review.json).
 

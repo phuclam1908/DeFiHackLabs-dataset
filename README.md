@@ -61,12 +61,12 @@ Các bộ mới nằm trong [dataset_bundles_2026-12-05](dataset_bundles_2026-12
 | Thư mục | ID mẫu | Nội dung |
 |---|---:|---|
 | `01_verified/` | 55 | Hai ground truth 33/55 và `final.json` hiện có 33; mỗi bản có cây source riêng |
-| `02_ai_labels_need_verification/` | 101 | Nhãn AI giữ nguyên vị trí/category, cần verified |
+| `02_ai_labels_need_verification/` | 101 | Nhãn chưa kiểm chứng giữ nguyên vị trí/category, cần verified |
 | `03_missing_evidence_manual_review/` | 109 | 93 nhãn từ mô tả, 2 PoC bổ sung, 6 cờ category cũ và 8 mẫu tạm giữ mới; có `missing_evidence.xlsx` |
 | `04_no_ground_truth/` | 41 | Source/config hiện có, Excel lý do thiếu GT và sheet 187 dòng skipped; GT là `[]` |
 | `05_excluded_reference/` | 7 | 6 target cũ đã thay và 1 bản GYM đã vá; GT là `[]` |
 
-Mỗi GT dùng đúng schema SmartBugs; `path` tính từ JSON và trỏ file `.sol`, `source` trỏ explorer của đúng source/implementation. Source copy nguyên bytes; PoC và metadata compiler nằm riêng trong provenance/Excel/manifest. Các bộ AI/review là nhãn ứng viên; `[]` không được hiểu là mẫu an toàn. Các số 33/55/final là các góc nhìn có phần giao nhau, không cộng thành các contract mới.
+Mỗi GT dùng đúng schema SmartBugs; `path` tính từ JSON và trỏ file `.sol`, `source` trỏ explorer của đúng source/implementation. Source copy nguyên bytes; PoC và metadata compiler nằm riêng trong provenance/Excel/manifest. Các bộ chưa kiểm chứng/review là nhãn ứng viên; `[]` không được hiểu là mẫu an toàn. Các số 33/55/final là các góc nhìn có phần giao nhau, không cộng thành các contract mới.
 
 Tên file giữ đúng tên nguồn gốc từ metadata/source verified, còn địa chỉ nằm ở thư mục: `contracts/<category>/<chain>/<address>/<tên_file_gốc>.sol`. Ví dụ `name` là `UraniumPair.sol`, `path` là `contracts/arithmetic/bsc/0x9b9bad4c6513e0ff3fb77c739359d59601c7caff/UraniumPair.sol`. Tên như `Token.sol` có thể trùng giữa các địa chỉ; công cụ phân biệt bằng chain/địa chỉ trong path. Nội dung flatten và số dòng nhãn giữ nguyên. **Không dùng evaluator ghi khóa theo name/basename trực tiếp**: dùng [adapter và hướng dẫn chấm theo chain/address](_tools/EVALUATION.md). Basename mơ hồ sẽ báo lỗi, không đoán mapping.
 
@@ -134,10 +134,10 @@ Audit toàn dataset vẫn có thể báo lỗi Premia và Slither của các b�
 | `summary.csv`, `<category>/summary.csv` | Bảng gốc; `vuln_lines` vẫn là dòng khai báo hàm theo pipeline cũ |
 | `<category>/<chain>@<address>/` | Source gốc và `config.json`; proxy có thể có `implementation/` |
 | `smartbugs_format/vulnerabilities.json` | Legacy: 266 contract / 421 nhãn; nhãn ở cấp hàm, `source` vẫn là PoC |
-| `smartbugs_format/vulnerabilities_high_confidence.json` | Legacy: 148 contract / 182 nhãn; có nhãn AI, chưa được clean theo pipeline mới |
+| `smartbugs_format/vulnerabilities_high_confidence.json` | Legacy: 148 contract / 182 nhãn; có nhãn chưa kiểm chứng, chưa được clean theo pipeline mới |
 | `skipped.csv`, `report/` | Các trường hợp bỏ qua và audit toàn dataset |
 | `labels/` | Nhãn tay/override của pipeline cũ; không được dùng để tạo nhãn trong bộ Notion mới |
 
 Các file `.sol` cũ, summary và hai bộ legacy được giữ để đối chiếu; source lịch sử thêm ở đường dẫn mới. Cả ba file JSON đều có bản export ở root với prefix `smartbugs_format/` trong `path` để đường dẫn vẫn đúng từ vị trí đó. Các bản export có thể khác hash vì khác base path.
 
-Kết quả bàn giao ngày 2026-12-04: **45/45 unit test, compile 71/71** ở cả workspace và `DeFiHackLabs-dataset/`; replay 20/20 hồ sơ xác minh offline và runtime bytecode UraniumPair đạt. Peer-review lần bàn giao: agy approve #34, Codex approve #35. Các vấn đề category và độ chi tiết nhãn ghi nhận ngày 2026-12-05 nằm trong mục tình trạng hiện tại ở đầu tài liệu. Chưa replay exploit PoC.
+Kết quả bàn giao ngày 2026-12-04: **45/45 unit test, compile 71/71** ở cả workspace và `DeFiHackLabs-dataset/`; replay 20/20 hồ sơ xác minh offline và runtime bytecode UraniumPair đạt. Peer-review lần bàn giao: reviewer A approve #34, reviewer B approve #35. Các vấn đề category và độ chi tiết nhãn ghi nhận ngày 2026-12-05 nằm trong mục tình trạng hiện tại ở đầu tài liệu. Chưa replay exploit PoC.

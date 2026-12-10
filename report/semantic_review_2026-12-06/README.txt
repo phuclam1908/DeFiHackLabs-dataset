@@ -31,7 +31,7 @@ CÁC FILE ĐỂ REVIEW (đường dẫn dưới đây tính từ repository root
 3. report/semantic_review_2026-12-06/pending_review.json
    19 mẫu chờ xử lý. Không thuộc export 36.
 4. labels/semantic_review_2026-12-06.json
-   Quyết định rà tĩnh do assistant đề xuất và SHA-256 input nền đã khóa.
+   Quyết định rà tĩnh do reviewer đề xuất và SHA-256 input nền đã khóa.
 5. labels/taxonomy_policy_2026-12-06.json
    Quy ước category đề xuất để reviewer duyệt hoặc sửa.
 6. dataset_bundles_2026-12-05/01_verified/ground_truth_proposed_36.json

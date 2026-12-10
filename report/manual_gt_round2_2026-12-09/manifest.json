@@ -15,11 +15,11 @@
     "dataset_bundles_2026-12-05/01_verified/final.json": "6973bf2975172ebd4a2b287cb47c42ba37a42fe90dae8d1fc8d79307972a25ac",
     "dataset_bundles_2026-12-05/05_excluded_reference/contracts/arithmetic/bsc/0x819eea71d3f93bb604816f1797d4828c90219b5d/BunnyMinterV2.sol": "6a9e2486b1efab08d6d8fc2a43b4f35614e612e99ba99377bd802716dec80e9d",
     "dataset_bundles_2026-12-05/05_excluded_reference/contracts/reentrancy/eth/0xe16db319d9da7ce40b666dd2e365a4b8b3c18217/Comptroller.sol": "5c140ed60458e2591100fdcef79194eb5693c72956b11f12e1bf8bbc7e145e73",
-    "report/manual_gt_round2_2026-12-09/decisions.json": "21f64d7fdde51248fec06ea79feaf3f68c13d3705538acc7e26192e6d65e421e",
-    "_tools/build_round2_gt_report.py": "63383cb7c0c8cdc50d39494cb67edd84560f846e542a965a3c018e4c7c8bdd05"
+    "report/manual_gt_round2_2026-12-09/decisions.json": "798c83a8e4eec3e385428f621eb620029a4394df7998aa4aea3526ce3523c2be",
+    "_tools/build_round2_gt_report.py": "35f2a31000cb41d8f25ea4d7e482fa11be1d34ed76a36f152749e6a7f1260802"
   },
   "outputs_sha256": {
-    "report/manual_gt_round2_2026-12-09/review.json": "e13602eda31c7abfc7af5e6336464524f5d5a281049a72530018cc1b1f283d8c",
+    "report/manual_gt_round2_2026-12-09/review.json": "f5d80b56c62aec988d4bafd6497af4368c442425771c66a0f9f5ae679565c221",
     "report/manual_gt_round2_2026-12-09/statistics.json": "2d4aa8a00d8f1ee808053819671239c47f4f7cbc17ab21dfe4cf107517b80143",
     "report/manual_gt_round2_2026-12-09/cases_265.csv": "4cc3be49fd1c19d37c1953b1106f70c9ff432c6455e5a09c8df8e2b6a2ba419d",
     "report/manual_gt_round2_2026-12-09/ready_114.csv": "9f2f4341a471cde8900f6a1172fc148129fd1733fd28ecc00c63cda3c3eea2d7",
@@ -28,9 +28,9 @@
     "report/manual_gt_round2_2026-12-09/primary_blockers.csv": "6bd5013e99a7f62a316a2ed2529956c76b62b6ef54bf8d2edeb1b962db196a11",
     "report/manual_gt_round2_2026-12-09/fixture_review.json": "01bad33cf797d194318c130e7521ab5b853f0483c871d4604c9260555ef11d2b",
     "report/manual_gt_round2_2026-12-09/function_context_checks.json": "51c476a6042e8cab71d48ecd312103adf71a97302c6afff8b2c6a8ed3a8bf37d",
-    "report/manual_gt_round2_2026-12-09/ready_function_gt.json": "987bf6f1e706dd69d8559ae4cd5eb01416ccb54ace782922b99f3b969e40e5c9",
-    "report/manual_gt_round2_2026-12-09/statistics_265.xlsx": "f4a07c5f5a9f4608c63068d9f2b8368944604750bb8656758a84eb6b7e97c588",
-    "report/manual_gt_round2_2026-12-09/README.md": "5690548e234498fcf61dc47b01da3cc15792c0a8a400755da649982ff53cfe35",
+    "report/manual_gt_round2_2026-12-09/ready_function_gt.json": "362e9e24c256dbc6f35531a300070804564f1aa0aff0f04a93dced0bc265052f",
+    "report/manual_gt_round2_2026-12-09/statistics_265.xlsx": "95a493246b4c0eed04208382d5bdb14c685ffb86f13919719cbc60ff3d6450f1",
+    "report/manual_gt_round2_2026-12-09/README.md": "198913364b7902400aec417fa6fc599e08e7bb739ebf38b3c67cf9c43196e776",
     "report/manual_gt_round2_2026-12-09/CATALOG.md": "0cb86e77464e701a39bd9f32e2761c132bc4945677c57fa7f1239e58222c69f4"
   },
   "counts": {

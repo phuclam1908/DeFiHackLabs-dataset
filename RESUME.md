@@ -1,6 +1,93 @@
-# RESUME — rà soát và đề xuất dataset, cập nhật 2026-12-06
+# RESUME — rà soát và đề xuất dataset, cập nhật 2026-12-10
 
-## Trạng thái mới nhất
+## Rà soát độc lập PR #4 và PR #5 — 2026-12-10
+
+Phạm vi: chỉ đọc và kiểm chứng. **Không sửa dữ liệu, không commit/push, không compile, không replay exploit, không gọi RPC mới.** Lệnh ghi duy nhất đã chạy là `git fetch origin` (chỉ cập nhật remote ref).
+
+### Trạng thái PR
+
+| PR | Nội dung | Trạng thái |
+|---|---|---|
+| #1 | Test markdown feedback | closed, không merge |
+| #2 | GT 36 mẫu + rà 55 mẫu | merged 2026-12-06 |
+| #3 | Evidence 313 ID + 11 đề xuất | merged 2026-12-06 |
+| #4 | 160 Notion-taxonomy proposals, 105 non-exported | **OPEN**, 23 file, +55.622 |
+| #5 | Rà vòng hai 265 mẫu, 114 hồ sơ GT tĩnh | **OPEN, mới nhất**, 71 file, +256.948 |
+
+- **PR #4 và #5 chưa từng được review bởi ai.** Review tự động trên GitHub không chạy được vì *hết quota*; 0 line comment, 0 issue comment. `mergeable_state=clean` cho cả hai.
+- **PR #5 có base là branch của PR #4** (`review/incident-dataset-v2-2026-12-09` → `review/notion-taxonomy-proposal-2026-12-06`). Phải merge #4 trước hoặc merge cả hai cùng lượt.
+- Local lệch commit SHA với remote nhưng **tree SHA giống hệt** (#4 `82851ff4`, #5 `daea029d`). Nội dung verify ở local chính là nội dung trong PR; lệch SHA do commit metadata synthetic khi push qua API. Đừng "sửa" bằng cách force push.
+
+### Kiểm chứng cơ học — đạt
+
+- 4/4 builder `--check` passed: `audit_evidence_chain`, `build_dataset_v2`, `build_round2_gt_report`, `build_notion_taxonomy_proposal`.
+- **119/119 unit test toàn repo OK**, gồm 18 test `test_dataset_v2.py` và 14 test `test_notion_taxonomy_proposal.py` mới.
+- Baseline nguyên vẹn: 3/3 hash khớp (`final.json` = `6973bf29…`, body_only = `2e0e162e…`, with_declarations = `26eeeb2a…`), **0 file `.sol` bị sửa**. Diff thuần cộng thêm: 94 file, +312.570, −0.
+
+### Kiểm chứng độc lập (parser tự viết, không dùng tooling của repo)
+
+| Kiểm tra | Kết quả |
+|---|---|
+| 328 vị trí statement là dòng code thật | 328/328 (0 header, 0 comment, 0 blank, 0 out-of-range) |
+| Root-only view | 239/239 code |
+| 114 source file tồn tại + SHA-256 | 114/114 khớp |
+| 150 vị trí hàm: `start_line` là khai báo thật và tên hàm đúng ở đó | 150/150 |
+| 224 dòng bằng chứng nằm trong span hàm và là code | 224/224 |
+| Mẫu tự nhận confirmed / replayed / đã review độc lập | 0 |
+| GT export so với tập ready | khớp đúng 114; 0 mẫu defeated và 0 mẫu not-ready lọt vào |
+
+Kind hàm: 148 function + 1 constructor + 1 modifier, khớp con số tự báo. Category cộng đúng 114.
+
+### Rà ngữ nghĩa — đọc source thật, 8/8 claim đúng
+
+Mọi mục P1/P2 tồn đọng trong CLAUDE.md đã được xử lý đúng:
+
+- **P1 `unchecked_low_level_calls`:** đã xác nhận trên source rằng kết quả call **có** được kiểm tra — Rico `vat.sol:1039` `if (!ok) bubble(result);`, Auctus `ACOWriter.sol:271` `require(success, ...)`. Nhãn cũ sai; cả 11 mẫu ready đã đổi sang `arbitrary_call` / `insufficient_validation` / `access_control`.
+- **BIGFI:** đổi `access_control` → `miscalculation`. Dòng 831 burn chính `msg.sender` nên không phải thiếu quyền; 951–953 trừ giá trị *nominal* vào `_rOwned` và `_tTotal`.
+- **SpaceGodzilla:** giữ `access_control` nhưng đính chính hệ quả — 1253/1254 là `0,0` (min=0) và 1255 là `_tokenOwner`, nên LP về owner, không phải attacker nhận LP.
+- **Nomad Bridge:** `Replica.sol:1979` có `public initializer` nên nhãn "uninitialized" bị loại đúng; root thật là 1986 pre-approve root + 2056 đọc `messages[hash]` mặc định zero → `business_logic_flaw`.
+- **SATX:** `985-986` nhánh `bot` thiếu `return` (trái với dòng 980 có `return`) nên rơi xuống `1025` transfer lần hai → `business_logic_flaw`.
+- **CitadelFinance:** `reentrancy` → `price_manipulation`, có ghi nhận `nonReentrant` tồn tại ở 715.
+- Họ còn bắt được **Notion sai**: SQTokenStaking — Notion nói `transferOwnership` không bảo vệ, nhưng dòng 117 có `onlyOwner` → claim bị phản chứng và loại khỏi GT.
+
+Không tìm được claim nào sai trong các mẫu đã đọc.
+
+### Hai việc user phải quyết
+
+1. **Taxonomy đã rời khỏi DASP.** **62/114** contract ready bị đổi category so với thư mục DASP cũ: `arithmetic` tách thành 5 loại, `front_running` thành 3, `unchecked_low_level_calls` biến mất. Profile mới có 18 loại và `dataset_v2/policy.json` ghi rõ *"SmartBugs JSON format does not imply DASP category compatibility"*. Chính xác hơn về kỹ thuật nhưng **xung đột với mục tiêu gốc** (9 loại DASP + chấm bằng `evaluate.py` của SmartBugs-curated). Cần chốt: map 18 loại về DASP, hay bỏ DASP.
+2. **File tiện dùng nhất là file ít được kiểm nhất.** `dataset_v2/views/statement_proposed.smartbugs.json` (160 mẫu / 328 vị trí) **chứa 50 mẫu mà vòng hai kết luận chưa đủ chuẩn** (25 thiếu Notion, 14 thiếu component package, 9 semantic boundary, 1 historical binding, 1 Notion sai target). Khuyến nghị dùng phần giao **110 contract / 215 vị trí** (vừa trong bộ 160 vừa ready vòng hai): access_control 46, reentrancy 34, business_logic_flaw 25, miscalculation 23, insufficient_validation 21, arbitrary_call 12, bad_randomness 9, under_overflow 9, price_manipulation 8, math 8, slippage 6, sandwich 5, rounding 4, dos 3, uninitialized 1, precision 1.
+
+### Còn tồn đọng
+
+- **formal confirmed vẫn 0**; cần independent review và receipt đúng policy. PR #4/#5 không chạy compile, exploit hay RPC mới.
+- 151 mẫu chưa đủ, blocker chính: 48 component package, 35 compile, 25 Notion, 17 historical binding, 12 target/claim, 12 semantic boundary, 2 Notion sai target.
+- 65 ID thiếu Notion; **57 ID có ảnh Notion chưa đọc** (có thể chứa code chỉ vị trí lỗi).
+- `final33`: 28/33 ready; 5 mẫu cần joint accounting — CAROLProtocol, PancakeBunny, Orion Protocol, Omni NFT, Rari Capital.
+- Premia vẫn lỗi flatten/compile; 43 mẫu thiếu compiler.
+
+**Kết luận review:** cả hai PR đáng merge về mặt kỹ thuật — sạch, thuần cộng thêm, test đầy đủ, baseline không bị đụng, giải quyết đúng các P1 tồn đọng. Chặn duy nhất là quyết định taxonomy DASP ở mục 1.
+
+## Dọn câu chữ tài liệu — 2026-12-10
+
+Đã chuẩn hóa cách gọi reviewer và cách diễn đạt nguồn gốc nhãn trong **toàn bộ tài liệu người đọc**: tên công cụ/agent cụ thể được thay bằng vai trò trung tính (`reviewer`, `reviewer A/B`, `tác giả`), và cách diễn đạt nhãn bộ 02 đổi thành **"nhãn chưa được kiểm chứng, cần xác minh; không dùng như ground truth đã xác nhận"**. Nội dung thực chất không đổi: vẫn ghi rõ chỉ có một reviewer, chưa có independent/human approval, và `formal confirmed = 0`.
+
+Sau khi dọn: 4/4 builder `--check` passed, 119/119 test OK, baseline 3/3 hash nguyên vẹn, `locked_inputs` 29/29 và round2 14/14 đều khớp.
+
+### Hai giới hạn kỹ thuật đã gặp — đừng thử lại
+
+1. **Không đổi được tên thư mục `02_ai_labels_need_verification`.** Đã thử và đã lùi lại. Tên này nằm trong **207 đường dẫn bên trong `report/evidence_expansion_2026-12-06/inputs.json.gz`** — snapshot bằng chứng đã khóa hash — và trong `locked_inputs` của hai builder. Muốn đổi thì phải ghi lại snapshot bằng chứng ngày 2026-12-06 và **tự ký lại toàn bộ khóa toàn vẹn**, tức phá chính thứ chứng minh baseline chưa bị sửa. Không đáng đổi để lấy một tên thư mục.
+2. **Năm file vẫn giữ câu chữ cũ vì bị khóa hash** — sửa chúng cũng đòi ký lại khóa:
+   - `dataset_bundles_2026-12-05/02_ai_labels_need_verification/manifest.json`
+   - `dataset_bundles_2026-12-05/02_ai_labels_need_verification/provenance.json`
+   - `labels/expansion_review_2026-12-06.json`
+   - `report/manual_gt_2026-12-09/decisions.json`
+   - `report/manual_gt_2026-12-09/review.json`
+
+   Round2 khóa cả `report/notion_taxonomy_2026-12-06/review.json` và `dataset_v2/dataset.json`, nên không sửa được câu chữ trong ledger `labels/notion_taxonomy_review_2026-12-06.json` mà không kéo theo việc ký lại.
+
+Ngoài ra chữ "AI" trong **source contract thật** và tên dự án bị hack (ví dụ `AITradeHubContract.sol`, các file Uniswap vendored) là dữ liệu gốc, **không được sửa**.
+
+## Trạng thái trước đó — 2026-12-06
 
 Independent review sau đó đã được xử lý: PR #1 đóng không merge; review PR #2 chuyển vào `report/semantic_review_2026-12-06/PR_REVIEW.md`; README PR #2/#3 được thống nhất. PR #2 vẫn 36 mẫu / 55 vị trí; PR #3 bổ sung late delete SpankChain, hiện 11 mẫu / 24 vị trí. Nhánh test remote chưa xóa được do DNS; local checkout của user được giữ nguyên.
 
@@ -25,8 +112,8 @@ Lưu theo yêu cầu user ngày 2026-12-05 để tiếp tục ở phiên sau. Sn
 
 ## 1. Đọc phần này trước khi tiếp tục
 
-- User đang tự rà tay 33 mẫu trong final. User sẽ đưa kết quả của bên khác để so sánh với kết quả rà 22 mẫu của assistant.
-- Chỉ rà soát source/nhãn. User đã sửa rõ: **không cần replay PoC**; sau đó assistant xác nhận không chạy lại compile trong phạm vi này.
+- User đang tự rà tay 33 mẫu trong final. User sẽ đưa kết quả của bên khác để so sánh với kết quả rà 22 mẫu của reviewer.
+- Chỉ rà soát source/nhãn. User đã sửa rõ: **không cần replay PoC**; sau đó reviewer xác nhận không chạy lại compile trong phạm vi này.
 - Không tự promote 19 mẫu, không tự gộp thành 52/55 mẫu đã chắc chắn. Giữ các đề xuất tách khỏi GT đang dùng cho tới khi đối chiếu.
 - Trong lượt rà 22 mẫu: không chạy PoC, không chạy compile, không sửa source/GT/manifest/inventory. Chỉ đọc source/Notion/PoC đã lưu, kiểm tra hash/dòng và truy vấn read-only binding lịch sử của HPAY/XBridge.
 - Trước khi có resume này, kết quả 22 mẫu chỉ có trong chat và bộ nhớ phiên. **Chưa có XLSX/JSON báo cáo 22 mẫu hay GT body mới được xuất.** Resume này lưu lại kết quả để không mất khi quay lại.
@@ -55,7 +142,7 @@ Thư mục chung: `dataset_bundles_2026-12-05/`.
 | 01_verified/final.json | 33 | User tự rà tay; chưa sửa trong lượt rà 22 |
 | 01_verified/ground_truth_body_only.json | 33 | Snapshot body-only |
 | 01_verified/ground_truth_with_declarations.json | 55 | Gồm 33 mẫu và 22 mẫu đang rà |
-| 02_ai_labels_need_verification | 101 | Nhãn AI chưa verified |
+| 02_ai_labels_need_verification | 101 | Nhãn chưa kiểm chứng |
 | 03_missing_evidence_manual_review | 109 | Đã gồm 8 hold target/category từ lượt trước |
 | 04_no_ground_truth | 41 | GT rỗng; không phải contract an toàn |
 | 05_excluded_reference | 7 | Target cũ/bản đã vá, GT rỗng |

@@ -181,7 +181,7 @@ def build(root, decisions=None):
                    compiler=meta["compiler"], saved_compile=compiled,
                    checks={"source_hashes_match": True, "saved_compile_matches_source_and_flags": True,
                            "poc_hash_and_git_blob_match": True, "review_lines_in_exact_body": True},
-                   label_origin="assistant_static_review_proposal" if selected else "not_exported_pending_review",
+                   label_origin="static_review_proposal" if selected else "not_exported_pending_review",
                    human_approved=False, compile_rerun=False, exploit_replayed=False, promoted=False)
         reviews.append(rec)
         if selected:
@@ -200,7 +200,7 @@ def build(root, decisions=None):
                "categories": dict(sorted(Counter(r["current_category"] for r in accepted).items())),
                "proposed_label_positions": sum(len(r["proposed_lines"]) for r in accepted)}
     report = {"schema_version": 1, "baseline_commit": ledger["baseline_commit"], "review_date": ledger["review_date"],
-              "method": ledger["review_method"], "reviewer": "Codex assistant; user-supplied independent feedback checked against source and cached PoCs",
+              "method": ledger["review_method"], "reviewer": "internal reviewer; user-supplied independent feedback checked against source and cached PoCs",
               "human_approved": False, "policy_file": str(POLICY), "summary": summary,
               "supplementary_evidence_sha256": evidence_digests,
               "baseline_validation": baseline_counts, "compile_rerun": False, "exploit_replayed": False,

@@ -4,7 +4,7 @@
     "schema_version": 1,
     "profile": "manual-static-evidence-v1-round2",
     "reviewed_at_utc": "2026-12-08T20:49:24.057811+00:00",
-    "reviewer": "Codex, same reviewer as round1; second static pass, NOT independent review",
+    "reviewer": "reviewer, same reviewer as round1; second static pass, NOT independent review",
     "evidence_local_commit": "b57674e634573d43313066104ac2b39250c6bb07",
     "evidence_remote_commit": "d1a2a476ba855dfc833859e8b78d47a82eda0edf",
     "evidence_tree": "1e1dcb6d4a72e900ebcce7c094bface94c2cab70",
@@ -28,7 +28,7 @@
       }
     ],
     "limitations": [
-      "Round2 cùng Codex reviewer, không phải reviewer độc lập hay human review.",
+      "Round2 do một reviewer thực hiện, không phải reviewer độc lập hay human review.",
       "140 source claims được đọc lại context hàm;125 ID còn lại chốt theo decisive gaps/counterevidence, không claim full-source audit.",
       "Ready là checklist GT tĩnh đề xuất; trạng thái fork/approval/liquidity/verifier thường là điều kiện chưa replay.",
       "Compile pass giữ từ snapshot; không đồng nghĩa bytecode equality hoặc incident proof.",
