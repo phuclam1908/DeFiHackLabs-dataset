@@ -16,7 +16,8 @@ Phạm vi: chỉ đọc và kiểm chứng. **Không sửa dữ liệu, không c
 
 - **PR #4 và #5 chưa từng được review bởi ai.** Review tự động trên GitHub không chạy được vì *hết quota*; 0 line comment, 0 issue comment. `mergeable_state=clean` cho cả hai.
 - **PR #5 có base là branch của PR #4** (`review/incident-dataset-v2-2026-12-09` → `review/notion-taxonomy-proposal-2026-12-06`). Phải merge #4 trước hoặc merge cả hai cùng lượt.
-- Local lệch commit SHA với remote nhưng **tree SHA giống hệt** (#4 `82851ff4`, #5 `daea029d`). Nội dung verify ở local chính là nội dung trong PR; lệch SHA do commit metadata synthetic khi push qua API. Đừng "sửa" bằng cách force push.
+- **PR #4 vẫn lệch commit SHA giữa local (`53071c1`) và remote (`812e83b`), nhưng tree SHA giống hệt (`82851ff4`)** — do commit metadata synthetic khi push qua API. Nội dung verify ở local chính là nội dung trong PR. Đừng "sửa" bằng force push; nếu cần commit lên #4 thì cherry-pick lên đúng tip remote rồi push fast-forward.
+- **PR #5 đã được đồng bộ ngày 2026-12-10:** commit dọn câu chữ được cherry-pick lên tip remote và push fast-forward (`85a9ceb..e34dec9`), nên local và remote của branch này giờ trùng SHA.
 
 ### Kiểm chứng cơ học — đạt
 
