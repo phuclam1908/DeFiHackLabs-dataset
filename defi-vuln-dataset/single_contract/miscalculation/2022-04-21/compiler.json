@@ -1,0 +1,12 @@
+{
+ "ContractName": "YEED",
+ "CompilerVersion": "v0.6.12+commit.27d51765",
+ "CompilerType": "solc",
+ "OptimizationUsed": "0",
+ "Runs": "200",
+ "EVMVersion": "Default",
+ "LicenseType": "MIT",
+ "Proxy": "0",
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

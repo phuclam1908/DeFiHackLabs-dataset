@@ -1,0 +1,36 @@
+{
+ "case_id": "case_e35e3c49e0c76ca1947dcaba",
+ "project_names": [
+  "XSDWETHpool"
+ ],
+ "incident_date": "2023-09-26",
+ "category": "reentrancy",
+ "scope": "multi_contract_candidate",
+ "grouping_basis": "shared_retained_poc_path",
+ "poc": {
+  "path": "src/test/2023-09/XSDWETHpool_exp.sol",
+  "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2023-09/XSDWETHpool_exp.sol",
+  "sha256": "ebbf1e5555f88dc60fe47c340d04c1805ba3ad514383f60535651739f2c8a37d",
+  "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+  "tree_observed_at": "2026-12-08 18:10:34 UTC",
+  "exploit_replayed": false
+ },
+ "notion_urls": [
+  "https://web3sec.notion.site/b253af48a79d43859160a8233b249335"
+ ],
+ "contracts_in_dataset": 1,
+ "targets": [
+  "0xfadda925e10d07430f5d7461689fd90d3d81bb48"
+ ],
+ "related": [],
+ "component_package_complete": false,
+ "missing_components": [
+  {
+   "sample_id": "bsc_0xfadda925e10d07430f5d7461689fd90d3d81bb48.sol",
+   "description": "Router chuyển ETH trước XSD.burnpoolXSD; callback đổi state của XSDWETHpool.",
+   "status": "requires_component_and_call_edge_review"
+  }
+ ],
+ "note": "Thu muc con duoc dat ten theo dia chi contract de khong tiet lo ten du an. Cac component con thieu ghi o missing_components: source chua co trong dataset.",
+ "related_contracts_status": "khong co trong dataset; xem missing_components"
+}

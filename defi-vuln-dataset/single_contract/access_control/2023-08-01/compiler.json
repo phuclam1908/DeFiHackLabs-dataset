@@ -1,0 +1,13 @@
+{
+ "ContractName": "LeetSwapV2Pair",
+ "CompilerVersion": "v0.8.17+commit.8df45f5f",
+ "CompilerType": "solc-m",
+ "OptimizationUsed": "1",
+ "Runs": "200",
+ "EVMVersion": "Default",
+ "LicenseType": "MIT",
+ "Proxy": "0",
+ "ContractFileName": "LeetSwapV2Pair.sol",
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

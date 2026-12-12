@@ -1,0 +1,15 @@
+{
+ "ContractName": "BorrowerOperationsV6",
+ "CompilerVersion": "v0.8.29+commit.ab55807c",
+ "CompilerType": "solc-j",
+ "OptimizationUsed": "0",
+ "Runs": "200",
+ "EVMVersion": "prague",
+ "Proxy": "0",
+ "ContractFileName": "src/BorrowerOperationsV6.sol",
+ "viaIR": true,
+ "settings_optimizer_enabled": false,
+ "settings_optimizer_runs": 200,
+ "settings_evm_version": "prague",
+ "settings_source": "etherscan_standard_json"
+}

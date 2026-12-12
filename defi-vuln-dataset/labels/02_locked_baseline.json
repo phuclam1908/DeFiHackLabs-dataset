@@ -1,0 +1,731 @@
+{
+ "schema_version": 1,
+ "tier": "locked_baseline",
+ "description": "Bo 33 mau nguoi dung tu ra tay, khoa hash tu 2026-12-05, khong bi ghi de. Giao 28 mau voi 01_verified_static.",
+ "verification": {
+  "independent_review_completed": 0,
+  "formal_confirmed": 0,
+  "exploit_replayed": 0,
+  "reviewers": 1,
+  "static_source_review": true
+ },
+ "taxonomy": {
+  "profile": "round2-internal-18",
+  "dasp_compatible": false
+ },
+ "count": 33,
+ "note": "Nhan o trang thai DE XUAT. Chua co review doc lap (independent_review_completed=0), chua replay exploit. Vi tri khong duoc gan nhan la CHUA XAC DINH, khong phai khong co loi.",
+ "baseline_sha256": "6973bf2975172ebd4a2b287cb47c42ba37a42fe90dae8d1fc8d79307972a25ac",
+ "entries": [
+  {
+   "sample_id": "base_0x26fe408bbd7a490feb056da8e2d1e007938e5685.sol",
+   "path": "multi_contract/reentrancy/2023-11-30/target/0x26fe408bbd7a490feb056da8e2d1e007938e5685/labeled/CAROLProtocol.sol",
+   "project": "CAROLProtocol",
+   "chain": "base",
+   "address": "0x26fe408bbd7a490feb056da8e2d1e007938e5685",
+   "incident_date": "2023-11-30",
+   "category": "reentrancy",
+   "logic_scope": "multi_contract_logic",
+   "source_sha256": "f4e76394b9a48f74e567020e500b5aca3d6d6684447b7544721bbd72a4802403",
+   "compiler": "v0.8.18+commit.87f61d96",
+   "vulnerabilities": [
+    {
+     "lines": [
+      973
+     ],
+     "category": "reentrancy"
+    }
+   ],
+   "static_package_ready": false
+  },
+  {
+   "sample_id": "bsc_0x109ea28dbdea5e6ec126fbc8c33845dfe812a300.sol",
+   "path": "single_contract/miscalculation/2021-06-03/labeled/HunnyMinter.sol",
+   "project": "PancakeHunny",
+   "chain": "bsc",
+   "address": "0x109ea28dbdea5e6ec126fbc8c33845dfe812a300",
+   "incident_date": "2021-06-03",
+   "category": "miscalculation",
+   "logic_scope": "single_target_logic_in_current_static_review",
+   "source_sha256": "69dc153dbfb5f0f9aa93f222c9b7c992a94b02aafe585286fe1653c19bb67763",
+   "compiler": "v0.6.12+commit.27d51765",
+   "vulnerabilities": [
+    {
+     "lines": [
+      2970
+     ],
+     "category": "arithmetic"
+    }
+   ],
+   "static_package_ready": true
+  },
+  {
+   "sample_id": "bsc_0x26f1457f067bf26881f311833391b52ca871a4b5.sol",
+   "path": "single_contract/bad_randomness/2022-12-05/labeled/RFB.sol",
+   "project": "RFB",
+   "chain": "bsc",
+   "address": "0x26f1457f067bf26881f311833391b52ca871a4b5",
+   "incident_date": "2022-12-05",
+   "category": "bad_randomness",
+   "logic_scope": "single_target_logic_in_current_static_review",
+   "source_sha256": "fe2cba7da673f65ac22273631dd9ec0924c15fbac56beb7f0fd5c587c7208d40",
+   "compiler": "v0.8.16+commit.07a7930e",
+   "vulnerabilities": [
+    {
+     "lines": [
+      416
+     ],
+     "category": "bad_randomness"
+    }
+   ],
+   "static_package_ready": true
+  },
+  {
+   "sample_id": "bsc_0x32b166e082993af6598a89397e82e123ca44e74e.sol",
+   "path": "single_contract/miscalculation/2022-10-20/labeled/token.sol",
+   "project": "HEALTH",
+   "chain": "bsc",
+   "address": "0x32b166e082993af6598a89397e82e123ca44e74e",
+   "incident_date": "2022-10-20",
+   "category": "miscalculation",
+   "logic_scope": "single_target_logic_in_current_static_review",
+   "source_sha256": "364781625b1a7d385e61b9548f1d513babe0d14ae0ec00894ba65b2f9be95f1c",
+   "compiler": "v0.6.12+commit.27d51765",
+   "vulnerabilities": [
+    {
+     "lines": [
+      796,
+      797,
+      798
+     ],
+     "category": "arithmetic"
+    }
+   ],
+   "static_package_ready": true
+  },
+  {
+   "sample_id": "bsc_0x335ddce3f07b0bdafc03f56c1b30d3b269366666.sol",
+   "path": "single_contract/business_logic_flaw/2022-10-01/labeled/RLLpIncentive.sol",
+   "project": "RL Token",
+   "chain": "bsc",
+   "address": "0x335ddce3f07b0bdafc03f56c1b30d3b269366666",
+   "incident_date": "2022-10-01",
+   "category": "business_logic_flaw",
+   "logic_scope": "single_target_logic_in_current_static_review",
+   "source_sha256": "f9143c44186cc0964d70826fd3328b227a07676fb021a1da84542000f147672f",
+   "compiler": null,
+   "vulnerabilities": [
+    {
+     "lines": [
+      243,
+      263
+     ],
+     "category": "arithmetic"
+    }
+   ],
+   "static_package_ready": true
+  },
+  {
+   "sample_id": "bsc_0x5abde8b434133c98c36f4b21476791d95d888bf5.sol",
+   "path": "single_contract/price_manipulation/2023-05-03/labeled/NeverFallToken.sol",
+   "project": "NeverFall",
+   "chain": "bsc",
+   "address": "0x5abde8b434133c98c36f4b21476791d95d888bf5",
+   "incident_date": "2023-05-03",
+   "category": "price_manipulation",
+   "logic_scope": "single_target_logic_in_current_static_review",
+   "source_sha256": "38fde7957044f77d81ca02a098de44b692c4f1574d46e500689a84fd4baeff7e",
+   "compiler": "v0.8.18+commit.87f61d96",
+   "vulnerabilities": [
+    {
+     "lines": [
+      1144
+     ],
+     "category": "front_running"
+    }
+   ],
+   "static_package_ready": true
+  },
+  {
+   "sample_id": "bsc_0x81ef2bc1e02fee5414e46accc6ae14d833eebba0.sol",
+   "path": "multi_contract/miscalculation/2021-05-19/target/0x81ef2bc1e02fee5414e46accc6ae14d833eebba0/labeled/PriceCalculatorBSCV1.sol",
+   "project": "PancakeBunny",
+   "chain": "bsc",
+   "address": "0x81ef2bc1e02fee5414e46accc6ae14d833eebba0",
+   "incident_date": "2021-05-19",
+   "category": "miscalculation",
+   "logic_scope": "multi_contract_logic",
+   "source_sha256": "5a368f0d0dec3534844c7405bdcaeb57bc1da8e46acc84a3edeeb356b7715b86",
+   "compiler": null,
+   "vulnerabilities": [
+    {
+     "lines": [
+      888
+     ],
+     "category": "arithmetic"
+    }
+   ],
+   "static_package_ready": false
+  },
+  {
+   "sample_id": "bsc_0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e.sol",
+   "path": "single_contract/miscalculation/2023-05-24/labeled/CS.sol",
+   "project": "CS Token",
+   "chain": "bsc",
+   "address": "0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e",
+   "incident_date": "2023-05-24",
+   "category": "miscalculation",
+   "logic_scope": "single_target_logic_in_current_static_review",
+   "source_sha256": "d3fe834541a28f83b917ed10506562b5fd7301f9c97c028b75843d9bde3a5850",
+   "compiler": "v0.8.18+commit.87f61d96",
+   "vulnerabilities": [
+    {
+     "lines": [
+      708,
+      740
+     ],
+     "category": "arithmetic"
+    }
+   ],
+   "static_package_ready": true
+  },
+  {
+   "sample_id": "bsc_0x8bfaa473a899439d8e07bf86a8c6ce5de42fe54b.sol",
+   "path": "single_contract/under_overflow/2023-03-15/labeled/LockedDeal.sol",
+   "project": "Poolz",
+   "chain": "bsc",
+   "address": "0x8bfaa473a899439d8e07bf86a8c6ce5de42fe54b",
+   "incident_date": "2023-03-15",
+   "category": "under_overflow",
+   "logic_scope": "single_target_logic_in_current_static_review",
+   "source_sha256": "4d71586164241f2ba8c988aef0232b55e2c823777adab2691e99daa01be87465",
+   "compiler": "v0.6.12+commit.27d51765",
+   "vulnerabilities": [
+    {
+     "lines": [
+      1158
+     ],
+     "category": "arithmetic"
+    }
+   ],
+   "static_package_ready": true
+  },
+  {
+   "sample_id": "bsc_0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6.sol",
+   "path": "single_contract/access_control/2026-05-28/labeled/LegendaryMoneyMonNft.sol",
+   "project": "LegendaryMoneyMonNft",
+   "chain": "bsc",
+   "address": "0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6",
+   "incident_date": "2026-05-28",
+   "category": "access_control",
+   "logic_scope": "single_target_logic_in_current_static_review",
+   "source_sha256": "23a103b3d262e73bcd4dc8cd0eb8146e13a4b8184b54c01a7bfb65a7eb6f6ee3",
+   "compiler": "v0.8.14+commit.80d49f37",
+   "vulnerabilities": [
+    {
+     "lines": [
+      943
+     ],
+     "category": "access_control"
+    }
+   ],
+   "static_package_ready": true
+  },
+  {
+   "sample_id": "bsc_0x9b9bad4c6513e0ff3fb77c739359d59601c7caff.sol",
+   "path": "single_contract/miscalculation/2021-04-28/labeled/UraniumPair.sol",
+   "project": "Uranium",
+   "chain": "bsc",
+   "address": "0x9b9bad4c6513e0ff3fb77c739359d59601c7caff",
+   "incident_date": "2021-04-28",
+   "category": "miscalculation",
+   "logic_scope": "single_target_logic_in_current_static_review",
+   "source_sha256": "f4067e63e0f8155af82f3dca01d8012e277746f6403dbbd549b71e90a5cc115e",
+   "compiler": null,
+   "vulnerabilities": [
+    {
+     "lines": [
+      471,
+      472,
+      473
+     ],
+     "category": "arithmetic"
+    }
+   ],
+   "static_package_ready": true
+  },
+  {
+   "sample_id": "bsc_0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9.sol",
+   "path": "single_contract/miscalculation/2023-02-22/labeled/StakingDYNA.sol",
+   "project": "DYNA",
+   "chain": "bsc",
+   "address": "0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9",
+   "incident_date": "2023-02-22",
+   "category": "miscalculation",
+   "logic_scope": "single_target_logic_in_current_static_review",
+   "source_sha256": "ab6246f86524fec5434505f7d4bc6a69a481645bce761ac5d77ccb0b5e4163cb",
+   "compiler": "v0.8.13+commit.abaa5c0e",
+   "vulnerabilities": [
+    {
+     "lines": [
+      519
+     ],
+     "category": "arithmetic"
+    }
+   ],
+   "static_package_ready": true
+  },
+  {
+   "sample_id": "bsc_0xae191ca19f0f8e21d754c6cab99107ed62b6fe53.sol",
+   "path": "single_contract/reentrancy/2022-10-01/labeled/House_Wallet.sol",
+   "project": "Thunder Brawl",
+   "chain": "bsc",
+   "address": "0xae191ca19f0f8e21d754c6cab99107ed62b6fe53",
+   "incident_date": "2022-10-01",
+   "category": "reentrancy",
+   "logic_scope": "single_target_logic_in_current_static_review",
+   "source_sha256": "ddf18ff2c18a83a86a205f0bda82fe8405958654a3741cd3b2a3d64df856a8b0",
+   "compiler": "v0.8.7+commit.e28d00a7",
+   "vulnerabilities": [
+    {
+     "lines": [
+      265
+     ],
+     "category": "reentrancy"
+    }
+   ],
+   "static_package_ready": true
+  },
+  {
+   "sample_id": "bsc_0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe.sol",
+   "path": "single_contract/miscalculation/2022-09-10/labeled/DPC.sol",
+   "project": "DPC",
+   "chain": "bsc",
+   "address": "0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe",
+   "incident_date": "2022-09-10",
+   "category": "miscalculation",
+   "logic_scope": "single_target_logic_in_current_static_review",
+   "source_sha256": "30c775a84db7470657c2135e47b1a3aa8e0d490263c8848e82fedec85046ce68",
+   "compiler": "v0.8.7+commit.e28d00a7",
+   "vulnerabilities": [
+    {
+     "lines": [
+      1235,
+      1276
+     ],
+     "category": "arithmetic"
+    }
+   ],
+   "static_package_ready": true
+  },
+  {
+   "sample_id": "bsc_0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21.sol",
+   "path": "single_contract/reentrancy/2021-08-17/labeled/SurgeToken.sol",
+   "project": "XSURGE",
+   "chain": "bsc",
+   "address": "0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21",
+   "incident_date": "2021-08-17",
+   "category": "reentrancy",
+   "logic_scope": "single_target_logic_in_current_static_review",
+   "source_sha256": "ba4a6a95583d919a1fab72947440e2abaa0737e08166bd9dccd45dc259d92f66",
+   "compiler": "v0.8.5+commit.a4f2e591",
+   "vulnerabilities": [
+    {
+     "lines": [
+      592,
+      597
+     ],
+     "category": "reentrancy"
+    }
+   ],
+   "static_package_ready": true
+  },
+  {
+   "sample_id": "bsc_0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea.sol",
+   "path": "single_contract/miscalculation/2022-04-21/labeled/YEED.sol",
+   "project": "Zeed Finance",
+   "chain": "bsc",
+   "address": "0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea",
+   "incident_date": "2022-04-21",
+   "category": "miscalculation",
+   "logic_scope": "single_target_logic_in_current_static_review",
+   "source_sha256": "5198e53bfbc1cfc50b54e727b4351e9f3705722674d166b99ce2380238099eea",
+   "compiler": "v0.6.12+commit.27d51765",
+   "vulnerabilities": [
+    {
+     "lines": [
+      863,
+      866,
+      869
+     ],
+     "category": "arithmetic"
+    }
+   ],
+   "static_package_ready": true
+  },
+  {
+   "sample_id": "bsc_0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f.sol",
+   "path": "single_contract/access_control/2024-05-29/labeled/token.sol",
+   "project": "MetaDragon",
+   "chain": "bsc",
+   "address": "0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f",
+   "incident_date": "2024-05-29",
+   "category": "access_control",
+   "logic_scope": "single_target_logic_in_current_static_review",
+   "source_sha256": "707e3c2c39d7d2a87e89478eb16cdec092e19aed8e6536b93956978b62ad008a",
+   "compiler": "v0.8.24+commit.e11b9ed9",
+   "vulnerabilities": [
+    {
+     "lines": [
+      978
+     ],
+     "category": "access_control"
+    }
+   ],
+   "static_package_ready": true
+  },
+  {
+   "sample_id": "bsc_0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508.sol",
+   "path": "single_contract/business_logic_flaw/2024-04-16/labeled/SATX.sol",
+   "project": "SATX",
+   "chain": "bsc",
+   "address": "0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508",
+   "incident_date": "2024-04-16",
+   "category": "business_logic_flaw",
+   "logic_scope": "single_target_logic_in_current_static_review",
+   "source_sha256": "42c370836a174b174e4e6a9a75980a5befa924d337fef41bcdd2c2f5dcf61643",
+   "compiler": "v0.8.18+commit.87f61d96",
+   "vulnerabilities": [
+    {
+     "lines": [
+      986
+     ],
+     "category": "access_control"
+    }
+   ],
+   "static_package_ready": true
+  },
+  {
+   "sample_id": "eth_0x420a50a62b17c18b36c64478784536ba980feac8.sol",
+   "path": "multi_contract/reentrancy/2023-02-03/target/0x420a50a62b17c18b36c64478784536ba980feac8/labeled/PoolFunctionality.sol",
+   "project": "Orion Protocol",
+   "chain": "eth",
+   "address": "0x420a50a62b17c18b36c64478784536ba980feac8",
+   "incident_date": "2023-02-03",
+   "category": "reentrancy",
+   "logic_scope": "multi_contract_logic",
+   "source_sha256": "e1613fbd907be5f06e6b90b1c183f203f25121a88a7c42d302198b0fe78d364b",
+   "compiler": "v0.7.4+commit.3f05b770",
+   "vulnerabilities": [
+    {
+     "lines": [
+      1351
+     ],
+     "category": "reentrancy"
+    }
+   ],
+   "static_package_ready": false
+  },
+  {
+   "sample_id": "eth_0x4d4d05e1205e3a412ae1469c99e0d954113aa76f.sol",
+   "path": "single_contract/sandwich/2024-05-22/labeled/Burner.sol",
+   "project": "Burner",
+   "chain": "eth",
+   "address": "0x4d4d05e1205e3a412ae1469c99e0d954113aa76f",
+   "incident_date": "2024-05-22",
+   "category": "sandwich",
+   "logic_scope": "single_target_logic_in_current_static_review",
+   "source_sha256": "6135e386649f578c831e6fa278261a617d15c35cbcdd7e530f6c032552fc4214",
+   "compiler": "v0.5.17+commit.d19bba13",
+   "vulnerabilities": [
+    {
+     "lines": [
+      1347
+     ],
+     "category": "front_running"
+    }
+   ],
+   "static_package_ready": true
+  },
+  {
+   "sample_id": "eth_0x4e21f48add00e579b774cdad1656c6625c280381.sol",
+   "path": "multi_contract/reentrancy/2022-07-10/target/0x4e21f48add00e579b774cdad1656c6625c280381/labeled/NToken.sol",
+   "project": "Omni NFT",
+   "chain": "eth",
+   "address": "0x4e21f48add00e579b774cdad1656c6625c280381",
+   "incident_date": "2022-07-10",
+   "category": "reentrancy",
+   "logic_scope": "multi_contract_logic",
+   "source_sha256": "b8176fac924466a7262d86ed85ad6148f31745987d38e4c770401727d15313a0",
+   "compiler": "v0.8.10+commit.fc410830",
+   "vulnerabilities": [
+    {
+     "lines": [
+      5029
+     ],
+     "category": "reentrancy"
+    }
+   ],
+   "static_package_ready": false
+  },
+  {
+   "sample_id": "eth_0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f.sol",
+   "path": "single_contract/miscalculation/2023-04-16/labeled/SwaposV2Pair.sol",
+   "project": "Swapos V2",
+   "chain": "eth",
+   "address": "0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f",
+   "incident_date": "2023-04-16",
+   "category": "miscalculation",
+   "logic_scope": "single_target_logic_in_current_static_review",
+   "source_sha256": "444b8bc69647a3eca97b07c2711ac63d60724c190e1df70d4ae920b797dc665e",
+   "compiler": "v0.5.16+commit.9c3226ce",
+   "vulnerabilities": [
+    {
+     "lines": [
+      470
+     ],
+     "category": "arithmetic"
+    }
+   ],
+   "static_package_ready": true
+  },
+  {
+   "sample_id": "eth_0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967.sol",
+   "path": "single_contract/bad_randomness/2022-08-24/labeled/luckytiger.sol",
+   "project": "LuckeyTiger",
+   "chain": "eth",
+   "address": "0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967",
+   "incident_date": "2022-08-24",
+   "category": "bad_randomness",
+   "logic_scope": "single_target_logic_in_current_static_review",
+   "source_sha256": "693c06721b15a52287b10e2cc3603ada84837834f9abb00a4a7527473a5eee0d",
+   "compiler": "v0.8.16+commit.07a7930e",
+   "vulnerabilities": [
+    {
+     "lines": [
+      1438
+     ],
+     "category": "bad_randomness"
+    }
+   ],
+   "static_package_ready": true
+  },
+  {
+   "sample_id": "eth_0xb3fb1d01b07a706736ca175f827e4f56021b85de.sol",
+   "path": "single_contract/under_overflow/2022-03-20/labeled/StakingRewards.sol",
+   "project": "Umbrella Network",
+   "chain": "eth",
+   "address": "0xb3fb1d01b07a706736ca175f827e4f56021b85de",
+   "incident_date": "2022-03-20",
+   "category": "under_overflow",
+   "logic_scope": "single_target_logic_in_current_static_review",
+   "source_sha256": "a64eac426a5479d80508642f897f04059c999ecb7a76df458f81605a39ed6977",
+   "compiler": "v0.7.5+commit.eb77ed08",
+   "vulnerabilities": [
+    {
+     "lines": [
+      1541
+     ],
+     "category": "arithmetic"
+    }
+   ],
+   "static_package_ready": true
+  },
+  {
+   "sample_id": "eth_0xb92336759618f55bd0f8313bd843604592e27bd8.sol",
+   "path": "single_contract/business_logic_flaw/2022-08-02/labeled/Replica.sol",
+   "project": "Nomad Bridge",
+   "chain": "eth",
+   "address": "0xb92336759618f55bd0f8313bd843604592e27bd8",
+   "incident_date": "2022-08-02",
+   "category": "business_logic_flaw",
+   "logic_scope": "single_target_logic_in_current_static_review",
+   "source_sha256": "44f335349cd2874b51b889241933b0bf9871a56e674c1b0c33ef0ce9cf0f16b8",
+   "compiler": "v0.7.6+commit.7338295f",
+   "vulnerabilities": [
+    {
+     "lines": [
+      2056
+     ],
+     "category": "access_control"
+    }
+   ],
+   "static_package_ready": true
+  },
+  {
+   "sample_id": "eth_0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1.sol",
+   "path": "single_contract/miscalculation/2021-09-15/labeled/NimbusPair.sol",
+   "project": "Nimbus Platform",
+   "chain": "eth",
+   "address": "0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1",
+   "incident_date": "2021-09-15",
+   "category": "miscalculation",
+   "logic_scope": "single_target_logic_in_current_static_review",
+   "source_sha256": "889e41ebd91e1dd82ff95bfb978e810fb155e177642318faffb8ffd17c73726d",
+   "compiler": "v0.8.0+commit.c7dfd78e",
+   "vulnerabilities": [
+    {
+     "lines": [
+      406,
+      407,
+      408
+     ],
+     "category": "arithmetic"
+    }
+   ],
+   "static_package_ready": true
+  },
+  {
+   "sample_id": "eth_0xc5d105e63711398af9bbff092d4b6769c82f793d.sol",
+   "path": "single_contract/under_overflow/2018-04-22/labeled/BecToken.sol",
+   "project": "Beauty Chain",
+   "chain": "eth",
+   "address": "0xc5d105e63711398af9bbff092d4b6769c82f793d",
+   "incident_date": "2018-04-22",
+   "category": "under_overflow",
+   "logic_scope": "single_target_logic_in_current_static_review",
+   "source_sha256": "7508fa81b7d8a8b981ac65dcdce36dad6ea0c797e7078b7868acbc4d65b00ce7",
+   "compiler": "v0.4.19+commit.c4cbbb05",
+   "vulnerabilities": [
+    {
+     "lines": [
+      258
+     ],
+     "category": "arithmetic"
+    }
+   ],
+   "static_package_ready": true
+  },
+  {
+   "sample_id": "eth_0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf.sol",
+   "path": "multi_contract/reentrancy/2022-04-30/target/0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf/labeled/CEtherDelegate.sol",
+   "project": "Rari Capital",
+   "chain": "eth",
+   "address": "0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf",
+   "incident_date": "2022-04-30",
+   "category": "reentrancy",
+   "logic_scope": "multi_contract_logic",
+   "source_sha256": "479e25ea5797c342704433fcd47cc6b89ad2ebabaaab1dfb042a4752eadc1d41",
+   "compiler": null,
+   "vulnerabilities": [
+    {
+     "lines": [
+      2335
+     ],
+     "category": "reentrancy"
+    }
+   ],
+   "static_package_ready": false
+  },
+  {
+   "sample_id": "eth_0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5.sol",
+   "path": "single_contract/miscalculation/2020-12-29/labeled/Blacksmith.sol",
+   "project": "Cover Protocol",
+   "chain": "eth",
+   "address": "0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5",
+   "incident_date": "2020-12-29",
+   "category": "miscalculation",
+   "logic_scope": "single_target_logic_in_current_static_review",
+   "source_sha256": "f102d92bcfb70610920219265756bc5785f6ea3522b4cc70a191baec660c4725",
+   "compiler": "v0.7.4+commit.3f05b770",
+   "vulnerabilities": [
+    {
+     "lines": [
+      696,
+      703,
+      704,
+      716,
+      728,
+      729
+     ],
+     "category": "arithmetic"
+    }
+   ],
+   "static_package_ready": true
+  },
+  {
+   "sample_id": "eth_0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf.sol",
+   "path": "single_contract/insufficient_validation/2022-06-18/labeled/SchnoodleV9.sol",
+   "project": "SNOOD",
+   "chain": "eth",
+   "address": "0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf",
+   "incident_date": "2022-06-18",
+   "category": "insufficient_validation",
+   "logic_scope": "single_target_logic_in_current_static_review",
+   "source_sha256": "5a583ad491b76e7d55c4abb277d850255427fae99c4f39d341cab0cc3aab9826",
+   "compiler": "v0.8.15+commit.e14f2714",
+   "vulnerabilities": [
+    {
+     "lines": [
+      2183
+     ],
+     "category": "arithmetic"
+    }
+   ],
+   "static_package_ready": true
+  },
+  {
+   "sample_id": "eth_0xf42c318dbfbaab0eee040279c6a2588fa01a961d.sol",
+   "path": "single_contract/dos/2022-04-23/labeled/AkuAuction.sol",
+   "project": "Akutar NFT",
+   "chain": "eth",
+   "address": "0xf42c318dbfbaab0eee040279c6a2588fa01a961d",
+   "incident_date": "2022-04-23",
+   "category": "dos",
+   "logic_scope": "single_target_logic_in_current_static_review",
+   "source_sha256": "db86cce75b1c70624a1eb1cf471e038802d4a30c4a7ff933fa829c2ba77d9063",
+   "compiler": "v0.8.13+commit.abaa5c0e",
+   "vulnerabilities": [
+    {
+     "lines": [
+      617
+     ],
+     "category": "denial_of_service"
+    }
+   ],
+   "static_package_ready": true
+  },
+  {
+   "sample_id": "opt_0x7100cbca885905f922a19006cf7fd5d0e1bbb26c.sol",
+   "path": "single_contract/rounding/2023-04-15/labeled/CErc20Delegate.sol",
+   "project": "HundredFinance",
+   "chain": "opt",
+   "address": "0x7100cbca885905f922a19006cf7fd5d0e1bbb26c",
+   "incident_date": "2023-04-15",
+   "category": "rounding",
+   "logic_scope": "single_target_logic_in_current_static_review",
+   "source_sha256": "0a30b0ee16668f5335315dec0c0287ec8a15f870f811df14e15deb6d4374bcab",
+   "compiler": "v0.5.16+commit.9c3226ce",
+   "vulnerabilities": [
+    {
+     "lines": [
+      1869
+     ],
+     "category": "arithmetic"
+    }
+   ],
+   "static_package_ready": true
+  },
+  {
+   "sample_id": "opt_0xe3b81318b1b6776f0877c3770afddff97b9f5fe5.sol",
+   "path": "single_contract/rounding/2024-05-14/labeled/CErc20Immutable.sol",
+   "project": "Sonne Finance",
+   "chain": "opt",
+   "address": "0xe3b81318b1b6776f0877c3770afddff97b9f5fe5",
+   "incident_date": "2024-05-14",
+   "category": "rounding",
+   "logic_scope": "single_target_logic_in_current_static_review",
+   "source_sha256": "5049b44c67ba9438dbb581cccfa8fc29a1e8aeeda29bcc0aeae3366d563f7c05",
+   "compiler": "v0.8.10+commit.fc410830",
+   "vulnerabilities": [
+    {
+     "lines": [
+      1247
+     ],
+     "category": "arithmetic"
+    }
+   ],
+   "static_package_ready": true
+  }
+ ]
+}

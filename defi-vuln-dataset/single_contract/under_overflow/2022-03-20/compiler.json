@@ -1,0 +1,14 @@
+{
+ "ContractName": "StakingRewards",
+ "CompilerVersion": "v0.7.5+commit.eb77ed08",
+ "CompilerType": "solc-j",
+ "OptimizationUsed": "0",
+ "Runs": "200",
+ "EVMVersion": "Default",
+ "Proxy": "0",
+ "ContractFileName": "contracts/staking/StakingRewards.sol",
+ "viaIR": false,
+ "settings_optimizer_enabled": false,
+ "settings_optimizer_runs": 200,
+ "settings_source": "etherscan_standard_json"
+}

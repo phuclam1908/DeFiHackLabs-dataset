@@ -1,0 +1,12 @@
+{
+ "ContractName": "LockedDeal",
+ "CompilerVersion": "v0.6.12+commit.27d51765",
+ "CompilerType": "solc",
+ "OptimizationUsed": "1",
+ "Runs": "200",
+ "EVMVersion": "byzantium",
+ "LicenseType": "MIT",
+ "Proxy": "0",
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

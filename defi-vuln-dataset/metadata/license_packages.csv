@@ -1,0 +1,266 @@
+sample_id,source_files,source_tags,labeled_tags,source_tag_count,missing_markers,restricted_or_unknown,explorer_license,implementation_license,missing_marker_hints,review_items,redistribution
+arb_0x09f77e8a13de9a35a7231028187e9fd5db8a2acb.sol,10,"[""MIT""]","[""MIT""]",1,0,0,,,{},check_notices_and_terms,pending_review
+arb_0x34b666992fcce34669940ab6b017fe11e5750799.sol,11,"[""MIT"", ""UNLICENSED""]","[""MIT""]",2,0,3,,,{},restricted_or_unknown|multiple_source_tags|layout_difference,pending_review
+arb_0x45df5ea836a15b561937ae8373ab9ee984aea531.sol,183,"[""LGPL-3.0-or-later"", ""LicenseRef-P3-DUAL"", ""MIT""]","[""MIT""]",3,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+arb_0x489ee077994b6658eafa855c308275ead8097c4a.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+arb_0x58637aaac44e2a2f190d9e1976e236d86d691542.sol,29,"[""GPL-2.0-or-later"", ""MIT""]","[""MIT""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+arb_0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b.sol,32,"[""AGPL-3.0"", ""AGPL-3.0-only"", ""AGPL-3.0-or-later"", ""AGPL-v3.0"", ""MIT""]","[""AGPL-3.0-or-later""]",5,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+arb_0x62cf82fb0484af382714cd09296260edc1dc0c6c.sol,42,"[""BUSL-1.1"", ""GPL-3.0"", ""MIT""]","[""MIT""]",3,2,0,,,"{""no_pattern_match"": 2}",missing_marker|multiple_source_tags|layout_difference,pending_review
+arb_0x75e42e6f01baf1d6022bea862a28774a9f8a4a0c.sol,17,"[""MIT""]","[""MIT""]",1,0,0,,,{},check_notices_and_terms,pending_review
+arb_0x7b8b944ab2f24c829504a7a6d70fce5298f2147c.sol,60,"[""AGPL-3.0-only"", ""Apache-2.0"", ""GPL-2.0-or-later"", ""MIT"", ""UNLICENSED"", ""agpl-3.0""]","[""MIT""]",6,0,13,,,{},restricted_or_unknown|multiple_source_tags|layout_difference,pending_review
+arb_0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6.sol,22,"[""MIT"", ""UNLICENSED""]","[""MIT""]",2,0,17,,,{},restricted_or_unknown|multiple_source_tags|layout_difference,pending_review
+arb_0xd74f5255d557944cf7dd0e45ff521520002d5748.sol,5,"[""MIT""]","[""MIT""]",1,0,0,MIT,MIT,{},check_notices_and_terms,pending_review
+arb_0xf49f7bb6f4f50d272a0914a671895c4384696e5a.sol,15,"[""MIT"", ""Unlicense""]","[""MIT""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+avax_0xc007f27b757a782c833c568f5851ae1dfe0e6ec7.sol,18,"[""AGPL-3.0-only"", ""MIT""]","[""MIT""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+base_0x23811c17bac40500decd5fb92d4feb972ae1e607.sol,15,"[""MIT""]","[""MIT""]",1,0,0,,,{},check_notices_and_terms,pending_review
+base_0x26fe408bbd7a490feb056da8e2d1e007938e5685.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+base_0x6a0b87d6b74f7d5c92722f6a11714dbeda9f3895.sol,31,"[""AGPL-3.0-only"", ""GPL-2.0-or-later"", ""MIT""]","[""MIT""]",3,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+base_0x75ac62ea5d058a7f88f0c3a5f8f73195277c93da.sol,1,[],[],0,2,0,MIT,,"{""credit_reference"": 2}",missing_marker,pending_review
+base_0x7a68b10eb116a8b71a9b6f77b32b47eb591b6ded.sol,27,"[""GPL-3.0-or-later"", ""MIT""]","[""MIT""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+base_0x94dac4a3ce998143aa119c05460731da80ad90cf.sol,8,"[""AGPL-3.0-only"", ""MIT""]","[""MIT""]",2,0,0,MIT,,{},multiple_source_tags|layout_difference,pending_review
+base_0xb6333e994fd02a9255e794c177efbdeb1fe779c7.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+base_0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6.sol,22,"[""MIT"", ""UNLICENSED""]","[""MIT""]",2,0,17,,,{},restricted_or_unknown|multiple_source_tags|layout_difference,pending_review
+base_0xce8d7cd4ddb3fd50baae0cc59dbfd786a7f0e44e.sol,30,"[""MIT""]","[""MIT""]",1,0,0,,,{},check_notices_and_terms,pending_review
+base_0xd6a7cfa86a41b8f40b8dfeb987582a479eb10693.sol,26,"[""MIT""]","[""MIT""]",1,0,0,,,{},check_notices_and_terms,pending_review
+base_0xeab948ec7ce3f403b63787ba3884aaf43d07ca9c.sol,18,"[""GPL-3.0-or-later"", ""MIT""]","[""MIT""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+base_0xf282737992da4217bf5f8b6ae621181e84d7d3b9.sol,6,"[""GPL-3.0-or-later"", ""MIT""]","[""MIT""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+bsc_0x0025b42bfc22cbba6c02d23d4ec2abfcf6e014d4.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0x0288fba0bf19072d30490a0f3c81cd9b0634258a.sol,16,"[""MIT""]","[""MIT""]",1,2,0,,,"{""no_pattern_match"": 2}",missing_marker,pending_review
+bsc_0x061944c0f3c2d7dabafb50813efb05c4e0c952e1.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0x0dabdc92af35615443412a336344c591faed3f90.sol,38,"[""Apache 2.0"", ""Apache-2.0"", ""MIT""]","[""Apache-2.0""]",3,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+bsc_0x0fc91b6fea2e7a827a8c99c91101ed36c638521b.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0x0fdfcfc398ccc90124a0a41d920d6e2d0bd8ccf5.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0x109ea28dbdea5e6ec126fbc8c33845dfe812a300.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7.sol,21,"[""GPL-3.0-only"", ""MIT"", ""UNLICENSED""]","[""UNLICENSED""]",3,1,19,None,,"{""no_pattern_match"": 1}",missing_marker|restricted_or_unknown|multiple_source_tags|layout_difference,pending_review
+bsc_0x16d0a151297a0393915239373897bcc955882110.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0x17bd2e09fa4585c15749f40bb32a6e3db58522ba.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0x17e801e17cefc6334059189c178d4783830e03d3.sol,8,"[""GPL-3.0"", ""MIT""]","[""MIT""]",2,2,0,,,"{""no_pattern_match"": 2}",missing_marker|multiple_source_tags|layout_difference,pending_review
+bsc_0x1954b6bd198c29c3ecf2d6f6bc70a4d41ea1cc07.sol,1,[],[],0,2,0,None,,"{""no_pattern_match"": 2}",missing_marker,pending_review
+bsc_0x1962b3356122d6a56f978e112d14f5e23a25037d.sol,1,[],[],0,2,0,MIT,,"{""no_pattern_match"": 2}",missing_marker,pending_review
+bsc_0x1bc016c00f8d603c41a582d5da745905b9d034e5.sol,4,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0x1f8336aef584795e282fece8de356babd7734c59.sol,22,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0x21ab8943380b752306abf4d49c203b011a89266b.sol,1,"[""MIT""]","[""MIT""]",1,0,0,None,,{},check_notices_and_terms,pending_review
+bsc_0x2287c04a15bb11ad1358ba5702c1c95e2d13a5e0.sol,1,"[""MIT""]","[""MIT""]",1,0,0,None,,{},check_notices_and_terms,pending_review
+bsc_0x24b6308ab84b182d0598b73d21a42f4c2bb33c18.sol,1,"[""MIT""]","[""MIT""]",1,0,0,,,{},check_notices_and_terms,pending_review
+bsc_0x26f1457f067bf26881f311833391b52ca871a4b5.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0x274b3e185c9c8f4ddef79cb9a8dc0d94f73a7675.sol,1,[],[],0,2,0,None,,"{""no_pattern_match"": 2}",missing_marker,pending_review
+bsc_0x326fb70ef9e70f8f4c38cfbfaf39f960a5c252fa.sol,12,"[""GPL-2.0-or-later"", ""MIT""]","[""MIT""]",2,0,0,MIT,,{},multiple_source_tags|layout_difference,pending_review
+bsc_0x32b166e082993af6598a89397e82e123ca44e74e.sol,1,"[""Unlicensed""]","[""Unlicensed""]",1,0,2,None,,{},restricted_or_unknown,pending_review
+bsc_0x335ddce3f07b0bdafc03f56c1b30d3b269366666.sol,4,"[""MIT""]","[""MIT""]",1,0,0,,,{},check_notices_and_terms,pending_review
+bsc_0x35f5cef517317694df8c50c894080caa8c92af7d.sol,11,"[""MIT"", ""UNLICENSED""]","[""MIT""]",2,0,4,,,{},restricted_or_unknown|multiple_source_tags|layout_difference,pending_review
+bsc_0x3612e4cb34617bcac849add27366d8d85c102efd.sol,20,"[""MIT""]","[""MIT""]",1,2,0,,,"{""no_pattern_match"": 2}",missing_marker,pending_review
+bsc_0x384b9fb6e42dab87f3023d87ea1575499a69998e.sol,17,"[""GPL-3.0"", ""MIT""]","[""MIT""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+bsc_0x3da0f00d5c4e544924bc7282e18497c4a4c92046.sol,1,"[""MIT""]","[""MIT""]",1,0,0,,,{},check_notices_and_terms,pending_review
+bsc_0x404404a845fff0201f3a4d419b4839fc419c99f7.sol,1,[],[],0,2,0,MIT,,"{""credit_reference"": 2}",missing_marker,pending_review
+bsc_0x412c7bd213d4fea88b582a8a0e5b80e2f2d10993.sol,11,"[""MIT""]","[""MIT""]",1,0,0,,,{},check_notices_and_terms,pending_review
+bsc_0x42e2773508e2ae8ff9434bea599812e28449e2cd.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0x4bbb53252b0cee84e6824e85989ea2eddeec25f1.sol,1,"[""Unlicensed""]","[""Unlicensed""]",1,0,2,MIT,,{},restricted_or_unknown,pending_review
+bsc_0x4e87880a72f6896e7e0a635a5838ffc89b13bd17.sol,1,"[""MIT""]","[""MIT""]",1,0,0,None,,{},check_notices_and_terms,pending_review
+bsc_0x566777ed780dbbe17c130ae97b9fbc0a3ab829df.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0x5abde8b434133c98c36f4b21476791d95d888bf5.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0x5b68efe78d9951a8c347a5dc807998c40934cd14.sol,1,[],[],0,2,0,MIT,,"{""mit_reference"": 2}",missing_marker,pending_review
+bsc_0x5c9f1a9ced41ccc5dcecda5afc317b72f1e49636.sol,14,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0x5e5e28029ef37fc97ffb763c4ac1f532bbd4c7a2.sol,40,"[""AGPL-3.0-or-later"", ""BSD-3-Clause"", ""UNLICENSED""]","[""BSD-3-Clause""]",3,0,6,Unlicense,Unlicense,{},restricted_or_unknown|multiple_source_tags|layout_difference,pending_review
+bsc_0x65f11b2de17c4af7a8f70858d6ccb63aac215697.sol,1,[],[],0,2,0,None,,"{""no_pattern_match"": 2}",missing_marker,pending_review
+bsc_0x67cea5e25903c3022ebaf99e67e1898f1de6a75e.sol,2,"[""MIT""]","[""MIT""]",1,0,0,MIT,MIT,{},check_notices_and_terms,pending_review
+bsc_0x6bbef6df8db12667ae88519090984e4f871e5feb.sol,1,"[""MIT""]","[""MIT""]",1,0,0,Apache-2.0,,{},check_notices_and_terms,pending_review
+bsc_0x6f50cffecd4e00ecf7e442774c08c089450b62ca.sol,30,"[""MIT""]","[""MIT""]",1,0,0,,,{},check_notices_and_terms,pending_review
+bsc_0x70678291bddfd95498d1214be368e19e882f7614.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0x71e3056aa4985de9f5441f079e6c74454a3c95f0.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0x72e901f1bb2bfa2339326dfb90c5cec911e2ba3c.sol,1,[],[],0,2,0,MIT,,"{""no_pattern_match"": 2}",missing_marker,pending_review
+bsc_0x7314729d691fd074dbba03ca3c6ef3be61b31d34.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0x760c2aaa22220f24b9343b2a91a62dd664953853.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0x7ac55ac530f2c29659573bde0700c6758d69e677.sol,1,"[""GPL-3.0-or-later"", ""MIT""]","[""GPL-3.0-or-later""]",2,0,0,MIT,,{},multiple_source_tags|layout_difference,pending_review
+bsc_0x7bacb1c805cbbf7c4f74556a4b34fde7793d0887.sol,10,"[""BUSL-1.1"", ""MIT""]","[""MIT""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+bsc_0x80121da952a74c06adc1d7f85a237089b57af347.sol,1,"[""MIT""]","[""MIT""]",1,0,0,None,,{},check_notices_and_terms,pending_review
+bsc_0x80a0d7a6fd2a22982ce282933b384568e5c852bf.sol,1,"[""UNLICENSED""]","[""UNLICENSED""]",1,0,2,,,{},restricted_or_unknown,pending_review
+bsc_0x81ef2bc1e02fee5414e46accc6ae14d833eebba0.sol,11,"[""GPL-3.0-or-later"", ""MIT""]","[""MIT""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+bsc_0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0x8bfaa473a899439d8e07bf86a8c6ce5de42fe54b.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0x8c7f34436c0037742aecf047e06fd4b27ad01117.sol,14,"[""MIT"", ""UNLICENSED""]","[""MIT""]",2,1,1,,,"{""no_pattern_match"": 1}",missing_marker|restricted_or_unknown|multiple_source_tags|layout_difference,pending_review
+bsc_0x904d8c8ac825b70ce893cfdb133899d21e10e8b7.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0x9b210da482217afc24074e57f6f8337fe07f0124.sol,26,"[""MIT"", ""UNLICENSED""]","[""MIT""]",2,0,11,Unlicense,,{},restricted_or_unknown|multiple_source_tags|layout_difference,pending_review
+bsc_0x9b9bad4c6513e0ff3fb77c739359d59601c7caff.sol,10,[],[],0,11,0,,,"{""no_pattern_match"": 11}",missing_marker,pending_review
+bsc_0xa386f30853a7eb7e6a25ec8389337a5c6973421d.sol,1,[],[],0,2,0,MIT,,"{""no_pattern_match"": 2}",missing_marker,pending_review
+bsc_0xa5957e0e2565dc93880da7be32abcbdf55788888.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0xa608985f5b40cdf6862bec775207f84280a91e3a.sol,11,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9.sol,5,"[""MIT""]","[""MIT""]",1,0,0,,,{},check_notices_and_terms,pending_review
+bsc_0xa7e92345ddf541aa5cf60fee2a0e721c50ca1adb.sol,11,"[""MIT""]","[""MIT""]",1,4,0,,,"{""no_pattern_match"": 4}",missing_marker,pending_review
+bsc_0xabc6e5a63689b8542dbdc4b4f39a7e00d4ac30c8.sol,8,"[""UNLICENSED""]","[""UNLICENSED""]",1,3,6,,,"{""no_pattern_match"": 3}",missing_marker|restricted_or_unknown,pending_review
+bsc_0xad6cea45f98444a922a2b4fe96b8c90f0862d2f4.sol,9,"[""MIT""]","[""MIT""]",1,0,0,,,{},check_notices_and_terms,pending_review
+bsc_0xadefb902cab716b8043c5231ae9a50b8b4ee7c4e.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0xae191ca19f0f8e21d754c6cab99107ed62b6fe53.sol,1,[],[],0,2,0,MIT,,"{""no_pattern_match"": 2}",missing_marker,pending_review
+bsc_0xae975a25646e6eb859615d0a147b909c13d31fed.sol,1,[],[],0,2,0,MIT,,"{""no_pattern_match"": 2}",missing_marker,pending_review
+bsc_0xb1afdfd850da168f2cc9f742e11cdda5273973d2.sol,1,"[""MIT""]","[""MIT""]",1,0,0,None,,{},check_notices_and_terms,pending_review
+bsc_0xb1da08c472567eb0ec19639b1822f578d39f3333.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0xb3a636ac4c271e6cd962cad98eae9cf71f5a49c8.sol,1,"[""UNLICENSED""]","[""UNLICENSED""]",1,0,2,None,,{},restricted_or_unknown,pending_review
+bsc_0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe.sol,1,"[""Unlicensed""]","[""Unlicensed""]",1,0,2,None,,{},restricted_or_unknown,pending_review
+bsc_0xb8dc09eec82cab2e86c7edc8dd5882dd92d22411.sol,24,"[""GPL-2.0-or-later"", ""GPL-3.0-or-later"", ""MIT""]","[""MIT""]",3,0,0,None,,{},multiple_source_tags|layout_difference,pending_review
+bsc_0xbf6527834dbb89cdc97a79fcd62e6c08b19f8ec0.sol,1,"[""GPL-3.0-or-later"", ""MIT""]","[""GPL-3.0-or-later""]",2,0,0,MIT,,{},multiple_source_tags|layout_difference,pending_review
+bsc_0xc036a13d7a6a84677dfccec483eed124654b7918.sol,15,"[""AGPL-3.0-only"", ""MIT"", ""UNLICENSED""]","[""MIT""]",3,4,4,MIT,,"{""no_pattern_match"": 4}",missing_marker|restricted_or_unknown|multiple_source_tags|layout_difference,pending_review
+bsc_0xc3b1b45e5784a8efececfc0be2e28247d3f49963.sol,24,"[""MIT"", ""MIT OR Apache-2.0"", ""Unlicense""]","[""MIT""]",3,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+bsc_0xc6548caf18e20f88cc437a52b6d388b0d54d830d.sol,1,"[""MIT""]","[""MIT""]",1,0,0,None,,{},check_notices_and_terms,pending_review
+bsc_0xc748673057861a797275cd8a068abb95a902e8de.sol,1,"[""Unlicensed""]","[""Unlicensed""]",1,0,2,Apache-2.0,,{},restricted_or_unknown,pending_review
+bsc_0xcff086ead392ccb39c49ecda8c974ad5238452ac.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0xd309f0fd5c3b90ecfb7024ede7d329d9582492c5.sol,8,"[""MIT""]","[""MIT""]",1,0,0,,,{},check_notices_and_terms,pending_review
+bsc_0xd3d4b46db01c006fb165879f343fc13174a1ceeb.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0xd4524be41cd452576ab9ff7b68a0b89af8498a91.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0xd511096a73292a7419a94354d4c1c73e8a3cd851.sol,23,"[""MIT"", ""UNLICENSED""]","[""MIT""]",2,0,1,,,{},restricted_or_unknown|multiple_source_tags|layout_difference,pending_review
+bsc_0xd55f01b4b51b7f48912cd8ca3cdd8070a1a9dba5.sol,13,[],[],0,14,0,,,"{""no_pattern_match"": 14}",missing_marker,pending_review
+bsc_0xde698b5bbb4a12ddf2261bbdf8e034af34399999.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0xe1747a23c44f445062078e3c528c9f4c28c50a51.sol,1,"[""MIT""]","[""MIT""]",1,0,0,None,,{},check_notices_and_terms,pending_review
+bsc_0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21.sol,1,"[""MIT""]","[""MIT""]",1,0,0,None,,{},check_notices_and_terms,pending_review
+bsc_0xe3342358e7ccbaebdd1139ad0274c53c5b3ef822.sol,16,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0xe48b75dc1b131fd3a8364b0580f76efd04cf6e9c.sol,1,"[""Unlicensed""]","[""Unlicensed""]",1,0,2,None,,{},restricted_or_unknown,pending_review
+bsc_0xe56842ed550ff2794f010738554db45e60730371.sol,1,"[""MIT""]","[""MIT""]",1,0,0,None,,{},check_notices_and_terms,pending_review
+bsc_0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea.sol,1,"[""Unlicensed""]","[""Unlicensed""]",1,0,2,MIT,,{},restricted_or_unknown,pending_review
+bsc_0xe8a290c6fc6fa6c0b79c9cfae1878d195aeb59af.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0xe968d2e4adc89609773571301abec3399d163c3b.sol,1,[],[],0,2,0,MIT,,"{""mit_reference"": 2}",missing_marker,pending_review
+bsc_0xe9bc03ef08e991a99f1bd095a8590499931dcc30.sol,36,"[""ISC"", ""MIT""]","[""MIT""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+bsc_0xe9c4d4f095c7943a9ef5ec01afd1385d011855a1.sol,1,"[""UNLICENSED""]","[""UNLICENSED""]",1,0,2,None,,{},restricted_or_unknown,pending_review
+bsc_0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a.sol,1,"[""UNLICENSED""]","[""UNLICENSED""]",1,0,2,,,{},restricted_or_unknown,pending_review
+bsc_0xeb3a9c56d963b971d320f889be2fb8b59853e449.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0xed1443def66e4e8901377467d449499eaba1559a.sol,32,"[""GPL-3.0-or-later"", ""MIT""]","[""MIT""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+bsc_0xef0f12d08d66e76e1866e60f30a0daa578e00c04.sol,62,"[""MIT"", ""UNLICENSED""]","[""MIT""]",2,0,6,MIT,,{},restricted_or_unknown|multiple_source_tags|layout_difference,pending_review
+bsc_0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f.sol,10,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+bsc_0xf8527dc5611b589cbb365acacaac0d1dc70b25cb.sol,25,"[""GPL-3.0-only"", ""MIT"", ""UNLICENSED""]","[""UNLICENSED""]",3,1,23,None,None,"{""no_pattern_match"": 1}",missing_marker|restricted_or_unknown|multiple_source_tags|layout_difference,pending_review
+bsc_0xfadda925e10d07430f5d7461689fd90d3d81bb48.sol,36,"[""GPL-2.0-or-later"", ""GPL-3.0-or-later"", ""MIT"", ""UNLICENSED""]","[""MIT""]",4,0,3,,,{},restricted_or_unknown|multiple_source_tags|layout_difference,pending_review
+bsc_0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508.sol,1,"[""MIT""]","[""MIT""]",1,0,0,None,,{},check_notices_and_terms,pending_review
+eth_0x00000000fdac7708d0d360bddc1bc7d097f47439.sol,47,"[""ISC"", ""MIT""]","[""MIT""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0x02e7b8511831b1b02d9018215a0f8f500ea5c6b3.sol,22,"[""AGPL-3.0"", ""BUSL-1.1"", ""LGPL-3.0-or-later"", ""MIT""]","[""AGPL-3.0""]",4,0,0,GNU AGPLv3,,{},multiple_source_tags|layout_difference,pending_review
+eth_0x044b75f554b886a065b9567891e45c79542d7357.sol,12,"[""GPL-3.0"", ""GPL-3.0-or-later"", ""MIT"", ""UNLICENSED""]","[""MIT""]",4,0,3,,,{},restricted_or_unknown|multiple_source_tags|layout_difference,pending_review
+eth_0x04c80bb477890f3021f03b068238836ee20aa0b8.sol,28,"[""GPL-2.0-or-later"", ""MIT""]","[""MIT""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0x051ebd717311350f1684f89335bed4abd083a2b6.sol,1,"[""Apache-2.0""]","[""Apache-2.0""]",1,0,0,Apache-2.0,,{},check_notices_and_terms,pending_review
+eth_0x0d0e364aa7852291883c162b22d6d81f6355428f.sol,1,"[""MIT""]","[""MIT""]",1,0,0,,,{},check_notices_and_terms,pending_review
+eth_0x1ee09a2caa0813a5183f90f5a6d0e4871f4c6002.sol,35,"[""MIT"", ""MIT OR Apache-2.0""]","[""MIT""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0x1f1d37a3bf840e35c6a860c7c2da71fe555123ca.sol,45,"[""GPL-3.0-or-later"", ""LGPL-3.0-only"", ""MIT""]","[""MIT""]",3,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0x2257aaac34bcb27900291f7b84ee2565a6cbac57.sol,6,[],[],0,7,0,GNU GPLv3,,"{""gpl_notice"": 7}",missing_marker,pending_review
+eth_0x2320a28f52334d62622cc2eafa15de55f9987ed9.sol,37,"[""GNU-GPL v3.0 or later"", ""MIT"", ""UNLICENSED""]","[""MIT""]",3,0,2,,,{},restricted_or_unknown|multiple_source_tags|layout_difference,pending_review
+eth_0x245a551ee0f55005e510b239c917fa34b41b3461.sol,8,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+eth_0x2a2b195558cf89aa617979ce28880bbf7e17bc45.sol,37,"[""BSD-3-Clause"", ""MIT"", ""UNLICENSED""]","[""UNLICENSED""]",3,0,6,,,{},restricted_or_unknown|multiple_source_tags|layout_difference,pending_review
+eth_0x2a7fff44c19f39468064ab5e5c304de01d591675.sol,13,"[""GPL-3.0-or-later"", ""MIT""]","[""MIT""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0x2c7112245fc4af701ebf90399264a7e89205dad4.sol,22,"[""MIT""]","[""MIT""]",1,0,0,,,{},check_notices_and_terms,pending_review
+eth_0x3335a88bb18fd3b6824b59af62b50ce494143333.sol,20,"[""MIT""]","[""MIT""]",1,0,0,,,{},check_notices_and_terms,pending_review
+eth_0x33388cf69e032c6f60a420b37e44b1f5443d3333.sol,19,"[""MIT""]","[""MIT""]",1,0,0,,,{},check_notices_and_terms,pending_review
+eth_0x33e690aea97e4ef25f0d140f1bf044d663091daf.sol,39,"[""MIT"", ""Unlicense""]","[""MIT""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0x3541499cda8ca51b24724bb8e7ce569727406e04.sol,23,"[""GPL-3.0"", ""GPL-3.0-or-later"", ""MIT""]","[""MIT""]",3,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0x354cca2f55dde182d36fe34d673430e226a3cb8c.sol,10,"[""MIT"", ""UNLICENSED"", ""Unlicense""]","[""MIT""]",3,0,1,,,{},restricted_or_unknown|multiple_source_tags|layout_difference,pending_review
+eth_0x3561081260186e69369e6c32f280836554292e08.sol,1,[],[],0,2,0,MIT,,"{""no_pattern_match"": 2}",missing_marker,pending_review
+eth_0x35a254223960c18b69c0526c46b013d022e93902.sol,6,[],[],0,7,0,MIT,,"{""no_pattern_match"": 4, ""nonstandard_marker"": 3}",missing_marker,pending_review
+eth_0x364f17a23ae4350319b7491224d10df5796190bc.sol,1,"[""MIT""]","[""MIT""]",1,0,0,,,{},check_notices_and_terms,pending_review
+eth_0x369cbc5c6f139b1132d3b91b87241b37fc5b971f.sol,57,"[""GPL-3.0-or-later"", ""MIT"", ""UNLICENSED""]","[""MIT""]",3,0,7,GNU GPLv3,GNU GPLv3,{},restricted_or_unknown|multiple_source_tags|layout_difference,pending_review
+eth_0x418c24191ae947a78c99fdc0e45a1f96afb254be.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+eth_0x420a50a62b17c18b36c64478784536ba980feac8.sol,18,"[""BUSL-1.1"", ""GNU"", ""MIT""]","[""MIT""]",3,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0x4622aff8e521a444c9301da0efd05f6b482221b8.sol,17,"[""BSD-4-Clause"", ""MIT""]","[""BSD-4-Clause""]",2,0,0,MIT,,{},multiple_source_tags|layout_difference,pending_review
+eth_0x46bea99d977f269399fb3a4637077bb35f075516.sol,31,"[""MIT"", ""agpl-3.0""]","[""agpl-3.0""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929.sol,44,"[""GPL-2.0-or-later"", ""MIT"", ""UNLICENSED""]","[""MIT""]",3,0,1,,,{},restricted_or_unknown|multiple_source_tags|layout_difference,pending_review
+eth_0x4b0e9a7da8bab813efae92a6651019b8bd6c0a29.sol,38,"[""Apache-2.0"", ""MIT""]","[""Apache-2.0""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0x4b356dc596dd508836bd9e8fe5acad81f8cf9019.sol,137,"[""AGPL-3.0"", ""BUSL-1.1"", ""GPL-2.0-or-later"", ""GPL-3.0-or-later"", ""MIT""]","[""AGPL-3.0""]",5,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0x4c7f92d77b331ea74092e2e347c9fd026faa1c3f.sol,1,"[""MIT""]","[""MIT""]",1,0,0,,,{},check_notices_and_terms,pending_review
+eth_0x4d4d05e1205e3a412ae1469c99e0d954113aa76f.sol,1,[],[],0,2,0,None,,"{""no_pattern_match"": 2}",missing_marker,pending_review
+eth_0x4deca517d6817b6510798b7328f2314d3003abac.sol,2,[],[],0,3,0,Apache-2.0,Apache-2.0,"{""no_pattern_match"": 3}",missing_marker,pending_review
+eth_0x4e21f48add00e579b774cdad1656c6625c280381.sol,32,"[""AGPL-3.0"", ""BUSL-1.1"", ""LGPL-3.0-or-later"", ""MIT"", ""agpl-3.0""]","[""agpl-3.0""]",5,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0x50bd66d59911f5e086ec87ae43c811e0d059dd11.sol,37,"[""BUSL-1.1"", ""MIT""]","[""MIT""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0x50c7a557d408a5f5a7fdbe1091831728ae7eba45.sol,46,"[""AGPL-3.0"", ""BUSL-1.1"", ""LGPL-3.0-or-later"", ""MIT"", ""agpl-3.0""]","[""agpl-3.0""]",5,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0x50f5474724e0ee42d9a4e711ccfb275809fd6d4a.sol,10,[],[],0,11,0,None,,"{""no_pattern_match"": 11}",missing_marker,pending_review
+eth_0x52d69c67536f55efefe02941868e5e762538dbd6.sol,7,"[""MIT""]","[""MIT""]",1,0,0,,,{},check_notices_and_terms,pending_review
+eth_0x531110418d8591c92e9cbbfc722db8ffb604fafd.sol,17,"[""GPL-2.0-or-later"", ""MIT""]","[""MIT""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0x53fbcada1201a465740f2d64ecdf6fac425f9030.sol,55,"[""LGPL-3.0"", ""LGPL-3.0-or-later"", ""MIT""]","[""LGPL-3.0""]",3,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0x55f93985431fc9304077687a35a1ba103dc1e081.sol,1,[],[],0,2,0,,,"{""no_pattern_match"": 2}",missing_marker,pending_review
+eth_0x5d16b8ba2a9a4eca6126635a6ffbf05b52727d50.sol,13,"[""MIT""]","[""MIT""]",1,0,0,,,{},check_notices_and_terms,pending_review
+eth_0x5f58058c0ec971492166763c8c22632b583f667f.sol,1,[],[],0,2,0,Apache-2.0,,"{""no_pattern_match"": 2}",missing_marker,pending_review
+eth_0x5fdbcd61bc9bd4b6d3fd1f49a5d253165ea11750.sol,6,[],[],0,7,0,,None,"{""no_pattern_match"": 7}",missing_marker,pending_review
+eth_0x65c210c59b43eb68112b7a4f75c8393c36491f06.sol,18,"[""MIT""]","[""MIT""]",1,0,0,,,{},check_notices_and_terms,pending_review
+eth_0x70bf6634ee8cb27d04478f184b9b8bb13e5f4710.sol,1,"[""MIT""]","[""MIT""]",1,0,0,,,{},check_notices_and_terms,pending_review
+eth_0x7259e152103756e1616a77ae982353c3751a6a90.sol,14,"[""GPL-3.0-or-later"", ""MIT"", ""UNLICENSED""]","[""MIT""]",3,0,1,,,{},restricted_or_unknown|multiple_source_tags|layout_difference,pending_review
+eth_0x737901bea3eeb88459df9ef1be8ff3ae1b42a2ba.sol,14,"[""GPL-2.0-only"", ""MIT""]","[""MIT""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0x79f35a33fe2813414851c4ae8daeacd14d822a46.sol,22,"[""MIT""]","[""MIT""]",1,0,0,,,{},check_notices_and_terms,pending_review
+eth_0x7b190a928aa76eece5cb3e0f6b3bdb24fcdd9b4f.sol,37,"[""BSD-3-Clause"", ""MIT"", ""UNLICENSED""]","[""UNLICENSED""]",3,0,6,,,{},restricted_or_unknown|multiple_source_tags|layout_difference,pending_review
+eth_0x7b3611b0affc27d212a68293831d3b55354b802f.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+eth_0x7f3fe9d492a9a60aebb06d82cba23c6f32cad10b.sol,2,[],[],0,3,0,Apache-2.0,Apache-2.0,"{""apache_notice"": 3}",missing_marker,pending_review
+eth_0x808c3ba97268dbf9695b1ec10729e09c7e67a9e3.sol,2,"[""BSD-3-Clause""]","[""BSD-3-Clause""]",1,1,0,BSD-3-Clause,BSD-3-Clause,"{""no_pattern_match"": 1}",missing_marker,pending_review
+eth_0x80cb73074a6965f60df59bf8fa3ce398ffa2702c.sol,16,"[""GPL-3.0-or-later"", ""MIT""]","[""MIT""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0x8189afbe7b0e81dae735ef027cd31371b3974feb.sol,16,"[""MIT"", ""UNLICENSED""]","[""MIT""]",2,0,1,,,{},restricted_or_unknown|multiple_source_tags|layout_difference,pending_review
+eth_0x8390a1da07e376ef7add4be859ba74fb83aa02d5.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+eth_0x84524baa1951247b3a2617a843e6ece915bb9674.sol,16,"[""-- WISE --"", ""WISE""]","[""WISE""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0x863df6bfa4469f3ead0be8f9f2aae51c91a907b4.sol,1,[],[],0,2,0,,,"{""no_pattern_match"": 2}",missing_marker,pending_review
+eth_0x863e572b215fd67c855d973f870266cf827aea5e.sol,16,"[""GPL-3.0-or-later"", ""MIT""]","[""MIT""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f.sol,10,[],[],0,11,0,,,"{""no_pattern_match"": 11}",missing_marker,pending_review
+eth_0x9008d19f58aabd9ed0d60971565aa8510560ab41.sol,16,"[""GPL-3.0-or-later"", ""LGPL-3.0-only"", ""LGPL-3.0-or-later"", ""MIT""]","[""MIT""]",4,0,0,GNU LGPLv3,,{},multiple_source_tags|layout_difference,pending_review
+eth_0x9210f1204b5a24742eba12f710636d76240df3d0.sol,39,"[""GPL-3.0-or-later"", ""MIT""]","[""MIT""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0x930f9fa91e1e46d8e44abc3517e2965c6f9c4763.sol,7,"[""MIT""]","[""MIT""]",1,0,0,,,{},check_notices_and_terms,pending_review
+eth_0x96cc0f947b6c8f4675159ea03144f8c17d5a2fc8.sol,16,[],[],0,17,0,None,,"{""no_pattern_match"": 17}",missing_marker,pending_review
+eth_0x9ab6b21cdf116f611110b048987e58894786c244.sol,1,"[""BUSL-1.1""]","[""BUSL-1.1""]",1,0,0,,,{},check_notices_and_terms,pending_review
+eth_0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967.sol,1,[],[],0,2,0,MIT,,"{""no_pattern_match"": 2}",missing_marker,pending_review
+eth_0x9f54e8eaa9658316bb8006e03fff1cb191aafbe6.sol,16,"[""AGPL-3.0"", ""BUSL-1.1"", ""GPL-2.0-or-later"", ""MIT""]","[""AGPL-3.0""]",4,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0x9f72dc67cec672bb99e3d02cbea0a21536a2b657.sol,7,"[""agpl-3.0""]","[""agpl-3.0""]",1,0,0,,GNU AGPLv3,{},check_notices_and_terms,pending_review
+eth_0xa5564a2d1190a141cac438c9fde686ac48a18a79.sol,11,"[""GPL-3.0-or-later"", ""MIT""]","[""MIT""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0xa88800cd213da5ae406ce248380802bd53b47647.sol,24,"[""MIT""]","[""MIT""]",1,0,0,,,{},check_notices_and_terms,pending_review
+eth_0xacd43e627e64355f1861cec6d3a6688b31a6f952.sol,1,[],[],0,2,0,MIT,,"{""no_pattern_match"": 2}",missing_marker,pending_review
+eth_0xb0f8fe96b4880adbdede0ddf446bd1e7ef122c4e.sol,9,"[""AGPL-3.0-only""]","[""AGPL-3.0-only""]",1,7,0,,,"{""no_pattern_match"": 7}",missing_marker,pending_review
+eth_0xb3fb1d01b07a706736ca175f827e4f56021b85de.sol,17,"[""MIT""]","[""MIT""]",1,0,0,,,{},check_notices_and_terms,pending_review
+eth_0xb647a1d7633c6c4d434e22ee9756b36f2b219525.sol,1,[],[],0,2,0,Apache-2.0,,"{""apache_notice"": 2}",missing_marker,pending_review
+eth_0xb827b209b388856f23845a56d8b34cf26fda171f.sol,44,"[""Apache-2.0"", ""GPL-3.0-or-later"", ""MIT""]","[""MIT""]",3,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0xb91ae2c8365fd45030aba84a4666c4db074e53e7.sol,35,"[""AGPL-3.0-only"", ""BSD"", ""GPL-2.0-or-later"", ""MIT""]","[""BSD""]",4,1,0,,,"{""no_pattern_match"": 1}",missing_marker|multiple_source_tags|layout_difference,pending_review
+eth_0xb92336759618f55bd0f8313bd843604592e27bd8.sol,14,"[""MIT"", ""MIT OR Apache-2.0""]","[""MIT""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0xbb787d6243a8d450659e09ea6fd82f1c859691e9.sol,57,"[""GPL-3.0-or-later"", ""MIT"", ""UNLICENSED""]","[""MIT""]",3,0,7,GNU GPLv3,GNU GPLv3,{},restricted_or_unknown|multiple_source_tags|layout_difference,pending_review
+eth_0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb.sol,14,"[""BUSL-1.1"", ""GPL-2.0-or-later""]","[""GPL-2.0-or-later""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0xbec591de75b8699a3ba52f073428822d0bfc0d7e.sol,1,[],[],0,2,0,,,"{""no_pattern_match"": 2}",missing_marker,pending_review
+eth_0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1.sol,1,[],[],0,2,0,None,,"{""no_pattern_match"": 2}",missing_marker,pending_review
+eth_0xc310e760778ecbca4c65b6c559874757a4c4ece0.sol,9,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+eth_0xc5d105e63711398af9bbff092d4b6769c82f793d.sol,1,[],[],0,2,0,,,"{""no_pattern_match"": 2}",missing_marker,pending_review
+eth_0xc9f27a50f82571c1c8423a42970613b8dbda14ef.sol,18,"[""BUSL-1.1"", ""GPL-3.0-only"", ""MIT"", ""Unlicense""]","[""MIT""]",4,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0xcbee4617abf667830fe3ee7dc8d6f46380829df9.sol,37,"[""BUSL-1.1"", ""GPL-2.0-or-later"", ""MIT"", ""UNLICENSED""]","[""MIT""]",4,0,2,,,{},restricted_or_unknown|multiple_source_tags|layout_difference,pending_review
+eth_0xd2869042e12a3506100af1d192b5b04d65137941.sol,8,"[""AGPL-3.0-or-later"", ""MIT""]","[""MIT""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0xd3c41c85be295607e8ea5c58487ec5894300ee67.sol,1,"[""MIT""]","[""MIT""]",1,0,0,None,,{},check_notices_and_terms,pending_review
+eth_0xd45884b592e316eb816199615a95c182f75dea07.sol,6,"[""AGPL-3.0-only"", ""Apache-2.0"", ""GPL-2.0-or-later""]","[""AGPL-3.0-only""]",3,0,0,MIT,,{},multiple_source_tags|layout_difference,pending_review
+eth_0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf.sol,15,[],[],0,16,0,,,"{""no_pattern_match"": 16}",missing_marker,pending_review
+eth_0xdbb20a979a92cccce15229e41c9b082d5b5d7e31.sol,27,"[""GPL-2.0-or-later"", ""MIT""]","[""MIT""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0xddadf1bf44363d07e750c20219c2347ed7d826b9.sol,3,"[""MIT"", ""UNLICENSED""]","[""MIT""]",2,0,2,,,{},restricted_or_unknown|multiple_source_tags|layout_difference,pending_review
+eth_0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5.sol,15,"[""MIT"", ""None""]","[""None""]",2,0,11,,,{},restricted_or_unknown|multiple_source_tags|layout_difference,pending_review
+eth_0xe0c218e1633a5c76d57ff4f11149f07bfff16aea.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+eth_0xe11fc0b43ab98eb91e9836129d1ee7c3bc95df50.sol,40,"[""GPL-3.0-or-later"", ""MIT""]","[""MIT""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0xe3a0bc3483ae5a04db7ef2954315133a6f7d228e.sol,20,"[""BSL-1.1"", ""GPL-2.0-or-later"", ""MIT""]","[""MIT""]",3,1,0,,,"{""no_pattern_match"": 1}",missing_marker|multiple_source_tags|layout_difference,pending_review
+eth_0xe68c1d72340aeefe5be76eda63ae2f4bc7514110.sol,9,"[""MIT"", ""Unlicensed""]","[""MIT""]",2,0,1,,,{},restricted_or_unknown|multiple_source_tags|layout_difference,pending_review
+eth_0xe7597f774fd0a15a617894dc39d45a28b97afa4f.sol,4,[],[],0,5,0,None,,"{""no_pattern_match"": 5}",missing_marker,pending_review
+eth_0xe85a08cf316f695ebe7c13736c8cc38a7cc3e944.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+eth_0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf.sol,19,"[""MIT""]","[""MIT""]",1,0,0,,,{},check_notices_and_terms,pending_review
+eth_0xf0b7de03134857391d8d43ed48e20edf21461097.sol,76,"[""GPL-3.0-or-later"", ""MIT"", ""agpl-3.0""]",[],3,65,0,GNU GPLv3,,"{""apache_notice"": 1, ""mit_grant_text"": 3, ""no_pattern_match"": 61}",missing_marker|multiple_source_tags|layout_difference,pending_review
+eth_0xf2919d1d80aff2940274014bef534f7791906ff2.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+eth_0xf3f84ce038442ae4c4dcb6a8ca8bacd7f28c9bde.sol,33,"[""MIT""]","[""MIT""]",1,0,0,,,{},check_notices_and_terms,pending_review
+eth_0xf42c318dbfbaab0eee040279c6a2588fa01a961d.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+eth_0xf4a21ac7e51d17a0e1c8b59f7a98bb7a97806f14.sol,130,"[""AGPL-3.0"", ""BUSL-1.1"", ""GPL-2.0-or-later"", ""GPL-3.0-or-later"", ""MIT""]","[""AGPL-3.0""]",5,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0xf5140fc35c6f94d02d7466f793feb0216082d7e5.sol,1,[],[],0,2,0,None,,"{""no_pattern_match"": 2}",missing_marker,pending_review
+eth_0xf91546835f756da0c10cfa0cda95b15577b84aa7.sol,1,[],[],0,2,0,,,"{""no_pattern_match"": 2}",missing_marker,pending_review
+eth_0xfb60cd0b36ad4bd839b91767a6ad9055ab6ad825.sol,7,"[""MIT""]","[""MIT""]",1,0,0,,,{},check_notices_and_terms,pending_review
+eth_0xfd11aba71c06061f446ade4eec057179f19c23c4.sol,42,"[""AGPL-3.0"", ""BUSL-1.1"", ""LGPL-3.0-or-later"", ""MIT"", ""agpl-3.0""]","[""agpl-3.0""]",5,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0xfd7b111aa83b9b6f547e617c7601efd997f64703.sol,29,"[""GPL-2.0-or-later"", ""MIT""]","[""MIT""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0xfdd05552f1377aa488afed744c8024358af02041.sol,1,[],[],0,2,0,,,"{""no_pattern_match"": 2}",missing_marker,pending_review
+eth_0xfe380fe1db07e531e3519b9ae3ea9f7888ce20c6.sol,21,"[""AGPL-3.0-only"", ""GPL-3.0-or-later"", ""MIT""]","[""MIT""]",3,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0xff1f2b4adb9df6fc8eafecdcbf96a2b351680455.sol,28,"[""Apache-2.0"", ""MIT""]","[""MIT""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+eth_0xff20817765cb7f73d4bde2e66e067e58d11095c2.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+eth_0xffb512b9176d527c5d32189c3e310ed4ab2bb9ec.sol,22,"[""MIT""]","[""MIT""]",1,0,0,,,{},check_notices_and_terms,pending_review
+gnosis_0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9.sol,1,[],[],0,2,0,,,"{""no_pattern_match"": 2}",missing_marker,pending_review
+opt_0x13c0ef5f1996b4f119e9d6c32f5e23e8dc313109.sol,13,"[""AGPL-3.0-only"", ""BUSL-1.1"", ""MIT""]","[""AGPL-3.0-only""]",3,0,0,MIT,,{},multiple_source_tags|layout_difference,pending_review
+opt_0x3ae354d7e49039ccd582f1f3c9e65034ffd17bad.sol,12,"[""AGPL-3.0-only"", ""BUSL-1.1"", ""MIT""]","[""AGPL-3.0-only""]",3,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+opt_0x5499178919c79086fd580d6c5f332a4253244d91.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+opt_0x7100cbca885905f922a19006cf7fd5d0e1bbb26c.sol,12,[],[],0,13,0,,,"{""no_pattern_match"": 13}",missing_marker,pending_review
+opt_0xd9b45e2c389b6ad55dd3631abc1de6f2d2229847.sol,5,"[""AGPL-3.0"", ""BUSL-1.1"", ""MIT""]","[""AGPL-3.0""]",3,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+opt_0xe3b81318b1b6776f0877c3770afddff97b9f5fe5.sol,10,"[""BSD-3-Clause""]","[""BSD-3-Clause""]",1,0,0,BSD-3-Clause,,{},check_notices_and_terms,pending_review
+poly_0x048e88311ca84876aea086125825492e2af2e5a0.sol,8,"[""Coinleft Public License for BitBay"", ""MIT""]","[""MIT""]",2,0,0,None,,{},multiple_source_tags|layout_difference,pending_review
+poly_0x13046f513802de93f3fc48f0cdb2cb7df22ec01a.sol,71,"[""GPL-3.0"", ""GPL-3.0-only"", ""GPL-3.0-or-later"", ""MIT"", ""UNLICENSED""]","[""GPL-3.0""]",5,0,15,,,{},restricted_or_unknown|multiple_source_tags|layout_difference,pending_review
+poly_0x17684f4d5385fac79e75ceafc93f22d90066ed5c.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+poly_0x193f1ce9108644cd4d09c769d8dcd100f2b901d6.sol,11,"[""(Apache-2.0 AND CC-BY-4.0)"", ""MIT""]","[""(Apache-2.0 AND CC-BY-4.0)""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+poly_0x1f5927cb77ea8449f0281ed14847a70d7a4f7053.sol,11,"[""(Apache-2.0 AND CC-BY-4.0)"", ""MIT""]","[""(Apache-2.0 AND CC-BY-4.0)""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+poly_0x25faf893edcef3b1c94029f01a088448669fcb9a.sol,11,"[""(Apache-2.0 AND CC-BY-4.0)"", ""MIT""]","[""(Apache-2.0 AND CC-BY-4.0)""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+poly_0x2dd64ba8d9b9b1bb402aa70214e1fb1d7af314a1.sol,11,"[""(Apache-2.0 AND CC-BY-4.0)"", ""MIT""]","[""(Apache-2.0 AND CC-BY-4.0)""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+poly_0x569c692125cf32baf19e4ce713f9cf43e4c18c2c.sol,11,"[""(Apache-2.0 AND CC-BY-4.0)"", ""MIT""]","[""(Apache-2.0 AND CC-BY-4.0)""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+poly_0x56a5cf2fb3f5b12e6c4bc4c0f100800d3735e522.sol,11,"[""(Apache-2.0 AND CC-BY-4.0)"", ""MIT""]","[""(Apache-2.0 AND CC-BY-4.0)""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+poly_0x5d53c9f5017198333c625840306d7544516618e4.sol,2,"[""MIT"", ""SEE LICENSE IN LICENSE""]","[""SEE LICENSE IN LICENSE""]",2,0,0,MIT,MIT,{},multiple_source_tags|layout_difference,pending_review
+poly_0x95f57249e6dd394318025068a8bfc841ac6ec0dd.sol,11,"[""(Apache-2.0 AND CC-BY-4.0)"", ""MIT""]","[""(Apache-2.0 AND CC-BY-4.0)""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+poly_0x9c80a455ecaca7025a45f5fa3b85fd6a462a447b.sol,29,"[""MIT"", ""Unlicense""]","[""MIT""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+poly_0x9d6cb01fb91f8c6616e822cf90a4b3d8eb0569c6.sol,22,"[""MIT"", ""Two3 Labs""]","[""MIT""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+poly_0xbb3051df2d3e408dae6e6daa2296bc6215f0dcfd.sol,11,"[""(Apache-2.0 AND CC-BY-4.0)"", ""MIT""]","[""(Apache-2.0 AND CC-BY-4.0)""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review
+poly_0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95.sol,1,"[""MIT""]","[""MIT""]",1,0,0,MIT,,{},check_notices_and_terms,pending_review
+poly_0xe7832a036da14dc3bbcec5f73a8193221e9f0da5.sol,11,"[""(Apache-2.0 AND CC-BY-4.0)"", ""MIT""]","[""(Apache-2.0 AND CC-BY-4.0)""]",2,0,0,,,{},multiple_source_tags|layout_difference,pending_review

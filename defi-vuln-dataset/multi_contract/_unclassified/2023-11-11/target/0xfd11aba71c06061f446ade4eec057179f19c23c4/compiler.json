@@ -1,0 +1,15 @@
+{
+ "ContractName": "Pool",
+ "CompilerVersion": "v0.8.10+commit.fc410830",
+ "CompilerType": "solc-j",
+ "OptimizationUsed": "1",
+ "Runs": "25000",
+ "EVMVersion": "Default",
+ "Proxy": "0",
+ "ContractFileName": "@mahalend/core-v3/contracts/protocol/pool/Pool.sol",
+ "viaIR": false,
+ "settings_optimizer_enabled": true,
+ "settings_optimizer_runs": 25000,
+ "settings_evm_version": "london",
+ "settings_source": "etherscan_standard_json"
+}

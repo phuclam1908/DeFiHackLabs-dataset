@@ -1,0 +1,25 @@
+{
+ "ContractName": "Unitroller",
+ "CompilerVersion": "v0.5.16+commit.9c3226ce",
+ "CompilerType": "solc-m",
+ "OptimizationUsed": "1",
+ "Runs": "200",
+ "EVMVersion": "Default",
+ "LicenseType": "Unlicense",
+ "Proxy": "1",
+ "Implementation": "0x55decf1b592b1b3ff8af3fe801b0780276d222bc",
+ "ContractFileName": "Unitroller.sol",
+ "implementation": {
+  "ContractName": "CompDP",
+  "CompilerVersion": "v0.5.16+commit.9c3226ce",
+  "CompilerType": "solc-m",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "Default",
+  "LicenseType": "Unlicense",
+  "Proxy": "0",
+  "ContractFileName": "Comptroller.sol"
+ },
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

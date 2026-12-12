@@ -1,0 +1,23 @@
+{
+ "ContractName": "Proxy",
+ "CompilerVersion": "v0.8.17+commit.8df45f5f",
+ "CompilerType": "solc",
+ "OptimizationUsed": "1",
+ "Runs": "200",
+ "EVMVersion": "Default",
+ "LicenseType": "MIT",
+ "Proxy": "1",
+ "Implementation": "0x3ae354d7e49039ccd582f1f3c9e65034ffd17bad",
+ "implementation": {
+  "ContractName": "Vault",
+  "CompilerVersion": "v0.8.17+commit.8df45f5f",
+  "CompilerType": "solc-j",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "Default",
+  "Proxy": "0",
+  "ContractFileName": "src/Vault.sol"
+ },
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

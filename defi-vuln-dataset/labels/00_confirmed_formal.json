@@ -1,0 +1,29 @@
+{
+ "schema_version": 1,
+ "tier": "0_confirmed",
+ "description": "Nhan da dat DU 7 approval_checks cua dataset_v2/policy.json, co receipt va reviewer doc lap. Hien RONG.",
+ "verification": {
+  "independent_review_completed": 0,
+  "formal_confirmed": 0,
+  "exploit_replayed": 0,
+  "reviewers": 1,
+  "static_source_review": false
+ },
+ "taxonomy": {
+  "profile": "round2-internal-18",
+  "dasp_compatible": false
+ },
+ "count": 0,
+ "note": "Nhan o trang thai DE XUAT. Chua co review doc lap (independent_review_completed=0), chua replay exploit. Vi tri khong duoc gan nhan la CHUA XAC DINH, khong phai khong co loi.",
+ "empty_by_design": true,
+ "requires": [
+  "source_verified",
+  "historical_target_binding_verified",
+  "location_verified",
+  "root_cause_supported",
+  "preconditions_verified",
+  "category_verified",
+  "independent_review_completed"
+ ],
+ "entries": []
+}

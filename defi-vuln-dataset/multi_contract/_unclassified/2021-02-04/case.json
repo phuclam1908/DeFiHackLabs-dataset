@@ -1,0 +1,34 @@
+{
+ "case_id": "case_df02f41d8124646196a3e38a",
+ "project_names": [
+  "Yearn YDai"
+ ],
+ "incident_date": "2021-02-04",
+ "category": null,
+ "scope": "multi_contract_candidate",
+ "grouping_basis": "shared_retained_poc_path",
+ "poc": {
+  "path": "src/test/2021-02/Yearn_ydai_exp.sol",
+  "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2021-02/Yearn_ydai_exp.sol",
+  "sha256": "98b018b00ffadc4157fc34e546c3a84f3824cbb440fd0dd0352a5977be89c72b",
+  "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+  "tree_observed_at": "2026-12-08 18:10:34 UTC",
+  "exploit_replayed": false
+ },
+ "notion_urls": [],
+ "contracts_in_dataset": 1,
+ "targets": [
+  "0xacd43e627e64355f1861cec6d3a6688b31a6f952"
+ ],
+ "related": [],
+ "component_package_complete": false,
+ "missing_components": [
+  {
+   "sample_id": "eth_0xacd43e627e64355f1861cec6d3a6688b31a6f952.sol",
+   "description": "Slippage protection thiếu trong StrategyDAICurve ngoài yVault.",
+   "status": "requires_component_and_call_edge_review"
+  }
+ ],
+ "note": "Thu muc con duoc dat ten theo dia chi contract de khong tiet lo ten du an. Cac component con thieu ghi o missing_components: source chua co trong dataset.",
+ "related_contracts_status": "khong co trong dataset; xem missing_components"
+}

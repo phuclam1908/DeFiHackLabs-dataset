@@ -1,0 +1,16 @@
+{
+ "ContractName": "TokenERC20",
+ "CompilerVersion": "v0.8.12+commit.f00d7308",
+ "CompilerType": "solc-j",
+ "OptimizationUsed": "1",
+ "Runs": "490",
+ "EVMVersion": "Default",
+ "Proxy": "2",
+ "Implementation": "0x303a41300baeb37a1028af017b17b8a6edc3066a",
+ "ContractFileName": "contracts/token/TokenERC20.sol",
+ "viaIR": false,
+ "settings_optimizer_enabled": true,
+ "settings_optimizer_runs": 490,
+ "settings_evm_version": "london",
+ "settings_source": "etherscan_standard_json"
+}

@@ -1,0 +1,12 @@
+{
+ "ContractName": "RedKeysGame",
+ "CompilerVersion": "v0.8.19+commit.7dd6d404",
+ "CompilerType": "solc",
+ "OptimizationUsed": "1",
+ "Runs": "200",
+ "EVMVersion": "Default",
+ "LicenseType": "MIT",
+ "Proxy": "0",
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

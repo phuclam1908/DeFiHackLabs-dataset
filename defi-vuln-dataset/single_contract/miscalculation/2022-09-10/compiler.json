@@ -1,0 +1,13 @@
+{
+ "ContractName": "DPC",
+ "CompilerVersion": "v0.8.7+commit.e28d00a7",
+ "CompilerType": "solc",
+ "OptimizationUsed": "1",
+ "Runs": "200",
+ "EVMVersion": "Default",
+ "Library": "DateTime:ff7a90fa8193b51482c37e84f3e9a0798921380b",
+ "LicenseType": "None",
+ "Proxy": "0",
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

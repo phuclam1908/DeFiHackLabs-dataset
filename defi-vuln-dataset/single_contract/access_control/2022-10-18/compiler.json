@@ -1,0 +1,14 @@
+{
+ "ContractName": "MintableAutoCompundRelockBonus",
+ "CompilerVersion": "v0.8.9+commit.e5eed63a",
+ "CompilerType": "solc-j",
+ "OptimizationUsed": "1",
+ "Runs": "200",
+ "EVMVersion": "Default",
+ "Proxy": "0",
+ "ContractFileName": "contracts/presets/MintableAutoCompundRelockBonus.sol",
+ "viaIR": false,
+ "settings_optimizer_enabled": true,
+ "settings_optimizer_runs": 200,
+ "settings_source": "etherscan_standard_json"
+}

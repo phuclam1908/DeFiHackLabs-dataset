@@ -1,0 +1,14 @@
+{
+ "ContractName": "AccountLiquidator",
+ "CompilerVersion": "v0.8.17+commit.8df45f5f",
+ "CompilerType": "solc-j",
+ "OptimizationUsed": "1",
+ "Runs": "10000",
+ "EVMVersion": "Default",
+ "Proxy": "0",
+ "ContractFileName": "contracts/AccountLiquidator.sol",
+ "viaIR": false,
+ "settings_optimizer_enabled": true,
+ "settings_optimizer_runs": 10000,
+ "settings_source": "etherscan_standard_json"
+}

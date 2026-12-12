@@ -1,0 +1,15 @@
+{
+ "ContractName": "LibertiVault",
+ "CompilerVersion": "v0.8.17+commit.8df45f5f",
+ "CompilerType": "solc-j",
+ "OptimizationUsed": "1",
+ "Runs": "10000",
+ "EVMVersion": "Default",
+ "Proxy": "2",
+ "Implementation": "0x089d9868b58ef37d5804281e106d9b7e71a4d05f",
+ "ContractFileName": "contracts/LibertiVault.sol",
+ "viaIR": false,
+ "settings_optimizer_enabled": true,
+ "settings_optimizer_runs": 10000,
+ "settings_source": "etherscan_standard_json"
+}

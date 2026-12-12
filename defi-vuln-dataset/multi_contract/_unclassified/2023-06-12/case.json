@@ -1,0 +1,42 @@
+{
+ "case_id": "case_e23b9cd3bfbb0a51715202f2",
+ "project_names": [
+  "Sturdy Finance"
+ ],
+ "incident_date": "2023-06-12",
+ "category": null,
+ "scope": "multi_contract_candidate",
+ "grouping_basis": "shared_retained_poc_path",
+ "poc": {
+  "path": "src/test/2023-06/Sturdy_exp.sol",
+  "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2023-06/Sturdy_exp.sol",
+  "sha256": "f14e57c68f3693f7cb367839fe60c60be703bc7dfec09f4fbe74f23f20efe82b",
+  "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+  "tree_observed_at": "2026-12-08 18:10:34 UTC",
+  "exploit_replayed": false
+ },
+ "notion_urls": [
+  "https://web3sec.notion.site/5107c7e65b174e86a981d82cb77097e9"
+ ],
+ "contracts_in_dataset": 2,
+ "targets": [
+  "0x46bea99d977f269399fb3a4637077bb35f075516",
+  "0x9f72dc67cec672bb99e3d02cbea0a21536a2b657"
+ ],
+ "related": [],
+ "component_package_complete": false,
+ "missing_components": [
+  {
+   "sample_id": "eth_0x46bea99d977f269399fb3a4637077bb35f075516.sol",
+   "description": "Curve read-only reentrancy và PriceOracle ngoài LendingPool.",
+   "status": "requires_component_and_call_edge_review"
+  },
+  {
+   "sample_id": "eth_0x9f72dc67cec672bb99e3d02cbea0a21536a2b657.sol",
+   "description": "Curve read-only reentrancy và PriceOracle ngoài LendingPool.",
+   "status": "requires_component_and_call_edge_review"
+  }
+ ],
+ "note": "Thu muc con duoc dat ten theo dia chi contract de khong tiet lo ten du an. Cac component con thieu ghi o missing_components: source chua co trong dataset.",
+ "related_contracts_status": "khong co trong dataset; xem missing_components"
+}

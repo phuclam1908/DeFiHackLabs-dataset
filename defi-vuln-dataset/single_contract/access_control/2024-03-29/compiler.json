@@ -1,0 +1,12 @@
+{
+ "ContractName": "EthernalFinanceII",
+ "CompilerVersion": "v0.8.6+commit.11564f7e",
+ "CompilerType": "solc",
+ "OptimizationUsed": "1",
+ "Runs": "30",
+ "EVMVersion": "Default",
+ "LicenseType": "MIT",
+ "Proxy": "0",
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

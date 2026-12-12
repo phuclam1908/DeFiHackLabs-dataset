@@ -1,0 +1,15 @@
+{
+ "ContractName": "RubicProxy",
+ "CompilerVersion": "v0.8.16+commit.07a7930e",
+ "CompilerType": "solc-j",
+ "OptimizationUsed": "1",
+ "Runs": "100000",
+ "EVMVersion": "Default",
+ "Proxy": "0",
+ "ContractFileName": "contracts/RubicProxy.sol",
+ "viaIR": false,
+ "settings_optimizer_enabled": true,
+ "settings_optimizer_runs": 100000,
+ "settings_evm_version": "istanbul",
+ "settings_source": "etherscan_standard_json"
+}

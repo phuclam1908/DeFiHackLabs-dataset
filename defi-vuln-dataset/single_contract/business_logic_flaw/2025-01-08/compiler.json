@@ -1,0 +1,12 @@
+{
+ "ContractName": "LPMine",
+ "CompilerVersion": "v0.8.12+commit.f00d7308",
+ "CompilerType": "solc",
+ "OptimizationUsed": "1",
+ "Runs": "200",
+ "EVMVersion": "Default",
+ "LicenseType": "Apache-2.0",
+ "Proxy": "0",
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

@@ -1,0 +1,13 @@
+{
+ "ContractName": "UpSwing",
+ "CompilerVersion": "v0.6.0+commit.26b70077",
+ "CompilerType": "solc-m",
+ "OptimizationUsed": "0",
+ "Runs": "200",
+ "EVMVersion": "Default",
+ "LicenseType": "MIT",
+ "Proxy": "0",
+ "ContractFileName": "UpSwing.sol",
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

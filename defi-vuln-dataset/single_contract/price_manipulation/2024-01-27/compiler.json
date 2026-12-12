@@ -1,0 +1,15 @@
+{
+ "ContractName": "CitadelRedeem",
+ "CompilerVersion": "v0.8.20+commit.a1b79de6",
+ "CompilerType": "solc-j",
+ "OptimizationUsed": "1",
+ "Runs": "1000",
+ "EVMVersion": "paris",
+ "Proxy": "0",
+ "ContractFileName": "contracts/CITRedeem.sol",
+ "viaIR": false,
+ "settings_optimizer_enabled": true,
+ "settings_optimizer_runs": 1000,
+ "settings_evm_version": "paris",
+ "settings_source": "etherscan_standard_json"
+}

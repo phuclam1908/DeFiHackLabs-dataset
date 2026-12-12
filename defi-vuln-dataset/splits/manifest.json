@@ -1,0 +1,11 @@
+{
+  "ground_truth/canonical.json": "5c73abe4bf1788e0ba2512dabeb3a5376540dae78d3a3377b9b674616131a131",
+  "metadata/contracts.csv": "c8c2549fa6840ba11cd5f1ea70c1c1e465b57a9eef4d9b8ecbb5eba2fd3f5290",
+  "metadata/source_inventory.csv": "61ca53ded8368b4de650bb443855c74a9ac00322ff9a1b25a5db225dc24a9afc",
+  "splits/assignments.csv": "63ca55239ef221e7a5cb1bc58e9f3e75a199e9425d3aebf7189797252b1f27f1",
+  "splits/related_pairs.csv": "2e89af90f2993d0c12ad5d16b7e0642bbc98522bda325cb0d9742784ee22b3bf",
+  "splits/summary.json": "a00e6ebcb9b4fa9f4576984b977411f6d4e2be277f76f8f8c240127e4d088ff7",
+  "splits/test.txt": "394d41c88911d407db6546a9382d1459c23fd9a18cb27a4481dfcbd7e5653ccc",
+  "splits/train.txt": "95cc3be1d77eb23167d34ec3266a6e740c511cc7d02a6abf4169c03e8e888a25",
+  "splits/validation.txt": "a137b762c3d30eafef63f42791d7498795d61c46c479e7fb012f3a9b610fb835"
+}

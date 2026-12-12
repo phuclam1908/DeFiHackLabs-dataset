@@ -1,0 +1,14 @@
+{
+ "ContractName": "AaveLinearPool",
+ "CompilerVersion": "v0.7.1+commit.f4a555be",
+ "CompilerType": "solc-j",
+ "OptimizationUsed": "1",
+ "Runs": "9999",
+ "EVMVersion": "Default",
+ "Proxy": "0",
+ "ContractFileName": "contracts/aave/AaveLinearPool.sol",
+ "viaIR": false,
+ "settings_optimizer_enabled": true,
+ "settings_optimizer_runs": 9999,
+ "settings_source": "etherscan_standard_json"
+}

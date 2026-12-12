@@ -1,0 +1,36 @@
+{
+ "case_id": "case_ddfcd3fba35bcb5beaf45281",
+ "project_names": [
+  "Conic Finance"
+ ],
+ "incident_date": "2023-07-21",
+ "category": null,
+ "scope": "multi_contract_candidate",
+ "grouping_basis": "shared_retained_poc_path",
+ "poc": {
+  "path": "src/test/2023-07/Conic_exp.sol",
+  "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2023-07/Conic_exp.sol",
+  "sha256": "8c6190ff8008f2fe222cc9ee6821ace439bc2fef1021f9d93dbd8b873cfca89e",
+  "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+  "tree_observed_at": "2026-12-08 18:10:34 UTC",
+  "exploit_replayed": false
+ },
+ "notion_urls": [
+  "https://web3sec.notion.site/3fa31ef473a84e7fb5ba1db1013360c3"
+ ],
+ "contracts_in_dataset": 1,
+ "targets": [
+  "0xbb787d6243a8d450659e09ea6fd82f1c859691e9"
+ ],
+ "related": [],
+ "component_package_complete": false,
+ "missing_components": [
+  {
+   "sample_id": "eth_0xbb787d6243a8d450659e09ea6fd82f1c859691e9.sol",
+   "description": "Curve pool callback và GenericOracleV2 cung cấp virtual_price cho Conic.",
+   "status": "requires_component_and_call_edge_review"
+  }
+ ],
+ "note": "Thu muc con duoc dat ten theo dia chi contract de khong tiet lo ten du an. Cac component con thieu ghi o missing_components: source chua co trong dataset.",
+ "related_contracts_status": "khong co trong dataset; xem missing_components"
+}

@@ -1,0 +1,11 @@
+{
+ "ContractName": "PermittableToken",
+ "CompilerVersion": "v0.4.24+commit.e67f0147",
+ "CompilerType": "solc",
+ "OptimizationUsed": "1",
+ "Runs": "200",
+ "EVMVersion": "Default",
+ "Proxy": "0",
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

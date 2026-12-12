@@ -1,0 +1,23 @@
+{
+ "ContractName": "AudiusAdminUpgradeabilityProxy",
+ "CompilerVersion": "v0.5.17+commit.d19bba13",
+ "CompilerType": "solc",
+ "OptimizationUsed": "1",
+ "Runs": "200",
+ "EVMVersion": "istanbul",
+ "LicenseType": "Apache-2.0",
+ "Proxy": "1",
+ "Implementation": "0x1c91af03a390b4c619b444425b3119e553b5b44b",
+ "implementation": {
+  "ContractName": "Governance",
+  "CompilerVersion": "v0.5.17+commit.d19bba13",
+  "CompilerType": "solc",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "Default",
+  "LicenseType": "Apache-2.0",
+  "Proxy": "0"
+ },
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

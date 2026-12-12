@@ -1,0 +1,15 @@
+{
+ "ContractName": "BlindBox",
+ "CompilerVersion": "v0.8.19+commit.7dd6d404",
+ "CompilerType": "solc-j",
+ "OptimizationUsed": "1",
+ "Runs": "1",
+ "EVMVersion": "Default",
+ "LicenseType": "MIT",
+ "Proxy": "0",
+ "ContractFileName": "contracts/BlindBoxV2.sol",
+ "viaIR": true,
+ "settings_optimizer_enabled": true,
+ "settings_optimizer_runs": 1,
+ "settings_source": "etherscan_standard_json"
+}

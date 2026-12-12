@@ -1,0 +1,15 @@
+{
+ "ContractName": "MainnetSettler",
+ "CompilerVersion": "v0.8.25+commit.b61c2a91",
+ "CompilerType": "solc-j",
+ "OptimizationUsed": "1",
+ "Runs": "2000",
+ "EVMVersion": "cancun",
+ "Proxy": "0",
+ "ContractFileName": "src/flat/MainnetTakerSubmittedFlat.sol",
+ "viaIR": true,
+ "settings_optimizer_enabled": true,
+ "settings_optimizer_runs": 2000,
+ "settings_evm_version": "cancun",
+ "settings_source": "etherscan_standard_json"
+}

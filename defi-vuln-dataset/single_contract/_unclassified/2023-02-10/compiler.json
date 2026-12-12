@@ -1,0 +1,12 @@
+{
+ "ContractName": "CoinToken",
+ "CompilerVersion": "v0.8.2+commit.661d1103",
+ "CompilerType": "solc",
+ "OptimizationUsed": "1",
+ "Runs": "200",
+ "EVMVersion": "Default",
+ "LicenseType": "MIT",
+ "Proxy": "0",
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

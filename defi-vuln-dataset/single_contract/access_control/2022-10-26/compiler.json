@@ -1,0 +1,12 @@
+{
+ "ContractName": "UniverseGoldMountain",
+ "CompilerVersion": "v0.5.16+commit.9c3226ce",
+ "CompilerType": "solc",
+ "OptimizationUsed": "1",
+ "Runs": "999999",
+ "EVMVersion": "Default",
+ "LicenseType": "MIT",
+ "Proxy": "0",
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

@@ -1,0 +1,16 @@
+{
+ "ContractName": "ParaSwapRepayAdapter",
+ "CompilerVersion": "v0.8.10+commit.fc410830",
+ "CompilerType": "solc-j",
+ "OptimizationUsed": "1",
+ "Runs": "100000",
+ "EVMVersion": "Default",
+ "LicenseType": "GNU AGPLv3",
+ "Proxy": "0",
+ "ContractFileName": "@aave/periphery-v3/contracts/adapters/paraswap/ParaSwapRepayAdapter.sol",
+ "viaIR": false,
+ "settings_optimizer_enabled": true,
+ "settings_optimizer_runs": 100000,
+ "settings_evm_version": "berlin",
+ "settings_source": "etherscan_standard_json"
+}

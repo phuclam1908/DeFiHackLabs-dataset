@@ -1,0 +1,15 @@
+{
+ "ContractName": "DeFiPlaza",
+ "CompilerVersion": "v0.8.6+commit.11564f7e",
+ "CompilerType": "solc-j",
+ "OptimizationUsed": "1",
+ "Runs": "100000",
+ "EVMVersion": "Default",
+ "Proxy": "0",
+ "ContractFileName": "/Users/jasper/Documents/GitHub/DEX/contracts/DeFiPlaza.sol",
+ "viaIR": false,
+ "settings_optimizer_enabled": true,
+ "settings_optimizer_runs": 100000,
+ "settings_evm_version": "berlin",
+ "settings_source": "etherscan_standard_json"
+}

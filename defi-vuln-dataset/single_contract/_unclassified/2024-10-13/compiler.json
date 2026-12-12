@@ -1,0 +1,15 @@
+{
+ "ContractName": "Morpho",
+ "CompilerVersion": "v0.8.19+commit.7dd6d404",
+ "CompilerType": "solc-j",
+ "OptimizationUsed": "1",
+ "Runs": "999999",
+ "EVMVersion": "paris",
+ "Proxy": "0",
+ "ContractFileName": "src/Morpho.sol",
+ "viaIR": true,
+ "settings_optimizer_enabled": true,
+ "settings_optimizer_runs": 999999,
+ "settings_evm_version": "paris",
+ "settings_source": "etherscan_standard_json"
+}

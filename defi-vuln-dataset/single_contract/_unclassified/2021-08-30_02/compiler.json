@@ -1,0 +1,12 @@
+{
+ "ContractName": "Amp",
+ "CompilerVersion": "v0.6.10+commit.00c0fcaf",
+ "CompilerType": "solc",
+ "OptimizationUsed": "1",
+ "Runs": "200",
+ "EVMVersion": "Default",
+ "LicenseType": "MIT",
+ "Proxy": "0",
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

@@ -1,0 +1,11 @@
+{
+ "ContractName": "WalletLibrary",
+ "CompilerVersion": "v0.4.10+commit.f0d539ae",
+ "CompilerType": "solc",
+ "OptimizationUsed": "1",
+ "Runs": "200",
+ "EVMVersion": "Default",
+ "Proxy": "0",
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

@@ -1,0 +1,36 @@
+{
+ "case_id": "case_fadbb8bdd68deb203354ab24",
+ "project_names": [
+  "Rari Capital"
+ ],
+ "incident_date": "2022-04-30",
+ "category": "reentrancy",
+ "scope": "multi_contract_candidate",
+ "grouping_basis": "shared_retained_poc_path",
+ "poc": {
+  "path": "src/test/2022-04/Rari_exp.sol",
+  "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2022-04/Rari_exp.sol",
+  "sha256": "7ffa961e45cb89fd5144f62f49b8a583e25ab376ea46664620af37bcf819747e",
+  "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+  "tree_observed_at": "2026-12-08 18:10:34 UTC",
+  "exploit_replayed": false
+ },
+ "notion_urls": [
+  "https://web3sec.notion.site/9f8f506388c54105abec2af9e6018628"
+ ],
+ "contracts_in_dataset": 1,
+ "targets": [
+  "0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf"
+ ],
+ "related": [],
+ "component_package_complete": false,
+ "missing_components": [
+  {
+   "sample_id": "eth_0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf.sol",
+   "description": "cToken chuyển ETH trước cập nhật debt; callback gọi Comptroller.exitMarket.",
+   "status": "requires_component_and_call_edge_review"
+  }
+ ],
+ "note": "Thu muc con duoc dat ten theo dia chi contract de khong tiet lo ten du an. Cac component con thieu ghi o missing_components: source chua co trong dataset.",
+ "related_contracts_status": "khong co trong dataset; xem missing_components"
+}

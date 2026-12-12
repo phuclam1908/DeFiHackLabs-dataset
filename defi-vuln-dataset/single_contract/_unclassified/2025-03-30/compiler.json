@@ -1,0 +1,15 @@
+{
+ "ContractName": "Vault",
+ "CompilerVersion": "v0.8.28+commit.7893614a",
+ "CompilerType": "solc-j",
+ "OptimizationUsed": "1",
+ "Runs": "20000",
+ "EVMVersion": "cancun",
+ "Proxy": "0",
+ "ContractFileName": "src/Vault.sol",
+ "viaIR": false,
+ "settings_optimizer_enabled": true,
+ "settings_optimizer_runs": 20000,
+ "settings_evm_version": "cancun",
+ "settings_source": "etherscan_standard_json"
+}

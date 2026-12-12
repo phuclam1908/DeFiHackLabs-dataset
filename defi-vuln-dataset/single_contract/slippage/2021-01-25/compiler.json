@@ -1,0 +1,14 @@
+{
+ "ContractName": "SushiMaker",
+ "CompilerVersion": "v0.6.12+commit.27d51765",
+ "CompilerType": "solc-j",
+ "OptimizationUsed": "1",
+ "Runs": "5000",
+ "EVMVersion": "Default",
+ "Proxy": "0",
+ "ContractFileName": "contracts/SushiMaker.sol",
+ "viaIR": false,
+ "settings_optimizer_enabled": true,
+ "settings_optimizer_runs": 5000,
+ "settings_source": "etherscan_standard_json"
+}

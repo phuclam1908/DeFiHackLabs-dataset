@@ -1,0 +1,13 @@
+{
+ "ContractName": "P404Token",
+ "CompilerVersion": "v0.8.24+commit.e11b9ed9",
+ "CompilerType": "solc-m",
+ "OptimizationUsed": "1",
+ "Runs": "200",
+ "EVMVersion": "Default",
+ "LicenseType": "MIT",
+ "Proxy": "0",
+ "ContractFileName": "token.sol",
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

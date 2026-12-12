@@ -1,0 +1,14 @@
+{
+ "ContractName": "RewardsHypervisor",
+ "CompilerVersion": "v0.7.6+commit.7338295f",
+ "CompilerType": "solc-j",
+ "OptimizationUsed": "1",
+ "Runs": "800",
+ "EVMVersion": "Default",
+ "Proxy": "0",
+ "ContractFileName": "contracts/RewardsHypervisor.sol",
+ "viaIR": false,
+ "settings_optimizer_enabled": true,
+ "settings_optimizer_runs": 800,
+ "settings_source": "etherscan_standard_json"
+}

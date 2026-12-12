@@ -1,0 +1,15 @@
+{
+ "ContractName": "Chamber",
+ "CompilerVersion": "v0.8.19+commit.7dd6d404",
+ "CompilerType": "solc-j",
+ "OptimizationUsed": "1",
+ "Runs": "1000",
+ "EVMVersion": "Default",
+ "Proxy": "2",
+ "Implementation": "0x45e15d1e4f92f28a916f4f2971ad9adc278e148b",
+ "ContractFileName": "contracts/Chamber2.sol",
+ "viaIR": false,
+ "settings_optimizer_enabled": true,
+ "settings_optimizer_runs": 1000,
+ "settings_source": "etherscan_standard_json"
+}

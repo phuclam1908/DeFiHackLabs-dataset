@@ -1,0 +1,21 @@
+case_id,project,incident_date,category,contracts_in_dataset,targets,related,component_package_complete,missing_component_count,poc_path,folder
+case_df02f41d8124646196a3e38a,Yearn YDai,2021-02-04,,1,0,1,False,1,src/test/2021-02/Yearn_ydai_exp.sol,multi_contract/_unclassified/2021-02-04
+case_eefaf51269f044f8b3775dd1,PancakeBunny,2021-05-19,miscalculation,2,1,1,False,2,src/test/2021-05/PancakeBunny_exp.sol,multi_contract/miscalculation/2021-05-19
+case_2f7664b38042cf217162d505,BurgerSwap,2021-05-27,reentrancy,2,1,1,False,2,src/test/2021-05/BurgerSwap_exp.sol,multi_contract/reentrancy/2021-05-27
+case_1231db305c0835de6c8c6ab0,Revest Finance,2022-03-27,,1,0,1,False,1,src/test/2022-03/Revest_exp.sol,multi_contract/_unclassified/2022-03-27
+case_fadbb8bdd68deb203354ab24,Rari Capital,2022-04-30,reentrancy,1,1,0,False,1,src/test/2022-04/Rari_exp.sol,multi_contract/reentrancy/2022-04-30
+case_dc48acff4689bd35b64e875f,Omni NFT,2022-07-10,reentrancy,2,1,1,False,2,src/test/2022-07/Omni_exp.sol,multi_contract/reentrancy/2022-07-10
+case_08962dc3000eeeb9819e8ddf,BabySwap,2022-10-01,,1,0,1,False,1,src/test/2022-10/BabySwap_exp.sol,multi_contract/_unclassified/2022-10-01
+case_50be2101a2d1446b38e1c8d5,Orion Protocol,2023-02-03,reentrancy,1,1,0,False,1,src/test/2023-02/Orion_exp.sol,multi_contract/reentrancy/2023-02-03
+case_e23b9cd3bfbb0a51715202f2,Sturdy Finance,2023-06-12,,2,0,2,False,2,src/test/2023-06/Sturdy_exp.sol,multi_contract/_unclassified/2023-06-12
+case_ddfcd3fba35bcb5beaf45281,Conic Finance,2023-07-21,,1,0,1,False,1,src/test/2023-07/Conic_exp.sol,multi_contract/_unclassified/2023-07-21
+case_a82cbfe47fae88775237d27b,Conic Finance 02,2023-07-22,,1,0,1,False,1,src/test/2023-07/Conic02_exp.sol,multi_contract/_unclassified/2023-07-22
+case_e35e3c49e0c76ca1947dcaba,XSDWETHpool,2023-09-26,reentrancy,1,1,0,False,1,src/test/2023-09/XSDWETHpool_exp.sol,multi_contract/reentrancy/2023-09-26
+case_90e8ec1c16374b1947b104fb,Hopelend,2023-10-18,,1,0,1,False,1,src/test/2023-10/Hopelend_exp.sol,multi_contract/_unclassified/2023-10-18
+case_38cf120e5639f29455a750a9,Raft_fi,2023-11-10,,1,0,1,False,1,src/test/2023-11/Raft_exp.sol,multi_contract/_unclassified/2023-11-10
+case_2f13061992eacaac4de87443,MahaLend,2023-11-11,,1,0,1,False,1,src/test/2023-11/MahaLend_exp.sol,multi_contract/_unclassified/2023-11-11
+case_f60b169e92fda1826269724a,CAROLProtocol,2023-11-30,reentrancy,1,1,0,False,1,src/test/2023-11/CAROLProtocol_exp.sol,multi_contract/reentrancy/2023-11-30
+case_93eaebf8ceb72331086740b2,GoodDollar,2023-12-16,reentrancy,1,1,0,False,1,src/test/2023-12/GoodDollar_exp.sol,multi_contract/reentrancy/2023-12-16
+case_03dc331b1b3adfb9c16130a3,GMX,2025-07-09,,3,0,3,False,3,src/test/2025-07/gmx_exp.sol,multi_contract/_unclassified/2025-07-09
+case_4914b34be66004e842867792,ORB,2026-09-11,reentrancy,1,1,0,False,1,src/test/2026-09/ORB_exp.sol,multi_contract/reentrancy/2026-09-11
+case_fa3475bfef9e1e1d879295a7,AlpsCon,2026-10-18,,1,0,1,False,1,src/test/2026-10/AlpsCon_exp.sol,multi_contract/_unclassified/2026-10-18

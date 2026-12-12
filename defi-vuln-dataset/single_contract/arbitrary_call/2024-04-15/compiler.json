@@ -1,0 +1,15 @@
+{
+ "ContractName": "MinterProxyV2",
+ "CompilerVersion": "v0.8.17+commit.8df45f5f",
+ "CompilerType": "solc-j",
+ "OptimizationUsed": "1",
+ "Runs": "1000",
+ "EVMVersion": "london",
+ "Proxy": "0",
+ "ContractFileName": "contracts/MinterProxyV2.sol",
+ "viaIR": false,
+ "settings_optimizer_enabled": true,
+ "settings_optimizer_runs": 1000,
+ "settings_evm_version": "london",
+ "settings_source": "etherscan_standard_json"
+}

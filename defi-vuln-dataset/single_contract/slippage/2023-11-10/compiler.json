@@ -1,0 +1,12 @@
+{
+ "ContractName": "GROK",
+ "CompilerVersion": "v0.8.20+commit.a1b79de6",
+ "CompilerType": "solc",
+ "OptimizationUsed": "1",
+ "Runs": "200",
+ "EVMVersion": "Default",
+ "LicenseType": "MIT",
+ "Proxy": "0",
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

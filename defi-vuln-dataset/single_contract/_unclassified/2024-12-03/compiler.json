@@ -1,0 +1,12 @@
+{
+ "ContractName": "Pledge",
+ "CompilerVersion": "v0.8.26+commit.8a97fa7a",
+ "CompilerType": "solc",
+ "OptimizationUsed": "1",
+ "Runs": "200",
+ "EVMVersion": "Default",
+ "LicenseType": "MIT",
+ "Proxy": "0",
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

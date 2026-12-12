@@ -1,0 +1,13 @@
+{
+ "ContractName": "BMIZapper",
+ "CompilerVersion": "v0.7.3+commit.9bfce1f6",
+ "CompilerType": "solc-m",
+ "OptimizationUsed": "1",
+ "Runs": "200",
+ "EVMVersion": "Default",
+ "LicenseType": "MIT",
+ "Proxy": "0",
+ "ContractFileName": "BMIZapper.sol",
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

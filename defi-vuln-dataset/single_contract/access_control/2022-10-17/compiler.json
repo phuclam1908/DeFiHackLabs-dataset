@@ -1,0 +1,12 @@
+{
+ "ContractName": "Token",
+ "CompilerVersion": "v0.8.7+commit.e28d00a7",
+ "CompilerType": "solc",
+ "OptimizationUsed": "0",
+ "Runs": "200",
+ "EVMVersion": "Default",
+ "LicenseType": "MIT",
+ "Proxy": "0",
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

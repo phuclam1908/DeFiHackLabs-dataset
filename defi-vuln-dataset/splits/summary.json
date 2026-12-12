@@ -1,0 +1,91 @@
+{
+  "candidate_pairs": 63,
+  "families": 231,
+  "ids": 265,
+  "min_jaccard_percent": 65,
+  "pair_reasons": {
+    "address": 4,
+    "case_id": 51,
+    "group_id": 54,
+    "near_duplicate": 11,
+    "notion_url": 12,
+    "project": 51,
+    "sha256": 42,
+    "source_tree_sha256": 39
+  },
+  "pairs_checked": 34980,
+  "partitions": {
+    "test": {
+      "case_groups": 25,
+      "chains": {
+        "arb": 2,
+        "base": 1,
+        "bsc": 12,
+        "eth": 10,
+        "poly": 1
+      },
+      "families": 23,
+      "ids": 26,
+      "unique_hashes": 26,
+      "years": {
+        "2021": 1,
+        "2022": 7,
+        "2023": 7,
+        "2024": 4,
+        "2025": 3,
+        "2026": 4
+      }
+    },
+    "train": {
+      "case_groups": 195,
+      "chains": {
+        "arb": 6,
+        "base": 11,
+        "bsc": 84,
+        "eth": 90,
+        "gnosis": 1,
+        "opt": 5,
+        "poly": 15
+      },
+      "families": 185,
+      "ids": 212,
+      "unique_hashes": 199,
+      "years": {
+        "2017": 2,
+        "2018": 2,
+        "2020": 2,
+        "2021": 14,
+        "2022": 27,
+        "2023": 53,
+        "2024": 41,
+        "2025": 33,
+        "2026": 38
+      }
+    },
+    "validation": {
+      "case_groups": 23,
+      "chains": {
+        "arb": 4,
+        "avax": 1,
+        "bsc": 7,
+        "eth": 14,
+        "opt": 1
+      },
+      "families": 23,
+      "ids": 27,
+      "unique_hashes": 26,
+      "years": {
+        "2018": 1,
+        "2021": 2,
+        "2022": 7,
+        "2023": 2,
+        "2024": 7,
+        "2025": 7,
+        "2026": 1
+      }
+    }
+  },
+  "seed": "defi-catalog-0.1.0-draft",
+  "status": "draft_pending_family_and_case_review",
+  "window_lines": 5
+}

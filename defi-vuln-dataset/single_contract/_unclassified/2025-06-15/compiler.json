@@ -1,0 +1,23 @@
+{
+ "ContractName": "TransparentUpgradeableProxy",
+ "CompilerVersion": "v0.8.2+commit.661d1103",
+ "CompilerType": "solc",
+ "OptimizationUsed": "1",
+ "Runs": "200",
+ "EVMVersion": "Default",
+ "LicenseType": "MIT",
+ "Proxy": "1",
+ "Implementation": "0x904d8c8ac825b70ce893cfdb133899d21e10e8b7",
+ "implementation": {
+  "ContractName": "RewardsChain",
+  "CompilerVersion": "v0.8.0+commit.c7dfd78e",
+  "CompilerType": "solc",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "Default",
+  "LicenseType": "MIT",
+  "Proxy": "0"
+ },
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

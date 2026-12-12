@@ -1,0 +1,16 @@
+{
+ "ContractName": "GDCToken",
+ "CompilerVersion": "v0.8.22+commit.4fc1097e",
+ "CompilerType": "solc-j",
+ "OptimizationUsed": "1",
+ "Runs": "1",
+ "EVMVersion": "paris",
+ "LicenseType": "MIT",
+ "Proxy": "0",
+ "ContractFileName": "contracts/gdc/GDCToken.sol",
+ "viaIR": true,
+ "settings_optimizer_enabled": true,
+ "settings_optimizer_runs": 1,
+ "settings_evm_version": "paris",
+ "settings_source": "etherscan_standard_json"
+}

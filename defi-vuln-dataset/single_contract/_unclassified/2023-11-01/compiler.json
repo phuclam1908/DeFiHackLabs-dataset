@@ -1,0 +1,25 @@
+{
+ "ContractName": "OErc20Delegator",
+ "CompilerVersion": "v0.5.16+commit.9c3226ce",
+ "CompilerType": "solc-j",
+ "OptimizationUsed": "0",
+ "Runs": "200",
+ "EVMVersion": "Default",
+ "Proxy": "1",
+ "Implementation": "0x9dcb6bc351ab416f35aeab1351776e2ad295abc4",
+ "ContractFileName": "contracts/OErc20Delegator.sol",
+ "implementation": {
+  "ContractName": "OErc20Delegate",
+  "CompilerVersion": "v0.5.17+commit.d19bba13",
+  "CompilerType": "solc",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "Default",
+  "LicenseType": "None",
+  "Proxy": "0"
+ },
+ "viaIR": false,
+ "settings_optimizer_enabled": false,
+ "settings_optimizer_runs": 200,
+ "settings_source": "etherscan_standard_json"
+}

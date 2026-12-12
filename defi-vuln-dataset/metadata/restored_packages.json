@@ -1,0 +1,126 @@
+{
+  "packages": {
+    "bsc_0x335ddce3f07b0bdafc03f56c1b30d3b269366666.sol": {
+      "files": {
+        "@openzeppelin/contracts/access/Ownable.sol": "75e3c97011e75627ffb36f4a2799a4e887e1a3e27ed427490e82d7b6f51cc5c9",
+        "@openzeppelin/contracts/token/ERC20/IERC20.sol": "c2b06bb4572bb4f84bfc5477dadc0fcc497cb66c3a1bd53480e68bedc2e154a6",
+        "@openzeppelin/contracts/utils/Context.sol": "1458c260d010a08e4c20a4a517882259a23a4baa0b5bd9add9fb6d6a1549814a",
+        "contracts/demo/RLLpIncentive.sol": "8ba66f3f9e286d4a0ef191e30751ee0f8fd5beec66cede48e488f8455a98dc55"
+      },
+      "labeled_sha256": "f9143c44186cc0964d70826fd3328b227a07676fb021a1da84542000f147672f",
+      "response_sha256": "4c6e92316d79af0508144323f547c448343d4a88640abc50c00120f9133141aa"
+    },
+    "bsc_0x81ef2bc1e02fee5414e46accc6ae14d833eebba0.sol": {
+      "files": {
+        "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol": "4d148e038344167b7506ee0efd58b38f8787c6229e43800fb1129a0d4215327f",
+        "@openzeppelin/contracts-upgradeable/proxy/Initializable.sol": "2c3a3edc2b1a4ac2c4a8645475b51f2668b1ad5ea22df074d0c0ebd3122ce2e7",
+        "@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol": "877bc9cb396d0f50330bb9c0057c029407e159739b6fab0b110f19451c8681e4",
+        "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol": "b9c1700bc8c28217952147b408dc67aa128eb2f71a45fceb4a8e73dff43fedac",
+        "@pancakeswap/pancake-swap-lib/contracts/math/SafeMath.sol": "d470abeade4c0346f3198eb7126413a25d4312b2ff5ac77e4bad12b5359b6fe4",
+        "@pancakeswap/pancake-swap-lib/contracts/token/BEP20/IBEP20.sol": "6b3774ca2311a3dcfb56f355dfe070045f194a153916a4db1f9f4d62046abfdc",
+        "contracts/dashboard/calculator/PriceCalculatorBSCV1.sol": "727adc81de257915c5fe1b25bd89096b43b88e3b426937faf952c463c44c2b19",
+        "contracts/interfaces/AggregatorV3Interface.sol": "8d613530b3ef890f492c2fce056d7792cdeb194d1498321e52ccee1086a175fe",
+        "contracts/interfaces/IPancakeFactory.sol": "2722c085046c35baa3e18876e1e05abea34a7580666e9b09353372ef46e0c298",
+        "contracts/interfaces/IPancakePair.sol": "daea33d17b1b8cdb876fcd2e6f8dc559840193eb87b76869278d47bff00c5f5e",
+        "contracts/interfaces/IPriceCalculator.sol": "3bce3270069475335541e6a3868c1bdd3ddc048a5454967436b306f49fbde0f6"
+      },
+      "labeled_sha256": "5a368f0d0dec3534844c7405bdcaeb57bc1da8e46acc84a3edeeb356b7715b86",
+      "response_sha256": "cde68874668d8876a89d184d4f08b0707ba82f391dd23ed22834947e530de272"
+    },
+    "bsc_0x9b9bad4c6513e0ff3fb77c739359d59601c7caff.sol": {
+      "files": {
+        "home/camille/Project/swap/uranium/swap-core/contracts/UraniumERC20.sol": "d1fd477798009d5c3c70790595c4b24bb739f489ac229a937aff0488e4f026a9",
+        "home/camille/Project/swap/uranium/swap-core/contracts/UraniumPair.sol": "c9db6b464cd2a4a84a19a01301385a3bf4a5427fa4ea8bf50320015aea0c54d9",
+        "home/camille/Project/swap/uranium/swap-core/contracts/interfaces/IERC20.sol": "2b63f199f838028184efefbcfd6cf2b9192624c3dae5dc1116ecbb15c36a67e8",
+        "home/camille/Project/swap/uranium/swap-core/contracts/interfaces/IUraniumCallee.sol": "0755ba6fe4022ee3ea73db9ee49608ec51e8444273c1b14aeef3211e6ff78622",
+        "home/camille/Project/swap/uranium/swap-core/contracts/interfaces/IUraniumERC20.sol": "b0b3cf21c8a5e84c8f26fb5803c2076beb7ee23bcb193d1ca1c6c86b647f1a9a",
+        "home/camille/Project/swap/uranium/swap-core/contracts/interfaces/IUraniumFactory.sol": "a8612bb21e3b85507e742b1e3a033326f510820c8e03304b16662a9c65b62100",
+        "home/camille/Project/swap/uranium/swap-core/contracts/interfaces/IUraniumPair.sol": "7160b18e8893bdab36cc36c1a40d85bc7aea096eb9d18e8e439391c353f18826",
+        "home/camille/Project/swap/uranium/swap-core/contracts/libraries/Math.sol": "e4a9d451964a0689be2b244322a353de143ca4248d8736d91aca4ffadca4325f",
+        "home/camille/Project/swap/uranium/swap-core/contracts/libraries/SafeMath.sol": "4b1c95ff75de7342e0fadff58064820a4eb7c2fcb422a75b4994980ce8e216ae",
+        "home/camille/Project/swap/uranium/swap-core/contracts/libraries/UQ112x112.sol": "6633b57b0723b1d72e08cc3e8b29f0af838294e59863b6cdcce95a141ed02cdb"
+      },
+      "labeled_sha256": "f4067e63e0f8155af82f3dca01d8012e277746f6403dbbd549b71e90a5cc115e",
+      "response_sha256": "02b7619f7f9e6b550d886f01dad7c71ab81e7f97f157d2885888416855f05b7c"
+    },
+    "bsc_0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a.sol": {
+      "files": {
+        "Safemoon.sol": "05abfd5a8ea56fea4cff30afff41d5e5cdb1ff6a0fdff72e9c7fd24a534a7cdb"
+      },
+      "labeled_sha256": "0caa6dedc7832391f843c5815c58c8aac59f07457bb399ccaaac31ae64c4a213",
+      "response_sha256": "53409ac229282bac4cecf8da229957dd4724270466727beca676caab9e869bb0"
+    },
+    "eth_0x4a37a8d7cdb43d89b4dbd7ecfaeaf9bd39e24929.sol": {
+      "files": {
+        "@gooddollar/bridge-contracts/contracts/messagePassingBridge/IMessagePassingBridge.sol": "987df70ae08d9588eea629be746dd215ab7aa4e7dc83f7dfc879bef7c89a3f6c",
+        "@mean-finance/uniswap-v3-oracle/solidity/interfaces/IStaticOracle.sol": "e09b6bffb54e5c38c0154907a4e29869bab94d59148adc18371f61250144d6c8",
+        "@openzeppelin/contracts-upgradeable/access/AccessControlEnumerableUpgradeable.sol": "a55a53b215e2bb9c350bf7b86ee09b0e488522f7d8747877fd9a3a7e474c2c26",
+        "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol": "6a4003728debfefbeb034293e3ef9c36ed4039f0a1ddd87a56b9fc0417121ab3",
+        "@openzeppelin/contracts-upgradeable/access/IAccessControlEnumerableUpgradeable.sol": "00e174801c04f08f2840ee1eed6394d06ba2b029c0b6078166255148794c1187",
+        "@openzeppelin/contracts-upgradeable/access/IAccessControlUpgradeable.sol": "6d3fbd4566bc123db1ee6ba2a1b79544b572df9b9cc9be360ddb3244dd07c86b",
+        "@openzeppelin/contracts-upgradeable/interfaces/draft-IERC1822Upgradeable.sol": "a94576fd98585c07b2a9725f7c89c910a3a1909a03f49ec2df465327c6a0ffc3",
+        "@openzeppelin/contracts-upgradeable/proxy/ERC1967/ERC1967UpgradeUpgradeable.sol": "f6c1a8b4512e9cc0168278c2a634b184fd86b1e39c7c283bcf34fb154236fc5d",
+        "@openzeppelin/contracts-upgradeable/proxy/beacon/IBeaconUpgradeable.sol": "e0ac7115916f0dce0a8e80769694736f3e674bdc5b2e5853964c82004b1e1cc5",
+        "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol": "74def996fd6faf32f13ab9cacfc71d57400177de340fe5d5d7c6e805dfbab3bd",
+        "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol": "7517b26ac0cee066447b94cbf7df8ad5ce91cc6ddf0fd1e3425fe978889f5eb0",
+        "@openzeppelin/contracts-upgradeable/security/PausableUpgradeable.sol": "c05b019a0b3bee8f3fac2da7c929f7d665b97d6d046aa35126615fff11205119",
+        "@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol": "fcfc8be28dd0e725a6c61648b3c7a422f0e668ad2eb83c39c3c07f590846523a",
+        "@openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol": "7307fb68607d3c93995797209010e5048c9cc1777f3b97dc7940f41a7327d080",
+        "@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol": "4e09a7479aa3e7c313f8fc141c4c8fc04e0abfeb8754615ef7d78ec94c298b07",
+        "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC20BurnableUpgradeable.sol": "ca660e828b0c4be205a9f56f3b87b91c1fa67cfd0f6e9dbd431faea7a6280d36",
+        "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC20PausableUpgradeable.sol": "4be8fb2dba4cfb6282d9c311185ce1c854175e5f9e8321bde52689dea732a8d9",
+        "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/IERC20MetadataUpgradeable.sol": "68bcca423fc72ec9625e219c9e36306c726a347e43f3711467c579bd3f6500c8",
+        "@openzeppelin/contracts-upgradeable/token/ERC20/presets/ERC20PresetMinterPauserUpgradeable.sol": "1f57c9d9ffb011787be8b9182494dc8535bc54dc9b1582502bfb2267a73f51c5",
+        "@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol": "1d7d481b79fd54d957c9a0696f6227f7799fec01d8ba41f5c130a7cc6b4eddc9",
+        "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol": "5fb301961e45cb482fe4e05646d2f529aa449fe0e90c6671475d6a32356fa2d4",
+        "@openzeppelin/contracts-upgradeable/utils/StorageSlotUpgradeable.sol": "05b696b46ca1be28e19dfba65ea71c3b3615bd39d19bfd8212864a16c54870fd",
+        "@openzeppelin/contracts-upgradeable/utils/StringsUpgradeable.sol": "68f5690fc266a6b48386c28cbfd72ec67c24b05a51ce26d24103577c15f61401",
+        "@openzeppelin/contracts-upgradeable/utils/cryptography/MerkleProofUpgradeable.sol": "e31ead599273ce956f29f63a98ff71e3d5b5cadaba0436dec817df0497ff9924",
+        "@openzeppelin/contracts-upgradeable/utils/introspection/ERC165Upgradeable.sol": "fd84e5284eccc479268f0ef36b830019d4f7999ceb7959430d8d8d9e602dd4ef",
+        "@openzeppelin/contracts-upgradeable/utils/introspection/IERC165Upgradeable.sol": "a39bc026ad6214e9ecd526bd4a1ddf9862d80bd4a9d0d031d9bafa4c3c147c0b",
+        "@openzeppelin/contracts-upgradeable/utils/math/MathUpgradeable.sol": "158a0316fa289fad12c2ca764449e43e6724fb79c58fc438508d116f9af46b39",
+        "@openzeppelin/contracts-upgradeable/utils/math/SafeMathUpgradeable.sol": "4039686a509394aed475619c4e0b3a2df1df34fe59e90b9add8669de371eb731",
+        "@openzeppelin/contracts-upgradeable/utils/structs/EnumerableSetUpgradeable.sol": "73f4fcf0069fbc82f59bcc935b066788a485451381903487a251fc255b78f314",
+        "@openzeppelin/contracts/utils/math/Math.sol": "8059d642ec219d0b9b62fbc76912079529cf494cac988abe5e371f1168b29b0f",
+        "@uniswap/v3-core/contracts/interfaces/IUniswapV3Factory.sol": "17c72e89a7d0eecca7929ca08d97f46e80930ef7024e4ccbc7b294c588477107",
+        "project:/contracts/DAOStackInterfaces.sol": "a9d6d626d36fe9037188c8474aac8557f2e4b40086d0c450abdc307a6046a30c",
+        "project:/contracts/Interfaces.sol": "dffd7493ebd39c75bb3f60f3bce0d42dd91331112e57d6cc5723ba0fd818f78d",
+        "project:/contracts/reserve/DistributionHelper.sol": "d13f7770f99d3249f29b83a613109528c21659cf59a981ef5691ad7e6e6565d1",
+        "project:/contracts/reserve/ExchangeHelper.sol": "74fcb86fb6515a3fab0e9899eb295b159c0d92ddd254212d12d7df2955d91dac",
+        "project:/contracts/reserve/GoodMarketMaker.sol": "58bfb892123caa764f3873a74dce0b277dfec0273453df0e11884ddb9d57cbb4",
+        "project:/contracts/reserve/GoodReserveCDai.sol": "d3fcd70c281028319a0be8e6e7604c7d02ba49885ecdf4591a1b0408eeaa3295",
+        "project:/contracts/staking/GoodFundManager.sol": "6fd055243e733ee9c1367e4b045420be9221c7e892fa5eb2eaa7fe9e430bef5f",
+        "project:/contracts/utils/BancorFormula.sol": "deb79dd20b87c816870d8a49415adb096d1bd7983622f1a94a4c17e93f154a04",
+        "project:/contracts/utils/DAOContract.sol": "cfa83fffb3112e50fcbe6ce32722c6e3e4a131f2dcb996e0f2fc0d477d52b0f0",
+        "project:/contracts/utils/DAOUpgradeableContract.sol": "ae529722bc52da55482c370c2a34a78a9efb3b9484d8e604c720ce8c218873a0",
+        "project:/contracts/utils/DSMath.sol": "5a6dbd8a9a98a4433f15d3190f50a6ce69ffc667be5eae3224c2ae06c32473ea",
+        "project:/contracts/utils/DataTypes.sol": "75b7df858370627224fc8f825bb2a12cb4614cc9d3f0b4b85380811dbb16690d",
+        "project:/contracts/utils/NameService.sol": "6ff6102751d7b8332e61367ca5c83b34e72dc7a190651e7b58f95619015e078f"
+      },
+      "labeled_sha256": "a7bf596d16bb3f63ea97ad81a93474415bcda2a946e79de63ff8bcc83dc2b4dc",
+      "response_sha256": "bfa83917b6d47032e363d5f5dffc6f1e5cfe8369ad90ab422e7029811c0915a1"
+    },
+    "eth_0xd77e28a1b9a9cfe1fc2eee70e391c05d25853cbf.sol": {
+      "files": {
+        "CEther.sol": "a6a3777deda74c12cdac77fd758de12b95340fc504c1fd75cea8f9943f30b498",
+        "CEtherDelegate.sol": "17dd9c5bf9b5b013317c61a4c70f8392f8d54c829b1edb678613d3edfbcfaed0",
+        "CToken.sol": "41c57c4766c64f362df2bdeb25a5a119b8a760d56301a8612f1e88ba7954d6a6",
+        "CTokenInterfaces.sol": "dee9c5aac72a0b042f1595932a7837b8fb6165aeb8e86fb58be082b3daa9c931",
+        "CarefulMath.sol": "620c4254ea43485a010796ebb0536f95f8aa29dd43d78f3356d8bb48d3dfe7e7",
+        "ComptrollerInterface.sol": "ea1bbdf694a10a3868f25a38d4854147deb6de6e8266bdc0abb0097f8d48e0ac",
+        "ComptrollerStorage.sol": "3ce8bb10b7bd95e7e87093c1c6ea499cb9dcaa7ccc48271215c74b9a5bd0eb98",
+        "EIP20Interface.sol": "bc2ecd2927c202aab91222af287c07503cb348d8a96da3d368f195648356c4b7",
+        "EIP20NonStandardInterface.sol": "918d5790253d16e1b5221918d040399ad3598aec848b6a9007428965fe57e058",
+        "ErrorReporter.sol": "13da22307fd327c6bafffcdf7f4fdece7310793d83d2059ca8730710a6fa5e84",
+        "Exponential.sol": "35cd0b89d935713f89f679190d92764519f5afeb08accec6f813f6b7a0db5f4e",
+        "ExponentialNoError.sol": "418ae000ba621eb3e8ef0e4f2347310f0c2e5f3bb75b183681d8bf67c7c14b11",
+        "IFuseFeeDistributor.sol": "a0ddc0781ae54eb100da16263a5546bbadde7bc66168476f881ef58537ab3713",
+        "InterestRateModel.sol": "8bba52751bf2ca58e1d47012d0879a69d73e49c3de841bee79e3dfb5387b2433",
+        "PriceOracle.sol": "8a5a574ee7b71ab417d5065cff4759ea32ce5c15f65e6e70fcbdd9a41d19c153"
+      },
+      "labeled_sha256": "479e25ea5797c342704433fcd47cc6b89ad2ebabaaab1dfb042a4752eadc1d41",
+      "response_sha256": "2f787da81cd1b7211716ac29cd4982976b5fc5a90e5cdfa6ab26e1d4a7576530"
+    }
+  },
+  "provenance_sha256": "14bc4425c952daf47b675bda70a3ae79e354a45eec30a4aa69ddd19a769d05b1"
+}

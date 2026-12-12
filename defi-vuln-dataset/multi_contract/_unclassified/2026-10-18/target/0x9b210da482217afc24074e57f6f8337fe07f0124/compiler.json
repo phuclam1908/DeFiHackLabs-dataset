@@ -1,0 +1,16 @@
+{
+ "ContractName": "AiTradeHubContract",
+ "CompilerVersion": "v0.8.20+commit.a1b79de6",
+ "CompilerType": "solc-j",
+ "OptimizationUsed": "1",
+ "Runs": "185",
+ "EVMVersion": "paris",
+ "LicenseType": "Unlicense",
+ "Proxy": "0",
+ "ContractFileName": "contracts/AITradeHub/AITradeHubContract.sol",
+ "viaIR": false,
+ "settings_optimizer_enabled": true,
+ "settings_optimizer_runs": 185,
+ "settings_evm_version": "paris",
+ "settings_source": "etherscan_standard_json"
+}

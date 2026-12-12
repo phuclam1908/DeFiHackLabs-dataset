@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Không commit khoá hay cấu hình cục bộ
+.env
+.env.*
+*.key
+run_crawl.bat
+
+# Gói xem trước tái tạo từ tài liệu và thống kê
+/dist/

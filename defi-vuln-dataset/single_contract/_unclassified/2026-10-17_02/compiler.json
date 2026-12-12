@@ -1,0 +1,23 @@
+{
+ "ContractName": "UsdtHandlerProxy",
+ "CompilerVersion": "v0.6.12+commit.27d51765",
+ "CompilerType": "solc",
+ "OptimizationUsed": "1",
+ "Runs": "200",
+ "EVMVersion": "Default",
+ "LicenseType": "BSD-3-Clause",
+ "Proxy": "1",
+ "Implementation": "0x47be3d1def039bd85e7570864bb5148e7491a65f",
+ "implementation": {
+  "ContractName": "TokenHandler",
+  "CompilerVersion": "v0.6.12+commit.27d51765",
+  "CompilerType": "solc",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "Default",
+  "LicenseType": "BSD-3-Clause",
+  "Proxy": "0"
+ },
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

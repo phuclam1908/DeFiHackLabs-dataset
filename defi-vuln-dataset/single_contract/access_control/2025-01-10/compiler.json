@@ -1,0 +1,14 @@
+{
+ "ContractName": "FortuneWheel",
+ "CompilerVersion": "v0.8.19+commit.7dd6d404",
+ "CompilerType": "solc-j",
+ "OptimizationUsed": "1",
+ "Runs": "5",
+ "EVMVersion": "Default",
+ "Proxy": "0",
+ "ContractFileName": "contracts/FortuneWheel/FortuneWheel.sol",
+ "viaIR": false,
+ "settings_optimizer_enabled": true,
+ "settings_optimizer_runs": 5,
+ "settings_source": "etherscan_standard_json"
+}

@@ -1,0 +1,23 @@
+{
+ "ContractName": "LoanToken",
+ "CompilerVersion": "v0.5.17+commit.d19bba13",
+ "CompilerType": "solc",
+ "OptimizationUsed": "1",
+ "Runs": "200",
+ "EVMVersion": "Default",
+ "LicenseType": "Apache-2.0",
+ "Proxy": "1",
+ "Implementation": "0xfb772316a54dcd439964b561fc2c173697aeeb5b",
+ "implementation": {
+  "ContractName": "LoanTokenLogicStandard",
+  "CompilerVersion": "v0.5.17+commit.d19bba13",
+  "CompilerType": "solc",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "Default",
+  "LicenseType": "Apache-2.0",
+  "Proxy": "0"
+ },
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

@@ -1,0 +1,14 @@
+{
+ "ContractName": "TIPMine",
+ "CompilerVersion": "v0.8.34+commit.80d5c536",
+ "CompilerType": "solc-j",
+ "OptimizationUsed": "1",
+ "Runs": "1",
+ "EVMVersion": "Default",
+ "Proxy": "0",
+ "ContractFileName": "TIP/1015/TIPMine.sol",
+ "viaIR": false,
+ "settings_optimizer_enabled": true,
+ "settings_optimizer_runs": 1,
+ "settings_source": "etherscan_standard_json"
+}

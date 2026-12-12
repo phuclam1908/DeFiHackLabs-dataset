@@ -1,0 +1,69 @@
+{
+  "any_layout_pass": 265,
+  "archive_metadata": {
+    "bundle_categories": 265,
+    "multiple_bundle_categories": 16,
+    "notion_category_codes": 195,
+    "notion_codes_without_catalog": 67,
+    "v2_function_entries": 209,
+    "v2_function_ids": 160,
+    "v2_statement_entries": 328,
+    "v2_statement_ids": 160
+  },
+  "bundles_matching_report": 236,
+  "bundles_missing_markers": 55,
+  "category_status": {
+    "no_catalog_or_notion_tag": 33,
+    "no_catalog_with_notion": 68,
+    "recorded": 50,
+    "reviewed": 105,
+    "reviewed_override": 9
+  },
+  "conflicts": 9,
+  "implementation_bundles": 29,
+  "license_inventory": {
+    "labeled": {
+      "explicit_restriction_or_unknown": 16,
+      "missing": 41,
+      "present": 208
+    },
+    "source": {
+      "explicit_restriction_or_unknown": 204,
+      "missing": 235,
+      "present": 3404
+    }
+  },
+  "metadata_overrides": 9,
+  "missing_bundles": 0,
+  "missing_marker_hints": {
+    "apache_notice": 6,
+    "credit_reference": 4,
+    "gpl_notice": 7,
+    "mit_grant_text": 3,
+    "mit_reference": 4,
+    "no_pattern_match": 249,
+    "nonstandard_marker": 3
+  },
+  "notion_records_with_github_link": 198,
+  "packaged_files": 3843,
+  "packages_layout_difference": 110,
+  "packages_multiple_source_tags": 110,
+  "queue_ids": 95,
+  "reassessed": 34,
+  "reassessed_with_remaining_gaps": 34,
+  "remaining_gap_counts": {
+    "missing_notion": 12,
+    "notion_without_explicit_locator": 3,
+    "notion_without_poc_link": 1,
+    "unresolved_historical_binding_in_audit": 1,
+    "unresolved_source_claim": 34
+  },
+  "reported_files": 3504,
+  "scope_reasons": {
+    "not_established_from_retained_review": 46,
+    "offchain_or_privileged_key_issue": 2,
+    "secondary_or_duplicate_target_needs_role_review": 13,
+    "unresolved_vulnerable_target": 25
+  },
+  "spdx_marker_files": 3608
+}

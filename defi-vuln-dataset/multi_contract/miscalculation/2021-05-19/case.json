@@ -1,0 +1,42 @@
+{
+ "case_id": "case_eefaf51269f044f8b3775dd1",
+ "project_names": [
+  "PancakeBunny"
+ ],
+ "incident_date": "2021-05-19",
+ "category": "miscalculation",
+ "scope": "multi_contract_candidate",
+ "grouping_basis": "shared_retained_poc_path",
+ "poc": {
+  "path": "src/test/2021-05/PancakeBunny_exp.sol",
+  "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2021-05/PancakeBunny_exp.sol",
+  "sha256": "17527a36b6a4efc3128073faf89fc83d4b6bf377e23fd6be58df837559d4f51e",
+  "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+  "tree_observed_at": "2026-12-08 18:10:34 UTC",
+  "exploit_replayed": false
+ },
+ "notion_urls": [
+  "https://web3sec.notion.site/b83b7861e5e0468298b5e3396c70547f"
+ ],
+ "contracts_in_dataset": 2,
+ "targets": [
+  "0x81ef2bc1e02fee5414e46accc6ae14d833eebba0",
+  "0xed1443def66e4e8901377467d449499eaba1559a"
+ ],
+ "related": [],
+ "component_package_complete": false,
+ "missing_components": [
+  {
+   "sample_id": "bsc_0x81ef2bc1e02fee5414e46accc6ae14d833eebba0.sol",
+   "description": "Vault/Minter dùng PriceCalculator và reserve LP; cần ngữ cảnh định giá nhiều component.",
+   "status": "requires_component_and_call_edge_review"
+  },
+  {
+   "sample_id": "bsc_0xed1443def66e4e8901377467d449499eaba1559a.sol",
+   "description": "Vault/Minter dùng PriceCalculator và reserve LP; cần ngữ cảnh định giá nhiều component.",
+   "status": "requires_component_and_call_edge_review"
+  }
+ ],
+ "note": "Thu muc con duoc dat ten theo dia chi contract de khong tiet lo ten du an. Cac component con thieu ghi o missing_components: source chua co trong dataset.",
+ "related_contracts_status": "khong co trong dataset; xem missing_components"
+}

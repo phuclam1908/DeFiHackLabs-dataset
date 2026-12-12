@@ -1,0 +1,25 @@
+{
+ "ContractName": "BankDiamond",
+ "CompilerVersion": "v0.8.19+commit.7dd6d404",
+ "CompilerType": "solc-j",
+ "OptimizationUsed": "1",
+ "Runs": "10000",
+ "EVMVersion": "Default",
+ "Proxy": "1",
+ "Implementation": "0xc6d7b37fe18a3dd007f9b1c3b339b8c6043b3ccf",
+ "ContractFileName": "src/diamond.sol",
+ "implementation": {
+  "ContractName": "Vat",
+  "CompilerVersion": "v0.8.19+commit.7dd6d404",
+  "CompilerType": "solc-j",
+  "OptimizationUsed": "1",
+  "Runs": "10000",
+  "EVMVersion": "Default",
+  "Proxy": "0",
+  "ContractFileName": "src/vat.sol"
+ },
+ "viaIR": false,
+ "settings_optimizer_enabled": true,
+ "settings_optimizer_runs": 10000,
+ "settings_source": "etherscan_standard_json"
+}

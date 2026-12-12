@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeFi dataset · 0.1.0 draft</title>
+<style>
+*{box-sizing:border-box}body{margin:4vw auto;padding:0 4vw;max-width:1180px;
+font:16px/1.5 system-ui,sans-serif;background:#f4f6f3;color:#122d36}
+header{border-top:5px solid #007362;padding-top:1rem}h1{font-size:clamp(2rem,5vw,4rem);margin:0}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem}
+section{background:white;border:1px solid #cedbd6;border-radius:12px;padding:1.2rem;break-inside:avoid}
+h2{margin:0 0 .7rem;font-size:1.3rem}small{display:block;font-weight:400;color:#50656c;font-size:.9rem}
+dl{display:grid;grid-template-columns:1fr auto;margin:0}dt,dd{border-top:1px solid #e3ebe7;padding:.55rem 0}
+dd{margin:0;text-align:right;font:bold 1.4rem monospace;color:#006353}
+strong{color:#924805}p{max-width:85ch}footer{margin:1.4rem 0}
+</style>
+<header>DeFi · Solidity &nbsp; / &nbsp; 0.1.0 draft · Bản nháp
+<h1>265 sample IDs <small lang="vi">Số ID mẫu trong dataset</small></h1>
+<p><strong>Provisional labels. No formal ground truth yet.</strong>
+Label sets overlap. Unlabeled examples are unknown. Counts refer to IDs unless otherwise stated.</p>
+<p lang="vi">Nhãn đang ở mức đề xuất. Chưa có GT chính thức. Các bộ nhãn giao nhau.
+Mẫu thiếu nhãn có trạng thái chưa biết. Đơn vị mặc định là ID mẫu.</p></header>
+<main><section><h2>Coverage<small lang="vi">Phạm vi</small></h2><dl><dt>Provisional case groups<small lang="vi">Nhóm case tạm thời</small></dt><dd>243</dd><dt>Distinct labeled file hashes<small lang="vi">Hash file gắn nhãn khác nhau</small></dt><dd>251</dd><dt>Original source packages<small lang="vi">Gói source gốc</small></dt><dd>265</dd><dt>IDs with Notion references<small lang="vi">ID có liên kết Notion</small></dt><dd>200</dd><dt>Labeled file compiles<small lang="vi">ID compile đạt trên file gộp</small></dt><dd>264</dd><dt>Buildable in at least one layout<small lang="vi">ID build được ít nhất một dạng</small></dt><dd>265</dd></dl></section>
+<section><h2>Logic scope<small lang="vi">Phạm vi logic</small></h2><dl><dt>Single contract<small lang="vi">Một contract</small></dt><dd>153</dd><dt>Multiple contracts<small lang="vi">Nhiều contract</small></dt><dd>26</dd><dt>Unresolved<small lang="vi">Chưa xác định</small></dt><dd>86</dd></dl></section>
+<section><h2>Label sets<small lang="vi">Các bộ nhãn</small></h2><dl><dt>Historical baseline<small lang="vi">Baseline lịch sử</small></dt><dd>33</dd><dt>Static review<small lang="vi">Đã rà tĩnh</small></dt><dd>114</dd><dt>IDs with proposed positions<small lang="vi">ID có vị trí đề xuất</small></dt><dd>110</dd><dt>Category disagreements<small lang="vi">ID bất đồng loại</small></dt><dd>9</dd><dt>Formally confirmed<small lang="vi">Xác nhận chính thức</small></dt><dd>0</dd></dl></section>
+<section><h2>Position provenance<small lang="vi">Nguồn vị trí</small></h2><dl><dt>Proposed positions<small lang="vi">Tổng vị trí đề xuất</small></dt><dd>215</dd><dt>Notion code mapping<small lang="vi">Đối chiếu code Notion</small></dt><dd>44</dd><dt>Reviewer proposals<small lang="vi">Reviewer đề xuất</small></dt><dd>171</dd><dt>Context only (included)<small lang="vi">Trong đó chỉ ghi ngữ cảnh</small></dt><dd>8</dd></dl></section>
+<section><h2>Packaging review<small lang="vi">Rà soát đóng gói</small></h2><dl><dt>IDs queued for review<small lang="vi">ID trong ba nhóm chờ rà</small></dt><dd>95</dd><dt>Reassessed after compilation<small lang="vi">ID xét lại sau compile</small></dt><dd>34</dd><dt>Still missing evidence among these<small lang="vi">Trong đó còn thiếu bằng chứng</small></dt><dd>34</dd><dt>Original files packaged<small lang="vi">File gốc đã đóng gói</small></dt><dd>3843</dd><dt>Files without SPDX marker<small lang="vi">File thiếu dấu hiệu SPDX</small></dt><dd>235</dd></dl></section>
+<section><h2>Research limits<small lang="vi">Giới hạn sử dụng</small></h2>
+<p>Use for descriptive analysis. Absolute recall is unsupported. Compilation is a recorded
+build result and does not validate labels. Independent review and redistribution review are pending.</p>
+<p lang="vi">Dùng để thống kê mô tả. Chưa đủ căn cứ công bố recall tuyệt đối.
+Kết quả compile lấy từ báo cáo và không xác thực nhãn. Còn chờ duyệt độc lập
+và rà quyền phân phối.</p></section></main>
+<footer>Aggregate preview only · <span lang="vi">Bản xem trước chỉ chứa thống kê tổng hợp</span></footer>
+</html>

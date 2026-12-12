@@ -1,0 +1,18 @@
+{
+  "csv/compile_report.csv": "926990672760228217d45dec4a804d1bbd367b9ef4f8084119bf4ab335732f53",
+  "csv/index_all.csv": "5981671bd630b34f576e1fe6939c71cd81e43133dc94a050b2add8409d018990",
+  "ground_truth/canonical.json": "5c73abe4bf1788e0ba2512dabeb3a5376540dae78d3a3377b9b674616131a131",
+  "labels/00_confirmed_formal.json": "a1e613814b87ea569e8408861e25390682b47619de5f6b7336b76397c61c005a",
+  "labels/01_verified_static.json": "3954cb1cb2902b6c1b014fcfa8111a5bf77209d0bdf1c90e664b2223c64ab0ed",
+  "labels/02_locked_baseline.json": "11904888e288a0f4269202af8005e8bfec1f18f40802fef17197a990350f65f4",
+  "labels/03_unverified.json": "209b2c8b48faf376381619ae5d011307199b84975cce5738e6858f7207861c7a",
+  "labels/04_insufficient_evidence.json": "a066ac028b0d19276189b7ddd709dfd57dc0afdb82c22bc907cff78953a784b4",
+  "labels/05_eval_statement_smartbugs.json": "f92e45bf744ebfecfb3a75c26135d501b6d91ad34a681714d0da0e48e98eccb3",
+  "metadata/category_conflicts.csv": "8f461b6ed92b91ccb272088abb524cdd04a876278d3f15fc57a7fff312deb64d",
+  "metadata/contracts.csv": "c8c2549fa6840ba11cd5f1ea70c1c1e465b57a9eef4d9b8ecbb5eba2fd3f5290",
+  "metadata/provenance.csv": "6b49d9d3e1f7c6dd05d38d36920d6687ccced8a5900abb7d68f3d30e943ae9ad",
+  "metadata/reassess_after_compile.csv": "d40baa4dd74c81008e66718fa3437569c4c3ee4851b0c931c88aa12c14dcf021",
+  "metadata/restored_packages.json": "c52e205ef5463bef7baf8933bc0bc30fae23d0edd503ae0c8d1a06367227f0c9",
+  "metadata/summary.json": "a8240edb78a50a90b078585fdb71e61dffeb2ed0f2d70920025498a3c9cf52d7",
+  "schemas/catalog.schema.json": "9e74535451cba0cd6be4e16eb8f512aa975700fddd3f6dfcad5ed9d41f889c23"
+}

@@ -1,0 +1,24 @@
+{
+ "ContractName": "TransparentUpgradeableProxy",
+ "CompilerVersion": "v0.6.12+commit.27d51765",
+ "CompilerType": "solc-m",
+ "OptimizationUsed": "1",
+ "Runs": "1",
+ "EVMVersion": "Default",
+ "LicenseType": "MIT",
+ "Proxy": "1",
+ "Implementation": "0x67b58013742ce6bb0cdc2ef3ce0a35c1d2f5f3c2",
+ "ContractFileName": "TransparentUpgradeableProxy.sol",
+ "implementation": {
+  "ContractName": "USDs",
+  "CompilerVersion": "v0.8.19+commit.7dd6d404",
+  "CompilerType": "solc",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "Default",
+  "LicenseType": "MIT",
+  "Proxy": "0"
+ },
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

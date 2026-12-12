@@ -1,0 +1,16 @@
+{
+ "ContractName": "UsdcDaiV4Vault",
+ "CompilerVersion": "v0.8.30+commit.73712a01",
+ "CompilerType": "solc-j",
+ "OptimizationUsed": "1",
+ "Runs": "200",
+ "EVMVersion": "berlin",
+ "LicenseType": "None",
+ "Proxy": "0",
+ "ContractFileName": "StableVault.sol",
+ "viaIR": false,
+ "settings_optimizer_enabled": true,
+ "settings_optimizer_runs": 200,
+ "settings_evm_version": "berlin",
+ "settings_source": "etherscan_standard_json"
+}

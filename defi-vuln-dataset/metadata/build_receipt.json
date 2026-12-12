@@ -1,0 +1,14 @@
+{
+  "any_layout_pass": 265,
+  "catalog_sha256": "5c73abe4bf1788e0ba2512dabeb3a5376540dae78d3a3377b9b674616131a131",
+  "exception_id": "arb_0x45df5ea836a15b561937ae8373ab9ee984aea531.sol",
+  "flat_pass": 264,
+  "flat_report_sha256": "926990672760228217d45dec4a804d1bbd367b9ef4f8084119bf4ab335732f53",
+  "implementation_build": {
+    "compiler_sha256": "7a5c1d3dc9a8eba62bb2ec37192c9178ae5fe8a54a56e5573fd3c9c17cd9eb48",
+    "target_object_sha256": "fae0ec1c9103d0de0ba7c0d64314b45bc8b6c9b38c6fb360f02f8fd0e77bf675"
+  },
+  "implementation_units": 119,
+  "input_sha256": "0876858f169b0ee88f1d4e2acdba21f63b33f515664e5f50c84a07456f1bfc34",
+  "version": "0.8.19"
+}

@@ -1,0 +1,12 @@
+{
+ "ContractName": "TENDRIL",
+ "CompilerVersion": "v0.8.24+commit.e11b9ed9",
+ "CompilerType": "solc",
+ "OptimizationUsed": "0",
+ "Runs": "200",
+ "EVMVersion": "Default",
+ "LicenseType": "None",
+ "Proxy": "0",
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

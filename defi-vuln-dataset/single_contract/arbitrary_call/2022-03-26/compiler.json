@@ -1,0 +1,13 @@
+{
+ "ContractName": "ACOWriter",
+ "CompilerVersion": "v0.6.6+commit.6c089d02",
+ "CompilerType": "solc-m",
+ "OptimizationUsed": "1",
+ "Runs": "200",
+ "EVMVersion": "Default",
+ "LicenseType": "None",
+ "Proxy": "0",
+ "ContractFileName": "ACOWriter.sol",
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

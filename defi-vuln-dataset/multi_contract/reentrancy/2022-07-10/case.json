@@ -1,0 +1,42 @@
+{
+ "case_id": "case_dc48acff4689bd35b64e875f",
+ "project_names": [
+  "Omni NFT"
+ ],
+ "incident_date": "2022-07-10",
+ "category": "reentrancy",
+ "scope": "multi_contract_candidate",
+ "grouping_basis": "shared_retained_poc_path",
+ "poc": {
+  "path": "src/test/2022-07/Omni_exp.sol",
+  "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2022-07/Omni_exp.sol",
+  "sha256": "575523e5b082d7b7ebf77d887a8f30842de090019a13c225d3fc5de77989c05d",
+  "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+  "tree_observed_at": "2026-12-08 18:10:34 UTC",
+  "exploit_replayed": false
+ },
+ "notion_urls": [
+  "https://web3sec.notion.site/95af0f471c024dbd9700775d9a5598ee"
+ ],
+ "contracts_in_dataset": 2,
+ "targets": [
+  "0x4e21f48add00e579b774cdad1656c6625c280381",
+  "0x50c7a557d408a5f5a7fdbe1091831728ae7eba45"
+ ],
+ "related": [],
+ "component_package_complete": false,
+ "missing_components": [
+  {
+   "sample_id": "eth_0x4e21f48add00e579b774cdad1656c6625c280381.sol",
+   "description": "Pool gọi nToken.burn; NFT callback reenter borrow/liquidation của Pool.",
+   "status": "requires_component_and_call_edge_review"
+  },
+  {
+   "sample_id": "eth_0x50c7a557d408a5f5a7fdbe1091831728ae7eba45.sol",
+   "description": "Pool gọi nToken.burn; NFT callback reenter borrow/liquidation của Pool.",
+   "status": "requires_component_and_call_edge_review"
+  }
+ ],
+ "note": "Thu muc con duoc dat ten theo dia chi contract de khong tiet lo ten du an. Cac component con thieu ghi o missing_components: source chua co trong dataset.",
+ "related_contracts_status": "khong co trong dataset; xem missing_components"
+}

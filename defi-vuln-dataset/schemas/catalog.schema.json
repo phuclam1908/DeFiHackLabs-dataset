@@ -1,0 +1,265 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "0.1.0-draft"
+    },
+    "taxonomy": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "minItems": 18,
+      "maxItems": 18
+    },
+    "reviewed_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "upstream_sha256": {
+      "type": "object",
+      "minProperties": 4,
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      }
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sample_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1
+          },
+          "chain": {
+            "type": "string",
+            "minLength": 1
+          },
+          "address": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_address": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "case_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "case_kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "incident_date": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date_source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope_evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "case_scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "deployment": {
+            "type": "string",
+            "minLength": 1
+          },
+          "layout": {
+            "type": "string",
+            "minLength": 1
+          },
+          "binding": {
+            "type": "string",
+            "minLength": 1
+          },
+          "compiler": {
+            "type": "string",
+            "minLength": 1
+          },
+          "original_available": {
+            "type": "boolean"
+          },
+          "notion_link_recovered": {
+            "type": "boolean"
+          },
+          "static_ready": {
+            "type": "boolean"
+          },
+          "baseline": {
+            "type": "boolean"
+          },
+          "formally_confirmed": {
+            "type": "boolean"
+          },
+          "compile_pass": {
+            "type": "boolean"
+          },
+          "previous_pass": {
+            "type": "boolean"
+          },
+          "version_override": {
+            "type": "boolean"
+          },
+          "notion_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "review_blocker": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "category": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "scope": {
+            "enum": [
+              "single_contract",
+              "multi_contract",
+              "unresolved"
+            ]
+          },
+          "notion_level": {
+            "enum": [
+              "unspecified",
+              "function",
+              "statement",
+              "statement_and_function"
+            ]
+          },
+          "claim_status": {
+            "enum": [
+              "supported_conditional",
+              "supplied_claim_defeated",
+              "unresolved"
+            ]
+          },
+          "label_refs": {
+            "type": "object",
+            "propertyNames": {
+              "pattern": "^0[0-5]$"
+            },
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "statements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "category": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "origin": {
+                  "enum": [
+                    "static_review_proposal",
+                    "notion_code_mapping",
+                    "manual_curation_proposal"
+                  ]
+                },
+                "roles": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "enum": [
+                      "root",
+                      "sink",
+                      "context"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "category",
+                "origin",
+                "roles"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "sample_id",
+          "project",
+          "chain",
+          "address",
+          "source_address",
+          "path",
+          "case_id",
+          "case_kind",
+          "incident_date",
+          "date_source",
+          "scope_evidence",
+          "case_scope",
+          "deployment",
+          "layout",
+          "binding",
+          "compiler",
+          "original_available",
+          "notion_link_recovered",
+          "static_ready",
+          "baseline",
+          "formally_confirmed",
+          "compile_pass",
+          "previous_pass",
+          "version_override",
+          "notion_url",
+          "review_blocker",
+          "category",
+          "sha256",
+          "scope",
+          "notion_level",
+          "claim_status",
+          "label_refs",
+          "statements"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "version",
+    "taxonomy",
+    "reviewed_at",
+    "upstream_sha256",
+    "records"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

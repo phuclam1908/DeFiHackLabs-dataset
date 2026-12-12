@@ -1,0 +1,26 @@
+{
+ "ContractName": "InitializableImmutableAdminUpgradeabilityProxy",
+ "CompilerVersion": "v0.8.17+commit.8df45f5f",
+ "CompilerType": "solc-j",
+ "OptimizationUsed": "1",
+ "Runs": "100000",
+ "EVMVersion": "Default",
+ "Proxy": "1",
+ "Implementation": "0x3a6d9bf8286a4ada77c15ecf82d4c0c0af95be74",
+ "ContractFileName": "lend-core/contracts/protocol/libraries/hopelend-upgradeability/InitializableImmutableAdminUpgradeabilityProxy.sol",
+ "implementation": {
+  "ContractName": "Pool",
+  "CompilerVersion": "v0.8.17+commit.8df45f5f",
+  "CompilerType": "solc-j",
+  "OptimizationUsed": "1",
+  "Runs": "100000",
+  "EVMVersion": "Default",
+  "Proxy": "0",
+  "ContractFileName": "lend-core/contracts/protocol/pool/Pool.sol"
+ },
+ "viaIR": false,
+ "settings_optimizer_enabled": true,
+ "settings_optimizer_runs": 100000,
+ "settings_evm_version": "berlin",
+ "settings_source": "etherscan_standard_json"
+}

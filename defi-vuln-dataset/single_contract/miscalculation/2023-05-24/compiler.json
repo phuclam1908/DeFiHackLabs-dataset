@@ -1,0 +1,12 @@
+{
+ "ContractName": "CS",
+ "CompilerVersion": "v0.8.18+commit.87f61d96",
+ "CompilerType": "solc",
+ "OptimizationUsed": "1",
+ "Runs": "500",
+ "EVMVersion": "Default",
+ "LicenseType": "MIT",
+ "Proxy": "0",
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

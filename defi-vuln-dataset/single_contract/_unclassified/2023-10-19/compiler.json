@@ -1,0 +1,12 @@
+{
+ "ContractName": "CErc20Immutable",
+ "CompilerVersion": "v0.5.12+commit.7709ece9",
+ "CompilerType": "solc",
+ "OptimizationUsed": "1",
+ "Runs": "200",
+ "EVMVersion": "Default",
+ "LicenseType": "None",
+ "Proxy": "0",
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

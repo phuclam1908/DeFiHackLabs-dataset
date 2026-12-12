@@ -1,0 +1,14 @@
+{
+ "ContractName": "RnsPay",
+ "CompilerVersion": "v0.8.18+commit.87f61d96",
+ "CompilerType": "solc-j",
+ "OptimizationUsed": "1",
+ "Runs": "800000",
+ "EVMVersion": "Default",
+ "Proxy": "0",
+ "ContractFileName": "Rnspay.sol",
+ "viaIR": false,
+ "settings_optimizer_enabled": true,
+ "settings_optimizer_runs": 800000,
+ "settings_source": "etherscan_standard_json"
+}

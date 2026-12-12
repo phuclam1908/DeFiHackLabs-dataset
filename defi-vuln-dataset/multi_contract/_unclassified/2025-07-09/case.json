@@ -1,0 +1,48 @@
+{
+ "case_id": "case_03dc331b1b3adfb9c16130a3",
+ "project_names": [
+  "GMX"
+ ],
+ "incident_date": "2025-07-09",
+ "category": null,
+ "scope": "multi_contract_candidate",
+ "grouping_basis": "shared_retained_poc_path",
+ "poc": {
+  "path": "src/test/2025-07/gmx_exp.sol",
+  "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2025-07/gmx_exp.sol",
+  "sha256": "e5e92db0258766a014848c80508e6f7e456ef558b4c00d6ed76f240ee0542c30",
+  "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+  "tree_observed_at": "2026-12-08 18:10:34 UTC",
+  "exploit_replayed": false
+ },
+ "notion_urls": [
+  "https://web3sec.notion.site/38372927411381b59f90ced18915ece4"
+ ],
+ "contracts_in_dataset": 3,
+ "targets": [
+  "0x09f77e8a13de9a35a7231028187e9fd5db8a2acb",
+  "0x489ee077994b6658eafa855c308275ead8097c4a",
+  "0x75e42e6f01baf1d6022bea862a28774a9f8a4a0c"
+ ],
+ "related": [],
+ "component_package_complete": false,
+ "missing_components": [
+  {
+   "sample_id": "arb_0x09f77e8a13de9a35a7231028187e9fd5db8a2acb.sol",
+   "description": "OrderBook, PositionManager và Vault phối hợp; trạng thái short-price nằm ở Vault.",
+   "status": "requires_component_and_call_edge_review"
+  },
+  {
+   "sample_id": "arb_0x489ee077994b6658eafa855c308275ead8097c4a.sol",
+   "description": "OrderBook, PositionManager và Vault phối hợp; trạng thái short-price nằm ở Vault.",
+   "status": "requires_component_and_call_edge_review"
+  },
+  {
+   "sample_id": "arb_0x75e42e6f01baf1d6022bea862a28774a9f8a4a0c.sol",
+   "description": "OrderBook, PositionManager và Vault phối hợp; trạng thái short-price nằm ở Vault.",
+   "status": "requires_component_and_call_edge_review"
+  }
+ ],
+ "note": "Thu muc con duoc dat ten theo dia chi contract de khong tiet lo ten du an. Cac component con thieu ghi o missing_components: source chua co trong dataset.",
+ "related_contracts_status": "khong co trong dataset; xem missing_components"
+}

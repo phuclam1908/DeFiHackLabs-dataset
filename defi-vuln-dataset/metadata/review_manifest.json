@@ -1,0 +1,13 @@
+{
+  "build_receipt.json": "452f86667bb037ab93e030fa28ab24f6042a00184aa1c985ba7c995985e4cfc1",
+  "category_review.csv": "718447076a7b1e9cd7adc2b80bdf78746f647851e819810762b346003d698b8c",
+  "contracts_enriched.csv": "40a29dbcfd09b6a1a7276a3b563958b869e0ee94ac23816add92f64379fd0ef8",
+  "coverage.csv": "6ccfb02af34f6f1c781b17c13fbb933fd9a45b98b68f1078ac34d2cc82f8e088",
+  "license_inventory.csv": "4cacec8bc81523895e68418df2f1e1285953de15215fb81fae71ad4588b31ace",
+  "license_packages.csv": "e9002f27400ef42a2fac52e59798695f7f647cdbe33e78eece88fbdd11237496",
+  "manifest.json": "dacbb7f67c6a67ced932ed1d7811d4dbffef68a71d241fab698adfac05a52c2a",
+  "review_inputs.json": "4ffe8c3cbab54a5c0938f20a5438ae4f0aca184eca2a8346b952597419fa3ba8",
+  "review_queue.csv": "b42aaf3dc249a81d6eca4a3f5bdf75df7842e447e0a95d67fff43cdb885b099b",
+  "review_summary.json": "f39c4eb1bb3de7aeb8897b260acf2085db05208e38db152d56c948392897af96",
+  "source_inventory.csv": "61ca53ded8368b4de650bb443855c74a9ac00322ff9a1b25a5db225dc24a9afc"
+}

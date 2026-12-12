@@ -1,0 +1,13 @@
+{
+ "ContractName": "Staking",
+ "CompilerVersion": "v0.7.6+commit.7338295f",
+ "CompilerType": "solc-m",
+ "OptimizationUsed": "1",
+ "Runs": "200",
+ "EVMVersion": "Default",
+ "LicenseType": "MIT",
+ "Proxy": "0",
+ "ContractFileName": "Staking.sol",
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

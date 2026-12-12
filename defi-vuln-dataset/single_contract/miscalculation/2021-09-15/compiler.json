@@ -1,0 +1,12 @@
+{
+ "ContractName": "NimbusPair",
+ "CompilerVersion": "v0.8.0+commit.c7dfd78e",
+ "CompilerType": "solc",
+ "OptimizationUsed": "1",
+ "Runs": "999999",
+ "EVMVersion": "Default",
+ "LicenseType": "None",
+ "Proxy": "0",
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

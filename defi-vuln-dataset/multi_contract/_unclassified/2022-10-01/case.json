@@ -1,0 +1,36 @@
+{
+ "case_id": "case_08962dc3000eeeb9819e8ddf",
+ "project_names": [
+  "BabySwap"
+ ],
+ "incident_date": "2022-10-01",
+ "category": null,
+ "scope": "multi_contract_candidate",
+ "grouping_basis": "shared_retained_poc_path",
+ "poc": {
+  "path": "src/test/2022-10/BabySwap_exp.sol",
+  "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/def3b01fd63d10013dcb24da03d7ed64b19d199a/src/test/2022-10/BabySwap_exp.sol",
+  "sha256": "16a6366093079df0ae62e56a5fe6feab735d3fc2eec4a6a61b071107a3796a69",
+  "git_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+  "tree_observed_at": "2026-12-08 18:10:34 UTC",
+  "exploit_replayed": false
+ },
+ "notion_urls": [
+  "https://web3sec.notion.site/1c015d69d7434649bd7bdbb8898f8d6b"
+ ],
+ "contracts_in_dataset": 1,
+ "targets": [
+  "0x5c9f1a9ced41ccc5dcecda5afc317b72f1e49636"
+ ],
+ "related": [],
+ "component_package_complete": false,
+ "missing_components": [
+  {
+   "sample_id": "bsc_0x5c9f1a9ced41ccc5dcecda5afc317b72f1e49636.sol",
+   "description": "Phải kiểm BabySwapRouter; SwapMining có onlyRouter.",
+   "status": "requires_component_and_call_edge_review"
+  }
+ ],
+ "note": "Thu muc con duoc dat ten theo dia chi contract de khong tiet lo ten du an. Cac component con thieu ghi o missing_components: source chua co trong dataset.",
+ "related_contracts_status": "khong co trong dataset; xem missing_components"
+}

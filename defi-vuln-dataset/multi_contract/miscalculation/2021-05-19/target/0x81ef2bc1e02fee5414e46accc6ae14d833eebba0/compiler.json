@@ -1,0 +1,10 @@
+{
+ "CompilerVersion": "v0.6.12",
+ "CompilerType": "solc",
+ "OptimizationUsed": "1",
+ "Runs": "200",
+ "EVMVersion": "istanbul",
+ "viaIR": false,
+ "settings_source": "bundle_prior_compile_receipt",
+ "settings_note": "CompilerVersion va flag lay tu dataset_bundles_2026-12-05/*/prior_compile_report.csv; khong co config.json goc cho mau nay."
+}

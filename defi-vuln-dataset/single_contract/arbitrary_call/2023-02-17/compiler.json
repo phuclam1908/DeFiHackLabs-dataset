@@ -1,0 +1,14 @@
+{
+ "ContractName": "Dexible",
+ "CompilerVersion": "v0.8.17+commit.8df45f5f",
+ "CompilerType": "solc-j",
+ "OptimizationUsed": "1",
+ "Runs": "100",
+ "EVMVersion": "Default",
+ "Proxy": "0",
+ "ContractFileName": "contracts/dexible/Dexible.sol",
+ "viaIR": false,
+ "settings_optimizer_enabled": true,
+ "settings_optimizer_runs": 100,
+ "settings_source": "etherscan_standard_json"
+}

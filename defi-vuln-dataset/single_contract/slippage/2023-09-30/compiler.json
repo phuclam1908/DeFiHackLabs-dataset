@@ -1,0 +1,23 @@
+{
+ "ContractName": "UpgradableProxy",
+ "CompilerVersion": "v0.6.12+commit.27d51765",
+ "CompilerType": "solc",
+ "OptimizationUsed": "1",
+ "Runs": "999999",
+ "EVMVersion": "Default",
+ "LicenseType": "MIT",
+ "Proxy": "1",
+ "Implementation": "0xd01224268a0f2ff5659a14af96051701070a1211",
+ "implementation": {
+  "ContractName": "FirebirdReserveFund",
+  "CompilerVersion": "v0.6.12+commit.27d51765",
+  "CompilerType": "solc",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "EVMVersion": "Default",
+  "LicenseType": "MIT",
+  "Proxy": "0"
+ },
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}

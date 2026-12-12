@@ -1,0 +1,16 @@
+{
+ "ContractName": "AugustusV6",
+ "CompilerVersion": "v0.8.22+commit.4fc1097e",
+ "CompilerType": "solc-j",
+ "OptimizationUsed": "1",
+ "Runs": "1000000",
+ "EVMVersion": "shanghai",
+ "Proxy": "1",
+ "Implementation": "0xfc736f39579b25bdcccaac9bca34d3528b88f1be",
+ "ContractFileName": "src/AugustusV6.sol",
+ "viaIR": true,
+ "settings_optimizer_enabled": true,
+ "settings_optimizer_runs": 1000000,
+ "settings_evm_version": "shanghai",
+ "settings_source": "etherscan_standard_json"
+}

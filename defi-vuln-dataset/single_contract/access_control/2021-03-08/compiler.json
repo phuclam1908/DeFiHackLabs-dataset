@@ -1,0 +1,13 @@
+{
+ "ContractName": "DVM",
+ "CompilerVersion": "v0.6.9+commit.3e3065ac",
+ "CompilerType": "solc",
+ "OptimizationUsed": "1",
+ "Runs": "200",
+ "EVMVersion": "Default",
+ "LicenseType": "Apache-2.0",
+ "Proxy": "2",
+ "Implementation": "0x2bbd66fc4898242bdbd2583bbe1d76e8b8f71445",
+ "viaIR": false,
+ "settings_source": "etherscan_flat_fields"
+}
