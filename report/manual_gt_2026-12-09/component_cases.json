@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "status": "single_reviewer_static_supported_not_independent_approval",
+  "cases": [
+    {
+      "case_id": "case_5b8f91349a67e374e798abbb",
+      "project": "Thunder Brawl",
+      "nodes": [
+        {
+          "sample_id": "bsc_0x72e901f1bb2bfa2339326dfb90c5cec911e2ba3c.sol",
+          "contract_id": "bsc:0x72e901f1bb2bfa2339326dfb90c5cec911e2ba3c:sha256:35d5aaf1f65f461fa2dccfab856d03bb4db30a97ac3146cbe79c86b8aecce747",
+          "chain": "bsc",
+          "address": "0x72e901f1bb2bfa2339326dfb90c5cec911e2ba3c",
+          "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/reentrancy/bsc/0x72e901f1bb2bfa2339326dfb90c5cec911e2ba3c/THB_Roulette.sol",
+          "source_sha256": "35d5aaf1f65f461fa2dccfab856d03bb4db30a97ac3146cbe79c86b8aecce747",
+          "role": "reward_nft"
+        },
+        {
+          "sample_id": "bsc_0xae191ca19f0f8e21d754c6cab99107ed62b6fe53.sol",
+          "contract_id": "bsc:0xae191ca19f0f8e21d754c6cab99107ed62b6fe53:sha256:ddf18ff2c18a83a86a205f0bda82fe8405958654a3741cd3b2a3d64df856a8b0",
+          "chain": "bsc",
+          "address": "0xae191ca19f0f8e21d754c6cab99107ed62b6fe53",
+          "source_path": "dataset_bundles_2026-12-05/01_verified/contracts/reentrancy/bsc/0xae191ca19f0f8e21d754c6cab99107ed62b6fe53/House_Wallet.sol",
+          "source_sha256": "ddf18ff2c18a83a86a205f0bda82fe8405958654a3741cd3b2a3d64df856a8b0",
+          "role": "house_wallet"
+        }
+      ],
+      "edges": [
+        {
+          "from": "house_wallet",
+          "to": "reward_nft",
+          "evidence": "House_Wallet.sol sendReward241-242, called before winners deletion267"
+        },
+        {
+          "from": "reward_nft",
+          "to": "attacker_receiver_fixture",
+          "evidence": "THB_Roulette.sol _safeMint1538 invokes ERC721 receiver"
+        },
+        {
+          "from": "attacker_receiver_fixture",
+          "to": "house_wallet",
+          "evidence": "THB_exp.sol onERC721Received78-88 calls claimReward86"
+        }
+      ],
+      "receiver_fixture": {
+        "snapshot_path": "report/evidence_expansion_2026-12-06/inputs.json.gz",
+        "poc_path": "src/test/2022-09/THB_exp.sol",
+        "sha256": "2bec26f07f8c44495bb01784047157dd5a6dbc865030a2e7a77c122cfd24087b",
+        "lines": [
+          78,
+          84,
+          85,
+          86,
+          88
+        ]
+      },
+      "independent_review_completed": false,
+      "runtime_edges_replayed": false,
+      "binding_scope": "Direct protocol address literals in the retained PoC and exact explorer-source snapshots; not runtime bytecode equality."
+    }
+  ]
+}

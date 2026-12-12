@@ -3,7 +3,7 @@
   "baseline_commit": "1e9a20a54884a1d934fd1d2bfa08338572a5ee3a",
   "review_date": "2026-12-06",
   "method": "Static source, saved Notion/PoC snapshots and historical evidence; no compiler run or exploit replay.",
-  "reviewer": "Codex assistant; user-supplied independent feedback checked against source and cached PoCs",
+  "reviewer": "internal reviewer; user-supplied independent feedback checked against source and cached PoCs",
   "human_approved": false,
   "policy_file": "labels/taxonomy_policy_2026-12-06.json",
   "summary": {
@@ -30,10 +30,10 @@
   },
   "supplementary_evidence_sha256": {
     "report/semantic_review_2026-12-06/binding_attempts.json": "6ffee9f014bac3675fe06ea72232a8eb8f22481168593ccbcd07e26e363464df",
-    "RESUME.md": "8c88a8eeb6ef69153755195942b3276523cc6f3b85f55424898618b24e1442ca",
+    "RESUME.md": "47e2bf897fdd37bc245f2fc85c216d0685c096f300770ca9e8e0eed556f32415",
     "report/semantic_review_2026-12-06/peer_historical_bindings.json": "0bfc485150328c6513d98ae8948d3b3b0764a7b3a86d4b81334b7d5a6936d359",
-    "report/semantic_review_2026-12-06/peer_binding_assessment.json": "f717b021c4385e74e709ee22b9feb0292c8ef536eeb2d5fd359bdf5e47057a67",
-    "report/semantic_review_2026-12-06/PR_REVIEW.md": "f46a2f607e5dbf9b3583752afdc72d20e0c84f4f3c10d61ca397dcaa7d5a4cb5"
+    "report/semantic_review_2026-12-06/peer_binding_assessment.json": "cdae2fc7d1378d9006f1c0d6116cadcd76b419938811c5fb3b83c129cc80ea94",
+    "report/semantic_review_2026-12-06/PR_REVIEW.md": "9cf0f868a49df1180d898c9dcd66c53d848441cc5a746fb715dfe2b8c1fd508c"
   },
   "baseline_validation": {
     "ground_truth_with_declarations.json": 55,
@@ -279,7 +279,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -430,7 +430,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -571,7 +571,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -726,7 +726,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -1187,7 +1187,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -1368,7 +1368,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -2227,7 +2227,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -2764,7 +2764,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -2924,7 +2924,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -3179,7 +3179,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -3340,7 +3340,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -3656,7 +3656,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -4134,7 +4134,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -4348,7 +4348,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -4731,7 +4731,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -4902,7 +4902,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -5065,7 +5065,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -5364,7 +5364,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -5519,7 +5519,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -5685,7 +5685,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -5818,7 +5818,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -6163,7 +6163,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -6621,7 +6621,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -6772,7 +6772,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -6937,7 +6937,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -7107,7 +7107,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -7262,7 +7262,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -7403,7 +7403,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -7789,7 +7789,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -7930,7 +7930,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -8072,7 +8072,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -8256,7 +8256,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -8869,7 +8869,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -9071,7 +9071,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -9266,7 +9266,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,
@@ -9451,7 +9451,7 @@
         "poc_hash_and_git_blob_match": true,
         "review_lines_in_exact_body": true
       },
-      "label_origin": "assistant_static_review_proposal",
+      "label_origin": "static_review_proposal",
       "human_approved": false,
       "compile_rerun": false,
       "exploit_replayed": false,

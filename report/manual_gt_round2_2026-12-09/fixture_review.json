@@ -1,0 +1,4340 @@
+{
+  "method": "Token scan of saved PoC, no execution. Methods can be setup, funding, actor selection or injected assumptions; read per-case note.",
+  "cases": [
+    {
+      "n": 1,
+      "project": "GMX",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-07/gmx_exp.sol",
+      "poc_sha256": "e5e92db0258766a014848c80508e6f7e456ef558b4c00d6ed76f240ee0542c30",
+      "methods": [
+        "deal",
+        "deal_helper",
+        "startPrank"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 153,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "deal",
+          "line": 154,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "startPrank",
+          "line": 228,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "startPrank",
+          "line": 248,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "startPrank",
+          "line": 256,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "deal_helper",
+          "line": 306,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 2,
+      "project": "CitadelFinance",
+      "static_package_ready": true,
+      "poc_path": "src/test/2024-01/CitadelFinance_exp.sol",
+      "poc_sha256": "e62991399439fa99c5366132f45495ed3778a53761188c543efb13b79da4ec86",
+      "methods": [
+        "deal_helper",
+        "roll",
+        "warp"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 70,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "roll",
+          "line": 85,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "warp",
+          "line": 86,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 3,
+      "project": "Premia",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-11/Premia_exp.sol",
+      "poc_sha256": "d78f7d5cf5bf098d7e2dce395e9229cb0ed4fc330153b2a4a2212431d49a60d1",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 133,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 4,
+      "project": "GMX",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-07/gmx_exp.sol",
+      "poc_sha256": "e5e92db0258766a014848c80508e6f7e456ef558b4c00d6ed76f240ee0542c30",
+      "methods": [
+        "deal",
+        "deal_helper",
+        "startPrank"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 153,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "deal",
+          "line": 154,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "startPrank",
+          "line": 228,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "startPrank",
+          "line": 248,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "startPrank",
+          "line": 256,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "deal_helper",
+          "line": 306,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 5,
+      "project": "MixedSwapRouter",
+      "static_package_ready": true,
+      "poc_path": "src/test/2024-05/MixedSwapRouter_exp.sol",
+      "poc_sha256": "2269ea33e2814e6dc5ff60a61df8cd193030858d342670932e0f7688a861efa2",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 6,
+      "project": "Rico",
+      "static_package_ready": true,
+      "poc_path": "src/test/2024-04/Rico_exp.sol",
+      "poc_sha256": "91e171d0d885f40925edef2dd40532ec80f67aeec37f79ca59b7e1dc1cdd934e",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 7,
+      "project": "Delta Prime",
+      "static_package_ready": false,
+      "poc_path": "src/test/2024-11/DeltaPrime_exp.sol",
+      "poc_sha256": "890feb92d9d411b5050f9cf17fa78d6c601a66a9b9a473587d807884772ec223",
+      "methods": [
+        "deal"
+      ],
+      "calls": [
+        {
+          "method": "deal",
+          "line": 76,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 8,
+      "project": "GMX",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-07/gmx_exp.sol",
+      "poc_sha256": "e5e92db0258766a014848c80508e6f7e456ef558b4c00d6ed76f240ee0542c30",
+      "methods": [
+        "deal",
+        "deal_helper",
+        "startPrank"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 153,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "deal",
+          "line": 154,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "startPrank",
+          "line": 228,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "startPrank",
+          "line": 248,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "startPrank",
+          "line": 256,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "deal_helper",
+          "line": 306,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 9,
+      "project": "PredyFinance",
+      "static_package_ready": true,
+      "poc_path": "src/test/2024-05/PredyFinance_exp.sol",
+      "poc_sha256": "bdbb450f4647d99bca59f8e5dfd83e7ff5db47c084680f179bda3c5987529ade",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 10,
+      "project": "Bebop",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-08/Bebop_dex_exp.sol",
+      "poc_sha256": "cd8872895db092c2f03da16eb802199e48243598a6c25975e0387d00938f8fe1",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 11,
+      "project": "Spherax USDs",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-02/USDs_exp.sol",
+      "poc_sha256": "a917712186ac7d366d6a5a0b7a1bc1b808d8cbb20e5ce570b757ea8d94c610ea",
+      "methods": [
+        "etch",
+        "prank"
+      ],
+      "calls": [
+        {
+          "method": "prank",
+          "line": 34,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "etch",
+          "line": 42,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "prank",
+          "line": 45,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 12,
+      "project": "BeefyZapRouter",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-08/BeefyZapRouter_exp.sol",
+      "poc_sha256": "564b6b15dfef6caf72ee9c029b3ec50858c4e3e9da916a6d95de2d1d9c965969",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 13,
+      "project": "Platypusdefi",
+      "static_package_ready": true,
+      "poc_path": "src/test/2023-02/Platypus_exp.sol",
+      "poc_sha256": "75a6e4d5decc65a0b72f25c1a640007aab63afeb849a1c4f26ac9f65d6912dbc",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 14,
+      "project": "SumerMoney",
+      "static_package_ready": false,
+      "poc_path": "src/test/2024-04/SumerMoney_exp.sol",
+      "poc_sha256": "9e3e094cc75906baf604e6753fe03d99ef8a27a32a72a87cf98de2e7ea5d5f44",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 53,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 15,
+      "project": "CAROLProtocol",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-11/CAROLProtocol_exp.sol",
+      "poc_sha256": "384951104f58aa96f3bb240d531f8f4c641e18e92aaca05d62538baebf2b8e77",
+      "methods": [
+        "deal_helper",
+        "roll",
+        "warp"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 95,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "roll",
+          "line": 103,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "warp",
+          "line": 106,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 16,
+      "project": "CloberDEX",
+      "static_package_ready": true,
+      "poc_path": "src/test/2024-12/CloberDEX_exp.sol",
+      "poc_sha256": "1400dec5e6f044678d667bed02c51ceb82a4aed09e0643eaed0d99e2b34a8144",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 83,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "deal_helper",
+          "line": 84,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 17,
+      "project": "TSURU",
+      "static_package_ready": true,
+      "poc_path": "src/test/2024-05/TSURU_exp.sol",
+      "poc_sha256": "4b5c9e53b951cf5019c750de15e693e439522094809b79f3e5a3bd86c59e1481",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 18,
+      "project": "SubQuerySettings",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-04/SubQuerySettings_exp.sol",
+      "poc_sha256": "226dbd67169eb400eebc60ea0844c49d267420b9d39eb147d9d191e656bdf2ec",
+      "methods": [
+        "prank"
+      ],
+      "calls": [
+        {
+          "method": "prank",
+          "line": 102,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 19,
+      "project": "LeetSwap",
+      "static_package_ready": true,
+      "poc_path": "src/test/2023-08/Leetswap_exp.sol",
+      "poc_sha256": "adb04efd7d54852fffe0b4834ab6d0ff420987afb0f1211ed453f7ab0659877c",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 41,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 20,
+      "project": "ODOS",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-01/ODOS_exp.sol",
+      "poc_sha256": "d323862e91c280ec18756d3e166b695f72565076702cacb5fd81d064b1dcc5c0",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 21,
+      "project": "BaseBebopSettlement",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-08/BaseBebopSettlement_exp.sol",
+      "poc_sha256": "1984f28b3064a50ef433f777791bb794c39415d67e4468f943e4ed88062d3e5e",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 22,
+      "project": "LimitOrderProtocol",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-02/LimitOrderProtocol_exp.sol",
+      "poc_sha256": "a577729fbfb2680c785c31893f9ad52f87504b0a75853a51e7578becd46d7cf0",
+      "methods": [
+        "prank"
+      ],
+      "calls": [
+        {
+          "method": "prank",
+          "line": 63,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 23,
+      "project": "Bizness",
+      "static_package_ready": false,
+      "poc_path": "src/test/2024-12/Bizness_exp.sol",
+      "poc_sha256": "18fbb819c13768b8c770e212d72fb4533fee598b7c81030cfebfea32bc3e03d4",
+      "methods": [
+        "deal",
+        "prank"
+      ],
+      "calls": [
+        {
+          "method": "deal",
+          "line": 33,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "prank",
+          "line": 36,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 24,
+      "project": "XocolatlLiquidator",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-03/XocolatlLiquidator_exp.sol",
+      "poc_sha256": "ed9c31afd0e2eddc973c6154424537b241133f86e833be95136465706dddc41c",
+      "methods": [
+        "deal"
+      ],
+      "calls": [
+        {
+          "method": "deal",
+          "line": 89,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 25,
+      "project": "SubQuerySettings",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-04/SubQuerySettings_exp.sol",
+      "poc_sha256": "226dbd67169eb400eebc60ea0844c49d267420b9d39eb147d9d191e656bdf2ec",
+      "methods": [
+        "prank"
+      ],
+      "calls": [
+        {
+          "method": "prank",
+          "line": 102,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 26,
+      "project": "Sheep Token",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-02/Sheep_exp.sol",
+      "poc_sha256": "fec99f81beef49a484fb5983ec6a3888ee920f6e0c3ec64bca097d8d3759cf89",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 27,
+      "project": "GYMNetwork",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-06/Gym_2_exp.sol",
+      "poc_sha256": "7f858922b169cb505b7e6dd94e6f46f2b68dac50bf4ae128dbe479eae47da0e1",
+      "methods": [
+        "warp"
+      ],
+      "calls": [
+        {
+          "method": "warp",
+          "line": 19,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 28,
+      "project": "Pledge",
+      "static_package_ready": false,
+      "poc_path": "src/test/2024-12/Pledge_exp.sol",
+      "poc_sha256": "c7d853e0c408650361f6e7602b28f7086e343886063c92315074b293e5c34ede",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 35,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 29,
+      "project": "DominoTT",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-12/DominoTT_exp.sol",
+      "poc_sha256": "893c6e0561993fbbc3ca42cccb6eaa685d1667f6cc37f76d22941999c3513f6b",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 30,
+      "project": "BTNFT",
+      "static_package_ready": true,
+      "poc_path": "src/test/2025-04/BTNFT_exp.sol",
+      "poc_sha256": "5ab03187e8f7cd49a8673432df53990fcce6b7c1326aa4fb3c06c92e87a2886d",
+      "methods": [
+        "startPrank"
+      ],
+      "calls": [
+        {
+          "method": "startPrank",
+          "line": 31,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 31,
+      "project": "HCT",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-09/HCT_exp.sol",
+      "poc_sha256": "f1061225cbfdbc9b7da1f2fbcca6c1d88c6593559338c27960c261c7a351f737",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 32,
+      "project": "PancakeHunny",
+      "static_package_ready": true,
+      "poc_path": "src/test/2021-06/PancakeHunny_exp.sol",
+      "poc_sha256": "df166a897e20c3ca4ef213dadd1d1e36b554a981faab65a7b6c340a0454e972a",
+      "methods": [
+        "startPrank"
+      ],
+      "calls": [
+        {
+          "method": "startPrank",
+          "line": 63,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 33,
+      "project": "MidasCapital",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-01/Midas_exp.sol",
+      "poc_sha256": "92294ad3861d053fc7d6c880e0f8332a5e55408d482e54b9ccd49f124b39ab6b",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 34,
+      "project": "BankrollStack",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-06/BankrollStack_exp.sol",
+      "poc_sha256": "db47a043071486034eaf4c42e80b0e8e9ab8427732d2b919f847e642079b082f",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 35,
+      "project": "ETHFIN",
+      "static_package_ready": false,
+      "poc_path": "src/test/2024-03/ETHFIN_exp.sol",
+      "poc_sha256": "4320ab2191c130da720bfb0a998daf4af607d2bcb2f54554f4fb997c3fbd5d18",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 60,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 36,
+      "project": "BonfireSwap",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-09/BonfireSwap_exp.sol",
+      "poc_sha256": "3abe440fd3e37d6fe72fe1049ae2632d15ce30593f030d83ed91411ac18011c9",
+      "methods": [
+        "prank"
+      ],
+      "calls": [
+        {
+          "method": "prank",
+          "line": 132,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 37,
+      "project": "FDP Token",
+      "static_package_ready": true,
+      "poc_path": "src/test/2023-02/FDP_exp.sol",
+      "poc_sha256": "625568195bbf078afcf897ba5a9f75cf112f4a57ba389b94ee3a88e878fac3e3",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 38,
+      "project": "Mosca",
+      "static_package_ready": true,
+      "poc_path": "src/test/2025-01/Mosca_exp.sol",
+      "poc_sha256": "9cd71db65e02d1b1b8f7656f8024357cf3ab2758ba83e525fe6d13dde15f5647",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 40,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 39,
+      "project": "ABCCApp",
+      "static_package_ready": true,
+      "poc_path": "src/test/2025-08/ABCCApp_exp.sol",
+      "poc_sha256": "8f306068d87a0a36876e281d5f0038679aa94f2a8a686f4bf1da1650cc34f493",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 40,
+      "project": "ATMBlindBox",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-03/ATMBlindBox_exp.sol",
+      "poc_sha256": "8e77729a00d8c3e151b419c26eb4e8240e2df5b5d87ae861c60a4b1175f6f269",
+      "methods": [
+        "deal_helper",
+        "prank",
+        "roll",
+        "warp"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 65,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "roll",
+          "line": 69,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "warp",
+          "line": 70,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "prank",
+          "line": 74,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "roll",
+          "line": 85,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "warp",
+          "line": 86,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "prank",
+          "line": 95,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "prank",
+          "line": 104,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 41,
+      "project": "Grizzifi",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-08/Grizzifi_exp.sol",
+      "poc_sha256": "9a167ed731c822c4e8c92643f8f2958865239f0cdf8e93a0765d400c8aafe215",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 31,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 42,
+      "project": "SpaceGodzilla",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-07/SpaceGodzilla_exp.sol",
+      "poc_sha256": "ea602edc5bf4b7cd0df75c64f9d9945482c87e3354fbcf78b99f0d30cd088849",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 43,
+      "project": "ORB",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-09/ORB_exp.sol",
+      "poc_sha256": "7c0c15c2c7a30b540bbfced8dab75124b9ac1db6e73543bc3bf73ed2058736aa",
+      "methods": [
+        "startPrank"
+      ],
+      "calls": [
+        {
+          "method": "startPrank",
+          "line": 257,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 44,
+      "project": "RFB",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-12/RFB_exp.sol",
+      "poc_sha256": "a35a52a850dbf8b99ab19ad4839880944fb4aba96f3b11052d18d8818aeb18bf",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 45,
+      "project": "SellToken01",
+      "static_package_ready": true,
+      "poc_path": "src/test/2023-05/SELLC_exp.sol",
+      "poc_sha256": "ac97f71aab53cef90f9986a9e6d902e9d739730f32d55a865bbb1af695fdd262",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 56,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "deal_helper",
+          "line": 57,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 46,
+      "project": "Matez",
+      "static_package_ready": false,
+      "poc_path": "src/test/2024-11/Matez_exp.sol",
+      "poc_sha256": "d691a6822578932849f2014fd942173b0ff0e3eba5da4718efad2fec848bdd88",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 47,
+      "project": "HEALTH",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-10/HEALTH_exp.sol",
+      "poc_sha256": "ffb3077db642dcd872df1a19f503b5116ab4f1356863fd25ef70f7d14067e885",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 48,
+      "project": "RL Token",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-10/RL_exp.sol",
+      "poc_sha256": "12e7f7e95046e55a04492ff10b0aa4c3939fba311a27a686995138e5dc7aaa4d",
+      "methods": [
+        "warp"
+      ],
+      "calls": [
+        {
+          "method": "warp",
+          "line": 65,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 49,
+      "project": "MRP",
+      "static_package_ready": true,
+      "poc_path": "src/test/2024-07/MRP_exp.sol",
+      "poc_sha256": "9659fa096333e9c3ba11e2257f938a808d164b42079d479c04cbef5160aa118e",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 50,
+      "project": "YDT",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-05/YDTtoken_exp.sol",
+      "poc_sha256": "13c9d6194b0bba8dbcc5d11a66a6670eee1093ff04b5e0a8604088f15ce3f713",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 51,
+      "project": "JPulsepot",
+      "static_package_ready": true,
+      "poc_path": "src/test/2025-01/JPulsepot_exp.sol",
+      "poc_sha256": "b4d4354de23ea53a04ed4346a4d5cb373593e5e48b3c4a16f33e0b7b3b413ffb",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 52,
+      "project": "MulticallWithETH",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-07/MulticallWithETH_exp.sol",
+      "poc_sha256": "2cc992866731ad481d9d7e1812ea97556e8d1e24c581c0fc15a79183a978a906",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 53,
+      "project": "SQTokenStaking",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-05/SQTokenStaking_exp.sol",
+      "poc_sha256": "cb63e4ef2f145502d13ff26894d690f794fe2450ce3c741b7c4ac5008dfa7f32",
+      "methods": [
+        "etch",
+        "prank",
+        "setNonce"
+      ],
+      "calls": [
+        {
+          "method": "etch",
+          "line": 32,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "setNonce",
+          "line": 44,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "prank",
+          "line": 54,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 54,
+      "project": "TIPMine",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-10/TIPMine_exp.sol",
+      "poc_sha256": "ae50e9adcd56277bc14a5b9982d120c67777b1a89e41064d4060abd8da4d158c",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 137,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 55,
+      "project": "Lifeprotocol",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-04/Lifeprotocol_exp.sol",
+      "poc_sha256": "a8b6ee30aa04031b20c736354d69ee1ccbadeb81ed0ef6e899c370a984e33120",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 56,
+      "project": "bitdog",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-04/bitdog_exp.sol",
+      "poc_sha256": "f945f50f597dda2431eee63b7d00ff3b462d9309b84dac33171b8ecf749888dc",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 57,
+      "project": "MBC",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-11/MBC_ZZSH_exp.sol",
+      "poc_sha256": "6080b5b6c578786848e7694c8582f67420c817394c611fd1f3785c311660f1d8",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 58,
+      "project": "Will",
+      "static_package_ready": true,
+      "poc_path": "src/test/2024-06/Will_exp.sol",
+      "poc_sha256": "47dcd1845ea7a360a13abc5c6fc4777d1f43456b75c087cd207e700afdf2210c",
+      "methods": [
+        "deal_helper",
+        "warp"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 34,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "warp",
+          "line": 48,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 59,
+      "project": "NeverFall",
+      "static_package_ready": true,
+      "poc_path": "src/test/2023-05/NeverFall_exp.sol",
+      "poc_sha256": "333661ea0e2825e24d702cc582f099f988f1e62eba0fa18bb3bf7490bf8849c9",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 60,
+      "project": "TokenVault",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-06/TokenVault_exp.sol",
+      "poc_sha256": "3cca3ae72127ba037445737b0b280d1858a5705a8648eab960a72a9e539a7839",
+      "methods": [
+        "roll",
+        "warp"
+      ],
+      "calls": [
+        {
+          "method": "roll",
+          "line": 59,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "warp",
+          "line": 60,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 61,
+      "project": "BabySwap",
+      "static_package_ready": false,
+      "poc_path": "src/test/2022-10/BabySwap_exp.sol",
+      "poc_sha256": "16a6366093079df0ae62e56a5fe6feab735d3fc2eec4a6a61b071107a3796a69",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 62,
+      "project": "DualPools",
+      "static_package_ready": false,
+      "poc_path": "src/test/2024-02/DualPools_exp.sol",
+      "poc_sha256": "3dd21370b32ab20bc0d6ee7ab84264428f64598b1db9865c89ecba6498409d47",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 63,
+      "project": "Qixi",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-08/Qixi_exp.sol",
+      "poc_sha256": "b71792bd1298439389e4f0332381be4e618606503adc983e3a09f3e2c5c6f978",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 64,
+      "project": "WaleCoin",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-06/WaleCoin_exp.sol",
+      "poc_sha256": "495f5347eb357d61ee2db7f2cb0d4b13ae0705c68cbdb1d33f904cd815de4b1a",
+      "methods": [
+        "prank"
+      ],
+      "calls": [
+        {
+          "method": "prank",
+          "line": 68,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 65,
+      "project": "LPMine",
+      "static_package_ready": true,
+      "poc_path": "src/test/2025-01/LPMine_exp.sol",
+      "poc_sha256": "6f19b1e490b8bc05355e6a87a8dcac94f02d0a344eb6ed429111d2711a7df796",
+      "methods": [
+        "deal_helper",
+        "warp"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 36,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "deal_helper",
+          "line": 37,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "warp",
+          "line": 56,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 66,
+      "project": "BYToken",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-06/BYToken_exp.sol",
+      "poc_sha256": "1eb898204ba0d2a22bdf3b2b92384c365f52fd5f33d9724bf47e5365a0a86dcf",
+      "methods": [
+        "deal_helper",
+        "warp"
+      ],
+      "calls": [
+        {
+          "method": "warp",
+          "line": 48,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "deal_helper",
+          "line": 59,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 67,
+      "project": "AurumNodePool (AUR)",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-11/AUR_exp.sol",
+      "poc_sha256": "07f4e4e524f8368068ad3e06afc379b9c440e9508e528a59ae7f12967006efad",
+      "methods": [
+        "deal",
+        "roll",
+        "warp"
+      ],
+      "calls": [
+        {
+          "method": "deal",
+          "line": 49,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "roll",
+          "line": 65,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "warp",
+          "line": 66,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 68,
+      "project": "RedKeysCoin",
+      "static_package_ready": true,
+      "poc_path": "src/test/2024-05/RedKeysCoin_exp.sol",
+      "poc_sha256": "31dd0a7a07d250b43833561af68bebf8e1bdb98e46375cbe48d3397f3484d5bc",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 42,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 69,
+      "project": "Thunder Brawl",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-09/THB_exp.sol",
+      "poc_sha256": "2bec26f07f8c44495bb01784047157dd5a6dbc865030a2e7a77c122cfd24087b",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 70,
+      "project": "SinstakeZombie",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-06/SinstakeZombie_exp.sol",
+      "poc_sha256": "88f61048b233904f774162bde7740bd535629ffe4a81fe99d778156edc880275",
+      "methods": [
+        "roll",
+        "warp"
+      ],
+      "calls": [
+        {
+          "method": "roll",
+          "line": 69,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "warp",
+          "line": 70,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 71,
+      "project": "BetaPresale",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-05/BetaPresale_exp.sol",
+      "poc_sha256": "f2b26c74f3aee6b96849d5f8f30d5d0826c95554e240583ca57350855c9e64ed",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 72,
+      "project": "BurgerSwap",
+      "static_package_ready": false,
+      "poc_path": "src/test/2021-05/BurgerSwap_exp.sol",
+      "poc_sha256": "49e19e7f6d6dbc5624447ea1ecf0d7c690f7cc26d38d4957153519b552006492",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 73,
+      "project": "OpenLeverage",
+      "static_package_ready": true,
+      "poc_path": "src/test/2023-10/OpenLeverage_exp.sol",
+      "poc_sha256": "adfc6b6b0df43d03fe06abc888cc94242c1937d500efb4c109e00ab6a8ddbd2c",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 58,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 74,
+      "project": "FFIST",
+      "static_package_ready": true,
+      "poc_path": "src/test/2023-07/FFIST_exp.sol",
+      "poc_sha256": "19e4ade56729c83eb344482a519db09c878898bbfd6dd5f57d0bfcb99559fe1f",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 40,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 75,
+      "project": "Chainge",
+      "static_package_ready": false,
+      "poc_path": "src/test/2024-04/ChaingeFinance_exp.sol",
+      "poc_sha256": "0276d3c66b4a9e89bf6448b7032dc5b89491d5c695ec43b9fe9e6f2c25fe1153",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 76,
+      "project": "PancakeBunny",
+      "static_package_ready": false,
+      "poc_path": "src/test/2021-05/PancakeBunny_exp.sol",
+      "poc_sha256": "17527a36b6a4efc3128073faf89fc83d4b6bf377e23fd6be58df837559d4f51e",
+      "methods": [
+        "prank",
+        "roll",
+        "warp"
+      ],
+      "calls": [
+        {
+          "method": "warp",
+          "line": 83,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "roll",
+          "line": 84,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "prank",
+          "line": 87,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 77,
+      "project": "CS Token",
+      "static_package_ready": true,
+      "poc_path": "src/test/2023-05/CS_exp.sol",
+      "poc_sha256": "d8a40ab393db2af88911d5a8fcf0a223b69ed9ef426b9e22f6d3557d24a83857",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 78,
+      "project": "Poolz",
+      "static_package_ready": true,
+      "poc_path": "src/test/2023-03/poolz_exp.sol",
+      "poc_sha256": "c68a388183a0080db9e53a67b5eaf01708cc9157e33780c30034aff07b591eeb",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 79,
+      "project": "TokenHolder",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-10/TokenHolder_exp.sol",
+      "poc_sha256": "1b32369ba4da9c6e8eaa0554462b463c000e1d4cf24e834fb259b1abab0845ae",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 80,
+      "project": "WaleCoin",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-06/WaleCoin_exp.sol",
+      "poc_sha256": "495f5347eb357d61ee2db7f2cb0d4b13ae0705c68cbdb1d33f904cd815de4b1a",
+      "methods": [
+        "prank"
+      ],
+      "calls": [
+        {
+          "method": "prank",
+          "line": 68,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 81,
+      "project": "LegendaryMoneyMonNft",
+      "static_package_ready": true,
+      "poc_path": "src/test/2026-05/LegendaryMoneyMonNft_exp.sol",
+      "poc_sha256": "33fb54ba0ab44f5d5d540e4e57053a2792ae813ef1ea3a0533b108890c295892",
+      "methods": [
+        "startPrank"
+      ],
+      "calls": [
+        {
+          "method": "startPrank",
+          "line": 105,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 82,
+      "project": "AlpsCon",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-10/AlpsCon_exp.sol",
+      "poc_sha256": "cf8a8c6d9adccd4db7b0852de67c02c10a33c8e5bcb4a53c9bffc12c31e243bb",
+      "methods": [
+        "prank"
+      ],
+      "calls": [
+        {
+          "method": "prank",
+          "line": 172,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 83,
+      "project": "Uranium",
+      "static_package_ready": true,
+      "poc_path": "src/test/2021-04/Uranium_exp.sol",
+      "poc_sha256": "d3c7d96485eafc8aaf71397dae163bd31cac7866e5c6b11aa14ec7a255b11963",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 84,
+      "project": "Paraluni",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-03/Paraluni_exp.sol",
+      "poc_sha256": "436779daaf731fc41f9063d45d99c390dd648e2e0b62942185c1ba3024bddaa0",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 85,
+      "project": "ATM",
+      "static_package_ready": true,
+      "poc_path": "src/test/2024-04/ATM_exp.sol",
+      "poc_sha256": "3e3556831795db22a69f424b9dbbcffb2b95c7e25de5b9d5f115767e5948a9ce",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 28,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 86,
+      "project": "NGFS",
+      "static_package_ready": true,
+      "poc_path": "src/test/2024-04/NGFS_exp.sol",
+      "poc_sha256": "46473e7937c4c4ab781b202bf0ea18f940197b9f5b639cc643b07267992aa980",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 87,
+      "project": "DYNA",
+      "static_package_ready": true,
+      "poc_path": "src/test/2023-02/DYNA_exp.sol",
+      "poc_sha256": "975825a075331b43900a0b17383b2d7b73b7f871258f8c220acdb467f120ed79",
+      "methods": [
+        "deal_helper",
+        "startPrank",
+        "warp"
+      ],
+      "calls": [
+        {
+          "method": "startPrank",
+          "line": 83,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "warp",
+          "line": 88,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "deal_helper",
+          "line": 98,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "startPrank",
+          "line": 121,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 88,
+      "project": "DCFToken",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-03/DCFToken_exp.sol",
+      "poc_sha256": "c60778c70968bcd8334217f40a987140f9ddad216a433cf381e7913cfa87c4e6",
+      "methods": [
+        "startPrank"
+      ],
+      "calls": [
+        {
+          "method": "startPrank",
+          "line": 34,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 89,
+      "project": "LW",
+      "static_package_ready": true,
+      "poc_path": "src/test/2024-07/LW_exp.sol",
+      "poc_sha256": "ebc2ce38a396fa336d2f28f2881b514945ab15ee37cfe03064b791c6e17b9e4d",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 22,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 90,
+      "project": "SquidMulticallAllowanceDrain",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-04/SquidMulticallAllowanceDrain_exp.sol",
+      "poc_sha256": "9cb4bf4af7a472b65679d40cb5abda690966bf1ffde4bee7a1a8997bdb205210",
+      "methods": [
+        "prank"
+      ],
+      "calls": [
+        {
+          "method": "prank",
+          "line": 85,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 91,
+      "project": "BankrollNetwork",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-06/BankrollNetwork_exp.sol",
+      "poc_sha256": "e8000c8f3cdcb811c929e0b45afbc2376a5a3a5b763136f42e22527391cac590",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 92,
+      "project": "Thunder Brawl",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-09/THB_exp.sol",
+      "poc_sha256": "2bec26f07f8c44495bb01784047157dd5a6dbc865030a2e7a77c122cfd24087b",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 93,
+      "project": "ULME",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-10/ULME_exp.sol",
+      "poc_sha256": "e6e7699f62609c6563873926a0761a43671bb3cdc99a2ce63a6d91e36d5c0277",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 94,
+      "project": "TENDRIL",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-11/TENDRIL_exp.sol",
+      "poc_sha256": "90e157050773abb5c9ce5d350d46b32b46030b9a128560e103fcf2b14d285a06",
+      "methods": [
+        "prank"
+      ],
+      "calls": [
+        {
+          "method": "prank",
+          "line": 185,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 95,
+      "project": "Utopia",
+      "static_package_ready": true,
+      "poc_path": "src/test/2023-07/Utopia_exp.sol",
+      "poc_sha256": "c2aec66884e956a79a6fed0be1f811b5b0cfcd4ae77d1ed376fc35de3c30cf6d",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 40,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 96,
+      "project": "DDCoin",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-06/DDCoin_exp.sol",
+      "poc_sha256": "439ee19647366c2432099246aecd0dc421bba5602ed9b549d467a699f735c396",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 76,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 97,
+      "project": "DPC",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-09/DPC_exp.sol",
+      "poc_sha256": "78cdd633afacee3f7fd347010c83827d3399ed7c835ed14c7251af13dbe00f66",
+      "methods": [
+        "warp"
+      ],
+      "calls": [
+        {
+          "method": "warp",
+          "line": 54,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 98,
+      "project": "NewFi",
+      "static_package_ready": true,
+      "poc_path": "src/test/2023-07/NewFi_exp.sol",
+      "poc_sha256": "ec8fa568b960bcc61a628d7e224efadd2235548a96b3c6857e937fa10d8ec336",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 99,
+      "project": "BurgerSwap",
+      "static_package_ready": false,
+      "poc_path": "src/test/2021-05/BurgerSwap_exp.sol",
+      "poc_sha256": "49e19e7f6d6dbc5624447ea1ecf0d7c690f7cc26d38d4957153519b552006492",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 100,
+      "project": "YSDAO",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-05/YSDAO_exp.sol",
+      "poc_sha256": "c96a1793fdcc2c497ebbb83af108b73662ed46679c1b5a9b753634536a452e5f",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 101,
+      "project": "Ak1111",
+      "static_package_ready": false,
+      "poc_path": "src/test/2024-11/Ak1111_exp.sol",
+      "poc_sha256": "3e36994496bd91136a6553dd2115dd71f2dc7dddff554e8fd74c32310c3c62b0",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 102,
+      "project": "VTF Token",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-10/VTF_exp.sol",
+      "poc_sha256": "406d6da4ec2634e61e566f967bb899dd6f291143100bffa3fa7d849edc79ef13",
+      "methods": [
+        "warp"
+      ],
+      "calls": [
+        {
+          "method": "warp",
+          "line": 63,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 103,
+      "project": "BabyDogeCoin02",
+      "static_package_ready": true,
+      "poc_path": "src/test/2023-06/BabyDogeCoin02_exp.sol",
+      "poc_sha256": "602aaabbb933e909b4b0fbce89030ddc1c77fd8ed3234a6d4b1d3e52b751f3e4",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 105,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 104,
+      "project": "Carrot",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-10/Carrot_exp.sol",
+      "poc_sha256": "e80c60e08c1ef8d2f72f89b838374e5fe7c2628c13476467f10e10956855e73d",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 105,
+      "project": "SQUID",
+      "static_package_ready": false,
+      "poc_path": "src/test/2024-04/SQUID_exp.sol",
+      "poc_sha256": "8f928f3c9cb5697713f14e2e942ee788fb1850a61df1668a2fbcb7a3ab8ed021",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 106,
+      "project": "BIGFI",
+      "static_package_ready": true,
+      "poc_path": "src/test/2023-03/BIGFI_exp.sol",
+      "poc_sha256": "f6771c07ccd3f6e02ef2bfffdd3308a850dafd329dd4c1c0fdcf01d4cb4ce451",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 107,
+      "project": "EST Token",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-03/EST_exp.sol",
+      "poc_sha256": "27ed52814b7f66cd2be36691a8f419658faf5de5b00a4ed5ca6fdedb4b7d9a11",
+      "methods": [
+        "startPrank"
+      ],
+      "calls": [
+        {
+          "method": "startPrank",
+          "line": 89,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "startPrank",
+          "line": 93,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 108,
+      "project": "wKeyDao",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-03/wKeyDAO_exp.sol",
+      "poc_sha256": "a57e27c90817272ba51523d9ccb3a38b1b7b8327b0a247060780573b8d4cf0ae",
+      "methods": [
+        "startPrank"
+      ],
+      "calls": [
+        {
+          "method": "startPrank",
+          "line": 34,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 109,
+      "project": "Rikkei Finance",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-04/Rikkei_exp.sol",
+      "poc_sha256": "b7b10d175753b0d835dcb63febd804534846ca6b6b980b08f8f768034fcb5465",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 110,
+      "project": "ARK",
+      "static_package_ready": true,
+      "poc_path": "src/test/2024-03/ARK_exp.sol",
+      "poc_sha256": "660e05babc2a26273bec149443b73842f5bc626f8486314d1c7d169e1a492b62",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 26,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "deal_helper",
+          "line": 27,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 111,
+      "project": "EHX",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-11/EHX_exp.sol",
+      "poc_sha256": "b401518df388d8fa1c54c46eee21ae9daddeb5debfa39ac042b0a13dc12afc47",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 112,
+      "project": "XSURGE",
+      "static_package_ready": true,
+      "poc_path": "src/test/2021-08/XSURGE_exp.sol",
+      "poc_sha256": "a7e672ca271e642744ef901fe5c4a92000b650888665522d22bdcb0ba8ab44fe",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 113,
+      "project": "GDC",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-09/GDC_exp.sol",
+      "poc_sha256": "d3b2e482e0adc0d99ae5fb98d51d9d129319ab2538cb373c836619b0bb4a2659",
+      "methods": [
+        "startPrank"
+      ],
+      "calls": [
+        {
+          "method": "startPrank",
+          "line": 308,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 114,
+      "project": "Ragnarok Online Invasion",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-09/ROI_exp.sol",
+      "poc_sha256": "bfa324da015c15ca276d06f82d2fa47d742d330f25c37698786cb484896dc235",
+      "methods": [
+        "deal"
+      ],
+      "calls": [
+        {
+          "method": "deal",
+          "line": 30,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 115,
+      "project": "Binemon",
+      "static_package_ready": true,
+      "poc_path": "src/test/2024-03/Binemon_exp.sol",
+      "poc_sha256": "67854cb456bf40e37ad3f94e5049eab310c3e3858a96f6742e86dc8c9dc43f49",
+      "methods": [
+        "deal_helper",
+        "startPrank"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 36,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "deal_helper",
+          "line": 37,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "startPrank",
+          "line": 45,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 116,
+      "project": "Zeed Finance",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-04/Zeed_exp.sol",
+      "poc_sha256": "73d4fc78a7ff07aa9de851073c7e07ebdd73d4f931a97bfe06cf09472b1573a4",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 117,
+      "project": "FIL314",
+      "static_package_ready": false,
+      "poc_path": "src/test/2024-04/FIL314_exp.sol",
+      "poc_sha256": "c15c5a174bd5b983a5d62217f937fd325a92f30c8aa00143da8817cdb46a8eaf",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 118,
+      "project": "Gangsterfinance",
+      "static_package_ready": true,
+      "poc_path": "src/test/2025-06/Gangsterfinance_exp.sol",
+      "poc_sha256": "9bc0abec1cca879c43933e1bcea14250fec30214341755f90aaff5c760a85a23",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 119,
+      "project": "HPAY",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-10/HPAY_exp.sol",
+      "poc_sha256": "d71de3729f259359ad4c6fd1eea9ff63641c476f781e777d37fe2bc2f83d1a7b",
+      "methods": [
+        "roll"
+      ],
+      "calls": [
+        {
+          "method": "roll",
+          "line": 75,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 120,
+      "project": "H2O",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-03/H2O_exp.sol",
+      "poc_sha256": "b278332219ba261a3fe0b0bb70c300f4d0c8ced6bfacf469a91228e462248dd5",
+      "methods": [
+        "deal_helper",
+        "startPrank",
+        "warp"
+      ],
+      "calls": [
+        {
+          "method": "startPrank",
+          "line": 33,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "deal_helper",
+          "line": 37,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "warp",
+          "line": 64,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 121,
+      "project": "SafeMoon",
+      "static_package_ready": true,
+      "poc_path": "src/test/2023-03/safeMoon_exp.sol",
+      "poc_sha256": "0aa30c52a964fa9c01de0ff0e15a49aae0faab8b6cb5ae27c49441ed735f2ed0",
+      "methods": [
+        "rollFork"
+      ],
+      "calls": [
+        {
+          "method": "rollFork",
+          "line": 81,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "rollFork",
+          "line": 95,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 122,
+      "project": "DxSale",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-05/DxSale_exp.sol",
+      "poc_sha256": "c755eed6f3015e6c3ee0eb51d2cdbdfb0875ebbdfb74392ad52a2139395de66c",
+      "methods": [
+        "startPrank"
+      ],
+      "calls": [
+        {
+          "method": "startPrank",
+          "line": 58,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 123,
+      "project": "PancakeBunny",
+      "static_package_ready": false,
+      "poc_path": "src/test/2021-05/PancakeBunny_exp.sol",
+      "poc_sha256": "17527a36b6a4efc3128073faf89fc83d4b6bf377e23fd6be58df837559d4f51e",
+      "methods": [
+        "prank",
+        "roll",
+        "warp"
+      ],
+      "calls": [
+        {
+          "method": "warp",
+          "line": 83,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "roll",
+          "line": 84,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "prank",
+          "line": 87,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 124,
+      "project": "Joe Agent",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-05/JoeAgent_exp.sol",
+      "poc_sha256": "c1d7aa7f811f691dc881731f4d2e041a3729d2ea61a1ee23309125fc752f5714",
+      "methods": [
+        "deal",
+        "prank",
+        "roll",
+        "warp"
+      ],
+      "calls": [
+        {
+          "method": "deal",
+          "line": 89,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "prank",
+          "line": 93,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "warp",
+          "line": 103,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "roll",
+          "line": 104,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "prank",
+          "line": 110,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 125,
+      "project": "MetaDragon",
+      "static_package_ready": true,
+      "poc_path": "src/test/2024-05/MetaDragon_exp.sol",
+      "poc_sha256": "29e1e34216f613dc32a8ae58b749e5a863e01436426062fbefbb2c5bf416e1e6",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 126,
+      "project": "MidasCapitalXYZ",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-06/MidasCapitalXYZ_exp.sol",
+      "poc_sha256": "ead75e70ac1ce3d025d659e94a7e496b5a3dba58e04f2184459ce2d5aef0e702",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 66,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "deal_helper",
+          "line": 67,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 127,
+      "project": "XSDWETHpool",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-09/XSDWETHpool_exp.sol",
+      "poc_sha256": "ebbf1e5555f88dc60fe47c340d04c1805ba3ad514383f60535651739f2c8a37d",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 82,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 128,
+      "project": "SATX",
+      "static_package_ready": true,
+      "poc_path": "src/test/2024-04/SATX_exp.sol",
+      "poc_sha256": "e008fd57970a2cd7f05e747cee9f5a5d27fb634eaafbbd6c5bfd320ce2f1d8ff",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 38,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 129,
+      "project": "Paraswap",
+      "static_package_ready": false,
+      "poc_path": "src/test/2024-03/Paraswap_exp.sol",
+      "poc_sha256": "0f5dbc7ff3383838a688fc9c481a59a8aed3c7854d5243758f49ddaa211c63d3",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 130,
+      "project": "AAVERepayAdapter",
+      "static_package_ready": true,
+      "poc_path": "src/test/2024-08/AAVE_Repay_Adapter.sol",
+      "poc_sha256": "7cc08bd3a5fa4345bbaeda3d5d02637f4aa0a330959daeb99fec4972abd5e7b7",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 131,
+      "project": "SushiSwap",
+      "static_package_ready": true,
+      "poc_path": "src/test/2023-04/Sushi_Router_exp.sol",
+      "poc_sha256": "5af111ede804de2f82cd22d09b9ebcda58d9b5d1245a53ca40002b5f9e999217",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 132,
+      "project": "Barley Finance",
+      "static_package_ready": true,
+      "poc_path": "src/test/2024-01/BarleyFinance_exp.sol",
+      "poc_sha256": "58373d2ea4e828b03b6f16cfe08c473c59e6d96ef9e7c7d9cbb91c32e0faafee",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 61,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 133,
+      "project": "DODO",
+      "static_package_ready": true,
+      "poc_path": "src/test/2021-03/dodo_flashloan_exp.sol",
+      "poc_sha256": "124bf22a388fb6d45ac3628a2dd7dc22f1e7980ee722662a3282347d65f6d49a",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 134,
+      "project": "ZeroExSettler",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-03/ZeroExSettler_exp.sol",
+      "poc_sha256": "8062894f21f36947462610aabf0445cda1e9ec1fca9c041d2a626822849fde3f",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 135,
+      "project": "ZkLinkNova",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-10/ZkLinkNovaBridge_exp.sol",
+      "poc_sha256": "044b721a3d22e756aa4ac89cd4a33c241df6f4e48b93edd67b21f3d423e36c06",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 136,
+      "project": "New Market Trading",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-05/NewMarketTrading_exp.sol",
+      "poc_sha256": "8a255c5e00b2f4d36a9babf6b2f7d64a391dcaf0751686fadc34bb637a36ee04",
+      "methods": [
+        "prank"
+      ],
+      "calls": [
+        {
+          "method": "prank",
+          "line": 187,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 137,
+      "project": "BalancerV1BPool",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-08/BalancerV1BPool_exp.sol",
+      "poc_sha256": "d02f8e9381baf03601f2131053bdba1bc3d433d1e72865c81dc93c4a58836afa",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 187,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "deal_helper",
+          "line": 188,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 138,
+      "project": "Revest Finance",
+      "static_package_ready": false,
+      "poc_path": "src/test/2022-03/Revest_exp.sol",
+      "poc_sha256": "46b9e755db3871c6cbf2e2bbcaf4c47ac9170ccbc6ffc52dc548379195e141ea",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 139,
+      "project": "SWAPPStaking",
+      "static_package_ready": true,
+      "poc_path": "src/test/2025-07/SWAPPStaking_exp.sol",
+      "poc_sha256": "ee83ddee943b50ad76566a0779c2b3feec13e49b102e7eb143b01ae37df4a1b7",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 140,
+      "project": "DEPUSDT_LEVUSDC",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-06/DEPUSDT_LEVUSDC_exp.sol",
+      "poc_sha256": "88e7e01d05ef03514753474c64c9a214cc3aa042d29af9fcc1bbe4f65b29db86",
+      "methods": [
+        "roll"
+      ],
+      "calls": [
+        {
+          "method": "roll",
+          "line": 48,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 141,
+      "project": "USM",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-08/USM_exp.sol",
+      "poc_sha256": "c2ba4965fb96afbb92772fdd40e0093d07a1e4b3767b954a0f8a00671d6130ae",
+      "methods": [
+        "deal"
+      ],
+      "calls": [
+        {
+          "method": "deal",
+          "line": 82,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 142,
+      "project": "FILX DN404",
+      "static_package_ready": true,
+      "poc_path": "src/test/2024-02/DN404_exp.sol",
+      "poc_sha256": "4bda2dd111204c71cb44b696d6b7a1a5b68bb2cb85ea4cd6237010135ad3baaf",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 143,
+      "project": "Rubic",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-12/Rubic_exp.sol",
+      "poc_sha256": "2d185816a38a1f511df3473493325a744c3d90cdc553eb96253ba1b2532c3385",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 144,
+      "project": "Rubic",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-12/Rubic_exp.sol",
+      "poc_sha256": "2d185816a38a1f511df3473493325a744c3d90cdc553eb96253ba1b2532c3385",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 145,
+      "project": "Dexible",
+      "static_package_ready": true,
+      "poc_path": "src/test/2023-02/Dexible_exp.sol",
+      "poc_sha256": "a03d546e9b624a284569a9e4d6408d8cb5d9ab391926d8ee708504d0ef599a0e",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 58,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 146,
+      "project": "BBT Token",
+      "static_package_ready": true,
+      "poc_path": "src/test/2024-03/BBT_exp.sol",
+      "poc_sha256": "f01db2ce9c09f042c8d34cdad70d35dcdf423de4e94259a6119ec68268781983",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 147,
+      "project": "XBridge",
+      "static_package_ready": true,
+      "poc_path": "src/test/2024-04/XBridge_exp.sol",
+      "poc_sha256": "3061e72a365cabccc8b6ef479e71bf106b93fece9ca02649c0e5418ec9579389",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 40,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 148,
+      "project": "N00d Token",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-10/N00d_exp.sol",
+      "poc_sha256": "1cc00da76422804e8ac6c865f196fea1cf1cc60ed9d1bd02e34ccbec8c6d90d1",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 149,
+      "project": "UPS",
+      "static_package_ready": true,
+      "poc_path": "src/test/2023-01/Upswing_exp.sol",
+      "poc_sha256": "7090fd9c69573560bb4fb3a8939f29c9d6bae5e43cde083fc72aa48ddb33a4f0",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 40,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 150,
+      "project": "LQDX",
+      "static_package_ready": true,
+      "poc_path": "src/test/2024-01/LQDX_alert_exp.sol",
+      "poc_sha256": "13433be766e89bb44c29c331c1508fd0bfdb5417a7ac988ab3f9d52f3ae5669e",
+      "methods": [
+        "deal",
+        "deal_helper",
+        "prank",
+        "startPrank"
+      ],
+      "calls": [
+        {
+          "method": "deal",
+          "line": 73,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "deal",
+          "line": 74,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "deal_helper",
+          "line": 75,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "prank",
+          "line": 77,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "startPrank",
+          "line": 83,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Synthetic victim balance/approval; alert/demo. LP/refund về victim; chưa chứng minh historical drain."
+    },
+    {
+      "n": 151,
+      "project": "Conic Finance 02",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-07/Conic02_exp.sol",
+      "poc_sha256": "cabff016f1959a777cb27cc3fd061d744ed905185d55e41eec4ab401101e2c2a",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 152,
+      "project": "Uerii",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-10/Uerii_exp.sol",
+      "poc_sha256": "fc2b2832931f23d1e4a67c2b73525b8d08c42b2d19c002a9b253651d298e2b50",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 153,
+      "project": "Orion Protocol",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-02/Orion_exp.sol",
+      "poc_sha256": "4a140cf34f463f0fff93dbcc21c2e980393c41af203323887e025d4e2763ab6b",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 62,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "deal_helper",
+          "line": 63,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 154,
+      "project": "BmiZapper",
+      "static_package_ready": false,
+      "poc_path": "src/test/2024-01/Bmizapper_exp.sol",
+      "poc_sha256": "a950bb4b747fa5cb6557f067602e9c7655d676ed14a281e0956fa48d618a596b",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 155,
+      "project": "Sturdy Finance",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-06/Sturdy_exp.sol",
+      "poc_sha256": "f14e57c68f3693f7cb367839fe60c60be703bc7dfec09f4fbe74f23f20efe82b",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 126,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 156,
+      "project": "GoodDollar",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-12/GoodDollar_exp.sol",
+      "poc_sha256": "2ddcd07ca2e68e35b77917276938b2a28a9203045951d3050ecdb310b0efacba",
+      "methods": [
+        "deal_helper",
+        "prank"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 66,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "prank",
+          "line": 129,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 157,
+      "project": "TIME",
+      "static_package_ready": true,
+      "poc_path": "src/test/2023-12/TIME_exp.sol",
+      "poc_sha256": "0dae8f6658c623d763bf4924b3d30adca4782ff4788df3592fe147683f798657",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 58,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 158,
+      "project": "SizeFlashLoanLooping",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-08/SizeFlashLoanLooping_exp.sol",
+      "poc_sha256": "f3d1dbdcaea198ed7e18e0b364390c120226b696d7cf5dd923bd4f3a43e27726",
+      "methods": [
+        "deal"
+      ],
+      "calls": [
+        {
+          "method": "deal",
+          "line": 89,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 159,
+      "project": "RnsPay",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-03/RnsPay_exp.sol",
+      "poc_sha256": "b214eaf0182a39d6b65652486e1f6bb46e78e7d2155785258564bb3064eb0dbb",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 160,
+      "project": "Burner",
+      "static_package_ready": true,
+      "poc_path": "src/test/2024-05/Burner_exp.sol",
+      "poc_sha256": "d39b5d0020edc54e745ee7c6f4b2f728fea3652d44dc537fb03cf42c959a9317",
+      "methods": [
+        "deal"
+      ],
+      "calls": [
+        {
+          "method": "deal",
+          "line": 29,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "deal",
+          "line": 33,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 161,
+      "project": "Audius",
+      "static_package_ready": false,
+      "poc_path": "src/test/2022-07/Audius_exp.sol",
+      "poc_sha256": "013293e3055b0e8798f71e8b28b5be0a6866845b464b7a1b6d742a5916d553fc",
+      "methods": [
+        "roll"
+      ],
+      "calls": [
+        {
+          "method": "roll",
+          "line": 160,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "roll",
+          "line": 165,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 162,
+      "project": "Omni NFT",
+      "static_package_ready": false,
+      "poc_path": "src/test/2022-07/Omni_exp.sol",
+      "poc_sha256": "575523e5b082d7b7ebf77d887a8f30842de090019a13c225d3fc5de77989c05d",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 163,
+      "project": "sBOLD",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-11/sBOLD_exp.sol",
+      "poc_sha256": "30adb152e3952da8bac8f16679a55f1ae36b11e2956ba9e667d8a943eeaab967",
+      "methods": [
+        "deal",
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal",
+          "line": 178,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "deal_helper",
+          "line": 241,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 164,
+      "project": "Omni NFT",
+      "static_package_ready": false,
+      "poc_path": "src/test/2022-07/Omni_exp.sol",
+      "poc_sha256": "575523e5b082d7b7ebf77d887a8f30842de090019a13c225d3fc5de77989c05d",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 165,
+      "project": "Sandbox LAND",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-02/Sandbox_exp.sol",
+      "poc_sha256": "c8ab3a6d741f2de864841f0c5fe01ff4cfa4655d5ed5da2d21e483432631191b",
+      "methods": [
+        "startPrank"
+      ],
+      "calls": [
+        {
+          "method": "startPrank",
+          "line": 18,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 166,
+      "project": "Game",
+      "static_package_ready": false,
+      "poc_path": "src/test/2024-02/Game_exp.sol",
+      "poc_sha256": "6536ccc066a9eca10a0465e372a49758102b3456a8fc9b315c6c88dea55cd7bd",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 33,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 167,
+      "project": "RevertFinance",
+      "static_package_ready": true,
+      "poc_path": "src/test/2023-02/RevertFinance_exp.sol",
+      "poc_sha256": "f4e6da616ff08a2eb821849f272ce41154d55d6d078bc1c24ebbc5321d1b4514",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 168,
+      "project": "Hopelend",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-10/Hopelend_exp.sol",
+      "poc_sha256": "52ea73428e21e74a684c1056d9379698899f76b8fd27c7d42220c166f532231d",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 89,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 169,
+      "project": "SmartMesh",
+      "static_package_ready": false,
+      "poc_path": "src/test/2018-04/SmartMesh_exp.sol",
+      "poc_sha256": "dc006fab9fca668bb31ff1fc8d70bf5ed4c936742cf6270629b241f761273be9",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 170,
+      "project": "SorStaking",
+      "static_package_ready": true,
+      "poc_path": "src/test/2025-01/sorraStaking.sol",
+      "poc_sha256": "f7c8ba39b78a1fc00460d765655aa5c501afb636b7500bced0f718554451bbc1",
+      "methods": [
+        "deal_helper",
+        "warp"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 23,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "deal_helper",
+          "line": 24,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "warp",
+          "line": 40,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 171,
+      "project": "Bancor Protocol",
+      "static_package_ready": true,
+      "poc_path": "src/test/2020-06/Bancor_exp.sol",
+      "poc_sha256": "abd6e7917494f4fcc1f044d2463ec93edeba2ce70fe814b61726403b725f5045",
+      "methods": [
+        "prank"
+      ],
+      "calls": [
+        {
+          "method": "prank",
+          "line": 43,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 172,
+      "project": "OnyxProtocol",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-11/OnyxProtocol_exp.sol",
+      "poc_sha256": "5a827c91e3f3ba4700da2d76880c15ea8456d1c0af0de14dc44bf25a9e3fc791",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 69,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "deal_helper",
+          "line": 70,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 173,
+      "project": "Seneca",
+      "static_package_ready": true,
+      "poc_path": "src/test/2024-02/Seneca_exp.sol",
+      "poc_sha256": "eeb6a4a7c030ffb13d45b8182cc7bc0387cd2f893502a0bb76e974bffde5fac5",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 174,
+      "project": "MainnetSettler",
+      "static_package_ready": false,
+      "poc_path": "src/test/2024-11/MainnetSettler_exp.sol",
+      "poc_sha256": "a19a05bcea68d49d9d0a9aee50e49025501329c203ab60bc1a791dfba2d74cbc",
+      "methods": [
+        "startPrank"
+      ],
+      "calls": [
+        {
+          "method": "startPrank",
+          "line": 32,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 175,
+      "project": "MIM_Spell",
+      "static_package_ready": false,
+      "poc_path": "src/test/2024-01/MIMSpell2_exp.sol",
+      "poc_sha256": "ddd5cb23457013b3af652678a24c5ca3d2ce2b046d58054b32b4a684ce794b16",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 176,
+      "project": "Aztec V1",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-06/AztecEscapeHatch_exp.sol",
+      "poc_sha256": "2bddcf91e6e4ecf250b0b6c43a7745fb3ed4aa40cf6587c4d62af3be2f7384c2",
+      "methods": [
+        "prank"
+      ],
+      "calls": [
+        {
+          "method": "prank",
+          "line": 45,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "prank",
+          "line": 58,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "prank",
+          "line": 71,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 177,
+      "project": "X100Senate",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-10/X100Senate_exp.sol",
+      "poc_sha256": "7c6ad56b677330baa9d81471d7cf3514fc49e9c3e3a7ba640590273ba6d18011",
+      "methods": [
+        "warp"
+      ],
+      "calls": [
+        {
+          "method": "warp",
+          "line": 398,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 178,
+      "project": "DEPUSDT_LEVUSDC",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-06/DEPUSDT_LEVUSDC_exp.sol",
+      "poc_sha256": "88e7e01d05ef03514753474c64c9a214cc3aa042d29af9fcc1bbe4f65b29db86",
+      "methods": [
+        "roll"
+      ],
+      "calls": [
+        {
+          "method": "roll",
+          "line": 48,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 179,
+      "project": "BankrollStackPlus",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-06/BankrollStackPlus_exp.sol",
+      "poc_sha256": "763f13363a4dfa2c1049dfd76d62fb6014b2407183e56d9af371471238c37bb0",
+      "methods": [
+        "prank"
+      ],
+      "calls": [
+        {
+          "method": "prank",
+          "line": 107,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 180,
+      "project": "bZxProtocol",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-12/bZx_exp.sol",
+      "poc_sha256": "2e9fee8a892fb79b0899a4d2758618a05b7812e671a36b2244afbdace7f54bbf",
+      "methods": [
+        "deal_helper",
+        "prank"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 89,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "prank",
+          "line": 102,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "deal_helper",
+          "line": 118,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 181,
+      "project": "BiFi",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-10/BiFi_exp.sol",
+      "poc_sha256": "708483efdb4e4c71178f756e80ade4ce9a4847cb98d8e38fd2fd739e06721f73",
+      "methods": [
+        "roll"
+      ],
+      "calls": [
+        {
+          "method": "roll",
+          "line": 188,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 182,
+      "project": "EFVault",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-02/EFVault_exp.sol",
+      "poc_sha256": "7009d9073b2099aef9290b23bd10c2dc0321dfed5a51607bd7b059106436d1e2",
+      "methods": [
+        "deal_helper",
+        "startPrank"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 30,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "startPrank",
+          "line": 31,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 183,
+      "project": "AzukiDAO",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-07/AzukiDAO_exp.sol",
+      "poc_sha256": "127e1af9046f6f9479cfd6d7113b267d4905c4977bbb7422382dc983ef89152a",
+      "methods": [
+        "deal_helper",
+        "startPrank"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 45,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "startPrank",
+          "line": 67,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 184,
+      "project": "grok",
+      "static_package_ready": true,
+      "poc_path": "src/test/2023-11/grok_exp.sol",
+      "poc_sha256": "049dc3944acc36765eda8fbe5bc5f98f50233d6fa4defc2b940c9b433a4c966d",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 185,
+      "project": "WiseLending",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-10/WiseLending_exp.sol",
+      "poc_sha256": "6270b302972c318ae2e36e6182caecf6aad1894833f5c099f42c4efa9787a416",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 186,
+      "project": "Parity",
+      "static_package_ready": true,
+      "poc_path": "src/test/2017-11/Parity_kill_exp.sol",
+      "poc_sha256": "d19520035888d00275947fe1d0ab6e35f49d04341aba1d439ecab0d674ee636d",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 187,
+      "project": "EarningFram",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-08/EarningFram_exp.sol",
+      "poc_sha256": "27eb0163e3bcf81d9b6b9b95338a657c132ac16676ae0f275a2681460e649fe8",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 49,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 188,
+      "project": "Swapos V2",
+      "static_package_ready": true,
+      "poc_path": "src/test/2023-04/Swapos_exp.sol",
+      "poc_sha256": "6ece621f489c6a74efa9eefe121e6b79dd22fdb1c661d11032577b1c8e3d1cb4",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 189,
+      "project": "CowSwap",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-02/CowSwap_exp.sol",
+      "poc_sha256": "bfcb07c4ecb015afee4f392f4729c7aa04f9fdf4497a15a19aa55fcb76b8e89d",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 190,
+      "project": "Balancer",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-08/Balancer_exp.sol",
+      "poc_sha256": "a7fbe74733396115448b575d4493ca694af04ab5a1946578d2f53168138dfb2c",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 191,
+      "project": "InitcodeFactoryFees",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-06/InitcodeFactoryFees_exp.sol",
+      "poc_sha256": "1cfa081beb719906f3b31d4ddb9a570ce8e77a36eb3887906a134ea79e75581b",
+      "methods": [
+        "deal",
+        "prank",
+        "roll",
+        "warp"
+      ],
+      "calls": [
+        {
+          "method": "roll",
+          "line": 91,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "warp",
+          "line": 92,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "deal",
+          "line": 108,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "prank",
+          "line": 110,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 192,
+      "project": "Cream Finance",
+      "static_package_ready": false,
+      "poc_path": "src/test/2021-08/Cream_exp.sol",
+      "poc_sha256": "cf6b222e9adaa83d79a071d1d8656581d516cde227a22eb70711239061b58821",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 193,
+      "project": "Raft_fi",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-11/Raft_exp.sol",
+      "poc_sha256": "3f5ed219e7f2d33caf93d5c31146f09d6fafab984a7a1f1c4785f42b35fdea58",
+      "methods": [
+        "deal_helper",
+        "startPrank"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 103,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "deal_helper",
+          "line": 104,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "deal_helper",
+          "line": 105,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "startPrank",
+          "line": 106,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 194,
+      "project": "LuckeyTiger",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-08/LuckyTiger_exp.sol",
+      "poc_sha256": "ea4a3374aa48e4739837df610af014ea7e8ff65c3e25f6a9b4f9c504e9728118",
+      "methods": [
+        "deal",
+        "warp"
+      ],
+      "calls": [
+        {
+          "method": "deal",
+          "line": 27,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "deal",
+          "line": 28,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "warp",
+          "line": 44,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "vm.deal cấp 5 ETH cho target và warp cố định timestamp; funding/entropy historical chưa được xác minh."
+    },
+    {
+      "n": 195,
+      "project": "Dough Finance",
+      "static_package_ready": true,
+      "poc_path": "src/test/2024-07/DoughFina_exp.sol",
+      "poc_sha256": "710af6252e2ced7ed27d74f810b9087e36164d8156cd24bd760b0034b5635177",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 34,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 196,
+      "project": "Sturdy Finance",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-06/Sturdy_exp.sol",
+      "poc_sha256": "f14e57c68f3693f7cb367839fe60c60be703bc7dfec09f4fbe74f23f20efe82b",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 126,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 197,
+      "project": "MIMSpell",
+      "static_package_ready": true,
+      "poc_path": "src/test/2023-06/MIMSpell_exp.sol",
+      "poc_sha256": "fbf7ad6ef9ba9c1ad24c612cef45906d16113dfe83718b5fb7953f29d9519d9f",
+      "methods": [
+        "deal_helper",
+        "startPrank"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 64,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "startPrank",
+          "line": 65,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 198,
+      "project": "1inch Fusion V1",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-03/OneInchFusionV1SettlementHack.sol_exp.sol",
+      "poc_sha256": "645d24d86640b12b5060567bd8ca337149c75963b85d8a6c211fa86271d42926",
+      "methods": [
+        "prank"
+      ],
+      "calls": [
+        {
+          "method": "prank",
+          "line": 314,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 199,
+      "project": "Yearn YDai",
+      "static_package_ready": false,
+      "poc_path": "src/test/2021-02/Yearn_ydai_exp.sol",
+      "poc_sha256": "98b018b00ffadc4157fc34e546c3a84f3824cbb440fd0dd0352a5977be89c72b",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 200,
+      "project": "BaoCommunity",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-07/Bao_exp.sol",
+      "poc_sha256": "f7ae6f8a8d8e8afe6dd95b7d24c73e021078a1302f40f252044efb4411f47965",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 201,
+      "project": "Umbrella Network",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-03/Umbrella_exp.sol",
+      "poc_sha256": "3309738817deb5508edd826442ce7fda60a29721fb16b92b9c0b2292c5321426",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 202,
+      "project": "SetProtocol",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-10/SetProtocolETHMACOAPY_exp.sol",
+      "poc_sha256": "bd0fc968642d388d6bcca23e891aff61f8850a0936e81ea90b7dbbb495689c9b",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 191,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 203,
+      "project": "Bacon Protocol",
+      "static_package_ready": false,
+      "poc_path": "src/test/2022-03/Bacon_exp.sol",
+      "poc_sha256": "2fcc0cf7a97058b4c655edb13ca9e80460e2260096837983ab1edf279fe13bd4",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 204,
+      "project": "LeverageSIR",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-03/LeverageSIR_exp.sol",
+      "poc_sha256": "b6a86d04c18800cdb49c39670bba9851281ca9c99ee4f7de6d9982ed9cd11860",
+      "methods": [
+        "startPrank"
+      ],
+      "calls": [
+        {
+          "method": "startPrank",
+          "line": 35,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 205,
+      "project": "Nomad Bridge",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-08/NomadBridge_exp.sol",
+      "poc_sha256": "6d18e0ae0f31569b695279bd4f1cf5d1a46ee3385e9a720dec12b2f354c9121b",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 206,
+      "project": "Conic Finance",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-07/Conic_exp.sol",
+      "poc_sha256": "8c6190ff8008f2fe222cc9ee6821ace439bc2fef1021f9d93dbd8b873cfca89e",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 90,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 207,
+      "project": "MorphoBlue",
+      "static_package_ready": false,
+      "poc_path": "src/test/2024-10/MorphoBlue_exp.sol",
+      "poc_sha256": "30e2cf4d29e8aac62dcd85f4b92021e2eed1702a7897e80fab1b3f4710795381",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 208,
+      "project": "Parity Multisig",
+      "static_package_ready": false,
+      "poc_path": "src/test/2017-07/Parity_first_hack_exp.sol",
+      "poc_sha256": "39293e00375762c781c3bdf4a94188aa36c517ce44aed97958ff5585c5fb7a15",
+      "methods": [
+        "startPrank"
+      ],
+      "calls": [
+        {
+          "method": "startPrank",
+          "line": 46,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 209,
+      "project": "Nimbus Platform",
+      "static_package_ready": true,
+      "poc_path": "src/test/2021-09/Nimbus_exp.sol",
+      "poc_sha256": "365ec871b6414be54fc288679d81129cfa4b96400d74db3d7d445a680839c178",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 210,
+      "project": "NFTTrader",
+      "static_package_ready": true,
+      "poc_path": "src/test/2023-12/NFTTrader_exp.sol",
+      "poc_sha256": "486da90b406f55374c3ed9cde776c54673de71fe379e2daeff9af3eb2e4a7a5a",
+      "methods": [
+        "deal_helper",
+        "roll"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 96,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "roll",
+          "line": 114,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "deal_helper",
+          "line": 115,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "roll",
+          "line": 118,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 211,
+      "project": "Beauty Chain",
+      "static_package_ready": true,
+      "poc_path": "src/test/2018-04/BEC_exp.sol",
+      "poc_sha256": "6fd293f1e1c467d0228914cdfd245a38ad714bf7f9bee506878579794a4c2444",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 212,
+      "project": "Visor Finance",
+      "static_package_ready": true,
+      "poc_path": "src/test/2021-12/Visor_exp.sol",
+      "poc_sha256": "b940f6bf00db087a501bc2ecc4895bcf0b9c397092e56e423525f3863527d698",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 213,
+      "project": "SiloFinance",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-06/SiloFinance_exp.sol",
+      "poc_sha256": "046fd5c1383d242be62cd7f9be82d621ecc74f0091ca30e44926a9cd35687105",
+      "methods": [
+        "prank",
+        "roll",
+        "warp"
+      ],
+      "calls": [
+        {
+          "method": "roll",
+          "line": 69,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "warp",
+          "line": 70,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "prank",
+          "line": 88,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 214,
+      "project": "Templedao",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-10/Templedao_exp.sol",
+      "poc_sha256": "3a459dd07a7fd3562e78c67ddce4d80988c5decd472e9031ee2d6c62ffe5d069",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 215,
+      "project": "uniclyNFT",
+      "static_package_ready": true,
+      "poc_path": "src/test/2023-09/uniclyNFT_exp.sol",
+      "poc_sha256": "88490b04eac27cae38764d4c7bdd227635ff7629f3f7103ef4ffe6fc056eb9ce",
+      "methods": [
+        "deal_helper",
+        "roll"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 50,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "roll",
+          "line": 57,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 216,
+      "project": "EtherFiAtomicQueue",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-09/EtherFiAtomicQueue_exp.sol",
+      "poc_sha256": "8e7c84538601039fbbabd9e350e0920b5cee424f6173cdabc46c13678b00d550",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 217,
+      "project": "Rari Capital",
+      "static_package_ready": false,
+      "poc_path": "src/test/2022-04/Rari_exp.sol",
+      "poc_sha256": "7ffa961e45cb89fd5144f62f49b8a583e25ab376ea46664620af37bcf819747e",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 218,
+      "project": "PeapodsFinance",
+      "static_package_ready": true,
+      "poc_path": "src/test/2024-01/PeapodsFinance_exp.sol",
+      "poc_sha256": "268c08149c461131769e885fe533b31f76b957bed1cc17cf850cf46ba74d209a",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 50,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 219,
+      "project": "Pandora",
+      "static_package_ready": true,
+      "poc_path": "src/test/2024-02/PANDORA_exp.sol",
+      "poc_sha256": "c82b3a4c78ec242ed66b2506a0b9497fadbaf0fc14ccd17bddf2f0fee6381a2b",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 220,
+      "project": "Cover Protocol",
+      "static_package_ready": true,
+      "poc_path": "src/test/2020-12/Cover_exp.sol",
+      "poc_sha256": "d7498517d839053ffd7eebfadb38b471203e803d12627e29a90cf0920f9b359b",
+      "methods": [
+        "prank"
+      ],
+      "calls": [
+        {
+          "method": "prank",
+          "line": 35,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "prank",
+          "line": 38,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 221,
+      "project": "PLN",
+      "static_package_ready": false,
+      "poc_path": "src/test/2024-09/PLN_exp.sol",
+      "poc_sha256": "5531d8c6ec4fdda58267e7b5de45ceb64ce0d055f2147c3d98fc37b04dccfa3f",
+      "methods": [
+        "deal_helper",
+        "startPrank"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 32,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "startPrank",
+          "line": 37,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 222,
+      "project": "Sushi Badger Digg",
+      "static_package_ready": false,
+      "poc_path": "src/test/2021-01/Sushi_Badger_Digg_exp.sol",
+      "poc_sha256": "bda5eadecd9b7893433e5c402efc7b590f97fb9cab04452c6b91fda01d7bbb84",
+      "methods": [
+        "prank"
+      ],
+      "calls": [
+        {
+          "method": "prank",
+          "line": 40,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 223,
+      "project": "YodlRouter",
+      "static_package_ready": false,
+      "poc_path": "src/test/2024-08/YodlRouter_exp.sol",
+      "poc_sha256": "d0b1c0c8cce0b62d0c958b371bbfc32702cc5ff1f70ba4cd4fe625b5082fe977",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 224,
+      "project": "DefiPlaza",
+      "static_package_ready": true,
+      "poc_path": "src/test/2024-07/DeFiPlaza_exp.sol",
+      "poc_sha256": "e3f2d607d57e4c3ca295f0c3c50afe057e971545c23de30d700003dfbaf3f20c",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 225,
+      "project": "Auctus",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-03/Auctus_exp.sol",
+      "poc_sha256": "b321d224e7ce60b72fced0320929bc029249feb1da961365deb0500ea2997f00",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 226,
+      "project": "FlippazOne NFT",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-07/FlippazOne_exp.sol",
+      "poc_sha256": "d951b44da0018b670284c5159912f008ef1eb9178525c3a8a20c775293b124cd",
+      "methods": [
+        "prank"
+      ],
+      "calls": [
+        {
+          "method": "prank",
+          "line": 19,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 227,
+      "project": "SNOOD",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-06/Snood_exp.sol",
+      "poc_sha256": "d70a075ab1e676ac65f97a816ad124d899b5895a1a8fe794e2b724e84492fd9a",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 228,
+      "project": "88mph",
+      "static_package_ready": true,
+      "poc_path": "src/test/2021-06/88mph_exp.sol",
+      "poc_sha256": "0e68dfabcb32f73fc9e630a8d98e506f60f3155f1ebe941b8ca837113895172d",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 229,
+      "project": "JAY",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-12/JAY_exp.sol",
+      "poc_sha256": "482af8031d437d0d0f9a8b25601c8ad99f3e9b5f7819db410bbb006d34e2b102",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 230,
+      "project": "Alkimiya_IO",
+      "static_package_ready": true,
+      "poc_path": "src/test/2025-03/Alkimiya_io_exp.sol",
+      "poc_sha256": "833fdf55c15f211485c300ca30b75897f39ac0c451def719addbd383ba041544",
+      "methods": [
+        "startPrank"
+      ],
+      "calls": [
+        {
+          "method": "startPrank",
+          "line": 28,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 231,
+      "project": "Akutar NFT",
+      "static_package_ready": true,
+      "poc_path": "src/test/2022-04/AkutarNFT_exp.sol",
+      "poc_sha256": "af9bd97b4f1cf2d98c2fd582ad02c739dc54fe55e923bed745901cace9efba14",
+      "methods": [
+        "prank",
+        "warp"
+      ],
+      "calls": [
+        {
+          "method": "prank",
+          "line": 30,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "prank",
+          "line": 34,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "warp",
+          "line": 41,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "prank",
+          "line": 43,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "warp",
+          "line": 56,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "prank",
+          "line": 58,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 232,
+      "project": "SizeCredit",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-08/SizeCredit_exp.sol",
+      "poc_sha256": "eb0683ba22400e82a351f65cab38b68f938460e686da028a2e737c33e098a205",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 233,
+      "project": "kTAF",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-10/kTAF_exp.sol",
+      "poc_sha256": "898bc133358c1a209ba0470cbe2448dfcdc9dc8ce88cf3c4f5d868268b8660ed",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 234,
+      "project": "SpankChain",
+      "static_package_ready": false,
+      "poc_path": "src/test/2018-10/SpankChain_exp.sol",
+      "poc_sha256": "e6e79f1d9dbbbc99919aa8d28a0be85c0208eee27650a2e834c9c5a10b616af5",
+      "methods": [
+        "deal"
+      ],
+      "calls": [
+        {
+          "method": "deal",
+          "line": 55,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 235,
+      "project": "UnistreetLaunchpad",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-08/UnistreetLaunchpad_exp.sol",
+      "poc_sha256": "22a8898015ec1e213f4e048d224474d82ca45ec723329afb4a6c96fd9fe5c41f",
+      "methods": [
+        "prank"
+      ],
+      "calls": [
+        {
+          "method": "prank",
+          "line": 207,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 236,
+      "project": "MahaLend",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-11/MahaLend_exp.sol",
+      "poc_sha256": "2d19775d4c8c6f80b6dfcba9ae511e8c3cff9e08d2f80849cccd6f28ab79c4ee",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 237,
+      "project": "KyberSwap",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-11/KyberSwap_exp.eth.1.sol",
+      "poc_sha256": "2fd48ccea621d1a715896cac342a7249e1802832a350688d02f1cde37d92db15",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 238,
+      "project": "EtherVista",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-10/EtherVista_exp.sol",
+      "poc_sha256": "8df34ac773c30b435ef1c2a75f503c8255ee8521580aa61a479dd41b1c6e8fa5",
+      "methods": [
+        "prank"
+      ],
+      "calls": [
+        {
+          "method": "prank",
+          "line": 132,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "prank",
+          "line": 146,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 239,
+      "project": "RuggedArt",
+      "static_package_ready": true,
+      "poc_path": "src/test/2024-02/RuggedArt_exp.sol",
+      "poc_sha256": "b86cba36a2d88e183a7b689319711b9d06c80787dca8fe1090d8455a65aeaebd",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 72,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 240,
+      "project": "Aztec Connect",
+      "static_package_ready": true,
+      "poc_path": "src/test/2026-06/AztecConnect_exp.sol",
+      "poc_sha256": "0f1d860e874c3834429e2f077136a55054bdd5368ee050df0c80f9aa85ffdc40",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 241,
+      "project": "Cream Finance",
+      "static_package_ready": false,
+      "poc_path": "src/test/2021-08/Cream_exp.sol",
+      "poc_sha256": "cf6b222e9adaa83d79a071d1d8656581d516cde227a22eb70711239061b58821",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 242,
+      "project": "SuperRare",
+      "static_package_ready": false,
+      "poc_path": "src/test/2025-07/SuperRare_exp.sol",
+      "poc_sha256": "058c476f57e1717255e52cdc3563cd5dd9e392836f8d211ebaa96a63fcc5bf2e",
+      "methods": [
+        "etch"
+      ],
+      "calls": [
+        {
+          "method": "etch",
+          "line": 41,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 243,
+      "project": "Hundred Finance",
+      "static_package_ready": false,
+      "poc_path": "src/test/2022-03/HundredFinance_exp.sol",
+      "poc_sha256": "0c20c431200552e2b4ee877eb0e0652d95a1e7efe8ff00a52474b5537f7ed0ab",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 244,
+      "project": "ArcadiaFi",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-07/ArcadiaFi_exp.sol",
+      "poc_sha256": "ecd73db8a518479e56104dfed840ecbb5a0e29b3cef5adaafad16e872623962d",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 245,
+      "project": "ArcadiaFi",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-07/ArcadiaFi_exp.sol",
+      "poc_sha256": "ecd73db8a518479e56104dfed840ecbb5a0e29b3cef5adaafad16e872623962d",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 246,
+      "project": "NBLGAME",
+      "static_package_ready": true,
+      "poc_path": "src/test/2024-01/NBLGAME_exp.sol",
+      "poc_sha256": "58b8409546c374f8c481e0329ab2f35914cded1a73aaa4c9d5cb9e1a2e2f1c65",
+      "methods": [
+        "prank"
+      ],
+      "calls": [
+        {
+          "method": "prank",
+          "line": 81,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 247,
+      "project": "HundredFinance",
+      "static_package_ready": true,
+      "poc_path": "src/test/2023-04/HundredFinance_2_exp.sol",
+      "poc_sha256": "8b9068a3b9474214880a128ccc8f3729e8ebbf7d4d88a42f0706ed8ccae8ea90",
+      "methods": [
+        "startPrank"
+      ],
+      "calls": [
+        {
+          "method": "startPrank",
+          "line": 67,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 248,
+      "project": "MoonHacker",
+      "static_package_ready": false,
+      "poc_path": "src/test/2024-12/Moonhacker_exp.sol",
+      "poc_sha256": "16409cd09aeb41558b41597e6a9fe2faae6893a663adcd71c2c151301b0a1a0a",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 249,
+      "project": "Sonne Finance",
+      "static_package_ready": true,
+      "poc_path": "src/test/2024-05/Sonne_exp.sol",
+      "poc_sha256": "3d5684bcdd8a3be98fa48529d591dbeffc2a3be41bcad57668ab5deb5cc11bd5",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 250,
+      "project": "BitBay",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-10/BitBay_exp.sol",
+      "poc_sha256": "09ea64dd9f78bf50caecec9fbc7ee3ae346a6b671b644628623db9018873af4b",
+      "methods": [
+        "deal_helper",
+        "warp"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 141,
+          "kind": "fixture_helper"
+        },
+        {
+          "method": "warp",
+          "line": 157,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 251,
+      "project": "unverified",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-03/unverified_1304_exp.sol",
+      "poc_sha256": "bdc1fdc6657c701f2a95b14aff3d50d4f2f7529c9e30daeeeb8866ce949a28b9",
+      "methods": [
+        "startPrank"
+      ],
+      "calls": [
+        {
+          "method": "startPrank",
+          "line": 132,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 252,
+      "project": "SafeDollar",
+      "static_package_ready": true,
+      "poc_path": "src/test/2021-06/SafeDollar_exp.sol",
+      "poc_sha256": "55394bc7c4189f27e029a4da3629120efda9c515829c1d112b9fc852852bac29",
+      "methods": [
+        "warp"
+      ],
+      "calls": [
+        {
+          "method": "warp",
+          "line": 107,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "warp",
+          "line": 111,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 253,
+      "project": "OceanBPoolSideStaking",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-06/OceanBPoolSideStaking_exp.sol",
+      "poc_sha256": "c7bdea9d519ac9cd425ed3353d844c252e9836ca4fbfa0067bd968cc25fe6502",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 254,
+      "project": "OceanBPoolSideStaking",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-06/OceanBPoolSideStaking_exp.sol",
+      "poc_sha256": "c7bdea9d519ac9cd425ed3353d844c252e9836ca4fbfa0067bd968cc25fe6502",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 255,
+      "project": "OceanBPoolSideStaking",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-06/OceanBPoolSideStaking_exp.sol",
+      "poc_sha256": "c7bdea9d519ac9cd425ed3353d844c252e9836ca4fbfa0067bd968cc25fe6502",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 256,
+      "project": "OceanBPoolSideStaking",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-06/OceanBPoolSideStaking_exp.sol",
+      "poc_sha256": "c7bdea9d519ac9cd425ed3353d844c252e9836ca4fbfa0067bd968cc25fe6502",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 257,
+      "project": "OceanBPoolSideStaking",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-06/OceanBPoolSideStaking_exp.sol",
+      "poc_sha256": "c7bdea9d519ac9cd425ed3353d844c252e9836ca4fbfa0067bd968cc25fe6502",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 258,
+      "project": "OceanBPoolSideStaking",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-06/OceanBPoolSideStaking_exp.sol",
+      "poc_sha256": "c7bdea9d519ac9cd425ed3353d844c252e9836ca4fbfa0067bd968cc25fe6502",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 259,
+      "project": "FireBirdPair",
+      "static_package_ready": false,
+      "poc_path": "src/test/2023-09/FireBirdPair_exp.sol",
+      "poc_sha256": "aaab22a5f0c7431da0bad6b52a6dea0c033d7492e85e85b1ac09e705291c0940",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 260,
+      "project": "OceanBPoolSideStaking",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-06/OceanBPoolSideStaking_exp.sol",
+      "poc_sha256": "c7bdea9d519ac9cd425ed3353d844c252e9836ca4fbfa0067bd968cc25fe6502",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 261,
+      "project": "Libertify",
+      "static_package_ready": true,
+      "poc_path": "src/test/2023-07/Libertify_exp.sol",
+      "poc_sha256": "99ea34252bb6530be59435e7b3390670b984b9b891d6d036f55c53aa9104813e",
+      "methods": [
+        "deal_helper"
+      ],
+      "calls": [
+        {
+          "method": "deal_helper",
+          "line": 67,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 262,
+      "project": "SMOOFSStaking",
+      "static_package_ready": false,
+      "poc_path": "src/test/2024-02/SMOOFSStaking_exp.sol",
+      "poc_sha256": "f158781465e5f2e7adc1c968b44705b8afd3b317a4c067e9d8b35ffc1704670e",
+      "methods": [
+        "deal_helper",
+        "prank"
+      ],
+      "calls": [
+        {
+          "method": "prank",
+          "line": 43,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "deal_helper",
+          "line": 48,
+          "kind": "fixture_helper"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 263,
+      "project": "OceanBPoolSideStaking",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-06/OceanBPoolSideStaking_exp.sol",
+      "poc_sha256": "c7bdea9d519ac9cd425ed3353d844c252e9836ca4fbfa0067bd968cc25fe6502",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    },
+    {
+      "n": 264,
+      "project": "SafeDollar",
+      "static_package_ready": false,
+      "poc_path": "src/test/2021-06/SafeDollar_exp.sol",
+      "poc_sha256": "55394bc7c4189f27e029a4da3629120efda9c515829c1d112b9fc852852bac29",
+      "methods": [
+        "warp"
+      ],
+      "calls": [
+        {
+          "method": "warp",
+          "line": 107,
+          "kind": "cheatcode"
+        },
+        {
+          "method": "warp",
+          "line": 111,
+          "kind": "cheatcode"
+        }
+      ],
+      "interpretation": "Có fixture helper; xem điều kiện trong notes, không tự xem đây là exploit đã chạy."
+    },
+    {
+      "n": 265,
+      "project": "OceanBPoolSideStaking",
+      "static_package_ready": false,
+      "poc_path": "src/test/2026-06/OceanBPoolSideStaking_exp.sol",
+      "poc_sha256": "c7bdea9d519ac9cd425ed3353d844c252e9836ca4fbfa0067bd968cc25fe6502",
+      "methods": [],
+      "calls": [],
+      "interpretation": "Không phát hiện các method trong danh sách scanner; không chứng minh không có mọi thao tác fixture."
+    }
+  ]
+}

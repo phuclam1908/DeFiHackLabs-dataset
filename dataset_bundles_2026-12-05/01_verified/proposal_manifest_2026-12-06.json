@@ -30,7 +30,7 @@
   "decisions_file": "labels/semantic_review_2026-12-06.json",
   "decisions_sha256": "0051e5d5656f45be0a860beaf3d8840ee066d55d010a15201c8af9779645da8f",
   "policy_file": "labels/taxonomy_policy_2026-12-06.json",
-  "policy_sha256": "ab2a79c28451af445a411c85e19783bca74d18b73044f05d2ac973ea9dc74d26",
+  "policy_sha256": "f4fd62cc110248ccba67f87b0ff9e635be16f8bba23350615e411487ef2fa0ad",
   "locked_baseline_inputs": {
     "dataset_bundles_2026-12-05/01_verified/final.json": "6973bf2975172ebd4a2b287cb47c42ba37a42fe90dae8d1fc8d79307972a25ac",
     "dataset_bundles_2026-12-05/01_verified/ground_truth_body_only.json": "2e0e162ec33e0bc33c239bb203f86aac3316b40d915644f76176fd51a97ffe19",
@@ -45,10 +45,10 @@
   },
   "supplementary_evidence_sha256": {
     "report/semantic_review_2026-12-06/binding_attempts.json": "6ffee9f014bac3675fe06ea72232a8eb8f22481168593ccbcd07e26e363464df",
-    "RESUME.md": "8c88a8eeb6ef69153755195942b3276523cc6f3b85f55424898618b24e1442ca",
+    "RESUME.md": "47e2bf897fdd37bc245f2fc85c216d0685c096f300770ca9e8e0eed556f32415",
     "report/semantic_review_2026-12-06/peer_historical_bindings.json": "0bfc485150328c6513d98ae8948d3b3b0764a7b3a86d4b81334b7d5a6936d359",
-    "report/semantic_review_2026-12-06/peer_binding_assessment.json": "f717b021c4385e74e709ee22b9feb0292c8ef536eeb2d5fd359bdf5e47057a67",
-    "report/semantic_review_2026-12-06/PR_REVIEW.md": "f46a2f607e5dbf9b3583752afdc72d20e0c84f4f3c10d61ca397dcaa7d5a4cb5"
+    "report/semantic_review_2026-12-06/peer_binding_assessment.json": "cdae2fc7d1378d9006f1c0d6116cadcd76b419938811c5fb3b83c129cc80ea94",
+    "report/semantic_review_2026-12-06/PR_REVIEW.md": "9cf0f868a49df1180d898c9dcd66c53d848441cc5a746fb715dfe2b8c1fd508c"
   },
   "source_files": {
     "snapshots/with_declarations/contracts/reentrancy/arb/0x7b8b944ab2f24c829504a7a6d70fce5298f2147c/PredyPool.sol": "d5365be434940efc428a4b42be4486846c9c4d5513263502910c48d6828bd046",

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "profile": "incident-evidence-v2",
+  "status": "proposed_for_user_review",
+  "require_exploit_replay": false,
+  "categories": ["access_control", "arbitrary_call", "bad_randomness", "business_logic_flaw", "dos", "insufficient_validation", "math", "miscalculation", "misconfiguration", "precision", "price_manipulation", "reentrancy", "rounding", "sandwich", "slippage", "under_overflow", "uninitialized", "time_manipulation"],
+  "approval_checks": ["source_verified", "historical_target_binding_verified", "location_verified", "root_cause_supported", "preconditions_verified", "category_verified", "independent_review_completed"],
+  "location_policy": {
+    "numbering": "1-based in the exact hashed file",
+    "function_level_is_valid": true,
+    "function_to_statement_inference_requires_manual_review": true,
+    "roles": ["root", "sink", "context"],
+    "statement_export": "Selected positions from prior proposals are preserved. A separate roots-only view excludes context and sink-only positions.",
+    "notion_attribution": "Keep original Notion annotations distinct from reviewer-selected statements. A code match is not proof that the inherited vulnerability claim is correct."
+  },
+  "identity_policy": {
+    "contract": "chain + ID address + full source SHA-256",
+    "case_seed": "retained PoC path; provisional until an explicit case review",
+    "duplicates": "All 265 IDs remain represented. Secondary contracts are retained for incident assembly and are not negative examples.",
+    "evaluation_split": "Keep incident groups, duplicate source hashes and related source families together; case identity and near-clone families require review before publishing splits."
+  },
+  "release_policy": {
+    "original_final33": "Immutable input in this workflow; not overwritten or automatically promoted.",
+    "confirmed_export": "Only findings with a matching label digest, explicit independent review receipt and reviewed incident identity. Multi-contract findings additionally require a reviewed component package.",
+    "compile": "Retained exact-source compile pass required for confirmed tooling exports; compiler not rerun here.",
+    "coverage": "Identified incident claims only; unlabeled locations and held/excluded targets are unknown, not safe/negative.",
+    "taxonomy": "Use the versioned profile above. SmartBugs JSON format does not imply DASP category compatibility."
+  }
+}

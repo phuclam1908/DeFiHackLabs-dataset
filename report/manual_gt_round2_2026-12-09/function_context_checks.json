@@ -1,0 +1,3415 @@
+{
+  "scope": "Claim-specific source context references, not newly approved GT statements",
+  "cases": [
+    {
+      "n": 2,
+      "sample_id": "arb_0x34b666992fcce34669940ab6b017fe11e5750799.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/reentrancy/arb/0x34b666992fcce34669940ab6b017fe11e5750799/CITRedeem.sol",
+      "source_sha256": "d82b89099d0e10c3f1171f6e2d76376334f925461c39f7359087c347dc7e260b",
+      "claim_context_functions": [
+        {
+          "name": "redeem",
+          "kind": "function",
+          "contract": "CitadelRedeem",
+          "owner_kind": "contract",
+          "signature": "function redeem ( uint256 underlying , uint256 token , uint256 amount , uint8 rate ) public nonReentrant",
+          "start_line": 715,
+          "body_start_line": 715,
+          "end_line": 775
+        }
+      ],
+      "review_note": "redeem giữ cap/rate/amount checks và nonReentrant; giá ở nhánh WETH fixed-rate vẫn lấy spot quote. Giữ điều kiện stake/treasury, không nhận đã xác minh trạng thái fork.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 5,
+      "sample_id": "arb_0x58637aaac44e2a2f190d9e1976e236d86d691542.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/unchecked_low_level_calls/arb/0x58637aaac44e2a2f190d9e1976e236d86d691542/MixedSwapRouter.sol",
+      "source_sha256": "d7696ac3ef161962b8677cb9862b2af238cb0817629e3d67c276afa7f32f09a0",
+      "claim_context_functions": [
+        {
+          "name": "_processV3Callback",
+          "kind": "function",
+          "contract": "MixedSwapRouter",
+          "owner_kind": "contract",
+          "signature": "function _processV3Callback ( int256 amount0Delta , int256 amount1Delta , bytes calldata _data ) internal",
+          "start_line": 2479,
+          "body_start_line": 2483,
+          "end_line": 2516
+        }
+      ],
+      "review_note": "Guard callback chỉ ràng buộc pool do data chỉ định và trạng thái swap; không xác thực payer. Không biến nhánh exact-output thành bypass không điều kiện.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 6,
+      "sample_id": "arb_0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/unchecked_low_level_calls/arb/0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b/vat.sol",
+      "source_sha256": "a24384ea6d136a02419ea859be40072987f0ca21e986821743704cb7a6909cdc",
+      "claim_context_functions": [
+        {
+          "name": "flash",
+          "kind": "function",
+          "contract": "Vat",
+          "owner_kind": "contract",
+          "signature": "function flash ( address code , bytes calldata data ) external payable returns ( bytes memory result )",
+          "start_line": 1029,
+          "body_start_line": 1030,
+          "end_line": 1043
+        }
+      ],
+      "review_note": "flock và bubble bảo vệ nesting/lỗi call; chúng không giới hạn code/data theo quyền của người cấp allowance.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 9,
+      "sample_id": "arb_0x7b8b944ab2f24c829504a7a6d70fce5298f2147c.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/reentrancy/arb/0x7b8b944ab2f24c829504a7a6d70fce5298f2147c/PredyPool.sol",
+      "source_sha256": "d5365be434940efc428a4b42be4486846c9c4d5513263502910c48d6828bd046",
+      "claim_context_functions": [
+        {
+          "name": "trade",
+          "kind": "function",
+          "contract": "TradeLogic",
+          "owner_kind": "library",
+          "signature": "function trade ( GlobalDataLibrary . GlobalData storage globalData , IPredyPool . TradeParams memory tradeParams , bytes memory settlementData ) external returns ( IPredyPool . TradeResult memory tradeResult )",
+          "start_line": 7171,
+          "body_start_line": 7175,
+          "end_line": 7208
+        },
+        {
+          "name": "callTradeAfterCallback",
+          "kind": "function",
+          "contract": "TradeLogic",
+          "owner_kind": "library",
+          "signature": "function callTradeAfterCallback ( GlobalDataLibrary . GlobalData storage globalData , IPredyPool . TradeParams memory tradeParams , IPredyPool . TradeResult memory tradeResult ) internal",
+          "start_line": 7210,
+          "body_start_line": 7214,
+          "end_line": 7228
+        }
+      ],
+      "review_note": "Đã đọc trade/callTradeAfterCallback: callback trước finalizeLock/checkSafe; supply trong fixture là đường khác, không phải recursive trade.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 12,
+      "sample_id": "arb_0xf49f7bb6f4f50d272a0914a671895c4384696e5a.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/unchecked_low_level_calls/arb/0xf49f7bb6f4f50d272a0914a671895c4384696e5a/BeefyZapRouter.sol",
+      "source_sha256": "5358aabb94f62824afc6b2b597367fe6574d5f2e3d5a42f72e6a8c9401819315",
+      "claim_context_functions": [
+        {
+          "name": "_executeSteps",
+          "kind": "function",
+          "contract": "BeefyZapRouter",
+          "owner_kind": "contract",
+          "signature": "function _executeSteps ( Step [ ] calldata _route ) private",
+          "start_line": 1772,
+          "body_start_line": 1772,
+          "end_line": 1821
+        }
+      ],
+      "review_note": "Đọc _executeSteps: denylist và revert propagation có thật; source claim giữ conditional, thiếu Notion không được tự điền bằng ghi chú reviewer.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 13,
+      "sample_id": "avax_0xc007f27b757a782c833c568f5851ae1dfe0e6ec7.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/arithmetic/avax/0xc007f27b757a782c833c568f5851ae1dfe0e6ec7/MasterPlatypusV4.sol",
+      "source_sha256": "02f3e98a2610b4ee7cbc6572fa9a37cbc6e7718c2a4845b7f0acc37c02333131",
+      "claim_context_functions": [
+        {
+          "name": "emergencyWithdraw",
+          "kind": "function",
+          "contract": "MasterPlatypusV4",
+          "owner_kind": "contract",
+          "signature": "function emergencyWithdraw ( uint256 _pid ) public nonReentrant",
+          "start_line": 2092,
+          "body_start_line": 2092,
+          "end_line": 2118
+        }
+      ],
+      "review_note": "isSolvent chạy trước trả collateral và xóa amount; guard chống reentry không thực hiện kiểm tra solvency sau rút.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 16,
+      "sample_id": "base_0x6a0b87d6b74f7d5c92722f6a11714dbeda9f3895.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/reentrancy/base/0x6a0b87d6b74f7d5c92722f6a11714dbeda9f3895/Rebalancer.sol",
+      "source_sha256": "86ef50b88132e5b3f5230a708b2da74ab156d0721d42c69b9746d701022fcad9",
+      "claim_context_functions": [
+        {
+          "name": "_burn",
+          "kind": "function",
+          "contract": "Rebalancer",
+          "owner_kind": "contract",
+          "signature": "function _burn ( bytes32 key , address user , uint256 burnAmount ) public selfOnly returns ( uint256 withdrawalA , uint256 withdrawalB )",
+          "start_line": 4001,
+          "body_start_line": 4005,
+          "end_line": 4033
+        }
+      ],
+      "review_note": "LP supply đã burn trước hook, nhưng reserveA/B cập nhật sau hook. Giữ selfOnly là dispatch, không mô tả sai thứ tự supply.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 17,
+      "sample_id": "base_0x75ac62ea5d058a7f88f0c3a5f8f73195277c93da.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/access_control/base/0x75ac62ea5d058a7f88f0c3a5f8f73195277c93da/TSURUWrapper.sol",
+      "source_sha256": "26aeeb20cac3267dd07c867d23bae71c538a853fc861492bdbc7785622d47632",
+      "claim_context_functions": [
+        {
+          "name": "onERC1155Received",
+          "kind": "function",
+          "contract": "TSURUWrapper",
+          "owner_kind": "contract",
+          "signature": "function onERC1155Received ( address , address from , uint256 id , uint256 amount , bytes calldata ) external override nonReentrant returns ( bytes4 )",
+          "start_line": 1845,
+          "body_start_line": 1851,
+          "end_line": 1860
+        }
+      ],
+      "review_note": "id check và nonReentrant có thật; nhánh hợp lệ trả về trước, nhánh còn lại mới mint. Receiver từ data không phải chứng minh asset nhận được.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 19,
+      "sample_id": "base_0x94dac4a3ce998143aa119c05460731da80ad90cf.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/access_control/base/0x94dac4a3ce998143aa119c05460731da80ad90cf/LeetSwapV2Pair.sol",
+      "source_sha256": "55f8aec199244087c5b2bc6964a64f73a384ee9759b55b2df989ac8e799f61b3",
+      "claim_context_functions": [
+        {
+          "name": "_transferFeesSupportingTaxTokens",
+          "kind": "function",
+          "contract": "LeetSwapV2Pair",
+          "owner_kind": "contract",
+          "signature": "function _transferFeesSupportingTaxTokens ( address token , uint256 amount ) public returns ( uint256 )",
+          "start_line": 605,
+          "body_start_line": 608,
+          "end_line": 618
+        }
+      ],
+      "review_note": "Đọc hết helper public: phí được chuyển tới fees, không chuyển trực tiếp cho caller. Loss cần pool pricing/sync bên ngoài.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 20,
+      "sample_id": "base_0xb6333e994fd02a9255e794c177efbdeb1fe779c7.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/unchecked_low_level_calls/base/0xb6333e994fd02a9255e794c177efbdeb1fe779c7/OdosLimitOrderRouter.sol",
+      "source_sha256": "833fbfc14690ce6effaea87a90e2d10e986b48e69f22bcb22936ae7b54ee9e31",
+      "claim_context_functions": [
+        {
+          "name": "isValidSigImpl",
+          "kind": "function",
+          "contract": "UniversalSigValidator",
+          "owner_kind": "contract",
+          "signature": "function isValidSigImpl ( address _signer , bytes32 _hash , bytes calldata _signature , bool allowSideEffects ) public returns ( bool )",
+          "start_line": 2025,
+          "body_start_line": 2030,
+          "end_line": 2082
+        }
+      ],
+      "review_note": "isValidSigImpl có factory call trước validation và allowSideEffects tùy caller. Notion narrative chưa cung cấp tên hàm/dòng; giữ phân biệt locator reviewer với locator từ Notion.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 22,
+      "sample_id": "base_0xce8d7cd4ddb3fd50baae0cc59dbfd786a7f0e44e.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/access_control/base/0xce8d7cd4ddb3fd50baae0cc59dbfd786a7f0e44e/LimitOrderProtocol.sol",
+      "source_sha256": "3d15cd60c26b74a69fbdf340e949ed99fbc1f23977e242137e812c1f69f73bbe",
+      "claim_context_functions": [
+        {
+          "name": "transferTokens",
+          "kind": "function",
+          "contract": "LimitOrderProtocol",
+          "owner_kind": "contract",
+          "signature": "function transferTokens ( address token , address from , address to , uint256 amount ) external",
+          "start_line": 3666,
+          "body_start_line": 3666,
+          "end_line": 3668
+        }
+      ],
+      "review_note": "transferTokens public không guard, nhưng PoC gọi proxy khác source ID; implementation constant không chứng minh routing lịch sử. Vẫn thiếu Notion.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 27,
+      "sample_id": "bsc_0x0288fba0bf19072d30490a0f3c81cd9b0634258a.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/access_control/bsc/0x0288fba0bf19072d30490a0f3c81cd9b0634258a/GymSinglePool.sol",
+      "source_sha256": "c084cd38fe65f8f40e7be360cb8a37f96bfa0d353237922d9e1884d2818b8147",
+      "claim_context_functions": [
+        {
+          "name": "depositFromOtherContract",
+          "kind": "function",
+          "contract": "GymSinglePool",
+          "owner_kind": "contract",
+          "signature": "function depositFromOtherContract ( uint256 _depositAmount , uint8 _periodId , bool isUnlocked , address _from ) external",
+          "start_line": 1861,
+          "body_start_line": 1866,
+          "end_line": 1869
+        }
+      ],
+      "review_note": "depositFromOtherContract không có onlyBank và không nhận token tại đây; giữ poolActive và điều kiện unlock/warp trong fixture.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 29,
+      "sample_id": "bsc_0x0dabdc92af35615443412a336344c591faed3f90.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/arithmetic/bsc/0x0dabdc92af35615443412a336344c591faed3f90/TokenERC20.sol",
+      "source_sha256": "5a794718a7cd794be812c431c36c98f535960572072f023e06153af082ac4bb3",
+      "claim_context_functions": [
+        {
+          "name": "_msgSender",
+          "kind": "function",
+          "contract": "ERC2771ContextUpgradeable",
+          "owner_kind": "contract",
+          "signature": "function _msgSender ( ) internal view virtual override returns ( address sender )",
+          "start_line": 1155,
+          "body_start_line": 1155,
+          "end_line": 1164
+        },
+        {
+          "name": "burn",
+          "kind": "function",
+          "contract": "ERC20BurnableUpgradeable",
+          "owner_kind": "contract",
+          "signature": "function burn ( uint256 amount ) public virtual",
+          "start_line": 1600,
+          "body_start_line": 1600,
+          "end_line": 1602
+        },
+        {
+          "name": "multicall",
+          "kind": "function",
+          "contract": "MulticallUpgradeable",
+          "owner_kind": "contract",
+          "signature": "function multicall ( bytes [ ] calldata data ) external virtual returns ( bytes [ ] memory results )",
+          "start_line": 4962,
+          "body_start_line": 4962,
+          "end_line": 4968
+        },
+        {
+          "name": "_functionDelegateCall",
+          "kind": "function",
+          "contract": "MulticallUpgradeable",
+          "owner_kind": "contract",
+          "signature": "function _functionDelegateCall ( address target , bytes memory data ) private returns ( bytes memory )",
+          "start_line": 4976,
+          "body_start_line": 4976,
+          "end_line": 4982
+        }
+      ],
+      "review_note": "Đọc sender-suffix/multicall/burn composition; cùng class TIME157 nhưng không được mượn Notion của TIME để lấp hồ sơ DominoTT.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 30,
+      "sample_id": "bsc_0x0fc91b6fea2e7a827a8c99c91101ed36c638521b.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/access_control/bsc/0x0fc91b6fea2e7a827a8c99c91101ed36c638521b/BTNFT.sol",
+      "source_sha256": "3992ebe8d9120a57c20d3ac2e75449ed22c9a02edce774b60a72b16039039469",
+      "claim_context_functions": [
+        {
+          "name": "_update",
+          "kind": "function",
+          "contract": "BTNFT",
+          "owner_kind": "contract",
+          "signature": "function _update ( address to , uint256 tokenId , address auth ) internal override returns ( address )",
+          "start_line": 3916,
+          "body_start_line": 3916,
+          "end_line": 3925
+        }
+      ],
+      "review_note": "Nhánh to==this gọi reward, bỏ qua super._update authorization. Không nhận NFT đã chuyển owner trong nhánh reward-only.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 32,
+      "sample_id": "bsc_0x109ea28dbdea5e6ec126fbc8c33845dfe812a300.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/contracts/arithmetic/bsc/0x109ea28dbdea5e6ec126fbc8c33845dfe812a300/HunnyMinter.sol",
+      "source_sha256": "69dc153dbfb5f0f9aa93f222c9b7c992a94b02aafe585286fe1653c19bb67763",
+      "claim_context_functions": [
+        {
+          "name": "mintFor",
+          "kind": "function",
+          "contract": "HunnyMinter",
+          "owner_kind": "contract",
+          "signature": "function mintFor ( address flip , uint _withdrawalFee , uint _performanceFee , address to , uint ) override external onlyMinter",
+          "start_line": 2966,
+          "body_start_line": 2966,
+          "end_line": 2982
+        }
+      ],
+      "review_note": "onlyMinter có thật; fixture dùng vault/historical miner. Claim chỉ là full-balance valuation gồm donation, không phải mintFor public không quyền.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 35,
+      "sample_id": "bsc_0x17bd2e09fa4585c15749f40bb32a6e3db58522ba.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/access_control/bsc/0x17bd2e09fa4585c15749f40bb32a6e3db58522ba/EthernalFinanceII.sol",
+      "source_sha256": "daa21fc8fe645ce0b61f85505fb52040f71d9b6e14c27dcb7f1cecffaeb0914f",
+      "claim_context_functions": [
+        {
+          "name": "_swapBNBforChosenTokenandPayout",
+          "kind": "function",
+          "contract": "EthernalFinanceII",
+          "owner_kind": "contract",
+          "signature": "function _swapBNBforChosenTokenandPayout ( uint256 amountBNB , address PayoutTokenContract , address receiver ) private returns ( bool )",
+          "start_line": 1357,
+          "body_start_line": 1357,
+          "end_line": 1374
+        },
+        {
+          "name": "doBuyback",
+          "kind": "function",
+          "contract": "EthernalFinanceII",
+          "owner_kind": "contract",
+          "signature": "function doBuyback ( ) public returns ( bool )",
+          "start_line": 1941,
+          "body_start_line": 1942,
+          "end_line": 1975
+        }
+      ],
+      "review_note": "doBuyback có launched/holder threshold và pot cap; root là forced execution/minOut0 dưới điều kiện, không phải public visibility. Thiếu Notion.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 36,
+      "sample_id": "bsc_0x17e801e17cefc6334059189c178d4783830e03d3.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/access_control/bsc/0x17e801e17cefc6334059189c178d4783830e03d3/BonfireSwap.sol",
+      "source_sha256": "d418227804fc19828eb180ae823016f0f535a43891d398c22d75f826e79cc97f",
+      "claim_context_functions": [
+        {
+          "name": "transfer",
+          "kind": "function",
+          "contract": "BonfireSwap",
+          "owner_kind": "contract",
+          "signature": "function transfer ( address to , uint amountAIn , address beneficiary , uint deadline ) public ensure ( deadline ) returns ( uint amountAOut , uint amountBOut )",
+          "start_line": 736,
+          "body_start_line": 736,
+          "end_line": 739
+        },
+        {
+          "name": "loggedTransfer",
+          "kind": "function",
+          "contract": "BonfireSwap",
+          "owner_kind": "contract",
+          "signature": "function loggedTransfer ( address to , uint amountAIn , address beneficiary , uint deadline , string memory purpose ) public ensure ( deadline ) returns ( uint amountAOut , uint amountBOut )",
+          "start_line": 745,
+          "body_start_line": 745,
+          "end_line": 749
+        },
+        {
+          "name": "_safeTransferFrom",
+          "kind": "function",
+          "contract": "BonfireSwap",
+          "owner_kind": "contract",
+          "signature": "function _safeTransferFrom ( address token , address from , address to , uint amount ) internal",
+          "start_line": 799,
+          "body_start_line": 799,
+          "end_line": 802
+        }
+      ],
+      "review_note": "Public transfer/loggedTransfer gọi token transferFrom rồi skim đến beneficiary; success checked. Không gán unchecked-call GT, thiếu Notion.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 37,
+      "sample_id": "bsc_0x1954b6bd198c29c3ecf2d6f6bc70a4d41ea1cc07.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/arithmetic/bsc/0x1954b6bd198c29c3ecf2d6f6bc70a4d41ea1cc07/FIREDRAKE.sol",
+      "source_sha256": "55ef3bc16494a565de37d5f17ee8aa558b99527a5bab82dc9077728ccb2776be",
+      "claim_context_functions": [
+        {
+          "name": "deliver",
+          "kind": "function",
+          "contract": "FIREDRAKE",
+          "owner_kind": "contract",
+          "signature": "function deliver ( uint256 tAmount ) public",
+          "start_line": 572,
+          "body_start_line": 572,
+          "end_line": 579
+        },
+        {
+          "name": "balanceOf",
+          "kind": "function",
+          "contract": "FIREDRAKE",
+          "owner_kind": "contract",
+          "signature": "function balanceOf ( address account ) public view override returns ( uint256 )",
+          "start_line": 491,
+          "body_start_line": 491,
+          "end_line": 494
+        }
+      ],
+      "review_note": "deliver là chức năng reflection có chủ đích; GT được giữ ở phạm vi tích hợp với pair không excluded và balance/reserve lệch. Không kết luận mọi reflection redistribution đều là lỗi độc lập.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 38,
+      "sample_id": "bsc_0x1962b3356122d6a56f978e112d14f5e23a25037d.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/reentrancy/bsc/0x1962b3356122d6a56f978e112d14f5e23a25037d/Mosca.sol",
+      "source_sha256": "8da0fc6143005a63685493b8917e30972ba3b0d501f2f84533d8f9be4dca57f6",
+      "claim_context_functions": [
+        {
+          "name": "exitProgram",
+          "kind": "function",
+          "contract": "Mosca",
+          "owner_kind": "contract",
+          "signature": "function exitProgram ( ) external nonReentrant",
+          "start_line": 806,
+          "body_start_line": 806,
+          "end_line": 833
+        }
+      ],
+      "review_note": "exitProgram có nonReentrant; withdrawAll và reset lệch nhóm balance là claim, không có callback lặp trong fixture.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 39,
+      "sample_id": "bsc_0x1bc016c00f8d603c41a582d5da745905b9d034e5.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/access_control/bsc/0x1bc016c00f8d603c41a582d5da745905b9d034e5/ABCCApp.sol",
+      "source_sha256": "f79f8aa91caa0f9017a520b877976a5a3b4d5573b164308deaf86feda02116a7",
+      "claim_context_functions": [
+        {
+          "name": "addFixedDay",
+          "kind": "function",
+          "contract": "ABCCApp",
+          "owner_kind": "contract",
+          "signature": "function addFixedDay ( uint target ) public",
+          "start_line": 607,
+          "body_start_line": 607,
+          "end_line": 613
+        }
+      ],
+      "review_note": "Setter fixedDay không có caller guard; reward cap không loại bỏ việc thay elapsed accrual offset.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 42,
+      "sample_id": "bsc_0x2287c04a15bb11ad1358ba5702c1c95e2d13a5e0.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/access_control/bsc/0x2287c04a15bb11ad1358ba5702c1c95e2d13a5e0/SpaceGodzilla.sol",
+      "source_sha256": "a6901a06eb9882e7b607b58ddc92d7dcded2e268386ba16140815f97cdaffcd7",
+      "claim_context_functions": [
+        {
+          "name": "swapAndLiquifyStepv1",
+          "kind": "function",
+          "contract": "SpaceGodzilla",
+          "owner_kind": "contract",
+          "signature": "function swapAndLiquifyStepv1 ( ) public",
+          "start_line": 1230,
+          "body_start_line": 1230,
+          "end_line": 1234
+        },
+        {
+          "name": "addLiquidityUsdt",
+          "kind": "function",
+          "contract": "SpaceGodzilla",
+          "owner_kind": "contract",
+          "signature": "function addLiquidityUsdt ( uint256 tokenAmount , uint256 usdtAmount ) private",
+          "start_line": 1247,
+          "body_start_line": 1247,
+          "end_line": 1258
+        }
+      ],
+      "review_note": "Đọc step và addLiquidityUsdt: min=0, LP gửi owner. Đây là forced treasury execution tại tỷ lệ bị thay đổi, không phải LP nhận bởi attacker.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 44,
+      "sample_id": "bsc_0x26f1457f067bf26881f311833391b52ca871a4b5.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/contracts/bad_randomness/bsc/0x26f1457f067bf26881f311833391b52ca871a4b5/RFB.sol",
+      "source_sha256": "fe2cba7da673f65ac22273631dd9ec0924c15fbac56beb7f0fd5c587c7208d40",
+      "claim_context_functions": [
+        {
+          "name": "randMod",
+          "kind": "function",
+          "contract": "RFB",
+          "owner_kind": "contract",
+          "signature": "function randMod ( address buyer , uint256 buyamount ) internal returns ( uint )",
+          "start_line": 414,
+          "body_start_line": 414,
+          "end_line": 442
+        }
+      ],
+      "review_note": "Entropy có block/buyer/pair; fixture chỉ giữ transaction có lãi. Không khẳng định timestamp/prevrandao do attacker kiểm soát.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 45,
+      "sample_id": "bsc_0x274b3e185c9c8f4ddef79cb9a8dc0d94f73a7675.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/access_control/bsc/0x274b3e185c9c8f4ddef79cb9a8dc0d94f73a7675/StakingRewards.sol",
+      "source_sha256": "65e86cc1aad82b45bbff36adb3d01f5ec1ad6deada70ced46d032ea3c4852810",
+      "claim_context_functions": [
+        {
+          "name": "addLiquidity",
+          "kind": "function",
+          "contract": "StakingRewards",
+          "owner_kind": "contract",
+          "signature": "function addLiquidity ( address _token , address token1 , uint amount1 ) public",
+          "start_line": 547,
+          "body_start_line": 547,
+          "end_line": 564
+        }
+      ],
+      "review_note": "Public listing là đường thay allowlist; token transfer/router checks không phải quyền listing. Giữ giả định token/pair được chấp nhận.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 46,
+      "sample_id": "bsc_0x326fb70ef9e70f8f4c38cfbfaf39f960a5c252fa.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/arithmetic/bsc/0x326fb70ef9e70f8f4c38cfbfaf39f960a5c252fa/MatezStakingProgram.sol",
+      "source_sha256": "39839676a148d0f58eb83d39cd0350570f9d07d506d3068397e1dfdffdee3f69",
+      "claim_context_functions": [
+        {
+          "name": "stake",
+          "kind": "function",
+          "contract": "MatezStakingProgram",
+          "owner_kind": "contract",
+          "signature": "function stake ( uint256 amnt ) public",
+          "start_line": 1296,
+          "body_start_line": 1296,
+          "end_line": 1321
+        },
+        {
+          "name": "claim",
+          "kind": "function",
+          "contract": "MatezStakingProgram",
+          "owner_kind": "contract",
+          "signature": "function claim ( uint40 typ , uint40 pkgid , uint256 amount ) public",
+          "start_line": 1427,
+          "body_start_line": 1427,
+          "end_line": 1483
+        }
+      ],
+      "review_note": "Stake quote uint128 nhưng credit uint256; claim narrowing vẫn hỗ trợ. Không có Notion nên chưa đủ evidence-chain profile.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 47,
+      "sample_id": "bsc_0x32b166e082993af6598a89397e82e123ca44e74e.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/contracts/arithmetic/bsc/0x32b166e082993af6598a89397e82e123ca44e74e/token.sol",
+      "source_sha256": "364781625b1a7d385e61b9548f1d513babe0d14ae0ec00894ba65b2f9be95f1c",
+      "claim_context_functions": [
+        {
+          "name": "_transfer",
+          "kind": "function",
+          "contract": "token",
+          "owner_kind": "contract",
+          "signature": "function _transfer ( address from , address to , uint256 value ) private",
+          "start_line": 777,
+          "body_start_line": 777,
+          "end_line": 817
+        }
+      ],
+      "review_note": "pairStartTime chỉ cộng một interval; yêu cầu đủ interval cũ và burnFee khác zero. Không coi transfer(0) đơn lẻ tự gây lỗi.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 48,
+      "sample_id": "bsc_0x335ddce3f07b0bdafc03f56c1b30d3b269366666.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/contracts/arithmetic/bsc/0x335ddce3f07b0bdafc03f56c1b30d3b269366666/RLLpIncentive.sol",
+      "source_sha256": "f9143c44186cc0964d70826fd3328b227a07676fb021a1da84542000f147672f",
+      "claim_context_functions": [
+        {
+          "name": "getUserUnclaimedRewards",
+          "kind": "function",
+          "contract": "RLLpIncentive",
+          "owner_kind": "contract",
+          "signature": "function getUserUnclaimedRewards ( address user ) public view returns ( uint256 )",
+          "start_line": 254,
+          "body_start_line": 254,
+          "end_line": 265
+        }
+      ],
+      "review_note": "usersIndex==0 không nhận accrued reward. Fixture khởi tạo account trước khi chuyển LP; giữ điều kiện index và warp, không viết mọi account mới đều claim được.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 49,
+      "sample_id": "bsc_0x35f5cef517317694df8c50c894080caa8c92af7d.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/reentrancy/bsc/0x35f5cef517317694df8c50c894080caa8c92af7d/WMRP.sol",
+      "source_sha256": "6ce0b2447e1b1e074ccacfaa73443d0968a5a9092c4a651cfb9394a5527dd6ed",
+      "claim_context_functions": [
+        {
+          "name": "_removeLiquidity",
+          "kind": "function",
+          "contract": "WMRP",
+          "owner_kind": "contract",
+          "signature": "function _removeLiquidity ( address account ) internal",
+          "start_line": 1030,
+          "body_start_line": 1030,
+          "end_line": 1047
+        },
+        {
+          "name": "_buy",
+          "kind": "function",
+          "contract": "WMRP",
+          "owner_kind": "contract",
+          "signature": "function _buy ( ) internal",
+          "start_line": 957,
+          "body_start_line": 957,
+          "end_line": 971
+        }
+      ],
+      "review_note": "Burn LP trước ETH payout nhưng token reserve xử lý sau; _buy đọc tỷ lệ trong cửa sổ này. Đây là cross-function accounting.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 51,
+      "sample_id": "bsc_0x384b9fb6e42dab87f3023d87ea1575499a69998e.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/access_control/bsc/0x384b9fb6e42dab87f3023d87ea1575499a69998e/FortuneWheel.sol",
+      "source_sha256": "658d04218fe080fcd9b016fa8336c4d3673951e72f46dde1c7bf8c29124ec6e1",
+      "claim_context_functions": [
+        {
+          "name": "swapProfitFees",
+          "kind": "function",
+          "contract": "FortuneWheel",
+          "owner_kind": "contract",
+          "signature": "function swapProfitFees ( ) external",
+          "start_line": 1944,
+          "body_start_line": 1944,
+          "end_line": 2054
+        }
+      ],
+      "review_note": "swapProfitFees giới hạn theo profit/liquidity; các giới hạn này không bổ sung price floor độc lập cho LINK swap min=0.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 56,
+      "sample_id": "bsc_0x4bbb53252b0cee84e6824e85989ea2eddeec25f1.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/access_control/bsc/0x4bbb53252b0cee84e6824e85989ea2eddeec25f1/BITDOG.sol",
+      "source_sha256": "972a216935c723de45a8d5591e5c98977cfc357fba1bd44bff08d364850d0543",
+      "claim_context_functions": [
+        {
+          "name": "changeRouterVersion",
+          "kind": "function",
+          "contract": "BITDOG",
+          "owner_kind": "contract",
+          "signature": "function changeRouterVersion ( uint256 efgnffw , address newRouterAddress ) public returns ( address newPairAddress )",
+          "start_line": 582,
+          "body_start_line": 582,
+          "end_line": 601
+        },
+        {
+          "name": "addLiquidity",
+          "kind": "function",
+          "contract": "BITDOG",
+          "owner_kind": "contract",
+          "signature": "function addLiquidity ( uint256 tokenAmount , uint256 ethAmount ) private",
+          "start_line": 704,
+          "body_start_line": 704,
+          "end_line": 714
+        }
+      ],
+      "review_note": "Router setter chỉOwner bị comment; nhánh non-_nameis đổi router/pair. Giữ conditional downstream liquidity, không bổ sung Notion giả.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 57,
+      "sample_id": "bsc_0x4e87880a72f6896e7e0a635a5838ffc89b13bd17.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/access_control/bsc/0x4e87880a72f6896e7e0a635a5838ffc89b13bd17/MBC.sol",
+      "source_sha256": "005907ac7bc3d175376b59e92cd46adffe5ffcbbbf3d740a631401ff0dc66f1c",
+      "claim_context_functions": [
+        {
+          "name": "swapAndLiquifyStepv1",
+          "kind": "function",
+          "contract": "MBC",
+          "owner_kind": "contract",
+          "signature": "function swapAndLiquifyStepv1 ( ) public",
+          "start_line": 1260,
+          "body_start_line": 1260,
+          "end_line": 1264
+        }
+      ],
+      "review_note": "Public step đưa full treasury balances vào addLiquidity; giữ counterevidence token order và LP recipient, không gán nhầm swapped args.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 58,
+      "sample_id": "bsc_0x566777ed780dbbe17c130ae97b9fbc0a3ab829df.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/front_running/bsc/0x566777ed780dbbe17c130ae97b9fbc0a3ab829df/trading.sol",
+      "source_sha256": "ded9221ddf57f16b2390d5a2c093d1359d9ee6b146bc349b980b2e80ab19dabe",
+      "claim_context_functions": [
+        {
+          "name": "settleExpiredPositions",
+          "kind": "function",
+          "contract": "trading",
+          "owner_kind": "contract",
+          "signature": "function settleExpiredPositions ( uint256 minTokensToReceive ) public nonReentrant",
+          "start_line": 530,
+          "body_start_line": 530,
+          "end_line": 553
+        }
+      ],
+      "review_note": "Phải có expiredNotClosedUSDT; minTokensToReceive do caller chọn. Warp tạo điều kiện hết hạn trong fixture, không phải quyền điều khiển thời gian thực.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 59,
+      "sample_id": "bsc_0x5abde8b434133c98c36f4b21476791d95d888bf5.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/contracts/front_running/bsc/0x5abde8b434133c98c36f4b21476791d95d888bf5/NeverFallToken.sol",
+      "source_sha256": "38fde7957044f77d81ca02a098de44b692c4f1574d46e500689a84fd4baeff7e",
+      "claim_context_functions": [
+        {
+          "name": "sell",
+          "kind": "function",
+          "contract": "NeverFallToken",
+          "owner_kind": "contract",
+          "signature": "function sell ( uint256 amount ) public returns ( uint256 )",
+          "start_line": 1139,
+          "body_start_line": 1139,
+          "end_line": 1156
+        }
+      ],
+      "review_note": "Đọc sell: LP cần rút tính từ balance NF hiện tại; min NF 90% vẫn không bảo vệ USDT price. Giữ giới hạn LP/holdings.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 60,
+      "sample_id": "bsc_0x5b68efe78d9951a8c347a5dc807998c40934cd14.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/arithmetic/bsc/0x5b68efe78d9951a8c347a5dc807998c40934cd14/TokenVault.sol",
+      "source_sha256": "98ed0ac30ab698476ece6cc326b0329b485f79ae20219c4db934ad110093e6f7",
+      "claim_context_functions": [
+        {
+          "name": "depositTo",
+          "kind": "function",
+          "contract": "TokenVault",
+          "owner_kind": "contract",
+          "signature": "function depositTo ( address _user , uint _amount ) checkBlock ( startBlock ) public returns ( uint256 )",
+          "start_line": 277,
+          "body_start_line": 277,
+          "end_line": 293
+        },
+        {
+          "name": "distribute",
+          "kind": "function",
+          "contract": "TokenVault",
+          "owner_kind": "contract",
+          "signature": "function distribute ( ) private",
+          "start_line": 482,
+          "body_start_line": 482,
+          "end_line": 510
+        },
+        {
+          "name": "_depositTokens",
+          "kind": "function",
+          "contract": "TokenVault",
+          "owner_kind": "contract",
+          "signature": "function _depositTokens ( address _depositor , address _recipient , uint256 _amount ) internal returns ( uint256 )",
+          "start_line": 513,
+          "body_start_line": 513,
+          "end_line": 558
+        }
+      ],
+      "review_note": "Đọc depositTo/distribute: cùng source family118 nhưng Notion118 không mặc nhiên áp cho target60. Giữ identity và hồ sơ thiếu Notion riêng.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 63,
+      "sample_id": "bsc_0x65f11b2de17c4af7a8f70858d6ccb63aac215697.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/arithmetic/bsc/0x65f11b2de17c4af7a8f70858d6ccb63aac215697/Token.sol",
+      "source_sha256": "97ddc31ce657a7782fe4452f10a3b619ebf3c3a2926a1eccd685826171bfcac5",
+      "claim_context_functions": [
+        {
+          "name": "_transfer",
+          "kind": "function",
+          "contract": "BaseToken",
+          "owner_kind": "contract",
+          "signature": "function _transfer ( address from , address to , uint value ) internal",
+          "start_line": 103,
+          "body_start_line": 103,
+          "end_line": 144
+        },
+        {
+          "name": "_basicTransfer",
+          "kind": "function",
+          "contract": "BaseToken",
+          "owner_kind": "contract",
+          "signature": "function _basicTransfer ( address sender , address recipient , uint256 value ) internal returns ( bool )",
+          "start_line": 146,
+          "body_start_line": 146,
+          "end_line": 151
+        }
+      ],
+      "review_note": "_basicTransfer dùng phép trừ unchecked trước phép sub có kiểm tra. Phiên bản compiler là điều kiện thiết yếu; không mô tả lỗi cho Solidity 0.8 mặc định.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 65,
+      "sample_id": "bsc_0x6bbef6df8db12667ae88519090984e4f871e5feb.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/arithmetic/bsc/0x6bbef6df8db12667ae88519090984e4f871e5feb/LPMine.sol",
+      "source_sha256": "1a2fdfa8543c876ee311e2df5416f310178b5dc56f2116f70bf6dd5aabdc82f5",
+      "claim_context_functions": [
+        {
+          "name": "extractReward",
+          "kind": "function",
+          "contract": "LPMine",
+          "owner_kind": "contract",
+          "signature": "function extractReward ( uint256 _tokenId ) external",
+          "start_line": 415,
+          "body_start_line": 415,
+          "end_line": 431
+        },
+        {
+          "name": "getCanClaimed",
+          "kind": "function",
+          "contract": "LPMine",
+          "owner_kind": "contract",
+          "signature": "function getCanClaimed ( address _user ) public view returns ( uint256 _wtoAmount , uint256 _coarAmount )",
+          "start_line": 447,
+          "body_start_line": 447,
+          "end_line": 469
+        },
+        {
+          "name": "getRemoveTokens",
+          "kind": "function",
+          "contract": "LPMine",
+          "owner_kind": "contract",
+          "signature": "function getRemoveTokens ( address _pair , address _usdtAddress , address _tokenAddress , uint256 _liquidity ) private view returns ( uint256 _removeUsdt , uint256 _removeToken )",
+          "start_line": 481,
+          "body_start_line": 481,
+          "end_line": 487
+        }
+      ],
+      "review_note": "Hai claim độc lập: clock của coar không được settle khi rút wto, và valuation từ pair balance. Không bắt donation làm precondition cho cả hai claim.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 67,
+      "sample_id": "bsc_0x70678291bddfd95498d1214be368e19e882f7614.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/access_control/bsc/0x70678291bddfd95498d1214be368e19e882f7614/AurumNodePool.sol",
+      "source_sha256": "1bff7ff1b462f5effd35cc85051c50f0d92a4b868da23422312af8fb9e681f05",
+      "claim_context_functions": [
+        {
+          "name": "changeNodePrice",
+          "kind": "function",
+          "contract": "AurumNodePool",
+          "owner_kind": "contract",
+          "signature": "function changeNodePrice ( uint256 newNodePrice ) external",
+          "start_line": 571,
+          "body_start_line": 571,
+          "end_line": 573
+        },
+        {
+          "name": "changeRewardPerNode",
+          "kind": "function",
+          "contract": "AurumNodePool",
+          "owner_kind": "contract",
+          "signature": "function changeRewardPerNode ( uint256 _rewardPerDay ) external",
+          "start_line": 575,
+          "body_start_line": 575,
+          "end_line": 577
+        }
+      ],
+      "review_note": "Hai setter không có role/owner; cần node và elapsed accrual. Fixture warp/roll không phải receipt trạng thái historical đã kiểm.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 68,
+      "sample_id": "bsc_0x71e3056aa4985de9f5441f079e6c74454a3c95f0.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/arithmetic/bsc/0x71e3056aa4985de9f5441f079e6c74454a3c95f0/RedKeysGame.sol",
+      "source_sha256": "9b1dfccc4e089d4e073dbdbdb4f269841239c4f67886226c0251468c5ad00dad",
+      "claim_context_functions": [
+        {
+          "name": "playGame",
+          "kind": "function",
+          "contract": "RedKeysGame",
+          "owner_kind": "contract",
+          "signature": "function playGame ( uint16 choice , uint16 ratio , uint256 amount ) external nonReentrant",
+          "start_line": 166,
+          "body_start_line": 170,
+          "end_line": 209
+        },
+        {
+          "name": "randomNumber",
+          "kind": "function",
+          "contract": "RedKeysGame",
+          "owner_kind": "contract",
+          "signature": "function randomNumber ( ) internal view returns ( uint256 )",
+          "start_line": 211,
+          "body_start_line": 211,
+          "end_line": 230
+        }
+      ],
+      "review_note": "Counter tăng trước randomNumber; fixture tính counter kế tiếp. nonReentrant không làm input entropy bí mật.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 69,
+      "sample_id": "bsc_0x72e901f1bb2bfa2339326dfb90c5cec911e2ba3c.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/reentrancy/bsc/0x72e901f1bb2bfa2339326dfb90c5cec911e2ba3c/THB_Roulette.sol",
+      "source_sha256": "35d5aaf1f65f461fa2dccfab856d03bb4db30a97ac3146cbe79c86b8aecce747",
+      "claim_context_functions": [
+        {
+          "name": "reward",
+          "kind": "function",
+          "contract": "THB_Roulette",
+          "owner_kind": "contract",
+          "signature": "function reward ( address to , uint256 _mintAmount ) external",
+          "start_line": 1533,
+          "body_start_line": 1533,
+          "end_line": 1541
+        }
+      ],
+      "review_note": "reward khác mintPresale trả tiền và airDrop/marketingMint onlyOwner. PoC đi qua joint callback, chưa chạy riêng một invocation reward trực tiếp.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 70,
+      "sample_id": "bsc_0x7314729d691fd074dbba03ca3c6ef3be61b31d34.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/arithmetic/bsc/0x7314729d691fd074dbba03ca3c6ef3be61b31d34/SinstakeNetworkZombie.sol",
+      "source_sha256": "00b5e372471c8a4287d2d1d7daf69a11158e5bef27cf23ffc65587bfa803b9b3",
+      "claim_context_functions": [
+        {
+          "name": "donatePool",
+          "kind": "function",
+          "contract": "SinstakeNetworkZombie",
+          "owner_kind": "contract",
+          "signature": "function donatePool ( uint amount ) public returns ( uint256 )",
+          "start_line": 327,
+          "body_start_line": 327,
+          "end_line": 333
+        },
+        {
+          "name": "buyFor",
+          "kind": "function",
+          "contract": "SinstakeNetworkZombie",
+          "owner_kind": "contract",
+          "signature": "function buyFor ( address _customerAddress , uint buy_amount ) public whenNotPaused returns ( uint256 )",
+          "start_line": 342,
+          "body_start_line": 342,
+          "end_line": 358
+        },
+        {
+          "name": "withdraw",
+          "kind": "function",
+          "contract": "SinstakeNetworkZombie",
+          "owner_kind": "contract",
+          "signature": "function withdraw ( ) onlyStronghands public",
+          "start_line": 400,
+          "body_start_line": 400,
+          "end_line": 430
+        },
+        {
+          "name": "distribute",
+          "kind": "function",
+          "contract": "SinstakeNetworkZombie",
+          "owner_kind": "contract",
+          "signature": "function distribute ( ) private",
+          "start_line": 642,
+          "body_start_line": 642,
+          "end_line": 665
+        }
+      ],
+      "review_note": "buyFor mint trước distribute elapsed profit; transferFrom có require. Thiếu Notion, không kết luận lỗi từ một call bỏ success check.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 71,
+      "sample_id": "bsc_0x760c2aaa22220f24b9343b2a91a62dd664953853.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/access_control/bsc/0x760c2aaa22220f24b9343b2a91a62dd664953853/PresaleBEP20.sol",
+      "source_sha256": "58f0f9888b96d75f8aa81214be38fca30914913508ab04f6ff23ec8377732f2f",
+      "claim_context_functions": [
+        {
+          "name": "deposit",
+          "kind": "function",
+          "contract": "PresaleBEP20",
+          "owner_kind": "contract",
+          "signature": "function deposit ( ) public payable",
+          "start_line": 755,
+          "body_start_line": 755,
+          "end_line": 770
+        },
+        {
+          "name": "set",
+          "kind": "function",
+          "contract": "PresaleBEP20",
+          "owner_kind": "contract",
+          "signature": "function set ( address payable _address ) external",
+          "start_line": 772,
+          "body_start_line": 772,
+          "end_line": 774
+        }
+      ],
+      "review_note": "Setter withdrawAddress không auth và proceeds tái sử dụng được; deposit vẫn có per-user caps. Thiếu Notion.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 73,
+      "sample_id": "bsc_0x7bacb1c805cbbf7c4f74556a4b34fde7793d0887.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/access_control/bsc/0x7bacb1c805cbbf7c4f74556a4b34fde7793d0887/RewardVault.sol",
+      "source_sha256": "452346578663b22844cecce6c2682041ed561100994c92460451ff57471dd091",
+      "claim_context_functions": [
+        {
+          "name": "initialize",
+          "kind": "function",
+          "contract": "RewardVault",
+          "owner_kind": "contract",
+          "signature": "function initialize ( address payable _admin , address _distributor , uint64 _defaultExpireDuration ) public",
+          "start_line": 542,
+          "body_start_line": 542,
+          "end_line": 547
+        }
+      ],
+      "review_note": "initialize kiểm tra expiry, không kiểm tra init một lần/caller. Upgrade implementation là hậu quả sau thay admin, không phải root ở setter upgrade.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 74,
+      "sample_id": "bsc_0x80121da952a74c06adc1d7f85a237089b57af347.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/bad_randomness/bsc/0x80121da952a74c06adc1d7f85a237089b57af347/GoldCoin.sol",
+      "source_sha256": "1eb055dd453fe66bfee0a538c8536b33d2e13d7b21b578a7f9c4c317b1aaafe1",
+      "claim_context_functions": [
+        {
+          "name": "_airdrop",
+          "kind": "function",
+          "contract": "AbsToken",
+          "owner_kind": "contract",
+          "signature": "function _airdrop ( address from , address to , uint256 tAmount ) private",
+          "start_line": 351,
+          "body_start_line": 351,
+          "end_line": 366
+        }
+      ],
+      "review_note": "_airdrop ghi đè _balances, không cộng. Giữ root predictable selection + destructive overwrite, không gọi đây là reward RNG đơn thuần.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 75,
+      "sample_id": "bsc_0x80a0d7a6fd2a22982ce282933b384568e5c852bf.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/unchecked_low_level_calls/bsc/0x80a0d7a6fd2a22982ce282933b384568e5c852bf/MinterProxyV2.sol",
+      "source_sha256": "6927a3cf3557c29b930b7bec161b067dc04accc48ad3401ab77aa6a8dea42965",
+      "claim_context_functions": [
+        {
+          "name": "swap",
+          "kind": "function",
+          "contract": "MinterProxyV2",
+          "owner_kind": "contract",
+          "signature": "function swap ( address tokenAddr , uint256 amount , address target , address receiveToken , address receiver , uint256 minAmount , bytes calldata callData , bytes calldata order ) external payable nonReentrant whenNotPaused",
+          "start_line": 684,
+          "body_start_line": 693,
+          "end_line": 749
+        }
+      ],
+      "review_note": "Swap body/data/target hỗ trợ source claim nhưng Notion setReward sai target. Không đẩy thành complete chỉ vì tìm được một function khác có lỗi.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 77,
+      "sample_id": "bsc_0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/contracts/arithmetic/bsc/0x8bc6ce23e5e2c4f0a96429e3c9d482d74171215e/CS.sol",
+      "source_sha256": "d3fe834541a28f83b917ed10506562b5fd7301f9c97c028b75843d9bde3a5850",
+      "claim_context_functions": [
+        {
+          "name": "sync",
+          "kind": "function",
+          "contract": "CS",
+          "owner_kind": "contract",
+          "signature": "function sync ( ) private lockTheSync",
+          "start_line": 736,
+          "body_start_line": 736,
+          "end_line": 753
+        }
+      ],
+      "review_note": "sellAmount có reset về zero; vấn đề được giữ là delayed consumption/reserve burn, không phải biến không bao giờ reset như Notion.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 78,
+      "sample_id": "bsc_0x8bfaa473a899439d8e07bf86a8c6ce5de42fe54b.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/contracts/arithmetic/bsc/0x8bfaa473a899439d8e07bf86a8c6ce5de42fe54b/LockedDeal.sol",
+      "source_sha256": "4d71586164241f2ba8c988aef0232b55e2c823777adab2691e99daa01be87465",
+      "claim_context_functions": [
+        {
+          "name": "CreateMassPools",
+          "kind": "function",
+          "contract": "LockedControl",
+          "owner_kind": "contract",
+          "signature": "function CreateMassPools ( address _Token , uint64 [ ] calldata _FinishTime , uint256 [ ] calldata _StartAmount , address [ ] calldata _Owner ) external isGreaterThanZero ( _Owner . length ) isBelowLimit ( _Owner . length ) returns ( uint256 , uint256 )",
+          "start_line": 1150,
+          "body_start_line": 1155,
+          "end_line": 1165
+        },
+        {
+          "name": "getArraySum",
+          "kind": "function",
+          "contract": "LockedControl",
+          "owner_kind": "contract",
+          "signature": "function getArraySum ( uint256 [ ] calldata _array ) internal pure returns ( uint256 )",
+          "start_line": 1191,
+          "body_start_line": 1191,
+          "end_line": 1197
+        }
+      ],
+      "review_note": "Array length guards không chống aggregate unchecked sum; mỗi CreatePool vẫn nhận full entry amount.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 81,
+      "sample_id": "bsc_0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/contracts/access_control/bsc/0x92d60629ff5d53a0098b51e9b1d59546d1d8e5b6/LegendaryMoneyMonNft.sol",
+      "source_sha256": "23a103b3d262e73bcd4dc8cd0eb8146e13a4b8184b54c01a7bfb65a7eb6f6ee3",
+      "claim_context_functions": [
+        {
+          "name": "verify",
+          "kind": "function",
+          "contract": "LegendaryMoneyMonNft",
+          "owner_kind": "contract",
+          "signature": "function verify ( address payment , address user , uint _nftid , uint amount , uint _time , string memory _exname , bytes memory signature ) public view returns ( bool )",
+          "start_line": 929,
+          "body_start_line": 929,
+          "end_line": 934
+        },
+        {
+          "name": "recoverSigner",
+          "kind": "function",
+          "contract": "LegendaryMoneyMonNft",
+          "owner_kind": "contract",
+          "signature": "function recoverSigner ( bytes32 _ethSignedMessageHash , bytes memory _signature ) private pure returns ( address )",
+          "start_line": 936,
+          "body_start_line": 940,
+          "end_line": 944
+        }
+      ],
+      "review_note": "Kết luận có điều kiện admin==0; PoC có assert nhưng chưa chạy. Không biến ecrecover-zero thành bypass đối với admin khác zero.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 83,
+      "sample_id": "bsc_0x9b9bad4c6513e0ff3fb77c739359d59601c7caff.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/contracts/arithmetic/bsc/0x9b9bad4c6513e0ff3fb77c739359d59601c7caff/UraniumPair.sol",
+      "source_sha256": "f4067e63e0f8155af82f3dca01d8012e277746f6403dbbd549b71e90a5cc115e",
+      "claim_context_functions": [
+        {
+          "name": "swap",
+          "kind": "function",
+          "contract": "UraniumPair",
+          "owner_kind": "contract",
+          "signature": "function swap ( uint amount0Out , uint amount1Out , address to , bytes calldata data ) external lock",
+          "start_line": 450,
+          "body_start_line": 450,
+          "end_line": 478
+        }
+      ],
+      "review_note": "Đã đọc full swap/lock/input/output bounds; scale adjusted balance và scale K không nhất quán, không phải thiếu mọi invariant.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 84,
+      "sample_id": "bsc_0xa386f30853a7eb7e6a25ec8389337a5c6973421d.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/reentrancy/bsc/0xa386f30853a7eb7e6a25ec8389337a5c6973421d/MasterChef.sol",
+      "source_sha256": "26e1e818361682b4b8d8ca8965c8bf59ca112642637a278b01de4bcca460387e",
+      "claim_context_functions": [
+        {
+          "name": "addLiquidityInternal",
+          "kind": "function",
+          "contract": "MasterChef",
+          "owner_kind": "contract",
+          "signature": "function addLiquidityInternal ( address _lpAddress , address _user , address [ 2 ] memory _tokens , uint256 [ 2 ] memory _amounts ) internal returns ( uint )",
+          "start_line": 2526,
+          "body_start_line": 2526,
+          "end_line": 2539
+        }
+      ],
+      "review_note": "Balance delta bao quanh addLiquidity có external token callback; cần token tùy chọn được chấp nhận và deposit tái nhập. Không kết luận từ riêng transfer/call.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 85,
+      "sample_id": "bsc_0xa5957e0e2565dc93880da7be32abcbdf55788888.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/front_running/bsc/0xa5957e0e2565dc93880da7be32abcbdf55788888/Token.sol",
+      "source_sha256": "d6d3f41539830795c349861791dedcbed76063d977273526efa774fed880651a",
+      "claim_context_functions": [
+        {
+          "name": "swapTokensForCurrency",
+          "kind": "function",
+          "contract": "Token",
+          "owner_kind": "contract",
+          "signature": "function swapTokensForCurrency ( uint256 tokenAmount ) private",
+          "start_line": 1189,
+          "body_start_line": 1189,
+          "end_line": 1221
+        }
+      ],
+      "review_note": "Đọc swapTokensForCurrency: min=0 dù try/catch và swapping flag. Giá phải bị thay đổi trước execution, không có interleaving transaction tùy ý.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 86,
+      "sample_id": "bsc_0xa608985f5b40cdf6862bec775207f84280a91e3a.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/access_control/bsc/0xa608985f5b40cdf6862bec775207f84280a91e3a/NGFSToken.sol",
+      "source_sha256": "655cecf2c4f93a6b3139517200ffd6c617055878f894ea6eac9c514da3aa372b",
+      "claim_context_functions": [
+        {
+          "name": "delegateCallReserves",
+          "kind": "function",
+          "contract": "NGFSToken",
+          "owner_kind": "contract",
+          "signature": "function delegateCallReserves ( ) public",
+          "start_line": 1129,
+          "body_start_line": 1129,
+          "end_line": 1134
+        }
+      ],
+      "review_note": "delegateCallReserves chỉ khi flag chưa bật; thay proxy rồi mới đạt role ở downstream. Không gán sink reserveMultiSync là public không guard.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 87,
+      "sample_id": "bsc_0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/contracts/arithmetic/bsc/0xa7b5eabc3ee82c585f5f4ccc26b81c3bd62ff3a9/StakingDYNA.sol",
+      "source_sha256": "ab6246f86524fec5434505f7d4bc6a69a481645bce761ac5d77ccb0b5e4163cb",
+      "claim_context_functions": [
+        {
+          "name": "deposit",
+          "kind": "function",
+          "contract": "StakingDYNA",
+          "owner_kind": "contract",
+          "signature": "function deposit ( uint256 _stakeAmount ) external",
+          "start_line": 504,
+          "body_start_line": 504,
+          "end_line": 523
+        }
+      ],
+      "review_note": "Chỉ lần stake đầu khởi tạo lastProcessAt; tăng principal sau đó không settle reward cũ. Fixture 200 account/warp là thiết lập material.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 89,
+      "sample_id": "bsc_0xabc6e5a63689b8542dbdc4b4f39a7e00d4ac30c8.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/arithmetic/bsc/0xabc6e5a63689b8542dbdc4b4f39a7e00d4ac30c8/LW.sol",
+      "source_sha256": "a63e0e4b982e5ab3064218dc7d94d21eb7b1fef05697edd35a8e88908cb9c2b9",
+      "claim_context_functions": [
+        {
+          "name": "transferFrom",
+          "kind": "function",
+          "contract": "DexToken",
+          "owner_kind": "contract",
+          "signature": "function transferFrom ( address sender , address recipient , uint256 amount ) public override returns ( bool )",
+          "start_line": 631,
+          "body_start_line": 635,
+          "end_line": 643
+        }
+      ],
+      "review_note": "Sau _transfer, allowance trừ unchecked có thể wrap theo compiler cũ. Vẫn cần đủ balance của source holder.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 92,
+      "sample_id": "bsc_0xae191ca19f0f8e21d754c6cab99107ed62b6fe53.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/contracts/reentrancy/bsc/0xae191ca19f0f8e21d754c6cab99107ed62b6fe53/House_Wallet.sol",
+      "source_sha256": "ddf18ff2c18a83a86a205f0bda82fe8405958654a3741cd3b2a3d64df856a8b0",
+      "claim_context_functions": [
+        {
+          "name": "claimReward",
+          "kind": "function",
+          "contract": "House_Wallet",
+          "owner_kind": "contract",
+          "signature": "function claimReward ( uint256 _ID , address payable _player , uint256 _amount , bool _rewardStatus , uint256 _x , string memory name , address _add ) external",
+          "start_line": 249,
+          "body_start_line": 257,
+          "end_line": 275
+        }
+      ],
+      "review_note": "claimReward trả ETH trước nhưng callback material là ERC721 _safeMint qua NFT69; winners chỉ xóa sau sendReward. Hai protocol source cùng case.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 93,
+      "sample_id": "bsc_0xae975a25646e6eb859615d0a147b909c13d31fed.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/access_control/bsc/0xae975a25646e6eb859615d0a147b909c13d31fed/UniverseGoldMountain.sol",
+      "source_sha256": "538b64d0d9c30dee33ae24e4a03b8545c794393bb420af8f1ff12b4f07098e54",
+      "claim_context_functions": [
+        {
+          "name": "buyMiner",
+          "kind": "function",
+          "contract": "ERC20Mintable",
+          "owner_kind": "contract",
+          "signature": "function buyMiner ( address user , uint256 usdt ) public returns ( bool )",
+          "start_line": 978,
+          "body_start_line": 978,
+          "end_line": 991
+        }
+      ],
+      "review_note": "buyMiner debits user do caller chọn; price manipulation là hậu quả kinh tế. Kiểm transferFrom thành công không xác thực caller/user.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 95,
+      "sample_id": "bsc_0xb1da08c472567eb0ec19639b1822f578d39f3333.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/bad_randomness/bsc/0xb1da08c472567eb0ec19639b1822f578d39f3333/Utopia.sol",
+      "source_sha256": "8e2ad121f1eb71d281e38bf5b8a3a158428dac675a99f11198f068295fb2bbeb",
+      "claim_context_functions": [
+        {
+          "name": "_airdrop",
+          "kind": "function",
+          "contract": "AbsToken",
+          "owner_kind": "contract",
+          "signature": "function _airdrop ( address from , address to , uint256 tAmount ) private",
+          "start_line": 328,
+          "body_start_line": 328,
+          "end_line": 343
+        }
+      ],
+      "review_note": "Giữ điều kiện bits/target và thứ tự balance update riêng của Utopia; không sao chép điều kiện zero transfer của FFIST.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 97,
+      "sample_id": "bsc_0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/contracts/arithmetic/bsc/0xb75ca3c3e99747d0e2f6e75a9fbd17f5ac03cebe/DPC.sol",
+      "source_sha256": "30c775a84db7470657c2135e47b1a3aa8e0d490263c8848e82fedec85046ce68",
+      "claim_context_functions": [
+        {
+          "name": "claimStakeLp",
+          "kind": "function",
+          "contract": "DPC",
+          "owner_kind": "contract",
+          "signature": "function claimStakeLp ( address _from , uint256 Amountwei ) public",
+          "start_line": 1229,
+          "body_start_line": 1229,
+          "end_line": 1244
+        },
+        {
+          "name": "getClaimQuota",
+          "kind": "function",
+          "contract": "DPC",
+          "owner_kind": "contract",
+          "signature": "function getClaimQuota ( address addr ) public view returns ( uint256 )",
+          "start_line": 1247,
+          "body_start_line": 1247,
+          "end_line": 1280
+        }
+      ],
+      "review_note": "getClaimQuota đã gồm oldClaimQuota nhưng claimStakeLp lại cộng thêm. Link Notion DPC được sửa bởi reviewer, không nhận URL gốc đúng.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 98,
+      "sample_id": "bsc_0xb8dc09eec82cab2e86c7edc8dd5882dd92d22411.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/front_running/bsc/0xb8dc09eec82cab2e86c7edc8dd5882dd92d22411/StakedV3.sol",
+      "source_sha256": "53d74af1734b20a5ef9f43a5501af4f11f4ae4a335a4115b0febe9d8000e1017",
+      "claim_context_functions": [
+        {
+          "name": "_amountOut",
+          "kind": "function",
+          "contract": "StakedV3",
+          "owner_kind": "contract",
+          "signature": "function _amountOut ( uint id , address tokenIn , address tokenOut , uint amountIn , bool all ) private returns ( uint outAmount , uint inAmount )",
+          "start_line": 2734,
+          "body_start_line": 2740,
+          "end_line": 2747
+        },
+        {
+          "name": "_swap",
+          "kind": "function",
+          "contract": "StakedV3",
+          "owner_kind": "contract",
+          "signature": "function _swap ( address tokenIn , uint inAmount , uint outAmount , bytes memory path , uint side ) private",
+          "start_line": 3016,
+          "body_start_line": 3022,
+          "end_line": 3072
+        }
+      ],
+      "review_note": "Có amountOutMinimum nhưng được tính/requote từ spot trong cùng trạng thái; không mô tả thành không có tham số slippage.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 101,
+      "sample_id": "bsc_0xc3b1b45e5784a8efececfc0be2e28247d3f49963.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/access_control/bsc/0xc3b1b45e5784a8efececfc0be2e28247d3f49963/AkashaOFT.sol",
+      "source_sha256": "06ea94166f7579b2cc53ad60feb4388201de499e6f11fb0bf053c01a92772a4f",
+      "claim_context_functions": [
+        {
+          "name": "nonblockingLzReceive1",
+          "kind": "function",
+          "contract": "OFT",
+          "owner_kind": "contract",
+          "signature": "function nonblockingLzReceive1 ( uint16 _srcChainId , address _srcAddress , uint256 _nonce , bytes memory _payload ) public virtual override",
+          "start_line": 2787,
+          "body_start_line": 2792,
+          "end_line": 2794
+        },
+        {
+          "name": "_creditTo",
+          "kind": "function",
+          "contract": "OFT",
+          "owner_kind": "contract",
+          "signature": "function _creditTo ( uint16 , address _toAddress , uint _amount ) internal virtual override returns ( uint )",
+          "start_line": 2812,
+          "body_start_line": 2816,
+          "end_line": 2819
+        }
+      ],
+      "review_note": "nonblockingLzReceive1 công khai mint, không qua endpoint auth của luồng bình thường. Thiếu Notion.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 102,
+      "sample_id": "bsc_0xc6548caf18e20f88cc437a52b6d388b0d54d830d.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/arithmetic/bsc/0xc6548caf18e20f88cc437a52b6d388b0d54d830d/VTF.sol",
+      "source_sha256": "6d639c6700be7227ebc8f01c684ab6aa460ab1958dfc2b933f6bc59fd0db363e",
+      "claim_context_functions": [
+        {
+          "name": "getUserCanMint",
+          "kind": "function",
+          "contract": "VTF",
+          "owner_kind": "contract",
+          "signature": "function getUserCanMint ( address account ) public view returns ( uint256 )",
+          "start_line": 1103,
+          "body_start_line": 1103,
+          "end_line": 1113
+        },
+        {
+          "name": "updateUserBalance",
+          "kind": "function",
+          "contract": "VTF",
+          "owner_kind": "contract",
+          "signature": "function updateUserBalance ( address _user ) public",
+          "start_line": 1116,
+          "body_start_line": 1116,
+          "end_line": 1131
+        }
+      ],
+      "review_note": "updateUserBalance chỉ đổi timestamp khi canMint>0; recipient được update trước nhận token, cần account đã khởi tạo và aged.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 103,
+      "sample_id": "bsc_0xc748673057861a797275cd8a068abb95a902e8de.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/front_running/bsc/0xc748673057861a797275cd8a068abb95a902e8de/CoinToken.sol",
+      "source_sha256": "8afcc7980ac6cc51e6f133bc2db6388a7631004e2bb00420fec34f3d36f8b0d3",
+      "claim_context_functions": [
+        {
+          "name": "swapTokensForEth",
+          "kind": "function",
+          "contract": "CoinToken",
+          "owner_kind": "contract",
+          "signature": "function swapTokensForEth ( uint256 tokenAmount ) private",
+          "start_line": 1072,
+          "body_start_line": 1072,
+          "end_line": 1088
+        }
+      ],
+      "review_note": "minOut=0 ở swap tự động; thao túng trước whole call. Không thể chèn transaction giữa hai statement đồng bộ như mô tả Notion có thể gây hiểu nhầm.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 104,
+      "sample_id": "bsc_0xcff086ead392ccb39c49ecda8c974ad5238452ac.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/access_control/bsc/0xcff086ead392ccb39c49ecda8c974ad5238452ac/token.sol",
+      "source_sha256": "912c3b1b2e72bda570d9c89f08cd224d5773af32ccf47a9ec131fbdded9a8428",
+      "claim_context_functions": [
+        {
+          "name": "transReward",
+          "kind": "function",
+          "contract": "token",
+          "owner_kind": "contract",
+          "signature": "function transReward ( bytes memory data ) public",
+          "start_line": 1403,
+          "body_start_line": 1403,
+          "end_line": 1405
+        },
+        {
+          "name": "_beforeTransfer",
+          "kind": "function",
+          "contract": "ERC20",
+          "owner_kind": "contract",
+          "signature": "function _beforeTransfer ( address from , address to , uint256 amount ) private",
+          "start_line": 402,
+          "body_start_line": 402,
+          "end_line": 409
+        },
+        {
+          "name": "transferFrom",
+          "kind": "function",
+          "contract": "ERC20",
+          "owner_kind": "contract",
+          "signature": "function transferFrom ( address sender , address recipient , uint256 amount ) public virtual override returns ( bool )",
+          "start_line": 471,
+          "body_start_line": 475,
+          "end_line": 493
+        }
+      ],
+      "review_note": "Forwarder transReward không auth; pool owner/whitelist counter là giả định material của hậu quả. Không gọi mọi functionCall là lỗi tự thân.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 106,
+      "sample_id": "bsc_0xd3d4b46db01c006fb165879f343fc13174a1ceeb.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/access_control/bsc/0xd3d4b46db01c006fb165879f343fc13174a1ceeb/DxBurnToken.sol",
+      "source_sha256": "18b43ae318657f54486f8a3669fdd9095071d3af968a5c86bde336453639b921",
+      "claim_context_functions": [
+        {
+          "name": "_burn",
+          "kind": "function",
+          "contract": "DxBurnToken",
+          "owner_kind": "contract",
+          "signature": "function _burn ( address _addr , uint256 _value ) private",
+          "start_line": 950,
+          "body_start_line": 950,
+          "end_line": 955
+        }
+      ],
+      "review_note": "_burn dùng nominal amount với _rOwned/_tTotal; public burn own holdings không phải missing-owner check.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 109,
+      "sample_id": "bsc_0xd55f01b4b51b7f48912cd8ca3cdd8070a1a9dba5.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/access_control/bsc/0xd55f01b4b51b7f48912cd8ca3cdd8070a1a9dba5/SimplePriceOracle.sol",
+      "source_sha256": "2a59042a2aa95ee85114b4c18dcf963583defaa7442f832f4e1045385bd06a4a",
+      "claim_context_functions": [
+        {
+          "name": "setOracleData",
+          "kind": "function",
+          "contract": "SimplePriceOracle",
+          "owner_kind": "contract",
+          "signature": "function setOracleData ( address rToken , oracleChainlink _oracle ) external",
+          "start_line": 2916,
+          "body_start_line": 2916,
+          "end_line": 2918
+        }
+      ],
+      "review_note": "setOracleData không caller guard; đây là root cục bộ. Lending market tiêu thụ feed là dependency/điều kiện hậu quả, không được nhận là đã đóng gói toàn protocol.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 110,
+      "sample_id": "bsc_0xde698b5bbb4a12ddf2261bbdf8e034af34399999.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/reentrancy/bsc/0xde698b5bbb4a12ddf2261bbdf8e034af34399999/AbsToken.sol",
+      "source_sha256": "5a6b3736e0c0c194fc5a8dc4cdf586534ac81a89b911be9401f49041e7d6fcc4",
+      "claim_context_functions": [
+        {
+          "name": "autoBurnLiquidityPairTokens",
+          "kind": "function",
+          "contract": "AbsToken",
+          "owner_kind": "contract",
+          "signature": "function autoBurnLiquidityPairTokens ( ) public",
+          "start_line": 777,
+          "body_start_line": 777,
+          "end_line": 787
+        }
+      ],
+      "review_note": "Public path ghi lastLpBurnTime nhưng không kiểm cooldown như scheduled path. Giữ khác biệt này để phân biệt với BYToken66.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 111,
+      "sample_id": "bsc_0xe1747a23c44f445062078e3c528c9f4c28c50a51.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/front_running/bsc/0xe1747a23c44f445062078e3c528c9f4c28c50a51/Token.sol",
+      "source_sha256": "9d15c9219fdcbaaeb7999ea05f3ebc93a418aabf102f30d7cc6cd5435eff64c6",
+      "claim_context_functions": [
+        {
+          "name": "_transfer",
+          "kind": "function",
+          "contract": "Token",
+          "owner_kind": "contract",
+          "signature": "function _transfer ( address from , address to , uint256 amount ) internal override",
+          "start_line": 1049,
+          "body_start_line": 1053,
+          "end_line": 1146
+        },
+        {
+          "name": "buyBackTokens",
+          "kind": "function",
+          "contract": "Token",
+          "owner_kind": "contract",
+          "signature": "function buyBackTokens ( uint256 amount ) private lockTheSwap",
+          "start_line": 1183,
+          "body_start_line": 1183,
+          "end_line": 1187
+        },
+        {
+          "name": "swapETHForTokens",
+          "kind": "function",
+          "contract": "Token",
+          "owner_kind": "contract",
+          "signature": "function swapETHForTokens ( uint256 amount ) private",
+          "start_line": 1189,
+          "body_start_line": 1189,
+          "end_line": 1202
+        }
+      ],
+      "review_note": "Qualifying transfer trigger buyback và minOut0; cần funded pot/market assumption. Thiếu Notion.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 112,
+      "sample_id": "bsc_0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/contracts/reentrancy/bsc/0xe1e1aa58983f6b8ee8e4ecd206cea6578f036c21/SurgeToken.sol",
+      "source_sha256": "ba4a6a95583d919a1fab72947440e2abaa0737e08166bd9dccd45dc259d92f66",
+      "claim_context_functions": [
+        {
+          "name": "sell",
+          "kind": "function",
+          "contract": "SurgeToken",
+          "owner_kind": "contract",
+          "signature": "function sell ( uint256 tokenAmount ) public nonReentrant returns ( bool )",
+          "start_line": 578,
+          "body_start_line": 578,
+          "end_line": 603
+        }
+      ],
+      "review_note": "sell có nonReentrant và 40k gas payout; receive/purchase không chia lock. Giữ giới hạn gas/chủ thể callback, không mô tả recursive sell.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 114,
+      "sample_id": "bsc_0xe48b75dc1b131fd3a8364b0580f76efd04cf6e9c.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/access_control/bsc/0xe48b75dc1b131fd3a8364b0580f76efd04cf6e9c/ROIToken.sol",
+      "source_sha256": "314a7956b7b530ee2a57ef4a7b3fff847667d749adfb3a6dc832b8742dea300a",
+      "claim_context_functions": [
+        {
+          "name": "transferOwnership",
+          "kind": "function",
+          "contract": "Ownable",
+          "owner_kind": "contract",
+          "signature": "function transferOwnership ( address newOwner ) public virtual",
+          "start_line": 182,
+          "body_start_line": 182,
+          "end_line": 186
+        }
+      ],
+      "review_note": "transferOwnership thiếu onlyOwner dù vẫn kiểm nonzero newOwner; privilege setters là hậu quả riêng.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 115,
+      "sample_id": "bsc_0xe56842ed550ff2794f010738554db45e60730371.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/access_control/bsc/0xe56842ed550ff2794f010738554db45e60730371/Binemon.sol",
+      "source_sha256": "6c7b167c1e9dc8cf512b6fa05a83a5ba68315e2498faa519ad91c6b59b7f8094",
+      "claim_context_functions": [
+        {
+          "name": "sweepTokenForMarketing",
+          "kind": "function",
+          "contract": "Binemon",
+          "owner_kind": "contract",
+          "signature": "function sweepTokenForMarketing ( ) public nonReentrant",
+          "start_line": 1215,
+          "body_start_line": 1215,
+          "end_line": 1220
+        },
+        {
+          "name": "swapTokensForEth",
+          "kind": "function",
+          "contract": "Binemon",
+          "owner_kind": "contract",
+          "signature": "function swapTokensForEth ( uint256 tokenAmount ) private",
+          "start_line": 1225,
+          "body_start_line": 1225,
+          "end_line": 1239
+        }
+      ],
+      "review_note": "Sweep có nonReentrant/threshold và ETH gửi marketing. Không ghi direct treasury-to-attacker payout.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 116,
+      "sample_id": "bsc_0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/contracts/arithmetic/bsc/0xe7748fce1d1e2f2fd2dddb5074bd074745dda8ea/YEED.sol",
+      "source_sha256": "5198e53bfbc1cfc50b54e727b4351e9f3705722674d166b99ce2380238099eea",
+      "claim_context_functions": [
+        {
+          "name": "_takeReward",
+          "kind": "function",
+          "contract": "YEED",
+          "owner_kind": "contract",
+          "signature": "function _takeReward ( address sender , uint256 rewardFee ) private",
+          "start_line": 854,
+          "body_start_line": 857,
+          "end_line": 871
+        }
+      ],
+      "review_note": "Ba tỷ lệ được tính nhưng ba balance cùng cộng rewardFee; category miscalculation, không phải overflow.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 118,
+      "sample_id": "bsc_0xe968d2e4adc89609773571301abec3399d163c3b.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/arithmetic/bsc/0xe968d2e4adc89609773571301abec3399d163c3b/TokenVault.sol",
+      "source_sha256": "98ed0ac30ab698476ece6cc326b0329b485f79ae20219c4db934ad110093e6f7",
+      "claim_context_functions": [
+        {
+          "name": "depositTo",
+          "kind": "function",
+          "contract": "TokenVault",
+          "owner_kind": "contract",
+          "signature": "function depositTo ( address _user , uint _amount ) checkBlock ( startBlock ) public returns ( uint256 )",
+          "start_line": 277,
+          "body_start_line": 277,
+          "end_line": 293
+        },
+        {
+          "name": "distribute",
+          "kind": "function",
+          "contract": "TokenVault",
+          "owner_kind": "contract",
+          "signature": "function distribute ( ) private",
+          "start_line": 482,
+          "body_start_line": 482,
+          "end_line": 510
+        },
+        {
+          "name": "_depositTokens",
+          "kind": "function",
+          "contract": "TokenVault",
+          "owner_kind": "contract",
+          "signature": "function _depositTokens ( address _depositor , address _recipient , uint256 _amount ) internal returns ( uint256 )",
+          "start_line": 513,
+          "body_start_line": 513,
+          "end_line": 558
+        }
+      ],
+      "review_note": "Đã đọc depositTo/_depositTokens/distribute: shares mới trước drip distribution. Source giống TokenVault60 không đồng nghĩa cùng incident/target.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 119,
+      "sample_id": "bsc_0xe9bc03ef08e991a99f1bd095a8590499931dcc30.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/access_control/bsc/0xe9bc03ef08e991a99f1bd095a8590499931dcc30/MintableAutoCompundRelockBonus.sol",
+      "source_sha256": "4382fa78aebe3823a69a8fd61e2d4e8350f1a3cbdbabd712968eb7480d54a844",
+      "claim_context_functions": [
+        {
+          "name": "setToken",
+          "kind": "function",
+          "contract": "MintableAutoCompundRelockBonus",
+          "owner_kind": "contract",
+          "signature": "function setToken ( address _addr ) public",
+          "start_line": 3749,
+          "body_start_line": 3749,
+          "end_line": 3752
+        }
+      ],
+      "review_note": "Setter đổi cả stakingToken/rewardsToken không role; retained binding được dùng, không dùng counter-note cũ phủ nhận receipt hiện có.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 121,
+      "sample_id": "bsc_0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/access_control/bsc/0xeb11a0a0bef1ac028b8c2d4cd64138dd5938ca7a/Safemoon.sol",
+      "source_sha256": "0caa6dedc7832391f843c5815c58c8aac59f07457bb399ccaaac31ae64c4a213",
+      "claim_context_functions": [
+        {
+          "name": "burn",
+          "kind": "function",
+          "contract": "Safemoon",
+          "owner_kind": "contract",
+          "signature": "function burn ( address from , uint256 amount ) public",
+          "start_line": 1734,
+          "body_start_line": 1734,
+          "end_line": 1736
+        }
+      ],
+      "review_note": "Phân biệt testBurn fork26864889 với testMint fork26854757; function burn chấp nhận from bất kỳ nhưng hậu quả phụ thuộc version/balance.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 125,
+      "sample_id": "bsc_0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/contracts/access_control/bsc/0xef1f39d8391cddcaee62b8b383cb992f46a6ce4f/token.sol",
+      "source_sha256": "707e3c2c39d7d2a87e89478eb16cdec092e19aed8e6536b93956978b62ad008a",
+      "claim_context_functions": [
+        {
+          "name": "_update",
+          "kind": "function",
+          "contract": "P404Token",
+          "owner_kind": "contract",
+          "signature": "function _update ( address from , address to , uint256 value ) internal override",
+          "start_line": 968,
+          "body_start_line": 972,
+          "end_line": 997
+        },
+        {
+          "name": "_erc721ToErc20",
+          "kind": "function",
+          "contract": "P404Token",
+          "owner_kind": "contract",
+          "signature": "function _erc721ToErc20 ( uint256 _tokenId ) internal",
+          "start_line": 1115,
+          "body_start_line": 1115,
+          "end_line": 1124
+        },
+        {
+          "name": "transform",
+          "kind": "function",
+          "contract": "P404Token",
+          "owner_kind": "contract",
+          "signature": "function transform ( uint256 tokenIdOrValue ) internal",
+          "start_line": 1000,
+          "body_start_line": 1000,
+          "end_line": 1006
+        }
+      ],
+      "review_note": "Đọc thêm transform1000-1006: không có ownership guard bù cho nhánh to==this; nhánh transfer NFT khác có isAuthorized. Không bỏ qua guard chỉ vì nó nằm gần root.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 128,
+      "sample_id": "bsc_0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/contracts/access_control/bsc/0xfd80a436da2f4f4c42a5dbfa397064cfeb7d9508/SATX.sol",
+      "source_sha256": "42c370836a174b174e4e6a9a75980a5befa924d337fef41bcdd2c2f5dcf61643",
+      "claim_context_functions": [
+        {
+          "name": "_transfer",
+          "kind": "function",
+          "contract": "SATX",
+          "owner_kind": "contract",
+          "signature": "function _transfer ( address from , address to , uint256 amount ) internal override",
+          "start_line": 968,
+          "body_start_line": 972,
+          "end_line": 1026
+        }
+      ],
+      "review_note": "Bot branch không return nên đi tiếp transfer cuối. VIP return và ldxDel return có thật; điều kiện bot phải được thỏa.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 130,
+      "sample_id": "eth_0x02e7b8511831b1b02d9018215a0f8f500ea5c6b3.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/unchecked_low_level_calls/eth/0x02e7b8511831b1b02d9018215a0f8f500ea5c6b3/ParaSwapRepayAdapter.sol",
+      "source_sha256": "fea59f8ef4cd48792cd951c02d029fc46de5b2922b3a2cc50b9f96b10c31b5f8",
+      "claim_context_functions": [
+        {
+          "name": "_buyOnParaSwap",
+          "kind": "function",
+          "contract": "BaseParaSwapBuyAdapter",
+          "owner_kind": "contract",
+          "signature": "function _buyOnParaSwap ( uint256 toAmountOffset , bytes memory paraswapData , IERC20Detailed assetToSwapFrom , IERC20Detailed assetToSwapTo , uint256 maxAmountToSwap , uint256 amountToReceive ) internal returns ( uint256 amountSold )",
+          "start_line": 2299,
+          "body_start_line": 2306,
+          "end_line": 2367
+        }
+      ],
+      "review_note": "Augustus registry, failure revert và balance checks đều có thật. Claim là successful residual approval/cross-asset calldata, không phải allowance sống sót sau revert.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 131,
+      "sample_id": "eth_0x044b75f554b886a065b9567891e45c79542d7357.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/access_control/eth/0x044b75f554b886a065b9567891e45c79542d7357/RouteProcessor2.sol",
+      "source_sha256": "4f4036d3223613d35d1531ed63eff41153fa4f619e8735a8d9646493579f8042",
+      "claim_context_functions": [
+        {
+          "name": "swapUniV3",
+          "kind": "function",
+          "contract": "RouteProcessor2",
+          "owner_kind": "contract",
+          "signature": "function swapUniV3 ( uint256 stream , address from , address tokenIn , uint256 amountIn ) private",
+          "start_line": 1204,
+          "body_start_line": 1204,
+          "end_line": 1218
+        },
+        {
+          "name": "uniswapV3SwapCallback",
+          "kind": "function",
+          "contract": "RouteProcessor2",
+          "owner_kind": "contract",
+          "signature": "function uniswapV3SwapCallback ( int256 amount0Delta , int256 amount1Delta , bytes calldata data ) external",
+          "start_line": 1229,
+          "body_start_line": 1233,
+          "end_line": 1242
+        }
+      ],
+      "review_note": "lastCalledPool guard có thật nhưng set từ route do caller chọn; data.from không ràng buộc payer. Không gọi callback hoàn toàn không có guard.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 132,
+      "sample_id": "eth_0x04c80bb477890f3021f03b068238836ee20aa0b8.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/reentrancy/eth/0x04c80bb477890f3021f03b068238836ee20aa0b8/WeightedIndex.sol",
+      "source_sha256": "0a99a43e9c12d443dd08261cec9cf75838988c78247a4b1b8b557436f1d6e12c",
+      "claim_context_functions": [
+        {
+          "name": "flash",
+          "kind": "function",
+          "contract": "DecentralizedIndex",
+          "owner_kind": "contract",
+          "signature": "function flash ( address _recipient , address _token , uint256 _amount , bytes calldata _data ) external override",
+          "start_line": 2160,
+          "body_start_line": 2165,
+          "end_line": 2177
+        }
+      ],
+      "review_note": "flash chỉ kiểm balance sau callback, không xét shares mint trong bond. Giữ flash fee/token eligibility như điều kiện.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 133,
+      "sample_id": "eth_0x051ebd717311350f1684f89335bed4abd083a2b6.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/access_control/eth/0x051ebd717311350f1684f89335bed4abd083a2b6/DVM.sol",
+      "source_sha256": "e28acdf89a473139ce75ea2aa937d50c5b3ed3196898229293231c0e09b5b00d",
+      "claim_context_functions": [
+        {
+          "name": "init",
+          "kind": "function",
+          "contract": "DVM",
+          "owner_kind": "contract",
+          "signature": "function init ( address maintainer , address baseTokenAddress , address quoteTokenAddress , uint256 lpFeeRate , address mtFeeRateModel , uint256 i , uint256 k , bool isOpenTWAP ) external",
+          "start_line": 1416,
+          "body_start_line": 1425,
+          "end_line": 1466
+        }
+      ],
+      "review_note": "init chỉ kiểm token khác nhau và i/k bounds, không one-time guard. Claim cần repayment đọc token references có thể đổi.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 139,
+      "sample_id": "eth_0x245a551ee0f55005e510b239c917fa34b41b3461.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/arithmetic/eth/0x245a551ee0f55005e510b239c917fa34b41b3461/Staking.sol",
+      "source_sha256": "032fe6f237743007d7f86107760a4c60af0d8ec4f46b4819c4580ea1c95157ca",
+      "claim_context_functions": [
+        {
+          "name": "deposit",
+          "kind": "function",
+          "contract": "Staking",
+          "owner_kind": "contract",
+          "signature": "function deposit ( address tokenAddress , uint256 amount , address referrer ) public nonReentrant",
+          "start_line": 877,
+          "body_start_line": 877,
+          "end_line": 981
+        }
+      ],
+      "review_note": "Đọc emergencyWithdraw1251-1265: epoch/non-stable checks có thật. deposit bỏ qua transferFrom return rồi credit; lỗi không nằm ở reward math của emergency path như Notion.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 140,
+      "sample_id": "eth_0x2a2b195558cf89aa617979ce28880bbf7e17bc45.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/access_control/eth/0x2a2b195558cf89aa617979ce28880bbf7e17bc45/LevErc20.sol",
+      "source_sha256": "72da5505ffd5496d9bb7373e43ba7b1c6f181ee687e298fd863b3d151218ea59",
+      "claim_context_functions": [
+        {
+          "name": "approveToken",
+          "kind": "function",
+          "contract": "CurveSwap",
+          "owner_kind": "contract",
+          "signature": "function approveToken ( address token , address spender , uint _amount ) public returns ( bool )",
+          "start_line": 2087,
+          "body_start_line": 2087,
+          "end_line": 2090
+        }
+      ],
+      "review_note": "approveToken public có source/binding nhưng Notion chỉ narrative. Dòng2088 là reviewer localization, không sửa lịch sử thành Notion-supplied line.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 142,
+      "sample_id": "eth_0x2c7112245fc4af701ebf90399264a7e89205dad4.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/access_control/eth/0x2c7112245fc4af701ebf90399264a7e89205dad4/LinearVesting.sol",
+      "source_sha256": "4b9a2a208ef00fad6630b433a7fc6e9337364a6147c3ca9eea203685faeab4e2",
+      "claim_context_functions": [
+        {
+          "name": "init",
+          "kind": "function",
+          "contract": "LinearVesting",
+          "owner_kind": "contract",
+          "signature": "function init ( IERC20 initToken , uint256 initPeriods , uint256 initInterval ) public",
+          "start_line": 891,
+          "body_start_line": 895,
+          "end_line": 900
+        }
+      ],
+      "review_note": "init công khai đổi token/periods/owner; withdraw onlyOwner vẫn thật nhưng có thể thỏa sau init. Không gán withdraw không auth.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 143,
+      "sample_id": "eth_0x3335a88bb18fd3b6824b59af62b50ce494143333.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/unchecked_low_level_calls/eth/0x3335a88bb18fd3b6824b59af62b50ce494143333/RubicProxy.sol",
+      "source_sha256": "f7ee8851901529cc9b802473b10bc5e94a4b232c5971d113107eb3d5301e7299",
+      "claim_context_functions": [
+        {
+          "name": "routerCallNative",
+          "kind": "function",
+          "contract": "RubicProxy",
+          "owner_kind": "contract",
+          "signature": "function routerCallNative ( BaseCrossChainParams calldata _params , bytes calldata _data ) external payable nonReentrant whenNotPaused eventEmitter ( _params )",
+          "start_line": 2445,
+          "body_start_line": 2451,
+          "end_line": 2467
+        }
+      ],
+      "review_note": "availableRouters check có thật; điều kiện USDC whitelisted là material. Giữ context misconfiguration thay vì viết arbitrary router không whitelist.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 144,
+      "sample_id": "eth_0x33388cf69e032c6f60a420b37e44b1f5443d3333.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/unchecked_low_level_calls/eth/0x33388cf69e032c6f60a420b37e44b1f5443d3333/RubicProxy.sol",
+      "source_sha256": "d37b0d83d578bca452834883e1273ca726e07f700bbc2332a2453eb6f2c9ff07",
+      "claim_context_functions": [
+        {
+          "name": "routerCallNative",
+          "kind": "function",
+          "contract": "RubicProxy",
+          "owner_kind": "contract",
+          "signature": "function routerCallNative ( string calldata _providerInfo , BaseCrossChainParams calldata _params , bytes calldata _data ) external payable nonReentrant whenNotPaused eventEmitter ( _params , _providerInfo )",
+          "start_line": 2427,
+          "body_start_line": 2431,
+          "end_line": 2447
+        }
+      ],
+      "review_note": "Địa chỉ Rubic2 và overload riêng được giữ; chia sẻ PoC không xóa identity. Cũng cần USDC whitelist riêng ở target này.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 145,
+      "sample_id": "eth_0x33e690aea97e4ef25f0d140f1bf044d663091daf.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/unchecked_low_level_calls/eth/0x33e690aea97e4ef25f0d140f1bf044d663091daf/Dexible.sol",
+      "source_sha256": "dd3bffb14471a1b7db596354fdbe3acec8eb4267dac8a9f5df1f4b35e464772c",
+      "claim_context_functions": [
+        {
+          "name": "fill",
+          "kind": "function",
+          "contract": "SwapHandler",
+          "owner_kind": "contract",
+          "signature": "function fill ( SwapTypes . SwapRequest calldata request , SwapMeta memory meta ) external onlySelf returns ( SwapMeta memory )",
+          "start_line": 3798,
+          "body_start_line": 3798,
+          "end_line": 3823
+        }
+      ],
+      "review_note": "onlySelf ở fill là dispatch; router/request data từ selfSwap. Min output không ràng buộc token bị gọi khác với request token.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 146,
+      "sample_id": "eth_0x3541499cda8ca51b24724bb8e7ce569727406e04.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/access_control/eth/0x3541499cda8ca51b24724bb8e7ce569727406e04/BBTOKENv2.sol",
+      "source_sha256": "bcd7e269e53fa31cacd6e9324aebda60e0dd789ea522a2f7fd126910bbeca888",
+      "claim_context_functions": [
+        {
+          "name": "setRegistry",
+          "kind": "function",
+          "contract": "BBToken",
+          "owner_kind": "contract",
+          "signature": "function setRegistry ( address _registry ) external",
+          "start_line": 1139,
+          "body_start_line": 1139,
+          "end_line": 1141
+        }
+      ],
+      "review_note": "mint role check phụ thuộc registry mutable; root là setter registry không guard, không phải bỏ qua mọi mint check.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 147,
+      "sample_id": "eth_0x354cca2f55dde182d36fe34d673430e226a3cb8c.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/access_control/eth/0x354cca2f55dde182d36fe34d673430e226a3cb8c/XBridge4.sol",
+      "source_sha256": "d248ae3f45e998bca2c7bd36033ff6f0a5de9ff3f6a76a7fd778cdb1133c4e1a",
+      "claim_context_functions": [
+        {
+          "name": "listToken",
+          "kind": "function",
+          "contract": "XBridge",
+          "owner_kind": "contract",
+          "signature": "function listToken ( tokenInfo memory baseToken , tokenInfo memory correspondingToken , bool _isMintable ) external payable",
+          "start_line": 1298,
+          "body_start_line": 1298,
+          "end_line": 1338
+        }
+      ],
+      "review_note": "Uniqueness theo chain-pair khác tokenOwner theo token; relisting còn cần key chưa dùng, fee và held STC.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 148,
+      "sample_id": "eth_0x3561081260186e69369e6c32f280836554292e08.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/reentrancy/eth/0x3561081260186e69369e6c32f280836554292e08/SushiBar.sol",
+      "source_sha256": "c9834e5966f148b2455c188e0a53f63be31edab429b019f988905ed428a27910",
+      "claim_context_functions": [
+        {
+          "name": "enter",
+          "kind": "function",
+          "contract": "SushiBar",
+          "owner_kind": "contract",
+          "signature": "function enter ( uint256 _amount ) public",
+          "start_line": 747,
+          "body_start_line": 747,
+          "end_line": 757
+        }
+      ],
+      "review_note": "ERC777 sender hook ở transferFrom sau mint shares; balance underlying chưa tăng. Không nhầm thành receiver hook sau asset đã nhận.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 149,
+      "sample_id": "eth_0x35a254223960c18b69c0526c46b013d022e93902.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/front_running/eth/0x35a254223960c18b69c0526c46b013d022e93902/UpSwing.sol",
+      "source_sha256": "93c12f4b1f2914cd17ec212f73dea0a83ff631c33fa201062089e935a47f32fe",
+      "claim_context_functions": [
+        {
+          "name": "_transfer",
+          "kind": "function",
+          "contract": "UpSwing",
+          "owner_kind": "contract",
+          "signature": "function _transfer ( address sender , address recipient , uint256 amount ) internal override",
+          "start_line": 621,
+          "body_start_line": 621,
+          "end_line": 638
+        },
+        {
+          "name": "releasePressure",
+          "kind": "function",
+          "contract": "UpSwing",
+          "owner_kind": "contract",
+          "signature": "function releasePressure ( address _address ) internal",
+          "start_line": 588,
+          "body_start_line": 588,
+          "end_line": 612
+        }
+      ],
+      "review_note": "pressure tích lũy theo transfer tới pair; self-transfer zero release pressure. Burn floor/paused guards vẫn được giữ như điều kiện.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 150,
+      "sample_id": "eth_0x364f17a23ae4350319b7491224d10df5796190bc.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/access_control/eth/0x364f17a23ae4350319b7491224d10df5796190bc/LiquidXv2Zap.sol",
+      "source_sha256": "6d2b243d3806991b95d720743ba58eaad0a1be1814c7f7fde055849f2f4935d8",
+      "claim_context_functions": [
+        {
+          "name": "deposit",
+          "kind": "function",
+          "contract": "LiquidXv2Zap",
+          "owner_kind": "contract",
+          "signature": "function deposit ( address account , address token , address tokenM , swapPath calldata path , address token0 , address token1 , uint256 [ 3 ] calldata amount , uint256 basketId ) public payable returns ( uint256 )",
+          "start_line": 398,
+          "body_start_line": 398,
+          "end_line": 441
+        }
+      ],
+      "review_note": "Giữ case_kind=alert_poc_demonstration: approval/balance victim được fixture tạo. LP/refund về account của victim; không chứng minh historical drain hay direct attacker LP receipt.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 152,
+      "sample_id": "eth_0x418c24191ae947a78c99fdc0e45a1f96afb254be.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/access_control/eth/0x418c24191ae947a78c99fdc0e45a1f96afb254be/Token.sol",
+      "source_sha256": "b64e0af21f703372dfb4410dcf7287aa4fb61a5e8329410bee7e0baa53e8d367",
+      "claim_context_functions": [
+        {
+          "name": "mint",
+          "kind": "function",
+          "contract": "Token",
+          "owner_kind": "contract",
+          "signature": "function mint ( ) public returns ( bool )",
+          "start_line": 490,
+          "body_start_line": 490,
+          "end_line": 493
+        }
+      ],
+      "review_note": "mint công khai có fixed amount và không cap theo account; không nhận market loss nếu không có liquidity/issuance boundary.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 157,
+      "sample_id": "eth_0x4b0e9a7da8bab813efae92a6651019b8bd6c0a29.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/unchecked_low_level_calls/eth/0x4b0e9a7da8bab813efae92a6651019b8bd6c0a29/TokenERC20.sol",
+      "source_sha256": "5b4a5e5c8f56a91bdfff3185f3759a73a2f67e0958342e3141bb7e77cfe50d6a",
+      "claim_context_functions": [
+        {
+          "name": "_msgSender",
+          "kind": "function",
+          "contract": "ERC2771ContextUpgradeable",
+          "owner_kind": "contract",
+          "signature": "function _msgSender ( ) internal view virtual override returns ( address sender )",
+          "start_line": 1077,
+          "body_start_line": 1077,
+          "end_line": 1086
+        },
+        {
+          "name": "multicall",
+          "kind": "function",
+          "contract": "MulticallUpgradeable",
+          "owner_kind": "contract",
+          "signature": "function multicall ( bytes [ ] calldata data ) external virtual returns ( bytes [ ] memory results )",
+          "start_line": 3766,
+          "body_start_line": 3766,
+          "end_line": 3772
+        }
+      ],
+      "review_note": "Outer forwarder signature không xác thực suffix inner self-delegatecall; root composed ERC2771/multicall trong source, không phải ECDSA tự hỏng.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 159,
+      "sample_id": "eth_0x4c7f92d77b331ea74092e2e347c9fd026faa1c3f.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/unchecked_low_level_calls/eth/0x4c7f92d77b331ea74092e2e347c9fd026faa1c3f/Rnspay.sol",
+      "source_sha256": "a6c7b8d6570c628744dadaef0ee60d19196b5f913029417d43a6d053e33b00ca",
+      "claim_context_functions": [
+        {
+          "name": "_convert",
+          "kind": "function",
+          "contract": "RnsPay",
+          "owner_kind": "contract",
+          "signature": "function _convert ( IRnsPay . Payment calldata payment ) internal",
+          "start_line": 911,
+          "body_start_line": 911,
+          "end_line": 934
+        }
+      ],
+      "review_note": "_convert có success check và reset approval tokenIn; exchanges allowlist không dùng ở đây. Victim-token call khác là claim conditional, Notion thiếu.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 160,
+      "sample_id": "eth_0x4d4d05e1205e3a412ae1469c99e0d954113aa76f.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/contracts/front_running/eth/0x4d4d05e1205e3a412ae1469c99e0d954113aa76f/Burner.sol",
+      "source_sha256": "6135e386649f578c831e6fa278261a617d15c35cbcdd7e530f6c032552fc4214",
+      "claim_context_functions": [
+        {
+          "name": "_convert",
+          "kind": "function",
+          "contract": "Burner",
+          "owner_kind": "contract",
+          "signature": "function _convert ( address srcToken ) internal",
+          "start_line": 1341,
+          "body_start_line": 1341,
+          "end_line": 1357
+        }
+      ],
+      "review_note": "Conversion dùng minConversionRate1 và treasury assets; fixture deal tạo funding thay flash loan thật. Không gọi đây là replay thành công.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 165,
+      "sample_id": "eth_0x50f5474724e0ee42d9a4e711ccfb275809fd6d4a.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/access_control/eth/0x50f5474724e0ee42d9a4e711ccfb275809fd6d4a/Land.sol",
+      "source_sha256": "8726884007d69dea1872dcb535a0081c4b11c319a021fcccb7ceadca621f8b95",
+      "claim_context_functions": [
+        {
+          "name": "_burn",
+          "kind": "function",
+          "contract": "ERC721BaseToken",
+          "owner_kind": "contract",
+          "signature": "function _burn ( address from , address owner , uint256 id ) public",
+          "start_line": 545,
+          "body_start_line": 545,
+          "end_line": 550
+        }
+      ],
+      "review_note": "_burn chỉ so from==owner do caller cung cấp; không kiểm msg.sender/actual NFT owner. Decrement count không phải bằng chứng transfer ownership hợp lệ.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 167,
+      "sample_id": "eth_0x531110418d8591c92e9cbbfc722db8ffb604fafd.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/unchecked_low_level_calls/eth/0x531110418d8591c92e9cbbfc722db8ffb604fafd/V3Utils.sol",
+      "source_sha256": "a00379ec4a9e0627654f9655a1b0230628c7e07022b46b2e7b920b2058efd93f",
+      "claim_context_functions": [
+        {
+          "name": "_swap",
+          "kind": "function",
+          "contract": "V3Utils",
+          "owner_kind": "contract",
+          "signature": "function _swap ( IERC20 tokenIn , IERC20 tokenOut , uint amountIn , uint amountOutMin , bytes memory swapData ) internal returns ( uint amountInDelta , uint256 amountOutDelta )",
+          "start_line": 1656,
+          "body_start_line": 1656,
+          "end_line": 1690
+        }
+      ],
+      "review_note": "_swap revoke allowance của tokenIn sau call và kiểm output; các check không bảo vệ arbitrary call trên victim token khác. Không viết không có revoke.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 170,
+      "sample_id": "eth_0x5d16b8ba2a9a4eca6126635a6ffbf05b52727d50.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/arithmetic/eth/0x5d16b8ba2a9a4eca6126635a6ffbf05b52727d50/sorraStaking.sol",
+      "source_sha256": "f1197bd427deadbb6eeb8b38bc28f66de30e7274aebaa0dfbc83bf3486e05cb3",
+      "claim_context_functions": [
+        {
+          "name": "withdraw",
+          "kind": "function",
+          "contract": "sorraStaking",
+          "owner_kind": "contract",
+          "signature": "function withdraw ( uint256 _amount ) external nonReentrant",
+          "start_line": 939,
+          "body_start_line": 939,
+          "end_line": 965
+        },
+        {
+          "name": "_calculateRewards",
+          "kind": "function",
+          "contract": "sorraStaking",
+          "owner_kind": "contract",
+          "signature": "function _calculateRewards ( uint256 , address wallet ) internal view returns ( uint256 )",
+          "start_line": 1055,
+          "body_start_line": 1055,
+          "end_line": 1075
+        }
+      ],
+      "review_note": "withdraw cập nhật principal nhưng calculator tính reward toàn phần còn lại và không trừ reward đã nhận. nonReentrant không chống repeated sequential withdrawals.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 171,
+      "sample_id": "eth_0x5f58058c0ec971492166763c8c22632b583f667f.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/access_control/eth/0x5f58058c0ec971492166763c8c22632b583f667f/BancorNetwork.sol",
+      "source_sha256": "6e75058860f68e6743e2db1841ad9db85d7d7c6190e52dc0201e04aa7dc4a908",
+      "claim_context_functions": [
+        {
+          "name": "safeTransferFrom",
+          "kind": "function",
+          "contract": "TokenHandler",
+          "owner_kind": "contract",
+          "signature": "function safeTransferFrom ( IERC20Token _token , address _from , address _to , uint256 _value ) public",
+          "start_line": 548,
+          "body_start_line": 548,
+          "end_line": 550
+        }
+      ],
+      "review_note": "Public helper thật, không phải internal utility chỉ do scanner bắt tên. execute/call success checks không thay caller authorization.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 173,
+      "sample_id": "eth_0x65c210c59b43eb68112b7a4f75c8393c36491f06.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/unchecked_low_level_calls/eth/0x65c210c59b43eb68112b7a4f75c8393c36491f06/Chamber2.sol",
+      "source_sha256": "af885383cfd02af41649d1eccb3195f999ef29ea088080bcf5bfeb7bfc700bd2",
+      "claim_context_functions": [
+        {
+          "name": "_call",
+          "kind": "function",
+          "contract": "Chamber",
+          "owner_kind": "contract",
+          "signature": "function _call ( uint256 value , bytes memory data , uint256 value1 , uint256 value2 ) whenNotPaused internal returns ( bytes memory , uint8 )",
+          "start_line": 2974,
+          "body_start_line": 2979,
+          "end_line": 2996
+        }
+      ],
+      "review_note": "Blacklist và success checks có thật; không ràng buộc callee/calldata với quyền chủ token. Điều kiện unpaused/allowance giữ riêng.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 179,
+      "sample_id": "eth_0x7b3611b0affc27d212a68293831d3b55354b802f.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/arithmetic/eth/0x7b3611b0affc27d212a68293831d3b55354b802f/BankrollNetworkStackPlus.sol",
+      "source_sha256": "034908463c23c43c884a71c0bd2b8b4731e780cf0dc681511634097025eb0698",
+      "claim_context_functions": [
+        {
+          "name": "buyFor",
+          "kind": "function",
+          "contract": "BankrollNetworkStackPlus",
+          "owner_kind": "contract",
+          "signature": "function buyFor ( address _customerAddress , uint _buy_amount ) public returns ( uint256 )",
+          "start_line": 296,
+          "body_start_line": 296,
+          "end_line": 313
+        },
+        {
+          "name": "allocateFees",
+          "kind": "function",
+          "contract": "BankrollNetworkStackPlus",
+          "owner_kind": "contract",
+          "signature": "function allocateFees ( uint fee ) private",
+          "start_line": 656,
+          "body_start_line": 656,
+          "end_line": 668
+        }
+      ],
+      "review_note": "buyFor debit third-party cToken, shares cho victim nhưng fee cấp current holders. Phân biệt forced conversion và direct full payout cho attacker; thiếu Notion.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 183,
+      "sample_id": "eth_0x8189afbe7b0e81dae735ef027cd31371b3974feb.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/access_control/eth/0x8189afbe7b0e81dae735ef027cd31371b3974feb/Bean.sol",
+      "source_sha256": "d581b6729426833c042f50ce75eef59d61a5070f4955fb04a24ff519db9315fe",
+      "claim_context_functions": [
+        {
+          "name": "claim",
+          "kind": "function",
+          "contract": "Bean",
+          "owner_kind": "contract",
+          "signature": "function claim ( address [ ] memory _contracts , uint256 [ ] memory _amounts , uint256 [ ] memory _tokenIds , uint256 _claimAmount , uint256 _endTime , bytes memory _signature ) external whenNotPaused nonReentrant",
+          "start_line": 1939,
+          "body_start_line": 1946,
+          "end_line": 1984
+        }
+      ],
+      "review_note": "Signature/expiry/owner checks đều thật; replay mappings chỉ viết không đọc. Notion nói thiếu signature verification sai, cần corrected narrative/locator.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 184,
+      "sample_id": "eth_0x8390a1da07e376ef7add4be859ba74fb83aa02d5.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/front_running/eth/0x8390a1da07e376ef7add4be859ba74fb83aa02d5/GROK.sol",
+      "source_sha256": "31862521b76d3ac79e05843b9ae381d490e5abb743d81e76189db4cbec4456f6",
+      "claim_context_functions": [
+        {
+          "name": "swapTokensForEth",
+          "kind": "function",
+          "contract": "GROK",
+          "owner_kind": "contract",
+          "signature": "function swapTokensForEth ( uint256 tokenAmount ) private lockTheSwap",
+          "start_line": 273,
+          "body_start_line": 273,
+          "end_line": 285
+        }
+      ],
+      "review_note": "Tax threshold/buy count/swapping conditions là material; minOut0 ở treasury fee conversion không có price floor độc lập.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 186,
+      "sample_id": "eth_0x863df6bfa4469f3ead0be8f9f2aae51c91a907b4.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/access_control/eth/0x863df6bfa4469f3ead0be8f9f2aae51c91a907b4/WalletLibrary.sol",
+      "source_sha256": "714c5421f72cf8cf48ee01c97e83f43b5b216f0ccc79023f7ed6658cdc456457",
+      "claim_context_functions": [
+        {
+          "name": "initMultiowned",
+          "kind": "function",
+          "contract": "WalletLibrary",
+          "owner_kind": "contract",
+          "signature": "function initMultiowned ( address [ ] _owners , uint _required ) only_uninitialized",
+          "start_line": 108,
+          "body_start_line": 108,
+          "end_line": 118
+        },
+        {
+          "name": "initWallet",
+          "kind": "function",
+          "contract": "WalletLibrary",
+          "owner_kind": "contract",
+          "signature": "function initWallet ( address [ ] _owners , uint _required , uint _daylimit ) only_uninitialized",
+          "start_line": 220,
+          "body_start_line": 220,
+          "end_line": 223
+        }
+      ],
+      "review_note": "Initializer chỉ guard uninitialized library; pre-EIP6780 là bối cảnh lịch sử. Không dùng semantics hiện tại để phủ nhận sự cố2017.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 188,
+      "sample_id": "eth_0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/contracts/arithmetic/eth/0x8ce2f9286f50fbe2464bfd881fab8effc8dc584f/SwaposV2Pair.sol",
+      "source_sha256": "444b8bc69647a3eca97b07c2711ac63d60724c190e1df70d4ae920b797dc665e",
+      "claim_context_functions": [
+        {
+          "name": "swap",
+          "kind": "function",
+          "contract": "SwaposV2Pair",
+          "owner_kind": "contract",
+          "signature": "function swap ( uint amount0Out , uint amount1Out , address to , bytes calldata data ) external lock",
+          "start_line": 447,
+          "body_start_line": 447,
+          "end_line": 475
+        }
+      ],
+      "review_note": "Đọc full swap: K có check nhưng scale1000**2 không khớp adjusted10000. Chuẩn hóa category như Uranium/Nimbus.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 194,
+      "sample_id": "eth_0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/contracts/bad_randomness/eth/0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967/luckytiger.sol",
+      "source_sha256": "693c06721b15a52287b10e2cc3603ada84837834f9abb00a4a7527473a5eee0d",
+      "claim_context_functions": [
+        {
+          "name": "_getRandom",
+          "kind": "function",
+          "contract": "luckytiger",
+          "owner_kind": "contract",
+          "signature": "function _getRandom ( ) private returns ( bool )",
+          "start_line": 1437,
+          "body_start_line": 1437,
+          "end_line": 1442
+        }
+      ],
+      "review_note": "Bổ sung fixture risk: vm.deal(nftAddress,5 ether) nạp quỹ target và warp cố định entropy. Chỉ hỗ trợ conditional RNG claim, không xác nhận quỹ/timestamp historical.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 195,
+      "sample_id": "eth_0x9f54e8eaa9658316bb8006e03fff1cb191aafbe6.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/unchecked_low_level_calls/eth/0x9f54e8eaa9658316bb8006e03fff1cb191aafbe6/ConnectorDeleverageParaswap.sol",
+      "source_sha256": "a59b256ed2583594b43c82eb02540ea39ab02e744d4b1dcf06c3075aa0e2466d",
+      "claim_context_functions": [
+        {
+          "name": "deloopAllCollaterals",
+          "kind": "function",
+          "contract": "ConnectorDeleverageParaswap",
+          "owner_kind": "contract",
+          "signature": "function deloopAllCollaterals ( bytes [ ] memory multiTokenSwapData ) private",
+          "start_line": 2821,
+          "body_start_line": 2821,
+          "end_line": 2835
+        }
+      ],
+      "review_note": "Pool/initiator checks có thật; flashloanReq public đưa data vào connector-authenticated callback. Không gán callback là gọi trực tiếp từ ai cũng được.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 197,
+      "sample_id": "eth_0xa5564a2d1190a141cac438c9fde686ac48a18a79.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/access_control/eth/0xa5564a2d1190a141cac438c9fde686ac48a18a79/ZeroXStargateLPSwapper.sol",
+      "source_sha256": "a617037eb39e195f3fe965a97498bb123a04d48f36a2163fb57addc06cbd3201",
+      "claim_context_functions": [
+        {
+          "name": "constructor",
+          "kind": "constructor",
+          "contract": "ZeroXStargateLPSwapper",
+          "owner_kind": "contract",
+          "signature": "constructor ( IBentoBoxV1 _bentoBox , IStargatePool _pool , uint16 _poolId , IStargateRouter _stargateRouter , IERC20 _mim , address _zeroXExchangeProxy )",
+          "start_line": 707,
+          "body_start_line": 714,
+          "end_line": 725
+        },
+        {
+          "name": "swap",
+          "kind": "function",
+          "contract": "ZeroXStargateLPSwapper",
+          "owner_kind": "contract",
+          "signature": "function swap ( address , address , address recipient , uint256 shareToMin , uint256 shareFrom , bytes calldata swapData ) public override returns ( uint256 extraShare , uint256 shareReturned )",
+          "start_line": 728,
+          "body_start_line": 735,
+          "end_line": 753
+        }
+      ],
+      "review_note": "swap nhận swapData tùy caller và spender có max underlying approval; output min chỉ bảo vệ MIM đo tại swapper. Phân biệt case2023 với precision MIMSpell175.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 198,
+      "sample_id": "eth_0xa88800cd213da5ae406ce248380802bd53b47647.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/unchecked_low_level_calls/eth/0xa88800cd213da5ae406ce248380802bd53b47647/Settlement.sol",
+      "source_sha256": "be4a3b9bde9a7e00c71368e983ee5e6dad9d134604584d8daa4cccd1cb868215",
+      "claim_context_functions": [
+        {
+          "name": "_settleOrder",
+          "kind": "function",
+          "contract": "Settlement",
+          "owner_kind": "contract",
+          "signature": "function _settleOrder ( bytes calldata data , address resolver , uint256 totalFee , bytes memory tokensAndAmounts ) private",
+          "start_line": 1650,
+          "body_start_line": 1650,
+          "end_line": 1705
+        }
+      ],
+      "review_note": "Đọc bounds/pointer writes: lower bound và target checks không chặn modular upper lengths. Không có GitHub PoC link trong retained Notion dù repo có PoC riêng.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 201,
+      "sample_id": "eth_0xb3fb1d01b07a706736ca175f827e4f56021b85de.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/contracts/arithmetic/eth/0xb3fb1d01b07a706736ca175f827e4f56021b85de/StakingRewards.sol",
+      "source_sha256": "a64eac426a5479d80508642f897f04059c999ecb7a76df458f81605a39ed6977",
+      "claim_context_functions": [
+        {
+          "name": "_withdraw",
+          "kind": "function",
+          "contract": "StakingRewards",
+          "owner_kind": "contract",
+          "signature": "function _withdraw ( uint256 amount , address user , address recipient ) internal nonReentrant updateReward ( user )",
+          "start_line": 1536,
+          "body_start_line": 1536,
+          "end_line": 1546
+        }
+      ],
+      "review_note": "Compiler unchecked và updateReward modifier không bù balance guard ở _withdraw; cả totalSupply và balance bị trừ trước payout.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 205,
+      "sample_id": "eth_0xb92336759618f55bd0f8313bd843604592e27bd8.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/contracts/access_control/eth/0xb92336759618f55bd0f8313bd843604592e27bd8/Replica.sol",
+      "source_sha256": "44f335349cd2874b51b889241933b0bf9871a56e674c1b0c33ef0ce9cf0f16b8",
+      "claim_context_functions": [
+        {
+          "name": "initialize",
+          "kind": "function",
+          "contract": "Replica",
+          "owner_kind": "contract",
+          "signature": "function initialize ( uint32 _remoteDomain , address _updater , bytes32 _committedRoot , uint256 _optimisticSeconds ) public initializer",
+          "start_line": 1974,
+          "body_start_line": 1979,
+          "end_line": 1988
+        },
+        {
+          "name": "process",
+          "kind": "function",
+          "contract": "Replica",
+          "owner_kind": "contract",
+          "signature": "function process ( bytes memory _message ) public returns ( bool _success )",
+          "start_line": 2050,
+          "body_start_line": 2050,
+          "end_line": 2075
+        }
+      ],
+      "review_note": "initialize có initializer và được thực hiện; root là accepted zero mapping root. Không tiếp tục category uninitialized của proposal cũ.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 208,
+      "sample_id": "eth_0xbec591de75b8699a3ba52f073428822d0bfc0d7e.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/access_control/eth/0xbec591de75b8699a3ba52f073428822d0bfc0d7e/Wallet.sol",
+      "source_sha256": "b10406f852a4fcf751bbfb41e1e3c2ef658f36cc5e3e230009bb0b442314f5e7",
+      "claim_context_functions": [
+        {
+          "name": "initMultiowned",
+          "kind": "function",
+          "contract": "WalletLibrary",
+          "owner_kind": "contract",
+          "signature": "function initMultiowned ( address [ ] _owners , uint _required )",
+          "start_line": 108,
+          "body_start_line": 108,
+          "end_line": 118
+        },
+        {
+          "name": "initWallet",
+          "kind": "function",
+          "contract": "WalletLibrary",
+          "owner_kind": "contract",
+          "signature": "function initWallet ( address [ ] _owners , uint _required , uint _daylimit )",
+          "start_line": 217,
+          "body_start_line": 217,
+          "end_line": 220
+        },
+        {
+          "name": "execute",
+          "kind": "function",
+          "contract": "WalletLibrary",
+          "owner_kind": "contract",
+          "signature": "function execute ( address _to , uint _value , bytes _data ) external onlyowner returns ( bytes32 o_hash )",
+          "start_line": 231,
+          "body_start_line": 231,
+          "end_line": 256
+        }
+      ],
+      "review_note": "July2017 library thiếu one-time guard, khác November2017 library186. Không mượn Notion186 làm evidence cho incident khác.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 209,
+      "sample_id": "eth_0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/contracts/arithmetic/eth/0xc0a6b8c534fad86df8fa1abb17084a70f86eddc1/NimbusPair.sol",
+      "source_sha256": "889e41ebd91e1dd82ff95bfb978e810fb155e177642318faffb8ffd17c73726d",
+      "claim_context_functions": [
+        {
+          "name": "swap",
+          "kind": "function",
+          "contract": "NimbusPair",
+          "owner_kind": "contract",
+          "signature": "function swap ( uint amount0Out , uint amount1Out , address to , bytes calldata data ) external override lock",
+          "start_line": 366,
+          "body_start_line": 366,
+          "end_line": 413
+        }
+      ],
+      "review_note": "Full swap có lock/input checks nhưng sai multiplier K; không gọi là arithmetic overflow.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 210,
+      "sample_id": "eth_0xc310e760778ecbca4c65b6c559874757a4c4ece0.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/reentrancy/eth/0xc310e760778ecbca4c65b6c559874757a4c4ece0/BatchSwap.sol",
+      "source_sha256": "24572c53b8f9817e0edad9304576898812974120cbcf80b9772942f20e0ff153",
+      "claim_context_functions": [
+        {
+          "name": "closeSwapIntent",
+          "kind": "function",
+          "contract": "BatchSwap",
+          "owner_kind": "contract",
+          "signature": "function closeSwapIntent ( address _swapCreator , uint256 _swapId ) payable public whenNotPaused",
+          "start_line": 752,
+          "body_start_line": 752,
+          "end_line": 825
+        },
+        {
+          "name": "editCounterPart",
+          "kind": "function",
+          "contract": "BatchSwap",
+          "owner_kind": "contract",
+          "signature": "function editCounterPart ( uint256 _swapId , address payable _counterPart ) public",
+          "start_line": 901,
+          "body_start_line": 901,
+          "end_line": 904
+        }
+      ],
+      "review_note": "closeSwapIntent set Closed trước NFT callback nhưng re-read addressTwo trong loop; creator có thể editCounterPart dù closed. Guard close ban đầu không đóng cửa thay đổi counterparty.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 211,
+      "sample_id": "eth_0xc5d105e63711398af9bbff092d4b6769c82f793d.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/contracts/arithmetic/eth/0xc5d105e63711398af9bbff092d4b6769c82f793d/BecToken.sol",
+      "source_sha256": "7508fa81b7d8a8b981ac65dcdce36dad6ea0c797e7078b7868acbc4d65b00ce7",
+      "claim_context_functions": [
+        {
+          "name": "batchTransfer",
+          "kind": "function",
+          "contract": "PausableToken",
+          "owner_kind": "contract",
+          "signature": "function batchTransfer ( address [ ] _receivers , uint256 _value ) public whenNotPaused returns ( bool )",
+          "start_line": 256,
+          "body_start_line": 256,
+          "end_line": 268
+        }
+      ],
+      "review_note": "cnt cap20 và SafeMath cho writes không bảo vệ product cnt*_value tính unchecked trước đó.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 212,
+      "sample_id": "eth_0xc9f27a50f82571c1c8423a42970613b8dbda14ef.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/reentrancy/eth/0xc9f27a50f82571c1c8423a42970613b8dbda14ef/RewardsHypervisor.sol",
+      "source_sha256": "97da852350084046bfe78d9858dd929045f7118d5b90d6261f16051490f599d3",
+      "claim_context_functions": [
+        {
+          "name": "deposit",
+          "kind": "function",
+          "contract": "RewardsHypervisor",
+          "owner_kind": "contract",
+          "signature": "function deposit ( uint256 visrDeposit , address payable from , address to ) external returns ( uint256 shares )",
+          "start_line": 1704,
+          "body_start_line": 1708,
+          "end_line": 1728
+        }
+      ],
+      "review_note": "deposit gọi owner và delegatedTransfer trên from do caller chọn, rồi mint; no-op transfer fixture là đủ minh họa thiếu received-asset validation, không phải reentry.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 214,
+      "sample_id": "eth_0xd2869042e12a3506100af1d192b5b04d65137941.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/access_control/eth/0xd2869042e12a3506100af1d192b5b04d65137941/StaxLPStaking.sol",
+      "source_sha256": "d7e7c6a876037b7da874efc20778108b801cbbc33bc05da58ec71b7c7df8057d",
+      "claim_context_functions": [
+        {
+          "name": "migrateStake",
+          "kind": "function",
+          "contract": "StaxLPStaking",
+          "owner_kind": "contract",
+          "signature": "function migrateStake ( address oldStaking , uint256 amount ) external",
+          "start_line": 1170,
+          "body_start_line": 1170,
+          "end_line": 1173
+        }
+      ],
+      "review_note": "onlyMigrator trên migrateWithdraw khác không bảo vệ migrateStake nhận oldStaking tùy ý. Giữ underlying LP funding điều kiện.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 215,
+      "sample_id": "eth_0xd3c41c85be295607e8ea5c58487ec5894300ee67.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/reentrancy/eth/0xd3c41c85be295607e8ea5c58487ec5894300ee67/PointFarm.sol",
+      "source_sha256": "01086660c2631acb6fa4f02d690876a6983a14914291e831ce8b5016a0438acb",
+      "claim_context_functions": [
+        {
+          "name": "deposit",
+          "kind": "function",
+          "contract": "PointFarm",
+          "owner_kind": "contract",
+          "signature": "function deposit ( uint256 _pid , uint256 _amount ) public",
+          "start_line": 1577,
+          "body_start_line": 1577,
+          "end_line": 1594
+        }
+      ],
+      "review_note": "Mint ERC1155 trước rewardDebt; updatePool không settle entitlement user. Fixture roll khởi tạo accrued points, không phải quyền control block real-chain.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 218,
+      "sample_id": "eth_0xdbb20a979a92cccce15229e41c9b082d5b5d7e31.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/reentrancy/eth/0xdbb20a979a92cccce15229e41c9b082d5b5d7e31/WeightedIndex.sol",
+      "source_sha256": "0d0b69ee43bbae628db04129ac7d631342c6cfed035d312c7da719d7608dd014",
+      "claim_context_functions": [
+        {
+          "name": "flash",
+          "kind": "function",
+          "contract": "DecentralizedIndex",
+          "owner_kind": "contract",
+          "signature": "function flash ( address _recipient , address _token , uint256 _amount , bytes calldata _data ) external override",
+          "start_line": 2048,
+          "body_start_line": 2053,
+          "end_line": 2065
+        },
+        {
+          "name": "bond",
+          "kind": "function",
+          "contract": "WeightedIndex",
+          "owner_kind": "contract",
+          "signature": "function bond ( address _token , uint256 _amount ) external override noSwap",
+          "start_line": 2225,
+          "body_start_line": 2225,
+          "end_line": 2250
+        }
+      ],
+      "review_note": "Nhất quán với Barley: flash callback/bond tạo shares trong balance-only repayment window. noSwap không khóa flash theo cùng invariant.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 219,
+      "sample_id": "eth_0xddadf1bf44363d07e750c20219c2347ed7d826b9.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/arithmetic/eth/0xddadf1bf44363d07e750c20219c2347ed7d826b9/pandorasblock404.sol",
+      "source_sha256": "f3a27d50cd35223f9fc114937a0cafb05482051dbc8892c690feb1a812a6c1d9",
+      "claim_context_functions": [
+        {
+          "name": "transferFrom",
+          "kind": "function",
+          "contract": "ERC404",
+          "owner_kind": "contract",
+          "signature": "function transferFrom ( address from , address to , uint256 amountOrId ) public virtual",
+          "start_line": 242,
+          "body_start_line": 246,
+          "end_line": 295
+        }
+      ],
+      "review_note": "NFT branch có owner/approval checks; fractional branch mới dùng allowance subtraction unchecked. Không quy _transfer balance overflow làm root.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 220,
+      "sample_id": "eth_0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/contracts/arithmetic/eth/0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5/Blacksmith.sol",
+      "source_sha256": "f102d92bcfb70610920219265756bc5785f6ea3522b4cc70a191baec660c4725",
+      "claim_context_functions": [
+        {
+          "name": "deposit",
+          "kind": "function",
+          "contract": "Blacksmith",
+          "owner_kind": "contract",
+          "signature": "function deposit ( address _lpToken , uint256 _amount ) external override",
+          "start_line": 713,
+          "body_start_line": 713,
+          "end_line": 733
+        }
+      ],
+      "review_note": "Pool memory chụp trước updatePool; rewardWriteoff dùng stale accumulator. Fixture prank miner có position; không nhận một user mới/zero-stake tự có cùng state.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 221,
+      "sample_id": "eth_0xe0c218e1633a5c76d57ff4f11149f07bfff16aea.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/access_control/eth/0xe0c218e1633a5c76d57ff4f11149f07bfff16aea/PLNTOKEN.sol",
+      "source_sha256": "8492eadece5afb390365644676d1c05ea0da3139abf7bdf31cdab0d7ca10c7ef",
+      "claim_context_functions": [
+        {
+          "name": "liqBurnAt",
+          "kind": "function",
+          "contract": "PLNTOKEN",
+          "owner_kind": "contract",
+          "signature": "function liqBurnAt ( ) internal returns ( bool )",
+          "start_line": 547,
+          "body_start_line": 547,
+          "end_line": 563
+        },
+        {
+          "name": "_transfer",
+          "kind": "function",
+          "contract": "PLNTOKEN",
+          "owner_kind": "contract",
+          "signature": "function _transfer ( address sender , address recipient , uint256 amount ) private returns ( bool )",
+          "start_line": 679,
+          "body_start_line": 679,
+          "end_line": 731
+        }
+      ],
+      "review_note": "Fee-exempt sender ở transferFrom zero có thể chọn mà không allowance dương. Giữ trigger-state conditions; thiếu Notion.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 222,
+      "sample_id": "eth_0xe11fc0b43ab98eb91e9836129d1ee7c3bc95df50.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/front_running/eth/0xe11fc0b43ab98eb91e9836129d1ee7c3bc95df50/SushiMaker.sol",
+      "source_sha256": "c5301402fd457898516c489d21f9e3ca3e57f1e1251087561b51acf7fc28abd0",
+      "claim_context_functions": [
+        {
+          "name": "_swap",
+          "kind": "function",
+          "contract": "SushiMaker",
+          "owner_kind": "contract",
+          "signature": "function _swap ( address fromToken , address toToken , uint256 amountIn , address to ) internal returns ( uint256 amountOut )",
+          "start_line": 405,
+          "body_start_line": 405,
+          "end_line": 426
+        }
+      ],
+      "review_note": "Treasury conversion quote từ reserve cùng pair; cần skewed bridge/funds. Không coi mọi swap giao minOut tự chọn là lỗi protocol; thiếu Notion.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 224,
+      "sample_id": "eth_0xe68c1d72340aeefe5be76eda63ae2f4bc7514110.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/arithmetic/eth/0xe68c1d72340aeefe5be76eda63ae2f4bc7514110/DeFiPlaza.sol",
+      "source_sha256": "1e84cb8c7f4ea0b9ddc22a520f268d813da1866d014b73dca554679120dfcd7e",
+      "claim_context_functions": [
+        {
+          "name": "removeLiquidity",
+          "kind": "function",
+          "contract": "DeFiPlaza",
+          "owner_kind": "contract",
+          "signature": "function removeLiquidity ( uint256 LPamount , address outputToken , uint256 minOutputAmount ) external onlyListedToken ( outputToken ) override returns ( uint256 actualOutput )",
+          "start_line": 1282,
+          "body_start_line": 1287,
+          "end_line": 1317
+        }
+      ],
+      "review_note": "Fixed-point F_ có truncation; giữ large LP fraction/listed-token conditions, không gọi phép dịch đơn lẻ là đủ bằng chứng mọi redeem sai.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 225,
+      "sample_id": "eth_0xe7597f774fd0a15a617894dc39d45a28b97afa4f.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/unchecked_low_level_calls/eth/0xe7597f774fd0a15a617894dc39d45a28b97afa4f/ACOWriter.sol",
+      "source_sha256": "a319820e9d31fe429d1bf2858ed5359360a9ecb327bd091e72c9f460ba7fa90e",
+      "claim_context_functions": [
+        {
+          "name": "setExchange",
+          "kind": "modifier",
+          "contract": "ACOWriter",
+          "owner_kind": "contract",
+          "signature": "modifier setExchange ( address exchange )",
+          "start_line": 191,
+          "body_start_line": 191,
+          "end_line": 195
+        },
+        {
+          "name": "_sellACOTokens",
+          "kind": "function",
+          "contract": "ACOWriter",
+          "owner_kind": "contract",
+          "signature": "function _sellACOTokens ( address acoToken , bytes memory exchangeData ) internal",
+          "start_line": 267,
+          "body_start_line": 267,
+          "end_line": 286
+        }
+      ],
+      "review_note": "setExchange là modifier và only-nonReentrant không xác thực target. Giữ creator/token/collateral assumptions, không gán modifier là external function.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 226,
+      "sample_id": "eth_0xe85a08cf316f695ebe7c13736c8cc38a7cc3e944.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/access_control/eth/0xe85a08cf316f695ebe7c13736c8cc38a7cc3e944/FlippazOne.sol",
+      "source_sha256": "c1f110b480ad7cb7ad9c71e135577cf3f6ee9e53b5c2d74cbdc411827f358522",
+      "claim_context_functions": [
+        {
+          "name": "ownerWithdrawAllTo",
+          "kind": "function",
+          "contract": "FlippazOne",
+          "owner_kind": "contract",
+          "signature": "function ownerWithdrawAllTo ( address toAddress ) public",
+          "start_line": 1360,
+          "body_start_line": 1360,
+          "end_line": 1363
+        }
+      ],
+      "review_note": "ownerWithdrawAllTo public thật; recipient nhận ETH caller chọn. Fixture prank chỉ actor, không làm function thành onlyOwner.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 227,
+      "sample_id": "eth_0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/contracts/arithmetic/eth/0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf/SchnoodleV9.sol",
+      "source_sha256": "5a583ad491b76e7d55c4abb277d850255427fae99c4f39d341cab0cc3aab9826",
+      "claim_context_functions": [
+        {
+          "name": "_spendAllowance",
+          "kind": "function",
+          "contract": "SchnoodleV9Base",
+          "owner_kind": "contract",
+          "signature": "function _spendAllowance ( address owner , address spender , uint256 amount ) internal override",
+          "start_line": 2182,
+          "body_start_line": 2182,
+          "end_line": 2184
+        },
+        {
+          "name": "_getStandardAmount",
+          "kind": "function",
+          "contract": "SchnoodleV9Base",
+          "owner_kind": "contract",
+          "signature": "function _getStandardAmount ( uint256 reflectedAmount ) internal view returns ( uint256 )",
+          "start_line": 2217,
+          "body_start_line": 2217,
+          "end_line": 2220
+        }
+      ],
+      "review_note": "Conversion của allowance dùng floor reflectedAmount/rate; cần nonzero transfer nhưng converted amount zero. Không gộp với BIGFI burn accounting.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 228,
+      "sample_id": "eth_0xf0b7de03134857391d8d43ed48e20edf21461097.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/snapshots/with_declarations/contracts/access_control/eth/0xf0b7de03134857391d8d43ed48e20edf21461097/NFT.sol",
+      "source_sha256": "80118f528c58100774280dadbd36bc6ec13be21c38393fde623a58faa577890c",
+      "claim_context_functions": [
+        {
+          "name": "init",
+          "kind": "function",
+          "contract": "NFT",
+          "owner_kind": "contract",
+          "signature": "function init ( address newOwner , string calldata tokenName , string calldata tokenSymbol ) external",
+          "start_line": 1092,
+          "body_start_line": 1096,
+          "end_line": 1110
+        }
+      ],
+      "review_note": "init không initializer/caller guard dù _transferOwnership có nonzero check; các interface registration không bảo vệ reset owner.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 229,
+      "sample_id": "eth_0xf2919d1d80aff2940274014bef534f7791906ff2.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/reentrancy/eth/0xf2919d1d80aff2940274014bef534f7791906ff2/JAY.sol",
+      "source_sha256": "fab083bee749803918c59b720adff1602342bab6999f63245329a4575dd288bb",
+      "claim_context_functions": [
+        {
+          "name": "buyJayWithERC721",
+          "kind": "function",
+          "contract": "JAY",
+          "owner_kind": "contract",
+          "signature": "function buyJayWithERC721 ( address [ ] calldata _tokenAddress , uint256 [ ] calldata ids ) internal",
+          "start_line": 1153,
+          "body_start_line": 1156,
+          "end_line": 1164
+        },
+        {
+          "name": "buyJay",
+          "kind": "function",
+          "contract": "JAY",
+          "owner_kind": "contract",
+          "signature": "function buyJay ( address [ ] calldata erc721TokenAddress , uint256 [ ] calldata erc721Ids , address [ ] calldata erc1155TokenAddress , uint256 [ ] calldata erc1155Ids , uint256 [ ] calldata erc1155Amounts ) public payable",
+          "start_line": 1112,
+          "body_start_line": 1118,
+          "end_line": 1151
+        },
+        {
+          "name": "sell",
+          "kind": "function",
+          "contract": "JAY",
+          "owner_kind": "contract",
+          "signature": "function sell ( uint256 value ) public",
+          "start_line": 1186,
+          "body_start_line": 1186,
+          "end_line": 1198
+        }
+      ],
+      "review_note": "buy có ETH đã vào contract trước external NFT call; sell định giá theo balance/supply trong cửa sổ đó. Có burn trong sell, không bỏ qua counterevidence này.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 230,
+      "sample_id": "eth_0xf3f84ce038442ae4c4dcb6a8ca8bacd7f28c9bde.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/arithmetic/eth/0xf3f84ce038442ae4c4dcb6a8ca8bacd7f28c9bde/SilicaPools.sol",
+      "source_sha256": "f6f1e0e5e20572e0a5020ae77851d5f014561c0c12c039881797344d2b1947fd",
+      "claim_context_functions": [
+        {
+          "name": "_collateralizedMint",
+          "kind": "function",
+          "contract": "SilicaPools",
+          "owner_kind": "contract",
+          "signature": "function _collateralizedMint ( PoolParams calldata poolParams , bytes32 orderHash , uint256 shares , address payer , address longRecipient , address shortRecipient ) internal",
+          "start_line": 7171,
+          "body_start_line": 7178,
+          "end_line": 7209
+        }
+      ],
+      "review_note": "uint128 truncation ở accounting, NFT shares vẫn full uint256. Giữ high-range/collateral conditions và corrected Notion direction.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 231,
+      "sample_id": "eth_0xf42c318dbfbaab0eee040279c6a2588fa01a961d.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/contracts/denial_of_service/eth/0xf42c318dbfbaab0eee040279c6a2588fa01a961d/AkuAuction.sol",
+      "source_sha256": "db86cce75b1c70624a1eb1cf471e038802d4a30c4a7ff933fa829c2ba77d9063",
+      "claim_context_functions": [
+        {
+          "name": "processRefunds",
+          "kind": "function",
+          "contract": "AkuAuction",
+          "owner_kind": "contract",
+          "signature": "function processRefunds ( ) external",
+          "start_line": 582,
+          "body_start_line": 582,
+          "end_line": 613
+        },
+        {
+          "name": "claimProjectFunds",
+          "kind": "function",
+          "contract": "AkuAuction",
+          "owner_kind": "contract",
+          "signature": "function claimProjectFunds ( ) external onlyOwner",
+          "start_line": 615,
+          "body_start_line": 615,
+          "end_line": 622
+        }
+      ],
+      "review_note": "Hai finding tách riêng: push refund revert và refundProgress/totalBids mismatch. Project claim có onlyOwner; fixture owner prank không phải quyền bypass.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 234,
+      "sample_id": "eth_0xf91546835f756da0c10cfa0cda95b15577b84aa7.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/reentrancy/eth/0xf91546835f756da0c10cfa0cda95b15577b84aa7/LedgerChannel.sol",
+      "source_sha256": "a4c4bd3ce549bc1dfec7a448f3e9c226f11bfd2bec445725e46696ae7cb86194",
+      "claim_context_functions": [
+        {
+          "name": "LCOpenTimeout",
+          "kind": "function",
+          "contract": "LedgerChannel",
+          "owner_kind": "contract",
+          "signature": "function LCOpenTimeout ( bytes32 _lcID ) public",
+          "start_line": 413,
+          "body_start_line": 413,
+          "end_line": 428
+        }
+      ],
+      "review_note": "ETH transfer không phải callback material; token.transfer trước delete channel mới là boundary. Giữ timeout/fixture shortcut, Notion thiếu.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 235,
+      "sample_id": "eth_0xfb60cd0b36ad4bd839b91767a6ad9055ab6ad825.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/unchecked_low_level_calls/eth/0xfb60cd0b36ad4bd839b91767a6ad9055ab6ad825/LaunchpadFactoryAuto.sol",
+      "source_sha256": "cde0cca36d3e6f4a52ceb1ae8f9741ebcd4529bcad88423e9d27645fcdae875b",
+      "claim_context_functions": [
+        {
+          "name": "launch",
+          "kind": "function",
+          "contract": "LaunchpadFactoryAuto",
+          "owner_kind": "contract",
+          "signature": "function launch ( Params calldata p , bytes calldata initCalldata , bytes calldata modifyCalldata , SeedBuys calldata sb ) external payable returns ( address token )",
+          "start_line": 823,
+          "body_start_line": 828,
+          "end_line": 857
+        }
+      ],
+      "review_note": "Launch chuyển nguyên calldata đến PositionManager dưới quyền custodian. Giữ own-position assumptions; Notion thiếu.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 237,
+      "sample_id": "eth_0xfd7b111aa83b9b6f547e617c7601efd997f64703.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/arithmetic/eth/0xfd7b111aa83b9b6f547e617c7601efd997f64703/Pool.sol",
+      "source_sha256": "6b86303a07dbc02eaaae22ebc84631ab5c557a7693abe959c1a8b4a4d3915c95",
+      "claim_context_functions": [
+        {
+          "name": "computeSwapStep",
+          "kind": "function",
+          "contract": "SwapMath",
+          "owner_kind": "library",
+          "signature": "function computeSwapStep ( uint256 liquidity , uint160 currentSqrtP , uint160 targetSqrtP , uint256 feeInFeeUnits , int256 specifiedAmount , bool isExactInput , bool isToken0 ) internal pure returns ( int256 usedAmount , int256 returnedAmount , uint256 deltaL , uint160 nextSqrtP )",
+          "start_line": 1554,
+          "body_start_line": 1571,
+          "end_line": 1624
+        },
+        {
+          "name": "estimateIncrementalLiquidity",
+          "kind": "function",
+          "contract": "SwapMath",
+          "owner_kind": "library",
+          "signature": "function estimateIncrementalLiquidity ( uint256 absDelta , uint256 liquidity , uint160 currentSqrtP , uint256 feeInFeeUnits , bool isExactInput , bool isToken0 ) internal pure returns ( uint256 deltaL )",
+          "start_line": 1695,
+          "body_start_line": 1702,
+          "end_line": 1742
+        },
+        {
+          "name": "swap",
+          "kind": "function",
+          "contract": "Pool",
+          "owner_kind": "contract",
+          "signature": "function swap ( address recipient , int256 swapQty , bool isToken0 , uint160 limitSqrtP , bytes calldata data ) external override lock returns ( int256 deltaQty0 , int256 deltaQty1 )",
+          "start_line": 3411,
+          "body_start_line": 3417,
+          "end_line": 3604
+        }
+      ],
+      "review_note": "Đọc computeSwapStep/estimateIncrementalLiquidity và swap consumer; retained Notion chưa chỉ source function/line. Không đổi reviewer-selected root thành nguyên văn Notion.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 239,
+      "sample_id": "eth_0xfe380fe1db07e531e3519b9ae3ea9f7888ce20c6.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/reentrancy/eth/0xfe380fe1db07e531e3519b9ae3ea9f7888ce20c6/Market.sol",
+      "source_sha256": "77194393504752dfc4358f68e955b1cf5b8ee58692de8c18a1ac0fac5f2d298e",
+      "claim_context_functions": [
+        {
+          "name": "targetedPurchase",
+          "kind": "function",
+          "contract": "RuggedMarket",
+          "owner_kind": "contract",
+          "signature": "function targetedPurchase ( uint256 [ ] memory _tokenIds , UniversalRouterExecute calldata swapParam ) public payable",
+          "start_line": 2128,
+          "body_start_line": 2131,
+          "end_line": 2140
+        }
+      ],
+      "review_note": "targetedPurchase đo token delta qua external router; nested stake tạo claim riêng bị tính thành purchase payment. Không gán single arbitrary callback là đủ nếu stake không reachable.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 240,
+      "sample_id": "eth_0xff1f2b4adb9df6fc8eafecdcbf96a2b351680455.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/access_control/eth/0xff1f2b4adb9df6fc8eafecdcbf96a2b351680455/RollupProcessorV3.sol",
+      "source_sha256": "dbbaf9a019a374537239ae6f5b48abd9ae37e53846f10a187407d81f1cc81dd0",
+      "claim_context_functions": [
+        {
+          "name": "decodeProof",
+          "kind": "function",
+          "contract": "Decoder",
+          "owner_kind": "contract",
+          "signature": "function decodeProof ( ) internal view returns ( bytes memory proofData , uint256 numTxs , uint256 publicInputsHash )",
+          "start_line": 2086,
+          "body_start_line": 2086,
+          "end_line": 2328
+        },
+        {
+          "name": "processDepositsAndWithdrawals",
+          "kind": "function",
+          "contract": "RollupProcessorV3",
+          "owner_kind": "contract",
+          "signature": "function processDepositsAndWithdrawals ( bytes memory _proofData , uint256 _numTxs , bytes memory _signatures ) internal",
+          "start_line": 3879,
+          "body_start_line": 3881,
+          "end_line": 3962
+        }
+      ],
+      "review_note": "Đọc boundary header/chunk/settlement: effective masked-load offset4544 ngoài header4544; không nhận verifier replay đã chạy. Các proof topology/active verifier assumptions giữ rõ.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 246,
+      "sample_id": "opt_0x5499178919c79086fd580d6c5f332a4253244d91.sol",
+      "source_path": "dataset_bundles_2026-12-05/03_missing_evidence_manual_review/contracts/reentrancy/opt/0x5499178919c79086fd580d6c5f332a4253244d91/NblNftStake.sol",
+      "source_sha256": "7d766b7c2f89f733e24ae06bc78437c172692d5a17d8a0750a7721ea52a08678",
+      "claim_context_functions": [
+        {
+          "name": "withdrawNft",
+          "kind": "function",
+          "contract": "NblNftStake",
+          "owner_kind": "contract",
+          "signature": "function withdrawNft ( uint256 _index ) public",
+          "start_line": 1904,
+          "body_start_line": 1904,
+          "end_line": 1933
+        }
+      ],
+      "review_note": "NFT trả về trước nested withdraw trong fixture để ownership còn thỏa; stale slot/amount mới là claim, không bỏ qua owner checks.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 247,
+      "sample_id": "opt_0x7100cbca885905f922a19006cf7fd5d0e1bbb26c.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/contracts/arithmetic/opt/0x7100cbca885905f922a19006cf7fd5d0e1bbb26c/CErc20Delegate.sol",
+      "source_sha256": "0a30b0ee16668f5335315dec0c0287ec8a15f870f811df14e15deb6d4374bcab",
+      "claim_context_functions": [
+        {
+          "name": "redeemFresh",
+          "kind": "function",
+          "contract": "CToken",
+          "owner_kind": "contract",
+          "signature": "function redeemFresh ( address payable redeemer , uint redeemTokensIn , uint redeemAmountIn ) internal returns ( uint )",
+          "start_line": 1838,
+          "body_start_line": 1838,
+          "end_line": 1929
+        }
+      ],
+      "review_note": "redeemAllowed và freshness có thật; floor required burn vẫn là root. Near-empty market/donation/accepted collateral conditions giữ riêng.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 249,
+      "sample_id": "opt_0xe3b81318b1b6776f0877c3770afddff97b9f5fe5.sol",
+      "source_path": "dataset_bundles_2026-12-05/01_verified/contracts/arithmetic/opt/0xe3b81318b1b6776f0877c3770afddff97b9f5fe5/CErc20Immutable.sol",
+      "source_sha256": "5049b44c67ba9438dbb581cccfa8fc29a1e8aeeda29bcc0aeae3366d563f7c05",
+      "claim_context_functions": [
+        {
+          "name": "redeemFresh",
+          "kind": "function",
+          "contract": "CToken",
+          "owner_kind": "contract",
+          "signature": "function redeemFresh ( address payable redeemer , uint256 redeemTokensIn , uint256 redeemAmountIn ) internal",
+          "start_line": 1451,
+          "body_start_line": 1455,
+          "end_line": 1535
+        }
+      ],
+      "review_note": "Tương tự Hundred: redeemTokens floor, doTransferOut full underlying; comptroller/verify checks vẫn tồn tại, không gọi total absence of validation.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 252,
+      "sample_id": "poly_0x17684f4d5385fac79e75ceafc93f22d90066ed5c.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/arithmetic/poly/0x17684f4d5385fac79e75ceafc93f22d90066ed5c/SdoRewardPool.sol",
+      "source_sha256": "d0423e96fae8a3f539d99b966ff69a1383e6e924e31cf3f4f5080e2abcd4f41f",
+      "claim_context_functions": [
+        {
+          "name": "updatePool",
+          "kind": "function",
+          "contract": "SdoRewardPool",
+          "owner_kind": "contract",
+          "signature": "function updatePool ( uint256 _pid ) public",
+          "start_line": 727,
+          "body_start_line": 727,
+          "end_line": 747
+        }
+      ],
+      "review_note": "Actual lp balance làm denominator trong khi nominal stake lệch fee-on-transfer; updatePool có elapsed-time gate. Token264 chưa bound không được tự coi proven component.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 259,
+      "sample_id": "poly_0x5d53c9f5017198333c625840306d7544516618e4.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/front_running/poly/0x5d53c9f5017198333c625840306d7544516618e4/FirebirdReserveFund.sol",
+      "source_sha256": "21aea4aec7e57fe68ccc04c51989f18b176d65d5ebdbab9c354aea493b51501e",
+      "claim_context_functions": [
+        {
+          "name": "sellTokensToUsdc",
+          "kind": "function",
+          "contract": "FirebirdReserveFund",
+          "owner_kind": "contract",
+          "signature": "function sellTokensToUsdc ( ) public checkPublicAllow",
+          "start_line": 2058,
+          "body_start_line": 2058,
+          "end_line": 2068
+        },
+        {
+          "name": "_firebirdSwapToken",
+          "kind": "function",
+          "contract": "FirebirdReserveFund",
+          "owner_kind": "contract",
+          "signature": "function _firebirdSwapToken ( address _inputToken , address _outputToken , uint256 _amount ) internal",
+          "start_line": 2236,
+          "body_start_line": 2240,
+          "end_line": 2249
+        }
+      ],
+      "review_note": "checkPublicAllow có thật; swap min1 khi reserve treasury được bán. Giữ public-enabled/route assumptions; Notion chưa có locator cụ thể.",
+      "scope": "claim-specific context, not whole-contract audit"
+    },
+    {
+      "n": 261,
+      "sample_id": "poly_0x9c80a455ecaca7025a45f5fa3b85fd6a462a447b.sol",
+      "source_path": "dataset_bundles_2026-12-05/02_ai_labels_need_verification/contracts/reentrancy/poly/0x9c80a455ecaca7025a45f5fa3b85fd6a462a447b/LibertiVault.sol",
+      "source_sha256": "c3e37de3a02f776968af3a53e8c2418eba806fe6dbe558c7b3e9e9cd3edc6c92",
+      "claim_context_functions": [
+        {
+          "name": "deposit",
+          "kind": "function",
+          "contract": "LibertiVault",
+          "owner_kind": "contract",
+          "signature": "function deposit ( uint256 assets , address receiver , bytes calldata data ) external returns ( uint256 shares )",
+          "start_line": 3035,
+          "body_start_line": 3039,
+          "end_line": 3044
+        },
+        {
+          "name": "_deposit",
+          "kind": "function",
+          "contract": "LibertiVault",
+          "owner_kind": "contract",
+          "signature": "function _deposit ( uint256 assets , address receiver , bytes calldata data , uint256 nav ) private returns ( uint256 shares )",
+          "start_line": 3248,
+          "body_start_line": 3253,
+          "end_line": 3301
+        }
+      ],
+      "review_note": "NAV chụp trước userSwap, supply đọc sau; đọc callback thật115/119, không dùng commented callBytes. SANCTIONS/min/max deposit và nonzero checks vẫn giữ.",
+      "scope": "claim-specific context, not whole-contract audit"
+    }
+  ]
+}

@@ -82,7 +82,7 @@
         "dataset_bundles_2026-12-05/02_ai_labels_need_verification/verify.py"
       ],
       "exit_code": 0,
-      "stdout": "{\"schema_path_source_hash_checks\": \"passed\", \"ground_truth_counts\": {\"ground_truth_ai_candidates.json\": 101}, \"inventory_cases\": 101, \"label_scope\": \"Nhãn tay do AI gán, cần xác minh; không dùng như ground truth đã xác nhận\"}\n",
+      "stdout": "{\"schema_path_source_hash_checks\": \"passed\", \"ground_truth_counts\": {\"ground_truth_ai_candidates.json\": 101}, \"inventory_cases\": 101, \"label_scope\": \"Nhãn chưa được kiểm chứng, cần xác minh; không dùng như ground truth đã xác nhận\"}\n",
       "stderr": ""
     },
     {

@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "scope_cases": 265,
+  "scope_buckets": [
+    "01_verified",
+    "02_ai_labels_need_verification",
+    "03_missing_evidence_manual_review"
+  ],
+  "scope": "Notion descriptions/annotations and GitHub PoC links -> retained test -> verified source -> source location, plus source packaging/deployment/logic scope.",
+  "source_snapshot": "report/evidence_expansion_2026-12-06/inputs.json.gz",
+  "source_snapshot_sha256": "b9482532c69fd3f4ab7a8d057f77b9bd0a9467fb749b5ed8c6c854a761f0d80e",
+  "notion_snapshot_present": 200,
+  "notion_url_present": 200,
+  "notion_collection_rows_checked_for_missing_links": 734,
+  "cases_with_additional_collection_candidates": 2,
+  "notion_location_levels": {
+    "function": 134,
+    "unspecified": 82,
+    "statement_and_function": 3,
+    "statement": 46
+  },
+  "notion_poc_link_resolved": 197,
+  "poc_integrity_passed": 265,
+  "poc_paths_exist_at_live_commit": 265,
+  "poc_live_blob_equals_saved": 265,
+  "poc_live_commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+  "poc_live_checked_at": "2026-12-08 18:10:34 UTC",
+  "source_integrity_passed": 265,
+  "cases_with_notion_images_not_inspected": 57,
+  "mapping_statuses": {
+    "explicit_location_not_mapped": 5,
+    "function_mapping_in_target_or_base": 103,
+    "no_explicit_location_in_retained_notion": 82,
+    "partial_explicit_annotation_mapping": 1,
+    "all_explicit_annotations_mapped": 70,
+    "function_selector_needs_abi_resolution": 1,
+    "function_mapping_only_in_other_owner": 3
+  },
+  "source_layouts": {
+    "multi_file": 158,
+    "single_file": 107
+  },
+  "single_file_with_multiple_contract_definitions": 103,
+  "architectures": {
+    "direct_target_in_current_metadata": 216,
+    "proxy_or_implementation_relation_needs_historical_proof": 19,
+    "historical_indirect_relation_retained": 27,
+    "target_with_external_library_annotation": 1,
+    "proxy_stub_without_selected_logic": 2
+  },
+  "logic_scopes": {
+    "multi_contract_logic": 26,
+    "single_target_logic_in_current_static_review": 153,
+    "not_established_from_retained_review": 46,
+    "unresolved_vulnerable_target": 25,
+    "offchain_or_privileged_key_issue": 2,
+    "secondary_or_duplicate_target_needs_role_review": 13
+  },
+  "evidence_chain_complete_at_retained_location_level": 146,
+  "distinct_poc_incidents": 243,
+  "incidents_with_multiple_selected_target_ids": 14,
+  "in_final33": 33,
+  "in_pr2_proposal36": 36,
+  "notion_live_checked": false,
+  "compiler_run": false,
+  "exploit_replayed": false,
+  "rpc_queried": false,
+  "ground_truth_changed": false,
+  "rules": {
+    "function_is_valid_evidence": "A Notion statement identifying a vulnerable function is retained as function-level evidence. It is not rejected merely for being a header annotation.",
+    "raw_vs_flat": "Raw original line/file and flattened line are distinct. External #L references retain their original file/address and are not copied blindly into flattened GT.",
+    "strict_markers": "Unique token matches, explicit owner scope and stored reviewed exceptions are recorded separately. Ambiguous matches are not auto-labeled.",
+    "source_layout": "Number of verified source files, not number of deployed contracts. A single .sol may contain multiple contract/library/interface declarations.",
+    "logic_scope": "Scope of retained static assessment; ordinary token/router calls and attacker callbacks alone do not make a flaw multi-contract. Proxy/library architecture and same-incident target counts are separate fields.",
+    "no_notion": "No retained Notion content is a coverage gap, not proof that a public page does not exist.",
+    "prior_dispositions": "Prior reject/hold/exclusion statuses are recorded as evidence context, not newly applied GT edits. Excluded duplicate incident IDs stay visible for multi-contract assembly.",
+    "chain_is_not_a_ground_truth_verdict": "Text evidence can map correctly while the inherited vulnerability claim is contradicted or the target is wrong. Consult description_semantics_from_prior_review and current_pr4_disposition. The complete-chain field is not a new approved dataset."
+  }
+}

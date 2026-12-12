@@ -1,0 +1,8 @@
+﻿primary_blocker,label,count,ids
+component_package,Thiếu package component/consumer và call edges,48,"[1, 4, 8, 15, 18, 43, 61, 72, 76, 82, 94, 99, 100, 107, 120, 123, 127, 135, 138, 151, 153, 155, 156, 162, 164, 168, 176, 193, 196, 199, 206, 217, 236, 238, 241, 243, 244, 245, 251, 253, 254, 255, 256, 257, 258, 260, 263, 265]"
+compile_evidence,Thiếu compile pass hoặc có compile failure,35,"[3, 10, 21, 26, 28, 31, 34, 41, 50, 54, 55, 88, 90, 91, 105, 113, 129, 136, 137, 154, 158, 166, 169, 177, 185, 190, 202, 204, 213, 216, 223, 232, 233, 248, 250]"
+notion_documentation,"Thiếu Notion, locator hoặc link PoC",25,"[12, 20, 29, 35, 36, 40, 46, 56, 60, 70, 71, 101, 111, 140, 159, 179, 183, 198, 208, 221, 222, 234, 235, 237, 259]"
+historical_binding,Chưa chốt historical source/implementation/upgrade binding,17,"[14, 22, 23, 24, 25, 64, 79, 80, 124, 178, 180, 181, 182, 187, 200, 242, 262]"
+target_version_or_claim,"Sai/chưa chốt target, version hoặc claim bị phản chứng",12,"[7, 11, 33, 53, 122, 126, 161, 172, 192, 203, 207, 264]"
+semantic_boundary,"Chưa chốt invariant, quyền hoặc full accounting trace",12,"[52, 62, 66, 96, 108, 134, 141, 163, 174, 175, 189, 191]"
+notion_wrong_target,Notion mô tả contract/hàm khác,2,"[75, 117]"

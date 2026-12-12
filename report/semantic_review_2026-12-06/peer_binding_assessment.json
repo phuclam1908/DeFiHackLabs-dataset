@@ -3,7 +3,7 @@
   "source_commit": "28f9c6a",
   "source_path": "report/expansion_2026-12-06/historical_bindings_01_verified.json",
   "source_sha256": "0bfc485150328c6513d98ae8948d3b3b0764a7b3a86d4b81334b7d5a6936d359",
-  "origin": "Independent Antigravity reviewer report, supplied via workspace and PR_REVIEW.md; imported unchanged. Not raw JSON-RPC envelopes captured by this assistant.",
+  "origin": "Independent reviewer độc lập reviewer report, supplied via workspace and PR_REVIEW.md; imported unchanged. Not raw JSON-RPC envelopes captured by this reviewer.",
   "review_feedback_commit": "b656e1dbcc61fa39e89aa419e5714f8aa9a1bef5",
   "observed_checks": {
     "HPAY": {

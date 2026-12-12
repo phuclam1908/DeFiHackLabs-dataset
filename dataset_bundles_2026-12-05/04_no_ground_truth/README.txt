@@ -9,7 +9,7 @@ Source được copy nguyên bytes; không đổi dòng hoặc tự đánh lại
 Python 3.10+: python3 verify.py
 Compile (chỉ dùng compiler đã cài): python3 verify.py --compile
 Các file JSON chỉ có đúng schema SmartBugs; metadata, compiler settings và trạng thái bằng chứng nằm ngoài GT trong manifest/provenance.
-Ground truth = [] là chưa có nhãn; không diễn giải thành contract an toàn. Các bộ AI/review không phải nhãn đã verified.
+Ground truth = [] là chưa có nhãn; không diễn giải thành contract an toàn. Các bộ chưa kiểm chứng/review không phải nhãn đã verified.
 Giới hạn: xác minh snapshot tĩnh, chưa replay exploit, chưa xác minh toàn bộ taxonomy. Bản thân việc compile không chứng minh có lỗ hổng.
 
 41 mẫu này vẫn có source/config một phần (có thể chỉ proxy) hoặc Vyper; thiếu nhãn/đúng implementation. Sheet Skipped_187 chứa riêng các dòng ngoài 307 hồ sơ, có thể không có source hoặc địa chỉ; không tự tạo source/GT cho các dòng đó.

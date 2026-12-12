@@ -1,0 +1,26 @@
+{
+  "total_ids": 265,
+  "static_supported_dataset_ids": 114,
+  "not_ready_ids": 151,
+  "source_claim_verdicts": {
+    "confirmed": 140,
+    "needs_review": 120,
+    "not_actionable": 5
+  },
+  "claim_supported_but_dataset_incomplete": 26,
+  "original_final33_members": 33,
+  "original_final33_static_ready": 28,
+  "original_final33_not_ready": 5,
+  "prior_proposed160_static_ready": 110,
+  "rescued_from_nonproposed": 4,
+  "prior_proposed160_not_ready": 50,
+  "reviewed_category_changes": 13,
+  "supported_poc_groups": 112,
+  "function_or_modifier_gt_entries": 150,
+  "reviewed_findings": 116,
+  "formal_v2_confirmation_receipts_added": 0,
+  "human_or_independent_approvals_added": 0,
+  "new_compilations": 0,
+  "new_exploit_replays": 0,
+  "new_rpc_requests": 0
+}

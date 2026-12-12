@@ -1,0 +1,44 @@
+﻿metric,count,denominator,meaning
+total_source_ids,265,265,"Đơn vị ID source, không phải số vụ độc lập"
+static_package_ready,114,265,"Hồ sơ GT tĩnh cấp hàm đề xuất, điều kiện đã ghi"
+not_ready,151,265,Có đúng một primary blocker; các gap khác chồng lấp
+source_claim_unresolved,120,265,"Kết luận chỉ áp supplied claim, không phải audit toàn contract"
+source_claim_supported_conditional,140,265,"Kết luận chỉ áp supplied claim, không phải audit toàn contract"
+source_claim_supplied_claim_defeated,5,265,"Kết luận chỉ áp supplied claim, không phải audit toàn contract"
+supported_claim_but_incomplete,26,265,Source hỗ trợ nhưng chain evidence chưa đủ
+ready_reported_incident_context,113,114,Có reported incident context; historical replay chưa xác minh
+ready_alert_demo,1,114,LQDX có synthetic victim approval
+ready_provisional_poc_groups,112,114,Chưa phải case identity được độc lập duyệt
+all_provisional_poc_groups,243,265,PoC-path seed
+reviewed_findings,116,114,Akutar/LPMine mỗi case hai findings
+function_or_modifier_locations,150,114,Evidence lines không là statement labels
+function_locations,149,,Gồm constructor nếu được liệt kê; không đồng nghĩa entrypoint công khai
+modifier_locations,1,,Auctus setExchange
+source_hash_ok,265,265,"Bằng chứng snapshot, không mới chạy compiler hoặc live RPC"
+notion_present,200,265,"Bằng chứng snapshot, không mới chạy compiler hoặc live RPC"
+saved_compile_passed,222,265,"Bằng chứng snapshot, không mới chạy compiler hoặc live RPC"
+poc_retained_blob_match,265,265,"Bằng chứng snapshot, không mới chạy compiler hoặc live RPC"
+notion_missing,65,265,Không nhận không tồn tại trên Notion hiện tại
+notion_explicit_locator,183,265,"183 ID: 134 function,46 statement,3 mixed; code match không chứng minh root"
+notion_present_no_explicit_locator,17,200,Chỉ text/code retained; chưa đọc ảnh
+notion_poc_retained_resolved,197,200,Không tính DPC anchor typo
+notion_poc_reviewer_resolved,1,200,"DPC, giữ URL gốc và attribution correction"
+notion_without_poc_link,2,200,1inch Fusion V1 và SiloFinance
+notion_images_uninspected_ids,57,265,Không suy ảnh không chứa code
+single_file,107,265,"Đóng gói source, không phải số deploy"
+multi_file,158,265,"Đóng gói source, không phải lỗi bắt buộc multi-contract"
+single_file_with_multiple_contract_definitions,103,107,Bao gồm flatten/base definitions
+recorded_component_consumer_gap,50,265,48 primary component +187/189 còn dependent component; chồng lấp gap khác
+static_thb_graph_ids,2,265,"Một graph NFT/Wallet gồm2 selected IDs, không approval độc lập"
+fixture_methods_present_ids,137,265,Token scan method list; không là kết luận pass/fail
+ready_fixture_methods_present_ids,54,114,Funding/actor/time cần đọc cùng preconditions
+status_changed,0,265,Không tự tạo approval hoặc chốt statement GT
+formal_confirmed,0,265,Không tự tạo approval hoặc chốt statement GT
+independent_review_completed,0,265,Không tự tạo approval hoặc chốt statement GT
+human_approved,0,265,Không tự tạo approval hoặc chốt statement GT
+runtime_replayed,0,265,Không tự tạo approval hoặc chốt statement GT
+statement_gt_approved_in_round2,0,265,Không tự tạo approval hoặc chốt statement GT
+new_compilations,0,,Round2 chỉ dùng static/saved evidence
+new_rpc_requests,0,,Round2 chỉ dùng static/saved evidence
+new_exploit_executions,0,,Round2 chỉ dùng static/saved evidence
+live_notion_reads,0,,Round2 chỉ dùng static/saved evidence

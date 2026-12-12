@@ -1,0 +1,1223 @@
+{
+  "metrics": [
+    {
+      "metric": "total_source_ids",
+      "count": 265,
+      "denominator": 265,
+      "meaning": "Đơn vị ID source, không phải số vụ độc lập"
+    },
+    {
+      "metric": "static_package_ready",
+      "count": 114,
+      "denominator": 265,
+      "meaning": "Hồ sơ GT tĩnh cấp hàm đề xuất, điều kiện đã ghi"
+    },
+    {
+      "metric": "not_ready",
+      "count": 151,
+      "denominator": 265,
+      "meaning": "Có đúng một primary blocker; các gap khác chồng lấp"
+    },
+    {
+      "metric": "source_claim_unresolved",
+      "count": 120,
+      "denominator": 265,
+      "meaning": "Kết luận chỉ áp supplied claim, không phải audit toàn contract"
+    },
+    {
+      "metric": "source_claim_supported_conditional",
+      "count": 140,
+      "denominator": 265,
+      "meaning": "Kết luận chỉ áp supplied claim, không phải audit toàn contract"
+    },
+    {
+      "metric": "source_claim_supplied_claim_defeated",
+      "count": 5,
+      "denominator": 265,
+      "meaning": "Kết luận chỉ áp supplied claim, không phải audit toàn contract"
+    },
+    {
+      "metric": "supported_claim_but_incomplete",
+      "count": 26,
+      "denominator": 265,
+      "meaning": "Source hỗ trợ nhưng chain evidence chưa đủ"
+    },
+    {
+      "metric": "ready_reported_incident_context",
+      "count": 113,
+      "denominator": 114,
+      "meaning": "Có reported incident context; historical replay chưa xác minh"
+    },
+    {
+      "metric": "ready_alert_demo",
+      "count": 1,
+      "denominator": 114,
+      "meaning": "LQDX có synthetic victim approval"
+    },
+    {
+      "metric": "ready_provisional_poc_groups",
+      "count": 112,
+      "denominator": 114,
+      "meaning": "Chưa phải case identity được độc lập duyệt"
+    },
+    {
+      "metric": "all_provisional_poc_groups",
+      "count": 243,
+      "denominator": 265,
+      "meaning": "PoC-path seed"
+    },
+    {
+      "metric": "reviewed_findings",
+      "count": 116,
+      "denominator": 114,
+      "meaning": "Akutar/LPMine mỗi case hai findings"
+    },
+    {
+      "metric": "function_or_modifier_locations",
+      "count": 150,
+      "denominator": 114,
+      "meaning": "Evidence lines không là statement labels"
+    },
+    {
+      "metric": "function_locations",
+      "count": 149,
+      "denominator": null,
+      "meaning": "Gồm constructor nếu được liệt kê; không đồng nghĩa entrypoint công khai"
+    },
+    {
+      "metric": "modifier_locations",
+      "count": 1,
+      "denominator": null,
+      "meaning": "Auctus setExchange"
+    },
+    {
+      "metric": "source_hash_ok",
+      "count": 265,
+      "denominator": 265,
+      "meaning": "Bằng chứng snapshot, không mới chạy compiler hoặc live RPC"
+    },
+    {
+      "metric": "notion_present",
+      "count": 200,
+      "denominator": 265,
+      "meaning": "Bằng chứng snapshot, không mới chạy compiler hoặc live RPC"
+    },
+    {
+      "metric": "saved_compile_passed",
+      "count": 222,
+      "denominator": 265,
+      "meaning": "Bằng chứng snapshot, không mới chạy compiler hoặc live RPC"
+    },
+    {
+      "metric": "poc_retained_blob_match",
+      "count": 265,
+      "denominator": 265,
+      "meaning": "Bằng chứng snapshot, không mới chạy compiler hoặc live RPC"
+    },
+    {
+      "metric": "notion_missing",
+      "count": 65,
+      "denominator": 265,
+      "meaning": "Không nhận không tồn tại trên Notion hiện tại"
+    },
+    {
+      "metric": "notion_explicit_locator",
+      "count": 183,
+      "denominator": 265,
+      "meaning": "183 ID: 134 function,46 statement,3 mixed; code match không chứng minh root"
+    },
+    {
+      "metric": "notion_present_no_explicit_locator",
+      "count": 17,
+      "denominator": 200,
+      "meaning": "Chỉ text/code retained; chưa đọc ảnh"
+    },
+    {
+      "metric": "notion_poc_retained_resolved",
+      "count": 197,
+      "denominator": 200,
+      "meaning": "Không tính DPC anchor typo"
+    },
+    {
+      "metric": "notion_poc_reviewer_resolved",
+      "count": 1,
+      "denominator": 200,
+      "meaning": "DPC, giữ URL gốc và attribution correction"
+    },
+    {
+      "metric": "notion_without_poc_link",
+      "count": 2,
+      "denominator": 200,
+      "meaning": "1inch Fusion V1 và SiloFinance"
+    },
+    {
+      "metric": "notion_images_uninspected_ids",
+      "count": 57,
+      "denominator": 265,
+      "meaning": "Không suy ảnh không chứa code"
+    },
+    {
+      "metric": "single_file",
+      "count": 107,
+      "denominator": 265,
+      "meaning": "Đóng gói source, không phải số deploy"
+    },
+    {
+      "metric": "multi_file",
+      "count": 158,
+      "denominator": 265,
+      "meaning": "Đóng gói source, không phải lỗi bắt buộc multi-contract"
+    },
+    {
+      "metric": "single_file_with_multiple_contract_definitions",
+      "count": 103,
+      "denominator": 107,
+      "meaning": "Bao gồm flatten/base definitions"
+    },
+    {
+      "metric": "recorded_component_consumer_gap",
+      "count": 50,
+      "denominator": 265,
+      "meaning": "48 primary component +187/189 còn dependent component; chồng lấp gap khác"
+    },
+    {
+      "metric": "static_thb_graph_ids",
+      "count": 2,
+      "denominator": 265,
+      "meaning": "Một graph NFT/Wallet gồm2 selected IDs, không approval độc lập"
+    },
+    {
+      "metric": "fixture_methods_present_ids",
+      "count": 137,
+      "denominator": 265,
+      "meaning": "Token scan method list; không là kết luận pass/fail"
+    },
+    {
+      "metric": "ready_fixture_methods_present_ids",
+      "count": 54,
+      "denominator": 114,
+      "meaning": "Funding/actor/time cần đọc cùng preconditions"
+    },
+    {
+      "metric": "status_changed",
+      "count": 0,
+      "denominator": 265,
+      "meaning": "Không tự tạo approval hoặc chốt statement GT"
+    },
+    {
+      "metric": "formal_confirmed",
+      "count": 0,
+      "denominator": 265,
+      "meaning": "Không tự tạo approval hoặc chốt statement GT"
+    },
+    {
+      "metric": "independent_review_completed",
+      "count": 0,
+      "denominator": 265,
+      "meaning": "Không tự tạo approval hoặc chốt statement GT"
+    },
+    {
+      "metric": "human_approved",
+      "count": 0,
+      "denominator": 265,
+      "meaning": "Không tự tạo approval hoặc chốt statement GT"
+    },
+    {
+      "metric": "runtime_replayed",
+      "count": 0,
+      "denominator": 265,
+      "meaning": "Không tự tạo approval hoặc chốt statement GT"
+    },
+    {
+      "metric": "statement_gt_approved_in_round2",
+      "count": 0,
+      "denominator": 265,
+      "meaning": "Không tự tạo approval hoặc chốt statement GT"
+    },
+    {
+      "metric": "new_compilations",
+      "count": 0,
+      "denominator": null,
+      "meaning": "Round2 chỉ dùng static/saved evidence"
+    },
+    {
+      "metric": "new_rpc_requests",
+      "count": 0,
+      "denominator": null,
+      "meaning": "Round2 chỉ dùng static/saved evidence"
+    },
+    {
+      "metric": "new_exploit_executions",
+      "count": 0,
+      "denominator": null,
+      "meaning": "Round2 chỉ dùng static/saved evidence"
+    },
+    {
+      "metric": "live_notion_reads",
+      "count": 0,
+      "denominator": null,
+      "meaning": "Round2 chỉ dùng static/saved evidence"
+    }
+  ],
+  "cohorts": [
+    {
+      "group": "01_verified",
+      "total": 55,
+      "static_ready": 49,
+      "not_ready": 6,
+      "source_claim_supported": 49,
+      "saved_compile_passed": 55,
+      "notion_present": 55
+    },
+    {
+      "group": "02_ai_labels_need_verification",
+      "total": 101,
+      "static_ready": 24,
+      "not_ready": 77,
+      "source_claim_supported": 44,
+      "saved_compile_passed": 80,
+      "notion_present": 58
+    },
+    {
+      "group": "03_missing_evidence_manual_review",
+      "total": 109,
+      "static_ready": 41,
+      "not_ready": 68,
+      "source_claim_supported": 47,
+      "saved_compile_passed": 87,
+      "notion_present": 87
+    }
+  ],
+  "chains": [
+    {
+      "group": "arb",
+      "total": 12,
+      "static_ready": 4,
+      "not_ready": 8,
+      "source_claim_supported": 5,
+      "saved_compile_passed": 10,
+      "notion_present": 10
+    },
+    {
+      "group": "avax",
+      "total": 1,
+      "static_ready": 1,
+      "not_ready": 0,
+      "source_claim_supported": 1,
+      "saved_compile_passed": 1,
+      "notion_present": 1
+    },
+    {
+      "group": "base",
+      "total": 12,
+      "static_ready": 3,
+      "not_ready": 9,
+      "source_claim_supported": 5,
+      "saved_compile_passed": 10,
+      "notion_present": 6
+    },
+    {
+      "group": "bsc",
+      "total": 103,
+      "static_ready": 52,
+      "not_ready": 51,
+      "source_claim_supported": 63,
+      "saved_compile_passed": 86,
+      "notion_present": 80
+    },
+    {
+      "group": "eth",
+      "total": 114,
+      "static_ready": 49,
+      "not_ready": 65,
+      "source_claim_supported": 60,
+      "saved_compile_passed": 94,
+      "notion_present": 91
+    },
+    {
+      "group": "gnosis",
+      "total": 1,
+      "static_ready": 0,
+      "not_ready": 1,
+      "source_claim_supported": 0,
+      "saved_compile_passed": 1,
+      "notion_present": 1
+    },
+    {
+      "group": "opt",
+      "total": 6,
+      "static_ready": 3,
+      "not_ready": 3,
+      "source_claim_supported": 3,
+      "saved_compile_passed": 5,
+      "notion_present": 6
+    },
+    {
+      "group": "poly",
+      "total": 16,
+      "static_ready": 2,
+      "not_ready": 14,
+      "source_claim_supported": 3,
+      "saved_compile_passed": 15,
+      "notion_present": 5
+    }
+  ],
+  "primary_blockers": [
+    {
+      "primary_blocker": "component_package",
+      "label": "Thiếu package component/consumer và call edges",
+      "count": 48,
+      "ids": [
+        1,
+        4,
+        8,
+        15,
+        18,
+        43,
+        61,
+        72,
+        76,
+        82,
+        94,
+        99,
+        100,
+        107,
+        120,
+        123,
+        127,
+        135,
+        138,
+        151,
+        153,
+        155,
+        156,
+        162,
+        164,
+        168,
+        176,
+        193,
+        196,
+        199,
+        206,
+        217,
+        236,
+        238,
+        241,
+        243,
+        244,
+        245,
+        251,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        260,
+        263,
+        265
+      ]
+    },
+    {
+      "primary_blocker": "compile_evidence",
+      "label": "Thiếu compile pass hoặc có compile failure",
+      "count": 35,
+      "ids": [
+        3,
+        10,
+        21,
+        26,
+        28,
+        31,
+        34,
+        41,
+        50,
+        54,
+        55,
+        88,
+        90,
+        91,
+        105,
+        113,
+        129,
+        136,
+        137,
+        154,
+        158,
+        166,
+        169,
+        177,
+        185,
+        190,
+        202,
+        204,
+        213,
+        216,
+        223,
+        232,
+        233,
+        248,
+        250
+      ]
+    },
+    {
+      "primary_blocker": "notion_documentation",
+      "label": "Thiếu Notion, locator hoặc link PoC",
+      "count": 25,
+      "ids": [
+        12,
+        20,
+        29,
+        35,
+        36,
+        40,
+        46,
+        56,
+        60,
+        70,
+        71,
+        101,
+        111,
+        140,
+        159,
+        179,
+        183,
+        198,
+        208,
+        221,
+        222,
+        234,
+        235,
+        237,
+        259
+      ]
+    },
+    {
+      "primary_blocker": "historical_binding",
+      "label": "Chưa chốt historical source/implementation/upgrade binding",
+      "count": 17,
+      "ids": [
+        14,
+        22,
+        23,
+        24,
+        25,
+        64,
+        79,
+        80,
+        124,
+        178,
+        180,
+        181,
+        182,
+        187,
+        200,
+        242,
+        262
+      ]
+    },
+    {
+      "primary_blocker": "target_version_or_claim",
+      "label": "Sai/chưa chốt target, version hoặc claim bị phản chứng",
+      "count": 12,
+      "ids": [
+        7,
+        11,
+        33,
+        53,
+        122,
+        126,
+        161,
+        172,
+        192,
+        203,
+        207,
+        264
+      ]
+    },
+    {
+      "primary_blocker": "semantic_boundary",
+      "label": "Chưa chốt invariant, quyền hoặc full accounting trace",
+      "count": 12,
+      "ids": [
+        52,
+        62,
+        66,
+        96,
+        108,
+        134,
+        141,
+        163,
+        174,
+        175,
+        189,
+        191
+      ]
+    },
+    {
+      "primary_blocker": "notion_wrong_target",
+      "label": "Notion mô tả contract/hàm khác",
+      "count": 2,
+      "ids": [
+        75,
+        117
+      ]
+    }
+  ],
+  "overlapping_gaps": [
+    {
+      "gap": "missing_notion",
+      "count": 65,
+      "overlap_allowed": true
+    },
+    {
+      "gap": "no_saved_compile_pass",
+      "count": 43,
+      "overlap_allowed": true
+    },
+    {
+      "gap": "notion_without_explicit_locator",
+      "count": 17,
+      "overlap_allowed": true
+    },
+    {
+      "gap": "notion_without_poc_link",
+      "count": 2,
+      "overlap_allowed": true
+    },
+    {
+      "gap": "recorded_component_consumer_gap",
+      "count": 50,
+      "overlap_allowed": true
+    },
+    {
+      "gap": "supplied_claim_defeated",
+      "count": 5,
+      "overlap_allowed": true
+    },
+    {
+      "gap": "unresolved_historical_binding_in_audit",
+      "count": 35,
+      "overlap_allowed": true
+    },
+    {
+      "gap": "unresolved_source_claim",
+      "count": 120,
+      "overlap_allowed": true
+    },
+    {
+      "gap": "wrong_notion_target",
+      "count": 2,
+      "overlap_allowed": true
+    }
+  ],
+  "comparisons": [
+    {
+      "group": "Final33",
+      "total": 33,
+      "static_ready": 28,
+      "not_ready": 5
+    },
+    {
+      "group": "PR2 proposal36",
+      "total": 36,
+      "static_ready": 33,
+      "not_ready": 3
+    },
+    {
+      "group": "PR4 proposal160",
+      "total": 160,
+      "static_ready": 110,
+      "not_ready": 50
+    }
+  ],
+  "categories": [
+    {
+      "category": "access_control",
+      "source_ids_with_primary_category": 35,
+      "findings": 35
+    },
+    {
+      "category": "arbitrary_call",
+      "source_ids_with_primary_category": 9,
+      "findings": 9
+    },
+    {
+      "category": "bad_randomness",
+      "source_ids_with_primary_category": 5,
+      "findings": 5
+    },
+    {
+      "category": "business_logic_flaw",
+      "source_ids_with_primary_category": 11,
+      "findings": 11
+    },
+    {
+      "category": "dos",
+      "source_ids_with_primary_category": 1,
+      "findings": 2
+    },
+    {
+      "category": "insufficient_validation",
+      "source_ids_with_primary_category": 7,
+      "findings": 7
+    },
+    {
+      "category": "miscalculation",
+      "source_ids_with_primary_category": 13,
+      "findings": 13
+    },
+    {
+      "category": "price_manipulation",
+      "source_ids_with_primary_category": 3,
+      "findings": 4
+    },
+    {
+      "category": "reentrancy",
+      "source_ids_with_primary_category": 15,
+      "findings": 15
+    },
+    {
+      "category": "rounding",
+      "source_ids_with_primary_category": 3,
+      "findings": 3
+    },
+    {
+      "category": "sandwich",
+      "source_ids_with_primary_category": 2,
+      "findings": 2
+    },
+    {
+      "category": "slippage",
+      "source_ids_with_primary_category": 3,
+      "findings": 3
+    },
+    {
+      "category": "under_overflow",
+      "source_ids_with_primary_category": 7,
+      "findings": 7
+    }
+  ],
+  "transitions": [
+    {
+      "round1": true,
+      "round2": true,
+      "count": 114
+    },
+    {
+      "round1": true,
+      "round2": false,
+      "count": 0
+    },
+    {
+      "round1": false,
+      "round2": true,
+      "count": 0
+    },
+    {
+      "round1": false,
+      "round2": false,
+      "count": 151
+    }
+  ],
+  "source_layout": [
+    {
+      "group": "multi_file",
+      "total": 158,
+      "static_ready": 58,
+      "not_ready": 100,
+      "source_claim_supported": 70,
+      "saved_compile_passed": 127,
+      "notion_present": 118
+    },
+    {
+      "group": "single_file",
+      "total": 107,
+      "static_ready": 56,
+      "not_ready": 51,
+      "source_claim_supported": 70,
+      "saved_compile_passed": 95,
+      "notion_present": 82
+    }
+  ],
+  "logic_scope_retained": [
+    {
+      "group": "multi_contract_logic",
+      "total": 26,
+      "static_ready": 0,
+      "not_ready": 26,
+      "source_claim_supported": 0,
+      "saved_compile_passed": 26,
+      "notion_present": 21
+    },
+    {
+      "group": "not_established_from_retained_review",
+      "total": 46,
+      "static_ready": 0,
+      "not_ready": 46,
+      "source_claim_supported": 0,
+      "saved_compile_passed": 3,
+      "notion_present": 31
+    },
+    {
+      "group": "offchain_or_privileged_key_issue",
+      "total": 2,
+      "static_ready": 0,
+      "not_ready": 2,
+      "source_claim_supported": 0,
+      "saved_compile_passed": 2,
+      "notion_present": 2
+    },
+    {
+      "group": "secondary_or_duplicate_target_needs_role_review",
+      "total": 13,
+      "static_ready": 2,
+      "not_ready": 11,
+      "source_claim_supported": 2,
+      "saved_compile_passed": 13,
+      "notion_present": 4
+    },
+    {
+      "group": "single_target_logic_in_current_static_review",
+      "total": 153,
+      "static_ready": 112,
+      "not_ready": 41,
+      "source_claim_supported": 138,
+      "saved_compile_passed": 153,
+      "notion_present": 123
+    },
+    {
+      "group": "unresolved_vulnerable_target",
+      "total": 25,
+      "static_ready": 0,
+      "not_ready": 25,
+      "source_claim_supported": 0,
+      "saved_compile_passed": 25,
+      "notion_present": 19
+    }
+  ],
+  "deployment_assessment_retained": [
+    {
+      "group": "direct_target_in_current_metadata",
+      "total": 216,
+      "static_ready": 96,
+      "not_ready": 120,
+      "source_claim_supported": 118,
+      "saved_compile_passed": 176,
+      "notion_present": 159
+    },
+    {
+      "group": "historical_indirect_relation_retained",
+      "total": 27,
+      "static_ready": 17,
+      "not_ready": 10,
+      "source_claim_supported": 20,
+      "saved_compile_passed": 27,
+      "notion_present": 25
+    },
+    {
+      "group": "proxy_or_implementation_relation_needs_historical_proof",
+      "total": 19,
+      "static_ready": 0,
+      "not_ready": 19,
+      "source_claim_supported": 1,
+      "saved_compile_passed": 16,
+      "notion_present": 13
+    },
+    {
+      "group": "proxy_stub_without_selected_logic",
+      "total": 2,
+      "static_ready": 0,
+      "not_ready": 2,
+      "source_claim_supported": 0,
+      "saved_compile_passed": 2,
+      "notion_present": 2
+    },
+    {
+      "group": "target_with_external_library_annotation",
+      "total": 1,
+      "static_ready": 1,
+      "not_ready": 0,
+      "source_claim_supported": 1,
+      "saved_compile_passed": 1,
+      "notion_present": 1
+    }
+  ],
+  "binding_scope": [
+    {
+      "group": "direct_static_literal",
+      "total": 202,
+      "static_ready": 96,
+      "not_ready": 106,
+      "source_claim_supported": 119,
+      "saved_compile_passed": 167,
+      "notion_present": 149
+    },
+    {
+      "group": "retained_archive_relation",
+      "total": 19,
+      "static_ready": 12,
+      "not_ready": 7,
+      "source_claim_supported": 15,
+      "saved_compile_passed": 19,
+      "notion_present": 17
+    },
+    {
+      "group": "retained_legacy_archive_relation",
+      "total": 9,
+      "static_ready": 6,
+      "not_ready": 3,
+      "source_claim_supported": 6,
+      "saved_compile_passed": 9,
+      "notion_present": 9
+    },
+    {
+      "group": "unresolved_historical_relation",
+      "total": 35,
+      "static_ready": 0,
+      "not_ready": 35,
+      "source_claim_supported": 0,
+      "saved_compile_passed": 27,
+      "notion_present": 25
+    }
+  ],
+  "notion_mapping": [
+    {
+      "group": "all_explicit_annotations_mapped",
+      "total": 70,
+      "static_ready": 57,
+      "not_ready": 13,
+      "source_claim_supported": 57,
+      "saved_compile_passed": 70,
+      "notion_present": 70
+    },
+    {
+      "group": "explicit_location_not_mapped",
+      "total": 5,
+      "static_ready": 0,
+      "not_ready": 5,
+      "source_claim_supported": 1,
+      "saved_compile_passed": 4,
+      "notion_present": 5
+    },
+    {
+      "group": "function_mapping_in_target_or_base",
+      "total": 103,
+      "static_ready": 56,
+      "not_ready": 47,
+      "source_claim_supported": 57,
+      "saved_compile_passed": 78,
+      "notion_present": 103
+    },
+    {
+      "group": "function_mapping_only_in_other_owner",
+      "total": 3,
+      "static_ready": 0,
+      "not_ready": 3,
+      "source_claim_supported": 0,
+      "saved_compile_passed": 3,
+      "notion_present": 3
+    },
+    {
+      "group": "function_selector_needs_abi_resolution",
+      "total": 1,
+      "static_ready": 0,
+      "not_ready": 1,
+      "source_claim_supported": 0,
+      "saved_compile_passed": 1,
+      "notion_present": 1
+    },
+    {
+      "group": "no_explicit_location_in_retained_notion",
+      "total": 82,
+      "static_ready": 0,
+      "not_ready": 82,
+      "source_claim_supported": 24,
+      "saved_compile_passed": 65,
+      "notion_present": 17
+    },
+    {
+      "group": "partial_explicit_annotation_mapping",
+      "total": 1,
+      "static_ready": 1,
+      "not_ready": 0,
+      "source_claim_supported": 1,
+      "saved_compile_passed": 1,
+      "notion_present": 1
+    }
+  ],
+  "fixture_methods": [
+    {
+      "method": "deal",
+      "all_ids": 17,
+      "ready_ids": 5
+    },
+    {
+      "method": "deal_helper",
+      "all_ids": 67,
+      "ready_ids": 32
+    },
+    {
+      "method": "etch",
+      "all_ids": 3,
+      "ready_ids": 0
+    },
+    {
+      "method": "prank",
+      "all_ids": 34,
+      "ready_ids": 6
+    },
+    {
+      "method": "roll",
+      "all_ids": 18,
+      "ready_ids": 5
+    },
+    {
+      "method": "rollFork",
+      "all_ids": 1,
+      "ready_ids": 1
+    },
+    {
+      "method": "setNonce",
+      "all_ids": 1,
+      "ready_ids": 0
+    },
+    {
+      "method": "startPrank",
+      "all_ids": 28,
+      "ready_ids": 10
+    },
+    {
+      "method": "warp",
+      "all_ids": 27,
+      "ready_ids": 13
+    }
+  ],
+  "duplicate_groups": [
+    {
+      "group_by": "source_sha256",
+      "value": "0d79fcf4ef51bee884fa952f1104bdd5196eae4f74c5c639516e8f8f29c5590c",
+      "count": 2,
+      "ids": [
+        10,
+        21
+      ],
+      "note": "Giữ identity; nhóm khi chia split. Source equality/PoC path không tự chứng minh case equality."
+    },
+    {
+      "group_by": "source_sha256",
+      "value": "400ee9035d4127c49c0cb07ab92d854b21ae32218ffec7ad07fa695400a0a572",
+      "count": 2,
+      "ids": [
+        34,
+        91
+      ],
+      "note": "Giữ identity; nhóm khi chia split. Source equality/PoC path không tự chứng minh case equality."
+    },
+    {
+      "group_by": "source_sha256",
+      "value": "98ed0ac30ab698476ece6cc326b0329b485f79ae20219c4db934ad110093e6f7",
+      "count": 2,
+      "ids": [
+        60,
+        118
+      ],
+      "note": "Giữ identity; nhóm khi chia split. Source equality/PoC path không tự chứng minh case equality."
+    },
+    {
+      "group_by": "source_sha256",
+      "value": "fb645b3c776aea7fde759bc0b85100cc8829dc84c4c8e0d302ff4383d27084f0",
+      "count": 2,
+      "ids": [
+        64,
+        80
+      ],
+      "note": "Giữ identity; nhóm khi chia split. Source equality/PoC path không tự chứng minh case equality."
+    },
+    {
+      "group_by": "source_sha256",
+      "value": "72da5505ffd5496d9bb7373e43ba7b1c6f181ee687e298fd863b3d151218ea59",
+      "count": 2,
+      "ids": [
+        140,
+        178
+      ],
+      "note": "Giữ identity; nhóm khi chia split. Source equality/PoC path không tự chứng minh case equality."
+    },
+    {
+      "group_by": "source_sha256",
+      "value": "78d0c6edf4b229d933af94b845853f0655686370cc0e7ac35188c27a96d3644e",
+      "count": 2,
+      "ids": [
+        244,
+        245
+      ],
+      "note": "Giữ identity; nhóm khi chia split. Source equality/PoC path không tự chứng minh case equality."
+    },
+    {
+      "group_by": "source_sha256",
+      "value": "a4990407dd75e65d073eaf8c50ceed23693a4101ecbf2de63bbabc570bc0e051",
+      "count": 9,
+      "ids": [
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        260,
+        263,
+        265
+      ],
+      "note": "Giữ identity; nhóm khi chia split. Source equality/PoC path không tự chứng minh case equality."
+    },
+    {
+      "group_by": "case_id",
+      "value": "case_03dc331b1b3adfb9c16130a3",
+      "count": 3,
+      "ids": [
+        1,
+        4,
+        8
+      ],
+      "note": "Giữ identity; nhóm khi chia split. Source equality/PoC path không tự chứng minh case equality."
+    },
+    {
+      "group_by": "case_id",
+      "value": "case_5c18d8965899c92f57009285",
+      "count": 2,
+      "ids": [
+        18,
+        25
+      ],
+      "note": "Giữ identity; nhóm khi chia split. Source equality/PoC path không tự chứng minh case equality."
+    },
+    {
+      "group_by": "case_id",
+      "value": "case_8c15b2de522258e1db830ee1",
+      "count": 2,
+      "ids": [
+        64,
+        80
+      ],
+      "note": "Giữ identity; nhóm khi chia split. Source equality/PoC path không tự chứng minh case equality."
+    },
+    {
+      "group_by": "case_id",
+      "value": "case_5b8f91349a67e374e798abbb",
+      "count": 2,
+      "ids": [
+        69,
+        92
+      ],
+      "note": "Giữ identity; nhóm khi chia split. Source equality/PoC path không tự chứng minh case equality."
+    },
+    {
+      "group_by": "case_id",
+      "value": "case_2f7664b38042cf217162d505",
+      "count": 2,
+      "ids": [
+        72,
+        99
+      ],
+      "note": "Giữ identity; nhóm khi chia split. Source equality/PoC path không tự chứng minh case equality."
+    },
+    {
+      "group_by": "case_id",
+      "value": "case_eefaf51269f044f8b3775dd1",
+      "count": 2,
+      "ids": [
+        76,
+        123
+      ],
+      "note": "Giữ identity; nhóm khi chia split. Source equality/PoC path không tự chứng minh case equality."
+    },
+    {
+      "group_by": "case_id",
+      "value": "case_b425e6e14407b22b1219388d",
+      "count": 2,
+      "ids": [
+        140,
+        178
+      ],
+      "note": "Giữ identity; nhóm khi chia split. Source equality/PoC path không tự chứng minh case equality."
+    },
+    {
+      "group_by": "case_id",
+      "value": "case_e409b03fc1ec7e4569ef11e7",
+      "count": 2,
+      "ids": [
+        143,
+        144
+      ],
+      "note": "Giữ identity; nhóm khi chia split. Source equality/PoC path không tự chứng minh case equality."
+    },
+    {
+      "group_by": "case_id",
+      "value": "case_e23b9cd3bfbb0a51715202f2",
+      "count": 2,
+      "ids": [
+        155,
+        196
+      ],
+      "note": "Giữ identity; nhóm khi chia split. Source equality/PoC path không tự chứng minh case equality."
+    },
+    {
+      "group_by": "case_id",
+      "value": "case_dc48acff4689bd35b64e875f",
+      "count": 2,
+      "ids": [
+        162,
+        164
+      ],
+      "note": "Giữ identity; nhóm khi chia split. Source equality/PoC path không tự chứng minh case equality."
+    },
+    {
+      "group_by": "case_id",
+      "value": "case_f063e9078e8a15f6a6c0f064",
+      "count": 2,
+      "ids": [
+        192,
+        241
+      ],
+      "note": "Giữ identity; nhóm khi chia split. Source equality/PoC path không tự chứng minh case equality."
+    },
+    {
+      "group_by": "case_id",
+      "value": "case_44d1db8a9715e7791eedfd2c",
+      "count": 2,
+      "ids": [
+        244,
+        245
+      ],
+      "note": "Giữ identity; nhóm khi chia split. Source equality/PoC path không tự chứng minh case equality."
+    },
+    {
+      "group_by": "case_id",
+      "value": "case_c8d193e52e1dfe8bb06e38be",
+      "count": 2,
+      "ids": [
+        252,
+        264
+      ],
+      "note": "Giữ identity; nhóm khi chia split. Source equality/PoC path không tự chứng minh case equality."
+    },
+    {
+      "group_by": "case_id",
+      "value": "case_f79cef5213e45c0b75d8385d",
+      "count": 9,
+      "ids": [
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        260,
+        263,
+        265
+      ],
+      "note": "Giữ identity; nhóm khi chia split. Source equality/PoC path không tự chứng minh case equality."
+    }
+  ]
+}

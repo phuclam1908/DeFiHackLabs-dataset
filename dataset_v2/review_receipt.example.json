@@ -1,0 +1,17 @@
+{
+  "instructions": "Copy actual IDs/digest from the regenerated dataset after case/label adjudication. This template is not loaded. Checks must remain false until the reviews were actually performed.",
+  "finding_id": "REPLACE_WITH_GENERATED_FINDING_ID",
+  "label_sha256": "REPLACE_WITH_CURRENT_LABEL_SHA256",
+  "reviewer": "REPLACE_WITH_REVIEWER",
+  "independent_reviewer": "REPLACE_WITH_DIFFERENT_REVIEWER",
+  "evidence_ids": ["REPLACE_WITH_GENERATED_EVIDENCE_ID"],
+  "checks": {
+    "source_verified": false,
+    "historical_target_binding_verified": false,
+    "location_verified": false,
+    "root_cause_supported": false,
+    "preconditions_verified": false,
+    "category_verified": false,
+    "independent_review_completed": false
+  }
+}

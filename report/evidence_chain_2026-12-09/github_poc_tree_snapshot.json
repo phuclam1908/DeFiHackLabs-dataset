@@ -1,0 +1,4201 @@
+{
+  "repository": "SunWeb3Sec/DeFiHackLabs",
+  "commit": "def3b01fd63d10013dcb24da03d7ed64b19d199a",
+  "tree": "8bdb0370dd3ffc70ec0a961caf029f39ae335ba3",
+  "truncated": false,
+  "observed_at": "2026-12-08 18:10:34 UTC",
+  "files": [
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.md",
+      "sha": "f3d5c415e090be510b646e88a7a523cdbab93d14"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.md",
+      "sha": "bbcbbe7d61558adde3cbfd0c7a63a67c27ed6d30"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/poc-request.md",
+      "sha": "e191d6100ec54cf3641e8af6193ed94c44df3f6e"
+    },
+    {
+      "path": ".github/workflows/PRAutoTest.yml",
+      "sha": "499649df287fc4501e74dc9ad3a93108c07bbdd6"
+    },
+    {
+      "path": ".gitignore",
+      "sha": "0227d4451252cdadb7bba05161c616180e567a8f"
+    },
+    {
+      "path": ".gitmodules",
+      "sha": "888d42dcd903c00f4103f1ae558eb8d1b6e1ea8d"
+    },
+    {
+      "path": ".prettierrc",
+      "sha": "963354f23168f2e9f79b42c261c612cc662e849c"
+    },
+    {
+      "path": "AudiusPocGasReport.gif",
+      "sha": "6dd24c2fbe3202e17a60b66bd4f9d506330cc942"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha": "3e65d30c5ddb1807abc4967b7df4513749dd6459"
+    },
+    {
+      "path": "LICENSE",
+      "sha": "786c662b3750bea8e27b0ded6304959139011f25"
+    },
+    {
+      "path": "README.md",
+      "sha": "d00add50ed8963f91a249a599db826dbe918b0d2"
+    },
+    {
+      "path": "academy/move/01_move_sec_intro/en/readme.md",
+      "sha": "39d7768b66c1bb32ba9411487176e333aa3a5b90"
+    },
+    {
+      "path": "academy/move/01_move_sec_intro/readme.md",
+      "sha": "7460dd25ab4a35efd41f78cbead8578c78763404"
+    },
+    {
+      "path": "academy/move/02_move_power/en/readme.md",
+      "sha": "d2cb3ef734108d6e545aa87edb0e38f497eeccdd"
+    },
+    {
+      "path": "academy/move/02_move_power/readme.md",
+      "sha": "d3ddc3043be4b980e301551ca9a8abf2ee030c34"
+    },
+    {
+      "path": "academy/onchain_debug/01_tools/en/readme.md",
+      "sha": "97b343702b210bb30acd0a2962058b5bdc0761d6"
+    },
+    {
+      "path": "academy/onchain_debug/01_tools/es/readme.md",
+      "sha": "cea719db2e65c5aa0ea3266d3b1b9fa712ce349c"
+    },
+    {
+      "path": "academy/onchain_debug/01_tools/ja/readme.md",
+      "sha": "4d8f65d15a5b3923800b0a20b62db51895229cec"
+    },
+    {
+      "path": "academy/onchain_debug/01_tools/ko/readme.md",
+      "sha": "7a404e8ee9b9898c6bb6b8112412b1a7decba57d"
+    },
+    {
+      "path": "academy/onchain_debug/01_tools/readme.md",
+      "sha": "b688f02c3a9d150321eca36068be6e85deb7172b"
+    },
+    {
+      "path": "academy/onchain_debug/01_tools/vi/readme.md",
+      "sha": "c3f06267339af38c8f9676dcc5e9191ec04abc4e"
+    },
+    {
+      "path": "academy/onchain_debug/02_warmup/en/readme.md",
+      "sha": "b3f9df91190c87d9e400ca7190c543478d14957d"
+    },
+    {
+      "path": "academy/onchain_debug/02_warmup/es/readme.md",
+      "sha": "2c5a0cdd9fc3998001ca7564db94cbc05d6d2aa4"
+    },
+    {
+      "path": "academy/onchain_debug/02_warmup/ja/readme.md",
+      "sha": "ed001532d86b61c524150e739492ffdd2bd37276"
+    },
+    {
+      "path": "academy/onchain_debug/02_warmup/ko/readme.md",
+      "sha": "53ec8c1381915548fb2988a282ef6413dd8e9f3e"
+    },
+    {
+      "path": "academy/onchain_debug/02_warmup/readme.md",
+      "sha": "cfc3cdb7cd0a0a7c597c1a6ce79ca714fde3d543"
+    },
+    {
+      "path": "academy/onchain_debug/03_write_your_own_poc/en/readme.md",
+      "sha": "642d948615fc6ba42fa6ac5ad721748c59d6b8fc"
+    },
+    {
+      "path": "academy/onchain_debug/03_write_your_own_poc/es/readme.md",
+      "sha": "be2c6edc3bc4304a98a441cdfcb7498892cc6c1c"
+    },
+    {
+      "path": "academy/onchain_debug/03_write_your_own_poc/ja/readme.md",
+      "sha": "22d683c635e1ee245eca1b6dfcefc85f1c297b74"
+    },
+    {
+      "path": "academy/onchain_debug/03_write_your_own_poc/ko/readme.md",
+      "sha": "6fb79e31bfeb7c7549fb37808c9203d2484263b1"
+    },
+    {
+      "path": "academy/onchain_debug/03_write_your_own_poc/readme.md",
+      "sha": "aa74075b7160528510e68d86e70fb1a137a018f9"
+    },
+    {
+      "path": "academy/onchain_debug/04_write_your_own_poc/en/readme.md",
+      "sha": "62bfda86a1b5d144305193923e507ed015229bb5"
+    },
+    {
+      "path": "academy/onchain_debug/04_write_your_own_poc/es/readme.md",
+      "sha": "7b2a8de42eabf591e01f600f0f3a09aafb86bcb6"
+    },
+    {
+      "path": "academy/onchain_debug/04_write_your_own_poc/ja/readme.md",
+      "sha": "44462e5c3d72bc46d59d22f2879592599c6cd9de"
+    },
+    {
+      "path": "academy/onchain_debug/04_write_your_own_poc/kr/readme.md",
+      "sha": "bd4f94ddbc79b8a6e35a9b290181418b09a91f5e"
+    },
+    {
+      "path": "academy/onchain_debug/04_write_your_own_poc/readme.md",
+      "sha": "a74557f189e02a0f1ee229daac07f4b403a43624"
+    },
+    {
+      "path": "academy/onchain_debug/05_Rugpull/en/readme.md",
+      "sha": "cf7871dda891073df621ae39308728d180d483de"
+    },
+    {
+      "path": "academy/onchain_debug/05_Rugpull/es/readme.md",
+      "sha": "c06b34d9be054b8488411d531f77848f51f5992d"
+    },
+    {
+      "path": "academy/onchain_debug/05_Rugpull/ja/readme.md",
+      "sha": "3cbc1bda3afc1991ef230d4ae526f77f4e4ff959"
+    },
+    {
+      "path": "academy/onchain_debug/05_Rugpull/readme.md",
+      "sha": "5aedf1fa0cbdb8c0e803f68d7757eb067e8d75f2"
+    },
+    {
+      "path": "academy/onchain_debug/06_write_your_own_poc/en/readme.md",
+      "sha": "7aa92d09d86dea14bc3c24546524a92ea3301d07"
+    },
+    {
+      "path": "academy/onchain_debug/06_write_your_own_poc/es/readme.md",
+      "sha": "d5f9cf24386a42cd9ae34e2aa78a4ee9c511e999"
+    },
+    {
+      "path": "academy/onchain_debug/06_write_your_own_poc/ja/readme.md",
+      "sha": "68da36cc371a62307a7c970d8583b366db9f7138"
+    },
+    {
+      "path": "academy/onchain_debug/06_write_your_own_poc/readme.md",
+      "sha": "efdb67873549fe5d02211ecfff396d7d1afd9942"
+    },
+    {
+      "path": "academy/onchain_debug/07_Analysis_nomad_bridge/en/readme.md",
+      "sha": "9acb60a8d43bcc762884dfdeee2ca9e94da2c500"
+    },
+    {
+      "path": "academy/onchain_debug/07_Analysis_nomad_bridge/es/readme.md",
+      "sha": "48379abd2443e0185deeac93d3a0e4c77680d939"
+    },
+    {
+      "path": "academy/onchain_debug/07_Analysis_nomad_bridge/ja/readme.md",
+      "sha": "464a54a4ecb2c989c82bcd5b4d13b7c0e9f9d631"
+    },
+    {
+      "path": "academy/onchain_debug/07_Analysis_nomad_bridge/readme.md",
+      "sha": "fd16c842d9ec6717ff59661dae541c5917141701"
+    },
+    {
+      "path": "academy/readme.md",
+      "sha": "60240039af65c98425484b95046c259ba4c2f3a9"
+    },
+    {
+      "path": "academy/solidity/01_audit/en/readme.md",
+      "sha": "c54b2abe9b7eb7065c03581f62d69746e68c39dc"
+    },
+    {
+      "path": "academy/solidity/01_audit/readme.md",
+      "sha": "9defff145cb4185f094154804d7b2d0b083a887b"
+    },
+    {
+      "path": "academy/solidity/02_first_deposit/en/readme.md",
+      "sha": "a6d7316e5e0b72c3f666b997213cfa2493357f55"
+    },
+    {
+      "path": "academy/solidity/02_first_deposit/readme.md",
+      "sha": "b569ad521beaa59a7c21c9745654c17cc9c01223"
+    },
+    {
+      "path": "academy/solidity/03_lsd_audit/en/readme.md",
+      "sha": "9be99b67d3131ae45e555a35b488d34c47ff455a"
+    },
+    {
+      "path": "academy/solidity/03_lsd_audit/readme.md",
+      "sha": "3454941075583515b2bb86f377a76cd872f0c4e9"
+    },
+    {
+      "path": "academy/user_awareness/01_handbook/en/readme.md",
+      "sha": "5cca06abad1808e332e9093ca818cfb120ac227f"
+    },
+    {
+      "path": "academy/user_awareness/01_handbook/readme.md",
+      "sha": "143c667c596b3546e62ce16170dd9f09f30ceb3d"
+    },
+    {
+      "path": "academy/user_awareness/02_CommonScam/en/readme.md",
+      "sha": "1ddfc511975ba0e0e1248630fd40d26bccf64248"
+    },
+    {
+      "path": "academy/user_awareness/02_CommonScam/readme.md",
+      "sha": "33ea0faec4b46fe2f6e79ee577dd76c53f0534a4"
+    },
+    {
+      "path": "academy/user_awareness/03_HoneyPot/en/readme.md",
+      "sha": "6fce6aa70249a8dae333afbcbcd70b6b1b5999d9"
+    },
+    {
+      "path": "academy/user_awareness/03_HoneyPot/readme.md",
+      "sha": "40f58882799a2265399bef89506a16fdb7485411"
+    },
+    {
+      "path": "academy/user_awareness/04_NFTScam/en/readme.md",
+      "sha": "cefe550b0e311d8cef55d933feccd933d76fed31"
+    },
+    {
+      "path": "academy/user_awareness/04_NFTScam/readme.md",
+      "sha": "d20bda2242ec54790a5d7d0eb97a66f74315611a"
+    },
+    {
+      "path": "academy/user_awareness/05_Address_poisoning/en/readme.md",
+      "sha": "95f89c51800763f8d7a037691a5b7ca9f7394d23"
+    },
+    {
+      "path": "academy/user_awareness/05_Address_poisoning/readme.md",
+      "sha": "94570d5144357bff8fbd6efaa026bf7cb41b3fbc"
+    },
+    {
+      "path": "academy/user_awareness/06_Report_stolen/en/readme.md",
+      "sha": "5c83ac5d5c350f5da0187b9e30627683f5d99a4c"
+    },
+    {
+      "path": "academy/user_awareness/06_Report_stolen/readme.md",
+      "sha": "46b7bc86a9b0f8c046733a705fd560b474cc5aea"
+    },
+    {
+      "path": "academy/user_awareness/07_offline_sign/7-1/en/readme.md",
+      "sha": "dadd40f817f2c2268fb5ec6f5f19852ead64eced"
+    },
+    {
+      "path": "academy/user_awareness/07_offline_sign/7-1/readme.md",
+      "sha": "a3abcfc9b59fcae45746497b06cd3ccdbfb3022c"
+    },
+    {
+      "path": "academy/user_awareness/07_offline_sign/7-2/en/readme.md",
+      "sha": "267caaae2390ba36c199898265300df8df389454"
+    },
+    {
+      "path": "academy/user_awareness/07_offline_sign/7-2/readme.md",
+      "sha": "47ded157fdfe7fdd8099483437a07912a8438863"
+    },
+    {
+      "path": "academy/user_awareness/08_Anti_phishing_plugin/en/readme.md",
+      "sha": "e5c35650c723d061ffeb79e4b943dd9f398ffc01"
+    },
+    {
+      "path": "academy/user_awareness/08_Anti_phishing_plugin/readme.md",
+      "sha": "fdf942c93b1a7b38575ca2faf6615ac095f43072"
+    },
+    {
+      "path": "add_new_entry.py",
+      "sha": "2b0b7fb61d1addd88d91c3cafe763478f09e3164"
+    },
+    {
+      "path": "foundry.lock",
+      "sha": "82f23f56f21b2fc63fe17a50e0a6b59b2bcc40ec"
+    },
+    {
+      "path": "foundry.toml",
+      "sha": "de599c4e7a9929cc53f9f9e84b31d54a0551d46e"
+    },
+    {
+      "path": "past/2021/README.md",
+      "sha": "06a4a12c13ebfba5ca71413769e4f59c5bf2f849"
+    },
+    {
+      "path": "past/2022/README.md",
+      "sha": "0a4a65c2b249ce5c7f454a1a199fa9ce63751b30"
+    },
+    {
+      "path": "past/2023/README.md",
+      "sha": "d2bd688a9008d242d91528f6e49077bd8c023f61"
+    },
+    {
+      "path": "past/2024/README.md",
+      "sha": "2f73791ac12adc851371c5aa25f32e08ba9579e3"
+    },
+    {
+      "path": "past/2025/README.md",
+      "sha": "d1de7d9c5b46f0519b6c59feaae51155b3ee6eda"
+    },
+    {
+      "path": "remappings.txt",
+      "sha": "83fbb6954ba41eef28d6f1f001e49a6711f45149"
+    },
+    {
+      "path": "requirements.txt",
+      "sha": "b4ac4c15a911f97616caf1fae92f6c1b286f8530"
+    },
+    {
+      "path": "script/Exploit-template.sol",
+      "sha": "8317e97cf087be43d8d78cbe626e7c4173803d04"
+    },
+    {
+      "path": "script/Exploit-template_new.sol",
+      "sha": "929ce131a7be559f48289c959d274a95f7d70153"
+    },
+    {
+      "path": "src/Poc-template.sol",
+      "sha": "840ae74657b4f99a24b1686d3d8deda1fbb264e2"
+    },
+    {
+      "path": "src/RPCS_alive_test.sol",
+      "sha": "af4a4a1de60213c92a1e376577d328bfe5745188"
+    },
+    {
+      "path": "src/test/2017-07/Parity_first_hack_exp.sol",
+      "sha": "f30e0c9714dd2d9812e92dd324d7eb7968a60848"
+    },
+    {
+      "path": "src/test/2017-11/Parity_kill_exp.sol",
+      "sha": "5c3a562b24b4443834f3c309f05bab8c66985242"
+    },
+    {
+      "path": "src/test/2018-04/BEC_exp.sol",
+      "sha": "4d074005e32faf3c7ff97075069478d7e6b73fde"
+    },
+    {
+      "path": "src/test/2018-04/SmartMesh_exp.sol",
+      "sha": "3a892bf34fcb0925e8d23fa3ff51ca276a6cedfc"
+    },
+    {
+      "path": "src/test/2018-10/SpankChain_exp.sol",
+      "sha": "cb6416cc76a2d0b71f48b0d261c600e4afecfbe2"
+    },
+    {
+      "path": "src/test/2020-04/LendfMe_exp.sol",
+      "sha": "ee515f5e9af6ae72db95760696e581753bac0e37"
+    },
+    {
+      "path": "src/test/2020-04/uniswap-erc777.sol",
+      "sha": "76bba1cb769b9638f9c598179b9484b7341f43ad"
+    },
+    {
+      "path": "src/test/2020-06/Balancer_20200628_exp.sol",
+      "sha": "e8f95f9e8dab666372b50e4ac06638c080ee711e"
+    },
+    {
+      "path": "src/test/2020-06/Bancor_exp.sol",
+      "sha": "99c5dcfde387db553c8a1e2b8c15f616bcf25a82"
+    },
+    {
+      "path": "src/test/2020-08/Opyn_exp.sol",
+      "sha": "cdcb987a25c3194c3d0d8ef7db9f678e21d06bf0"
+    },
+    {
+      "path": "src/test/2020-09/bzx_exp.sol",
+      "sha": "938a7d6471f807e86b9263913393c706d194de69"
+    },
+    {
+      "path": "src/test/2020-10/HarvestFinance_exp.sol",
+      "sha": "c98eb0e3b82551db00a013d885138e89fface260"
+    },
+    {
+      "path": "src/test/2020-11/Pickle_exp.sol",
+      "sha": "7018b1ba547cfb23500535c1139bc119eed56d3d"
+    },
+    {
+      "path": "src/test/2020-12/Cover_exp.sol",
+      "sha": "b6cec8aa5f83c49ef7b0baa734feef573d952d2f"
+    },
+    {
+      "path": "src/test/2021-01/Sushi_Badger_Digg_exp.sol",
+      "sha": "5b0ae77858eb36f6e3cbbc51514e19470cc0decf"
+    },
+    {
+      "path": "src/test/2021-02/Yearn_ydai_exp.sol",
+      "sha": "c107ebe381322204c0772297658a9fd3da54af21"
+    },
+    {
+      "path": "src/test/2021-03/PAID_exp.sol",
+      "sha": "6f1e41f1d0578012af385cd4c38463888f57d8c4"
+    },
+    {
+      "path": "src/test/2021-03/dodo_flashloan_exp.sol",
+      "sha": "8355fc35c188f92dcd0772a9c37ed768be263126"
+    },
+    {
+      "path": "src/test/2021-04/Uranium_exp.sol",
+      "sha": "87c6545b00a20e7437053531fef39a883b02469c"
+    },
+    {
+      "path": "src/test/2021-05/BurgerSwap_exp.sol",
+      "sha": "a8c11c1d2a1d8245e62c91577adcfe798a4d9977"
+    },
+    {
+      "path": "src/test/2021-05/JulSwap_exp.sol",
+      "sha": "1993c0f1bc61742f4358b3139f69c5c83ea7c62b"
+    },
+    {
+      "path": "src/test/2021-05/PancakeBunny_exp.sol",
+      "sha": "9fd67b8a4758b5bab9896c69188083c304a1107d"
+    },
+    {
+      "path": "src/test/2021-05/RariCapital_exp.sol",
+      "sha": "1b80b76074dc89a646907236540c3f546f373e90"
+    },
+    {
+      "path": "src/test/2021-05/Spartan_exp.sol",
+      "sha": "9349f86fcf0cb34f16438aed782c964c38553306"
+    },
+    {
+      "path": "src/test/2021-05/ValueDefi_exp.sol",
+      "sha": "23fc7214c6957c3dd22f541946a9fb6a16ac00d9"
+    },
+    {
+      "path": "src/test/2021-05/bEarn_exp.sol",
+      "sha": "7f2e98e10c36a455c5e693f32fa38f5c211d4a99"
+    },
+    {
+      "path": "src/test/2021-06/88mph_exp.sol",
+      "sha": "1560efb6d9bc56e133b51c7589e2a49fa34263ce"
+    },
+    {
+      "path": "src/test/2021-06/Eleven_exp.sol",
+      "sha": "232ad5290736386cc2d37d6d54b78ce62c8064ca"
+    },
+    {
+      "path": "src/test/2021-06/PancakeHunny_exp.sol",
+      "sha": "d5d917b37a1721a0daff81d150e8f5e037552db2"
+    },
+    {
+      "path": "src/test/2021-06/SafeDollar_exp.sol",
+      "sha": "c4289321c1020309eef08516a149b8a882873eb0"
+    },
+    {
+      "path": "src/test/2021-06/xWin_exp.sol",
+      "sha": "9961c7a132aeb1596a5c7869d49be5a7b7b4e9d8"
+    },
+    {
+      "path": "src/test/2021-07/Chainswap_exp1.sol",
+      "sha": "9b7e5799cb1aa1580176dc2699b30aeb0cbf8a60"
+    },
+    {
+      "path": "src/test/2021-07/Chainswap_exp2.sol",
+      "sha": "6b14dd3fccd46a382f124444da5cc51640fef936"
+    },
+    {
+      "path": "src/test/2021-07/Levyathan_exp.sol",
+      "sha": "f2827fee01de4c5d17b4bee5ab7b6c40261ef8cf"
+    },
+    {
+      "path": "src/test/2021-08/Cream_exp.sol",
+      "sha": "55a7e42592ebeb4658f80335a952d058d0595ec1"
+    },
+    {
+      "path": "src/test/2021-08/PolyNetwork_exp.sol",
+      "sha": "5860e06c07f6cf8ecddf61670a74cad4543ae3ed"
+    },
+    {
+      "path": "src/test/2021-08/Popsicle_exp.sol",
+      "sha": "6ace14e1b40f3e8fa3fb64bdf5ce13f003c393f6"
+    },
+    {
+      "path": "src/test/2021-08/WaultFinance_exp.sol",
+      "sha": "2332973f649528f461a48409933088907fb3300f"
+    },
+    {
+      "path": "src/test/2021-08/XSURGE_exp.sol",
+      "sha": "a23dc047888a6c120d0131722ec5d4f2621c6d00"
+    },
+    {
+      "path": "src/test/2021-09/DaoMaker_exp.sol",
+      "sha": "bf25962aeb0f8609f0dad6e68f15d5183bd1f7f4"
+    },
+    {
+      "path": "src/test/2021-09/Nimbus_exp.sol",
+      "sha": "68752e95cf5262a57a6edbb43de2dec37fc25d35"
+    },
+    {
+      "path": "src/test/2021-09/NowSwap_exp.sol",
+      "sha": "64d4de1386764701100de95af7735a26fdf93c62"
+    },
+    {
+      "path": "src/test/2021-09/Sushimiso_exp.sol",
+      "sha": "2d1287308999f3392613dffa3176f29903c79fed"
+    },
+    {
+      "path": "src/test/2021-09/ZABU_exp.sol",
+      "sha": "444a257651f2f49b818698730f4d64a97ccb6c71"
+    },
+    {
+      "path": "src/test/2021-10/Cream_2_exp.sol",
+      "sha": "f60576343c4094694703672477fdfec98c1ded8b"
+    },
+    {
+      "path": "src/test/2021-10/IndexedFinance_exp.sol",
+      "sha": "bf701b69ce9bdf003a897e6f4c8ddf44d6814a2c"
+    },
+    {
+      "path": "src/test/2021-11/Mono_exp.sol",
+      "sha": "37b28a8e55f59da24e68206ddab32ecc0b5e536f"
+    },
+    {
+      "path": "src/test/2021-11/Ploutoz_exp.sol",
+      "sha": "6ad44ea47ddba33a298f60050b4a4d631603b50e"
+    },
+    {
+      "path": "src/test/2021-12/Grim_exp.sol",
+      "sha": "1500c0f0b257918fe477aa67d710af41cbb2b7fe"
+    },
+    {
+      "path": "src/test/2021-12/NerveBridge_exp.sol",
+      "sha": "d54985022389b36918e52ed7e8b50b6953691c65"
+    },
+    {
+      "path": "src/test/2021-12/Visor_exp.sol",
+      "sha": "f78786a29e5e8c30bd02aea78106580458d31914"
+    },
+    {
+      "path": "src/test/2022-01/Anyswap_exp.sol",
+      "sha": "972a7c7464425568391cb1e13efe3292b20ae009"
+    },
+    {
+      "path": "src/test/2022-01/Qubit_exp.sol",
+      "sha": "495a424de22c1f6c79ffbef62009c229bdb42b95"
+    },
+    {
+      "path": "src/test/2022-02/BuildF_exp.sol",
+      "sha": "1a187cee157005b1df92bbdcdbb30878854d06d9"
+    },
+    {
+      "path": "src/test/2022-02/Meter_exp.sol",
+      "sha": "b82547a13ab9e81fae57c502b68927cacb8c562b"
+    },
+    {
+      "path": "src/test/2022-02/Sandbox_exp.sol",
+      "sha": "6a1f29df88d64668f0290f975bfd6dfbed6e5bfe"
+    },
+    {
+      "path": "src/test/2022-02/TecraSpace_exp.sol",
+      "sha": "f32f758e8e4ebcea418e87c2149eb28847fa22a8"
+    },
+    {
+      "path": "src/test/2022-03/Agave_exp.sol",
+      "sha": "8bedbea08dc8edb0a9a0173828cfe0053f976698"
+    },
+    {
+      "path": "src/test/2022-03/Auctus_exp.sol",
+      "sha": "57d427d6e1f3920cda97361367ff3af0217d4ec7"
+    },
+    {
+      "path": "src/test/2022-03/Bacon_exp.sol",
+      "sha": "ce6f682221989780140262d5e947ed8236efd72a"
+    },
+    {
+      "path": "src/test/2022-03/CompoundTusd_exp.sol",
+      "sha": "eda5a449229e98edcf3026a4d19a9ee9b8d593d1"
+    },
+    {
+      "path": "src/test/2022-03/Fantasm_exp.sol",
+      "sha": "7c14b5ad3ce6a734356f7936866d202f7d9eaa2b"
+    },
+    {
+      "path": "src/test/2022-03/HundredFinance_exp.sol",
+      "sha": "ae12552cd5e2848e8ef9f601e2759d9c336e7855"
+    },
+    {
+      "path": "src/test/2022-03/LiFi_exp.sol",
+      "sha": "0d5ed261d3bfd0144f69ebc0ea48f17262324f0a"
+    },
+    {
+      "path": "src/test/2022-03/OneRing_exp.sol",
+      "sha": "74cbbea9c71d932df1a31ca600372019e60134de"
+    },
+    {
+      "path": "src/test/2022-03/Paraluni_exp.sol",
+      "sha": "42264d1a9869dcee39bf70d03a1220aa3cf3fb1b"
+    },
+    {
+      "path": "src/test/2022-03/RedactedCartel_exp.sol",
+      "sha": "ce3e330e4a7f9fe33a13fa564f046ace7488c410"
+    },
+    {
+      "path": "src/test/2022-03/Revest_exp.sol",
+      "sha": "97fefc5a3d06a9453f12182f74e4a36b6a2570f7"
+    },
+    {
+      "path": "src/test/2022-03/Ronin_exp.sol",
+      "sha": "964bc3f49f3b718865f59d025a5e37074da1740b"
+    },
+    {
+      "path": "src/test/2022-03/TreasureDAO_exp.sol",
+      "sha": "68eda2e247e23159d8bdf8f0731334781b8e907c"
+    },
+    {
+      "path": "src/test/2022-03/Umbrella_exp.sol",
+      "sha": "8e12af3370bba49d4b7875a80894fbee35cb5ae8"
+    },
+    {
+      "path": "src/test/2022-04/AkutarNFT_exp.sol",
+      "sha": "d1cfe4bd388e8fbd7ba0781cb447e56ff9e23fa0"
+    },
+    {
+      "path": "src/test/2022-04/Beanstalk_exp.sol",
+      "sha": "726e8de9a49c817ca1a9f32d7515d6a25989ad4a"
+    },
+    {
+      "path": "src/test/2022-04/Elephant_Money_exp.sol",
+      "sha": "343500f2958e9e69076335d01eafe92e98ddee1a"
+    },
+    {
+      "path": "src/test/2022-04/Gym_1_exp.sol",
+      "sha": "cd542e62a61c640262f4604270369d61059d6c31"
+    },
+    {
+      "path": "src/test/2022-04/Rari_exp.sol",
+      "sha": "ddf9335d53f30f151625c691614983a4a8fc0b99"
+    },
+    {
+      "path": "src/test/2022-04/Rikkei_exp.sol",
+      "sha": "008df4273af35a6503c18eb834b2a6e57ec32d91"
+    },
+    {
+      "path": "src/test/2022-04/Saddle_exp.sol",
+      "sha": "b050592681782735461e5e2261443ec5988af650"
+    },
+    {
+      "path": "src/test/2022-04/Wdoge_exp.sol",
+      "sha": "5d022d3bafed11328be73888e0a12220c29bb429"
+    },
+    {
+      "path": "src/test/2022-04/Zeed_exp.sol",
+      "sha": "1a888d08ae19e2d4d06a65a0adc624ba59ba63d8"
+    },
+    {
+      "path": "src/test/2022-04/cftoken_exp.sol",
+      "sha": "4420270ccc2d22b2b8a6754a1342a49e390125f2"
+    },
+    {
+      "path": "src/test/2022-04/deus_exp.sol",
+      "sha": "91a498ea27ccfa6d8783804be7e2ca10f45c6c3c"
+    },
+    {
+      "path": "src/test/2022-05/Bayc_apecoin_exp.sol",
+      "sha": "83ff511d809073c0ac6dc2bdc22a6e80b35c11e1"
+    },
+    {
+      "path": "src/test/2022-05/FortressLoans_exp.sol",
+      "sha": "828160e4eda0c51c9da5fefbed29af1d56ccc215"
+    },
+    {
+      "path": "src/test/2022-05/HackDao_exp.sol",
+      "sha": "bf461afc1a4c6a86c818d7744d8a5a3c873650eb"
+    },
+    {
+      "path": "src/test/2022-05/Novo_exp.sol",
+      "sha": "25b4861b976e9d36afbc6fe80c5dbdcf5c86a762"
+    },
+    {
+      "path": "src/test/2022-06/Discover_exp.sol",
+      "sha": "2ea39b8f64a0d28572f7644dd3687c7f1cdf4063"
+    },
+    {
+      "path": "src/test/2022-06/Gym_2_exp.sol",
+      "sha": "340c18e6018850e410b2a9974e15a35729157c06"
+    },
+    {
+      "path": "src/test/2022-06/Harmony_multisig_exp.sol",
+      "sha": "1bf89f9ce3b3cba94806f7f81c052cf75f645207"
+    },
+    {
+      "path": "src/test/2022-06/InverseFinance_exp.sol",
+      "sha": "9799df6062cae21e5f2ff9724ca9b4304f3cc6e7"
+    },
+    {
+      "path": "src/test/2022-06/Optimism_exp.sol",
+      "sha": "da689c86f6b954246d3ed5b635219fdbae8a6656"
+    },
+    {
+      "path": "src/test/2022-06/Snood_exp.sol",
+      "sha": "8b37973968796dea49f3cd8bccb12bbb8bd97ba1"
+    },
+    {
+      "path": "src/test/2022-06/XCarnival_exp.sol",
+      "sha": "f976f338caa2edb08db90aa4b5959b968d7a339f"
+    },
+    {
+      "path": "src/test/2022-07/Audius_exp.sol",
+      "sha": "6693283728c367b2e1776a01d7be0874b195b8ec"
+    },
+    {
+      "path": "src/test/2022-07/FlippazOne_exp.sol",
+      "sha": "8e18df39174bd1498c1d2378c757e8c534a059ef"
+    },
+    {
+      "path": "src/test/2022-07/LPC_exp.sol",
+      "sha": "1781677dc333bb4ec5d6904afa60d57a020398a4"
+    },
+    {
+      "path": "src/test/2022-07/Omni_exp.sol",
+      "sha": "55642230c021f55aba6e6b41d46d5c7d03979b0a"
+    },
+    {
+      "path": "src/test/2022-07/Quixotic_exp.sol",
+      "sha": "3912dd77574de890921d857fa6c907e8732041bf"
+    },
+    {
+      "path": "src/test/2022-07/SpaceGodzilla_exp.sol",
+      "sha": "02a17419acc4dfd6967b9aa8b769b2c2353ca3a6"
+    },
+    {
+      "path": "src/test/2022-08/ANCH_exp.sol",
+      "sha": "11eb4fac76df6ff1ba718003a5bfe0a23211afee"
+    },
+    {
+      "path": "src/test/2022-08/Circle_exp1.sol",
+      "sha": "11fbaf8ce1aad426c6bd9165c715e133bb3995a0"
+    },
+    {
+      "path": "src/test/2022-08/Circle_exp2.sol",
+      "sha": "84990cce2a97753fdee4fdab2c443d7eea7d7a11"
+    },
+    {
+      "path": "src/test/2022-08/DDC_exp.sol",
+      "sha": "cc43155cc4bfc43c0fb7ed681cc3b9321b5be965"
+    },
+    {
+      "path": "src/test/2022-08/EGD_Finance_exp.sol",
+      "sha": "591bae97d3dfa1d7e0e26308a6e82b0badbe1c2f"
+    },
+    {
+      "path": "src/test/2022-08/EtnProduct_exp.sol",
+      "sha": "51c5998505f282f77e9c206b49f4f076078fa782"
+    },
+    {
+      "path": "src/test/2022-08/LuckyTiger_exp.sol",
+      "sha": "9b279f78c428672378e926f5d4abb933875e1ce7"
+    },
+    {
+      "path": "src/test/2022-08/NomadBridge_exp.sol",
+      "sha": "79b58cca15abbaf72c6580e95ba620c819a41d0e"
+    },
+    {
+      "path": "src/test/2022-08/Qixi_exp.sol",
+      "sha": "83f54f3c7574b2d7a5574120b87ed5d2f9dbbaff"
+    },
+    {
+      "path": "src/test/2022-08/ReaperFarm_exp.sol",
+      "sha": "bf853baf6ef042020e1a190745dfcf1ad66e8f93"
+    },
+    {
+      "path": "src/test/2022-08/XST_exp.sol",
+      "sha": "1380f163cc58ad269f3790e6d954563638455f99"
+    },
+    {
+      "path": "src/test/2022-08/XST_exp2.sol",
+      "sha": "0eb3da68cabf571b4e608c3e5cd3b412f34174ac"
+    },
+    {
+      "path": "src/test/2022-09/BNB48MEVBot_exp.sol",
+      "sha": "b13b9423e0e25acb6b945568815f56ac8ce11b02"
+    },
+    {
+      "path": "src/test/2022-09/BXH_exp.sol",
+      "sha": "23d0248dcf04e6af40e59d146b7bb8ed3cb13b64"
+    },
+    {
+      "path": "src/test/2022-09/BadGuysbyRPF_exp.sol",
+      "sha": "c07c5555dad22006289b470d1a70b1bd534cde49"
+    },
+    {
+      "path": "src/test/2022-09/DPC_exp.sol",
+      "sha": "72cd73f7f013d6d97e275d6871aefb8d2a85848c"
+    },
+    {
+      "path": "src/test/2022-09/MEVbadc0de_exp.sol",
+      "sha": "a2d3afec733e2c0dd01502bb61d9bae28db7a7fd"
+    },
+    {
+      "path": "src/test/2022-09/NXUSD_exp.sol",
+      "sha": "73870f15a6d493a40dad9bdec0064fec6ea20b06"
+    },
+    {
+      "path": "src/test/2022-09/NewFreeDAO_exp.sol",
+      "sha": "fccdcf149a34846bf4fd8b070c87704aeea4b7ff"
+    },
+    {
+      "path": "src/test/2022-09/RADT_exp.sol",
+      "sha": "39eba26b9c6b9310d85bf7727f202add765b6f18"
+    },
+    {
+      "path": "src/test/2022-09/ROI_exp.sol",
+      "sha": "e1c69666beb05af989c5bce148b2038f0925cd8a"
+    },
+    {
+      "path": "src/test/2022-09/Shadowfi_exp.sol",
+      "sha": "1b8e6f680f4b66445b35ad3e900e0b33327d26d2"
+    },
+    {
+      "path": "src/test/2022-09/THB_exp.sol",
+      "sha": "a58bc0711c8476b3df47028585417535b0ddaf72"
+    },
+    {
+      "path": "src/test/2022-09/Yyds_exp.sol",
+      "sha": "e75e1bdd7f623b87ce12a3b8a9da2b87bbc8d113"
+    },
+    {
+      "path": "src/test/2022-09/ZoomproFinance_exp.sol",
+      "sha": "4d3f386a13aaadc8bf869d51b106a952b1024e37"
+    },
+    {
+      "path": "src/test/2022-10/ATK_exp.sol",
+      "sha": "01bc1d965c0214a68aab3706ad708b27b3ad392b"
+    },
+    {
+      "path": "src/test/2022-10/BEGO_exp.sol",
+      "sha": "a0bdaac3a13d46704c3b7d272e816f618a26eb8e"
+    },
+    {
+      "path": "src/test/2022-10/BabySwap_exp.sol",
+      "sha": "55adb4e71c376b182b872b42928aa3e6ae67492f"
+    },
+    {
+      "path": "src/test/2022-10/Carrot_exp.sol",
+      "sha": "a0e44d901da3de076d1c46f10d14c483305b3f01"
+    },
+    {
+      "path": "src/test/2022-10/EFLeverVault_exp.sol",
+      "sha": "d71703f019d00bd59faa4d1e25a7707d4c48aa38"
+    },
+    {
+      "path": "src/test/2022-10/HEALTH_exp.sol",
+      "sha": "dccf7e985acbfa07baa56d26e059b30a2f324c14"
+    },
+    {
+      "path": "src/test/2022-10/HPAY_exp.sol",
+      "sha": "af924ea849cb89b5e58287b3ec993efe9740666c"
+    },
+    {
+      "path": "src/test/2022-10/INUKO_exp.sol",
+      "sha": "1a8ab8bc7ad5746f8cf36fd7576c383d6412051f"
+    },
+    {
+      "path": "src/test/2022-10/MEVa47b_exp.sol",
+      "sha": "3203c585d36f0765129bd8b4c080480b54694e03"
+    },
+    {
+      "path": "src/test/2022-10/Market_exp.sol",
+      "sha": "02f6490212dac1641f357d830d81aee74e3b96fc"
+    },
+    {
+      "path": "src/test/2022-10/MulticallWithoutCheck_exp.sol",
+      "sha": "48131508d64e7a6ae5bd174f9e02f46c2bcc48fe"
+    },
+    {
+      "path": "src/test/2022-10/N00d_exp.sol",
+      "sha": "9c46b0d472b216989b83f3363b927d00dc26183d"
+    },
+    {
+      "path": "src/test/2022-10/OlympusDao_exp.sol",
+      "sha": "d8009036d07a642a72caa8c6fef8466db40c3aac"
+    },
+    {
+      "path": "src/test/2022-10/PLTD_exp.sol",
+      "sha": "0eb2ff6f104e93ae87d09edecd1596479bbcfd2d"
+    },
+    {
+      "path": "src/test/2022-10/RES_exp.sol",
+      "sha": "793f87c2f96d0431f53c38da811ac567cf6a7c9d"
+    },
+    {
+      "path": "src/test/2022-10/RES_exp2.sol",
+      "sha": "3b6c699c8fcdec5ee48b2712752550a50eb87f4a"
+    },
+    {
+      "path": "src/test/2022-10/RL_exp.sol",
+      "sha": "3459fdfa3b0f0724ced2f0c413d2749153de15be"
+    },
+    {
+      "path": "src/test/2022-10/RabbyWallet_SwapRouter_exp.sol",
+      "sha": "20f9ba39e00989611398663d3440926bfad6e756"
+    },
+    {
+      "path": "src/test/2022-10/TeamFinance_exp.sol",
+      "sha": "41357f60613cc2746bd0cf13186dac8477998661"
+    },
+    {
+      "path": "src/test/2022-10/Templedao_exp.sol",
+      "sha": "e83dd330b08ced761136e077f938feb599b13723"
+    },
+    {
+      "path": "src/test/2022-10/TransitSwap_exp.sol",
+      "sha": "03d0cd6f1005d5becab3f0dde89e18576383f6e2"
+    },
+    {
+      "path": "src/test/2022-10/ULME_exp.sol",
+      "sha": "020f19908f5912602b2701420fce2c0953761597"
+    },
+    {
+      "path": "src/test/2022-10/ULME_exp2.sol",
+      "sha": "725556245ba1d40fccccb09171a1e1a08e69a03a"
+    },
+    {
+      "path": "src/test/2022-10/Uerii_exp.sol",
+      "sha": "63c6627bd8da6a5f1fcd9d8d4fcceb79539037d4"
+    },
+    {
+      "path": "src/test/2022-10/VTF_exp.sol",
+      "sha": "9cb95ce0e7654fd4117f61c9b4a29a8aac388b2a"
+    },
+    {
+      "path": "src/test/2022-10/XaveFinance_exp.sol",
+      "sha": "69489a8dc54cbd44f8485b46dcc3bb9d534c7e13"
+    },
+    {
+      "path": "src/test/2022-11/AUR_exp.sol",
+      "sha": "13126e4a78a8da31dffd696b19dc31caad5f538c"
+    },
+    {
+      "path": "src/test/2022-11/Annex_exp.sol",
+      "sha": "206ff04bc274ccf75a6c678f021e64e3f5e96e5d"
+    },
+    {
+      "path": "src/test/2022-11/BDEX_exp.sol",
+      "sha": "88515c9128b1370c0f0c69c9d5a9368fe68be676"
+    },
+    {
+      "path": "src/test/2022-11/BrahTOPG_exp.sol",
+      "sha": "28a06b7a9791c21a5297f50b831c38b5d36b6706"
+    },
+    {
+      "path": "src/test/2022-11/DFX_exp.sol",
+      "sha": "31f4766cf353964b4c4a92fe35c5a5296b2346e8"
+    },
+    {
+      "path": "src/test/2022-11/Kashi_exp.sol",
+      "sha": "ee8b9209a6d4b082f7a33bc1486cee325751e576"
+    },
+    {
+      "path": "src/test/2022-11/MBC_ZZSH_exp.sol",
+      "sha": "2aca31b0aca7002d416cdc2d32cfa14801560147"
+    },
+    {
+      "path": "src/test/2022-11/MEV_0ad8_exp.sol",
+      "sha": "2c6f90d51380cfb8f6f40b887f8d248c3d8a03cf"
+    },
+    {
+      "path": "src/test/2022-11/MooCAKECTX_exp.sol",
+      "sha": "069348eeddce39415aa6fd9caacb0e9ea625487b"
+    },
+    {
+      "path": "src/test/2022-11/NUM_exp.sol",
+      "sha": "2c122e06dcfc546e02a736161893771544fc206c"
+    },
+    {
+      "path": "src/test/2022-11/Polynomial_exp.sol",
+      "sha": "1edb7b125c4d95d15fa780b63443eceb6dea9be8"
+    },
+    {
+      "path": "src/test/2022-11/SDAO_exp.sol",
+      "sha": "f871a82f3d0fe09418797b2a781a6a51cf694b33"
+    },
+    {
+      "path": "src/test/2022-11/SEAMAN_exp.sol",
+      "sha": "48bd8022538319b0c72e3caf7183554e9e698d36"
+    },
+    {
+      "path": "src/test/2022-11/SheepFarm2_exp.sol",
+      "sha": "5b431565785621b3c2b654d584b7f765261236d4"
+    },
+    {
+      "path": "src/test/2022-11/SheepFarm_exp.sol",
+      "sha": "8adc5da32a4c140d0e63bdd84a86b195451f9c7b"
+    },
+    {
+      "path": "src/test/2022-11/UEarnPool_exp.sol",
+      "sha": "273d1d595e5d2e7474b459875d6648614008dd0d"
+    },
+    {
+      "path": "src/test/2022-12/AES_exp.sol",
+      "sha": "5a6dd922e25a767ce2ba7152aa00130129f627fd"
+    },
+    {
+      "path": "src/test/2022-12/APC_exp.sol",
+      "sha": "daae3fef03c4e445c1369dad1938ca2bb804ca8d"
+    },
+    {
+      "path": "src/test/2022-12/BBOX_exp.sol",
+      "sha": "b4500d83c22504e1ce97eefea52b1f1fd1e9d1dd"
+    },
+    {
+      "path": "src/test/2022-12/BGLD_exp.sol",
+      "sha": "2ff16cfca8a811ec50dd855cb4026a616c79028e"
+    },
+    {
+      "path": "src/test/2022-12/DFS_exp.sol",
+      "sha": "593069b1fd68834f2bf775ef9b36a4a5631a7e51"
+    },
+    {
+      "path": "src/test/2022-12/Defrost_exp.sol",
+      "sha": "e58e3c0d61ace13dba065780a99b742b68d1e0fd"
+    },
+    {
+      "path": "src/test/2022-12/ElasticSwap_exp.sol",
+      "sha": "1f40fe828d5891e9d2e09c6b6cf4069eadc67169"
+    },
+    {
+      "path": "src/test/2022-12/FPR_exp.sol",
+      "sha": "efe5aa05bf66f1be40e528a5bf340da4d70f2818"
+    },
+    {
+      "path": "src/test/2022-12/JAY_exp.sol",
+      "sha": "5f36cbfaa10bf0f4d4e0d6ff1c1f56fc7547e2f5"
+    },
+    {
+      "path": "src/test/2022-12/Lodestar_exp.sol",
+      "sha": "47e6026c37fbc4be85c94907ad3fa1f68b63531a"
+    },
+    {
+      "path": "src/test/2022-12/MEVbot_0x28d9_exp.sol",
+      "sha": "9bf35c857393402eac9cc64cfa216e3661ae99cd"
+    },
+    {
+      "path": "src/test/2022-12/MUMUG_exp.sol",
+      "sha": "bf412c1aea82f557d50dbf58514b3456fd371445"
+    },
+    {
+      "path": "src/test/2022-12/Nmbplatform_exp.sol",
+      "sha": "42fbb5989ef7ba76f3b12f5de2b88bbeecc0bd91"
+    },
+    {
+      "path": "src/test/2022-12/NovaExchange_exp.sol",
+      "sha": "47b22166ed94d9a80d3da2f22220e5110265d94b"
+    },
+    {
+      "path": "src/test/2022-12/Overnight_exp.sol",
+      "sha": "4cadde39874e8018bc27a3ce04fedd999a4f32e0"
+    },
+    {
+      "path": "src/test/2022-12/RFB_exp.sol",
+      "sha": "34150470be9a0884d07ce0b46906e8f421088c01"
+    },
+    {
+      "path": "src/test/2022-12/Rubic_exp.sol",
+      "sha": "303d5145c92c2884d414659013186f9ee678ba07"
+    },
+    {
+      "path": "src/test/2022-12/TIFI_exp.sol",
+      "sha": "5ad78618b8add19d6b2856f6e0783ca920046199"
+    },
+    {
+      "path": "src/test/2023-01/BEVO_exp.sol",
+      "sha": "c527b28b6de4e17bc9e77df3d9fc6683c8e5ccf9"
+    },
+    {
+      "path": "src/test/2023-01/BRA_exp.sol",
+      "sha": "b54019fc43c9e9f4489193d45aeed79f94daa47e"
+    },
+    {
+      "path": "src/test/2023-01/GDS_exp.sol",
+      "sha": "5714dca3ad0f7267ddeca325a5660d191c6ee2dd"
+    },
+    {
+      "path": "src/test/2023-01/Midas_exp.sol",
+      "sha": "2597a8237e4c94bad453c1e3337e3dfa90c39a66"
+    },
+    {
+      "path": "src/test/2023-01/OmniEstate_exp.sol",
+      "sha": "a59d52a6d5a34449e13c10a4ccd853f414656183"
+    },
+    {
+      "path": "src/test/2023-01/QTN_exp.sol",
+      "sha": "04e752c5e0f5460d5cf31aa04a7e96ac4502c506"
+    },
+    {
+      "path": "src/test/2023-01/RoeFinance_exp.sol",
+      "sha": "59b11fe4beea073e192ff36cacb5a537e20d6aec"
+    },
+    {
+      "path": "src/test/2023-01/SHOCO_exp.sol",
+      "sha": "b4bc26888329a21f3bb8467e8da3452400aa3e90"
+    },
+    {
+      "path": "src/test/2023-01/TINU_exp.sol",
+      "sha": "3252e6f96bc8ee889c7bdcd7cd9b014ff3074a0f"
+    },
+    {
+      "path": "src/test/2023-01/ThoreumFinance_exp.sol",
+      "sha": "ca1b993bb01663643792a8a453879a5299b316f8"
+    },
+    {
+      "path": "src/test/2023-01/UFDao_exp.sol",
+      "sha": "6a4c24b928c32b284a2f04ade6ba0da95728fb4e"
+    },
+    {
+      "path": "src/test/2023-01/Upswing_exp.sol",
+      "sha": "df36550cbb1eea9c7052ae329275a59278cfd4d0"
+    },
+    {
+      "path": "src/test/2023-02/BonqDAO_exp.sol",
+      "sha": "c916d83fd25e30593fbda21c498628a1c34a53ea"
+    },
+    {
+      "path": "src/test/2023-02/CowSwap_exp.sol",
+      "sha": "a03fc780e428eeb693102927f7d6d783d3f29368"
+    },
+    {
+      "path": "src/test/2023-02/DYNA_exp.sol",
+      "sha": "8d9eea187fe9d3aaa46f1c4d7b2c29d945988846"
+    },
+    {
+      "path": "src/test/2023-02/Dexible_exp.sol",
+      "sha": "364a9ab99fc12539dcccb97c94e6d18fbe246a23"
+    },
+    {
+      "path": "src/test/2023-02/EFVault_exp.sol",
+      "sha": "f2da5f6f16e4df135648357efd1679801bbd3d7c"
+    },
+    {
+      "path": "src/test/2023-02/FDP_exp.sol",
+      "sha": "b8bfac29cbd9135245a2411525e67d07c8859480"
+    },
+    {
+      "path": "src/test/2023-02/LaunchZone_exp.sol",
+      "sha": "b9879fb698f330d00e7428532b540935c4afb606"
+    },
+    {
+      "path": "src/test/2023-02/Orion_exp.sol",
+      "sha": "c9a760a64d339646b7bd8749fb8a47e0e210df8b"
+    },
+    {
+      "path": "src/test/2023-02/Platypus_exp.sol",
+      "sha": "8a42a888e17cb50f7e581ecf184315b784c99385"
+    },
+    {
+      "path": "src/test/2023-02/RevertFinance_exp.sol",
+      "sha": "4d926179940c7b34fa731f7134bf40bb17f16a75"
+    },
+    {
+      "path": "src/test/2023-02/Sheep_exp.sol",
+      "sha": "18bc19279d5950b5d5b39fb322168ee6782d225d"
+    },
+    {
+      "path": "src/test/2023-02/Starlink_exp.sol",
+      "sha": "e0e9ad2bbb53060f4d0c88e68f3acf63d2d3c185"
+    },
+    {
+      "path": "src/test/2023-02/SwapX_exp.sol",
+      "sha": "24597b336c6fd2769be5a8de2ad025dfa3b90268"
+    },
+    {
+      "path": "src/test/2023-02/USDs_exp.sol",
+      "sha": "1d4eaeee836fdf786ca32d92183f504477f7288c"
+    },
+    {
+      "path": "src/test/2023-02/dForce_exp.sol",
+      "sha": "b812ff3c2f88433b5ed849dfa7aafe310a02797a"
+    },
+    {
+      "path": "src/test/2023-03/BIGFI_exp.sol",
+      "sha": "d74f7cbf285194c4b94020b1850e16e207f0b9df"
+    },
+    {
+      "path": "src/test/2023-03/DBW_exp.sol",
+      "sha": "9068afcbb4a81a4e16968222fe96e510bbec74f7"
+    },
+    {
+      "path": "src/test/2023-03/DKP_exp.sol",
+      "sha": "54f77742c91314722cf6ab675eb6ad6ba87051bb"
+    },
+    {
+      "path": "src/test/2023-03/Euler_exp.sol",
+      "sha": "1b28e23efd669cbc6265f1ec3d4de8aa6d1b5e06"
+    },
+    {
+      "path": "src/test/2023-03/Paraspace_exp_2.sol",
+      "sha": "b15449446fb8ebb3347a2546f60db44158d50c66"
+    },
+    {
+      "path": "src/test/2023-03/Phoenix_exp.sol",
+      "sha": "85b57480bcb4164dc9642f4d3b3e3aa58c4b51a9"
+    },
+    {
+      "path": "src/test/2023-03/Thena_exp.sol",
+      "sha": "db9d148b9fd2c3567f488698db7408821bead888"
+    },
+    {
+      "path": "src/test/2023-03/paraspace_exp.sol",
+      "sha": "b5b4f4492c251b03ed4bb8844f3d9c3d2b9ad437"
+    },
+    {
+      "path": "src/test/2023-03/poolz_exp.sol",
+      "sha": "842ce2b305dfb9fa3ea224b49277d4df907e962a"
+    },
+    {
+      "path": "src/test/2023-03/safeMoon_exp.sol",
+      "sha": "23de3b636c9121a067c63fdfad1d7e0249ca8559"
+    },
+    {
+      "path": "src/test/2023-04/0vix_exp.sol",
+      "sha": "66d543606cbc1b0eecadcdbeda882c84133d3191"
+    },
+    {
+      "path": "src/test/2023-04/Allbridge_exp.sol",
+      "sha": "4e7ce3f8450ddae6e97027baceba6a8f1c600808"
+    },
+    {
+      "path": "src/test/2023-04/Allbridge_exp2.sol",
+      "sha": "7e59af689604d85ece613818788d68b0d2dad7ee"
+    },
+    {
+      "path": "src/test/2023-04/Axioma_exp.sol",
+      "sha": "5886e251a96ce1d98b3798589d601c026fb22c3a"
+    },
+    {
+      "path": "src/test/2023-04/HundredFinance_2_exp.sol",
+      "sha": "5397e5c8e9b2f3ad566a6446a0fdc4bf0150586b"
+    },
+    {
+      "path": "src/test/2023-04/MetaPoint_exp.sol",
+      "sha": "d477912bc33b08e816c5f0073c8c75e6949cf0f0"
+    },
+    {
+      "path": "src/test/2023-04/OLIFE_exp.sol",
+      "sha": "7c4451fafb02a056fb4dc1745fae7bb0744ecea2"
+    },
+    {
+      "path": "src/test/2023-04/Paribus_exp.sol",
+      "sha": "02d93eedf58b9cf5e7990b4091f2f8e74c64aa7a"
+    },
+    {
+      "path": "src/test/2023-04/Sentiment_exp.sol",
+      "sha": "678c37869dd95616d595df710aced19f961f0af8"
+    },
+    {
+      "path": "src/test/2023-04/Sushi_Router_exp.sol",
+      "sha": "861bde9406c986e633c47f1492fe9db4fa8680db"
+    },
+    {
+      "path": "src/test/2023-04/Swapos_exp.sol",
+      "sha": "cb338d27bdf9e0199c20818777ed26ca0ed7d9e5"
+    },
+    {
+      "path": "src/test/2023-04/YearnFinance_exp.sol",
+      "sha": "c8b5dec9d0469a5e82409b3be586e074e1d46d58"
+    },
+    {
+      "path": "src/test/2023-04/silo_finance_exp.sol",
+      "sha": "8aba8c21c5a5dc4575c78fcb371b5ebaa5b9096b"
+    },
+    {
+      "path": "src/test/2023-05/BabyDogeCoin_exp.sol",
+      "sha": "7458f473a9d4a1e1ba08cde50b7cd06c63152bf8"
+    },
+    {
+      "path": "src/test/2023-05/Bitpaidio_exp.sol",
+      "sha": "d4c7d79a5a051886f769a41b3e5d2238638986cb"
+    },
+    {
+      "path": "src/test/2023-05/CS_exp.sol",
+      "sha": "d547d44c3940680b32bbb36ddb8c219b82531858"
+    },
+    {
+      "path": "src/test/2023-05/DEI_exp.sol",
+      "sha": "39213eb95159cbd96d76b9f3448fba8ac572d99d"
+    },
+    {
+      "path": "src/test/2023-05/ERC20TokenBank_exp.sol",
+      "sha": "16b72e6808ed5b1e2ee86fb756b9cbb6417bc31d"
+    },
+    {
+      "path": "src/test/2023-05/FAPEN_exp.sol",
+      "sha": "f589bbab722c30c5c7d29f84a0825ce70dd773fd"
+    },
+    {
+      "path": "src/test/2023-05/GPT_exp.sol",
+      "sha": "b16939bc81b4e2258fa5cc61baf9baabb381f974"
+    },
+    {
+      "path": "src/test/2023-05/HODLCapital_exp.sol",
+      "sha": "b7416f339244f4a889b11a340bd6fe46f779163a"
+    },
+    {
+      "path": "src/test/2023-05/Jimbo_exp.sol",
+      "sha": "1e5ecd8500b95265d6578560597c397792b721e5"
+    },
+    {
+      "path": "src/test/2023-05/LFI_exp.sol",
+      "sha": "2f61057074b0b16711032aa4f68afdcb7fd04163"
+    },
+    {
+      "path": "src/test/2023-05/LW_exp.sol",
+      "sha": "bb9bf3d468c294bc764db7dfde33902bf15b1ec9"
+    },
+    {
+      "path": "src/test/2023-05/Level_exp.sol",
+      "sha": "f2f40cc70b29f09db20e39e14ddafc73b7ffd061"
+    },
+    {
+      "path": "src/test/2023-05/LocalTrader2_exp.sol",
+      "sha": "748eccb2298b5ca661def3fc219bac648f4355b6"
+    },
+    {
+      "path": "src/test/2023-05/LocalTrader_exp.sol",
+      "sha": "a3454398023ac294382df9c1e048abc2802fd409"
+    },
+    {
+      "path": "src/test/2023-05/Melo_exp.sol",
+      "sha": "1559330b082b63237606adc8f1dd9397e14c252f"
+    },
+    {
+      "path": "src/test/2023-05/MultiChainCapital_exp.sol",
+      "sha": "38e7f37d59cdcaae43e49d0a75fb352407dcb029"
+    },
+    {
+      "path": "src/test/2023-05/NOON_exp.sol",
+      "sha": "26d1eddf06b3ec06ad10034811c08b9f52ae32aa"
+    },
+    {
+      "path": "src/test/2023-05/NeverFall_exp.sol",
+      "sha": "9923df28fb273bd43aeb8a4283bf0f6db82d1bb7"
+    },
+    {
+      "path": "src/test/2023-05/SELLC02_exp.sol",
+      "sha": "11c15bdfe87cf70d6a71d8cc4c896b06d7f34cfe"
+    },
+    {
+      "path": "src/test/2023-05/SELLC_exp.sol",
+      "sha": "57f6cd16fb7f644a9b9387615b42b51ae7c84a1b"
+    },
+    {
+      "path": "src/test/2023-05/SNK_exp.sol",
+      "sha": "f7b429b8dd6ab01f524ba04eecb01a95f200aac2"
+    },
+    {
+      "path": "src/test/2023-05/SellToken_exp.sol",
+      "sha": "28d42074c5f63eade3831ee2b028625f3132d952"
+    },
+    {
+      "path": "src/test/2023-05/landNFT_exp.sol",
+      "sha": "bd8b5e270f19b2ce50ab6c4a373bbf567f020487"
+    },
+    {
+      "path": "src/test/2023-06/ARA_exp.sol",
+      "sha": "270448ae3a338d0be1603baceb3d8dca89593ffe"
+    },
+    {
+      "path": "src/test/2023-06/BUNN_exp.sol",
+      "sha": "9afc76961cb84bf95f198ce73fdd7546e2c19bc6"
+    },
+    {
+      "path": "src/test/2023-06/BabyDogeCoin02_exp.sol",
+      "sha": "3b201b9f3132d2b331cebc5ebbf9705a094d74d3"
+    },
+    {
+      "path": "src/test/2023-06/Biswap_exp.sol",
+      "sha": "78f55e01e520fe59128cf307dfd4f07a3ddecf13"
+    },
+    {
+      "path": "src/test/2023-06/CFC_exp.sol",
+      "sha": "d593665030a3fd06902d2e73377af1a9b1126302"
+    },
+    {
+      "path": "src/test/2023-06/Cellframe_exp.sol",
+      "sha": "cf54b2a8899c7dc1b6a8f05a1c642a7f52f0d75b"
+    },
+    {
+      "path": "src/test/2023-06/CompounderFinance_exp.sol",
+      "sha": "fb0243443b222d3034993fa79946c11f00820062"
+    },
+    {
+      "path": "src/test/2023-06/Contract_0x7657_exp.sol",
+      "sha": "cbe97e62974a42b912fdcaf2be9ecd15dccd02d5"
+    },
+    {
+      "path": "src/test/2023-06/DDCoin_exp.sol",
+      "sha": "9c0382648856cb5dacd4f89ba59c2f0019e0a951"
+    },
+    {
+      "path": "src/test/2023-06/DEPUSDT_LEVUSDC_exp.sol",
+      "sha": "d4e53e70db1dd1e10a380dbc8b17dc59d7bb29aa"
+    },
+    {
+      "path": "src/test/2023-06/MIMSpell_exp.sol",
+      "sha": "b6d1a6c8ae275726a9c67b25817cd34a527234d1"
+    },
+    {
+      "path": "src/test/2023-06/MidasCapitalXYZ_exp.sol",
+      "sha": "26756de56a337b54092b04478577916fbef34c3b"
+    },
+    {
+      "path": "src/test/2023-06/MyAi_exp.sol",
+      "sha": "6888cda542d65afaf528b7250c0cd9e88ceb6d3d"
+    },
+    {
+      "path": "src/test/2023-06/NST_exp.sol",
+      "sha": "4666969f01c48d86a47521cd9aed321f5940db20"
+    },
+    {
+      "path": "src/test/2023-06/Pawnfi_exp.sol",
+      "sha": "d7726b4ec254121ecd7b65ea3caf562820ffb7d9"
+    },
+    {
+      "path": "src/test/2023-06/SELLC03_exp.sol",
+      "sha": "ba1b5d087435d0ba829bf756c4d408c91db1d948"
+    },
+    {
+      "path": "src/test/2023-06/SHIDO_exp.sol",
+      "sha": "4f930c7aa0ec4070f446ca20ab4be59b5f0c45a2"
+    },
+    {
+      "path": "src/test/2023-06/SHIDO_exp2.sol",
+      "sha": "07254b309f06f99277c5e52976e18e5f853e6ad1"
+    },
+    {
+      "path": "src/test/2023-06/STRAC_exp.sol",
+      "sha": "24e2303bfe4f4e57118c79f885cbb299aacd6629"
+    },
+    {
+      "path": "src/test/2023-06/Sturdy_exp.sol",
+      "sha": "58a7c540a660a3721f8ef0bc4d08f6a4522a7141"
+    },
+    {
+      "path": "src/test/2023-06/Themis_exp.sol",
+      "sha": "e05b5db8be8e5243bb1df33139d44a022938abed"
+    },
+    {
+      "path": "src/test/2023-06/UN_exp.sol",
+      "sha": "3d10ecd653f2b00a22eff828c77b6ad3fd5c04e6"
+    },
+    {
+      "path": "src/test/2023-06/UnverifiedContr_9ad32_exp.sol",
+      "sha": "8f82c8c70b608417965333c4b9c0d92c69308b93"
+    },
+    {
+      "path": "src/test/2023-06/VINU_exp.sol",
+      "sha": "76e2cc102faf3dd93dd96b55cbe6a2fcfd055adf"
+    },
+    {
+      "path": "src/test/2023-07/ApeDAO_exp.sol",
+      "sha": "a0f3dac69c00d6d9cca9be3e8ca1eb385fe29109"
+    },
+    {
+      "path": "src/test/2023-07/ArcadiaFi_exp.sol",
+      "sha": "198ec5e27467a4c38b78a1202bca7a8a20cce070"
+    },
+    {
+      "path": "src/test/2023-07/AzukiDAO_exp.sol",
+      "sha": "9567b8ac291c4aec0b32e3f67d1387b729007772"
+    },
+    {
+      "path": "src/test/2023-07/BNO_exp.sol",
+      "sha": "f328cf45525d8e61b97a6894206f63a6b3d407f0"
+    },
+    {
+      "path": "src/test/2023-07/Bamboo_exp.sol",
+      "sha": "6d9bc10e0be82909bb514d9522a6ea634556244d"
+    },
+    {
+      "path": "src/test/2023-07/Bao_exp.sol",
+      "sha": "fc4c544bb44cb1494bbf1d8cc4d34b83a916940a"
+    },
+    {
+      "path": "src/test/2023-07/CIVNFT_exp.sol",
+      "sha": "388f21c055eb6d2c3ff67b92ff0d17ba9857206a"
+    },
+    {
+      "path": "src/test/2023-07/Carson_exp.sol",
+      "sha": "73da823fdd5ba9305b3cfa62ac900ea3f3e6651d"
+    },
+    {
+      "path": "src/test/2023-07/Civfund_exp.sol",
+      "sha": "f16c3f7c141a707445d970f5bb9f53ee149b7c2e"
+    },
+    {
+      "path": "src/test/2023-07/Conic02_exp.sol",
+      "sha": "30bd96b7abe0367f3e0950c4adc09465108e3238"
+    },
+    {
+      "path": "src/test/2023-07/Conic_exp.sol",
+      "sha": "f7c0568e32af9fa53419543279b53477b2c71609"
+    },
+    {
+      "path": "src/test/2023-07/Conic_exp2.sol",
+      "sha": "1aaefb6e29b41ab2e24762a04dbd1359a1bc27ee"
+    },
+    {
+      "path": "src/test/2023-07/Curve_exp01.sol",
+      "sha": "56140fe50e2022d3a556733048e54b0234899a46"
+    },
+    {
+      "path": "src/test/2023-07/Curve_exp02.sol",
+      "sha": "fa78d439ac6a4c06ec3db46b2c181452da0a6729"
+    },
+    {
+      "path": "src/test/2023-07/FFIST_exp.sol",
+      "sha": "e75a2beb34ff8e1dad16c0ac7861fa1bfb30cf4c"
+    },
+    {
+      "path": "src/test/2023-07/GYMNET_exp.sol",
+      "sha": "64bc690cac83caf38ac5e693eda947f9cb35139b"
+    },
+    {
+      "path": "src/test/2023-07/LUSD_exp.sol",
+      "sha": "0deec737125fcc0b68cdbecedcf96599c959ff62"
+    },
+    {
+      "path": "src/test/2023-07/Libertify_exp.sol",
+      "sha": "1135f530662ac24462c527dea71b742319697758"
+    },
+    {
+      "path": "src/test/2023-07/MintoFinance_exp.sol",
+      "sha": "6163a712cb79641490e06d4fc65294bb4caf1a9b"
+    },
+    {
+      "path": "src/test/2023-07/NewFi_exp.sol",
+      "sha": "f75302efc1c790338bcaa702bab0f3ee3b3b1f52"
+    },
+    {
+      "path": "src/test/2023-07/Palmswap_exp.sol",
+      "sha": "0d258fc30249497a340ed6ceb3ed6aeb4442cb22"
+    },
+    {
+      "path": "src/test/2023-07/Platypus02_exp.sol",
+      "sha": "ad0ad2308c5f94f60229803f2a2f9b3f7cb96068"
+    },
+    {
+      "path": "src/test/2023-07/RodeoFinance_exp.sol",
+      "sha": "04d943d92f80d2f26a539f2f1d215ff28cfd2c90"
+    },
+    {
+      "path": "src/test/2023-07/SUT_exp.sol",
+      "sha": "2283f77b2fd7aea286ca14267a49beef4a3c4493"
+    },
+    {
+      "path": "src/test/2023-07/USDTStakingContract28_exp.sol",
+      "sha": "4997bf8db72e1633868751a2ad0dda5021ecee42"
+    },
+    {
+      "path": "src/test/2023-07/Utopia_exp.sol",
+      "sha": "ace4f641ee06ac0901f9ba07cbf8fb1b4c960bc7"
+    },
+    {
+      "path": "src/test/2023-07/WGPT_exp.sol",
+      "sha": "8ee5a0b58aee73ddc994227206b29c126b0e2398"
+    },
+    {
+      "path": "src/test/2023-08/BTC20_exp.sol",
+      "sha": "8b414abcfe84913d3049aebbb780beef0a20821e"
+    },
+    {
+      "path": "src/test/2023-08/Balancer_exp.sol",
+      "sha": "4e3ceb72aeb3ca5991f7bccabf8293a610a5d472"
+    },
+    {
+      "path": "src/test/2023-08/CurveBurner_exp.sol",
+      "sha": "6cb488660facb0fe2a2f0846d479ffa06c1a30d8"
+    },
+    {
+      "path": "src/test/2023-08/EAC_exp.sol",
+      "sha": "7699d767ce0f1d751d2797dd464b48c02bcd18f8"
+    },
+    {
+      "path": "src/test/2023-08/EHIVE_exp.sol",
+      "sha": "532563a54817e0c6ca560482e79a0837f664fe07"
+    },
+    {
+      "path": "src/test/2023-08/EarningFram_exp.sol",
+      "sha": "7ca0c624fe27a5f557653ceddc4f9ac9d5a31420"
+    },
+    {
+      "path": "src/test/2023-08/Exactly_exp.sol",
+      "sha": "9eb5a4d13253aaa35fb0dbfe13b687964efe1b69"
+    },
+    {
+      "path": "src/test/2023-08/GSS_exp.sol",
+      "sha": "8d77d497b9adfb211680df0785ab836d4bc488c3"
+    },
+    {
+      "path": "src/test/2023-08/Leetswap_exp.sol",
+      "sha": "8c725e910cc925ca9f76fd49f832d95451681155"
+    },
+    {
+      "path": "src/test/2023-08/NeutraFinance_exp.sol",
+      "sha": "176c7c164d9d59b997b525459b64d530fe428899"
+    },
+    {
+      "path": "src/test/2023-08/SVT_exp.sol",
+      "sha": "6930235196d418517de068c533a1ddd1e532514b"
+    },
+    {
+      "path": "src/test/2023-08/Uwerx_exp.sol",
+      "sha": "f8fd8d82db3bdee5e576bd2b909964e025877eed"
+    },
+    {
+      "path": "src/test/2023-08/Zunami_exp.sol",
+      "sha": "19a142a1bb04b2532c977cedfeb17b1e7d9612cb"
+    },
+    {
+      "path": "src/test/2023-09/0x0DEX_exp.sol",
+      "sha": "02dd0914e98fee83ed51e80bf0552108e733e650"
+    },
+    {
+      "path": "src/test/2023-09/APIG_exp.sol",
+      "sha": "468e2b7aebe351eeec14317bb5f2711fa9682d5d"
+    },
+    {
+      "path": "src/test/2023-09/BFCToken_exp.sol",
+      "sha": "818ea926458b01922dc7766bc0d2557e7a46a1ba"
+    },
+    {
+      "path": "src/test/2023-09/CEXISWAP_exp.sol",
+      "sha": "1194f2812ea40dcc9499bcf06f114b06e112f81b"
+    },
+    {
+      "path": "src/test/2023-09/DAppSocial_exp.sol",
+      "sha": "7bb8f921fa57546004ba5b64bf571d7e3820c3e9"
+    },
+    {
+      "path": "src/test/2023-09/DEXRouter_exp.sol",
+      "sha": "9356753675b14316ba10b99ef87e48ea16df3fb0"
+    },
+    {
+      "path": "src/test/2023-09/FireBirdPair_exp.sol",
+      "sha": "1ee41210053a9b04e3229a0a4f0166c06efa7ab1"
+    },
+    {
+      "path": "src/test/2023-09/FloorDAO_exp.sol",
+      "sha": "d2d9b44c9366e6ccaff13b963dfde24a609a738a"
+    },
+    {
+      "path": "src/test/2023-09/HCT_exp.sol",
+      "sha": "ed6c23ac02096c0e1cee5903b9cfd60453a93622"
+    },
+    {
+      "path": "src/test/2023-09/HeavensGate_exp.sol",
+      "sha": "a1dda24332e34ee44ef020562b42a89c61336b89"
+    },
+    {
+      "path": "src/test/2023-09/JumpFarm_exp.sol",
+      "sha": "f806d39e8b962571ff7b6dd70143e09c918af334"
+    },
+    {
+      "path": "src/test/2023-09/Kub_Split_exp.sol",
+      "sha": "0a8def406d64c1303723aa0b2ea13eb36f063dd3"
+    },
+    {
+      "path": "src/test/2023-09/QuantumWN_exp.sol",
+      "sha": "d531e326d0a248f07806aec747ffc90568555964"
+    },
+    {
+      "path": "src/test/2023-09/XSDWETHpool_exp.sol",
+      "sha": "149626fab225ec91033bfa7783d6501bf9d0bb82"
+    },
+    {
+      "path": "src/test/2023-09/uniclyNFT_exp.sol",
+      "sha": "03e4ad778c942228bbd43f43348ed5b5e6950715"
+    },
+    {
+      "path": "src/test/2023-10/Astrid_exp.sol",
+      "sha": "f045f7a25b41f06d5c7d5ba8f58382123f11fa3a"
+    },
+    {
+      "path": "src/test/2023-10/BH_exp.sol",
+      "sha": "372f974e9c19940828cdac3025316d19981c71e7"
+    },
+    {
+      "path": "src/test/2023-10/BelugaDex_exp.sol",
+      "sha": "d0e9425bb5082c1f3c1ba5c95b46dc36573f5830"
+    },
+    {
+      "path": "src/test/2023-10/DePayRouter_exp.sol",
+      "sha": "dc431a3f19cadb43693d49ed84fdd1c982aad092"
+    },
+    {
+      "path": "src/test/2023-10/Hopelend_exp.sol",
+      "sha": "6dc374ab34eeee5960f6754a3d6f4f341923a16e"
+    },
+    {
+      "path": "src/test/2023-10/LaEeb_exp.sol",
+      "sha": "8f664fd8002e396db7c0a4b812c0570580a6f485"
+    },
+    {
+      "path": "src/test/2023-10/MaestroRouter2_exp.sol",
+      "sha": "3d61bc114291d317a2013c610c5ab76fef4d1264"
+    },
+    {
+      "path": "src/test/2023-10/MicDao_exp.sol",
+      "sha": "11d1775f51d9035a1d1c4d0e91f769f44654955a"
+    },
+    {
+      "path": "src/test/2023-10/OpenLeverage_exp.sol",
+      "sha": "94a47f0835975dacca71007e8715965285a28529"
+    },
+    {
+      "path": "src/test/2023-10/Platypus03_exp.sol",
+      "sha": "ab195b513cd7d8d3d5872bcac6e15293530a4f0c"
+    },
+    {
+      "path": "src/test/2023-10/StarsArena_exp.sol",
+      "sha": "5d83a79985ee234e40e8e958972450ab501ad5f7"
+    },
+    {
+      "path": "src/test/2023-10/UniBot_exp.sol",
+      "sha": "16dac22577d6e799e14d97b4396648536369bf77"
+    },
+    {
+      "path": "src/test/2023-10/WiseLending_exp.sol",
+      "sha": "4f5bafcec773bd4a17e8e1af80cd09023ed8bfc8"
+    },
+    {
+      "path": "src/test/2023-10/ZS_exp.sol",
+      "sha": "7529ea8c4a9a9ff19b49e58de69a7a35c590ee81"
+    },
+    {
+      "path": "src/test/2023-10/kTAF_exp.sol",
+      "sha": "377d353f40365e8d639bd522d8f00b25056e1590"
+    },
+    {
+      "path": "src/test/2023-10/pSeudoEth_exp.sol",
+      "sha": "a509e07b74428e09f95a756d2468febe0bad4773"
+    },
+    {
+      "path": "src/test/2023-11/3913_exp.sol",
+      "sha": "6a584702c549ea4663d5e6440e023895da1a47cb"
+    },
+    {
+      "path": "src/test/2023-11/AIS_exp.sol",
+      "sha": "4aaf070e12d7dece09eadfbb76114a1708726324"
+    },
+    {
+      "path": "src/test/2023-11/BRAND_exp.sol",
+      "sha": "4f428151e8c92c2d7c59e1205ee318623be0e433"
+    },
+    {
+      "path": "src/test/2023-11/Burntbubba_exp.sol",
+      "sha": "65c4f0b213285487893dd7e710c8e2580658c705"
+    },
+    {
+      "path": "src/test/2023-11/CAROLProtocol_exp.sol",
+      "sha": "1cabeb89fa28922ca7d70ea7f140941446c0efd2"
+    },
+    {
+      "path": "src/test/2023-11/EEE_exp.sol",
+      "sha": "dc3e868d115e94cc9b2b802d88aa22fb858670ee"
+    },
+    {
+      "path": "src/test/2023-11/EHX_exp.sol",
+      "sha": "d0a8795981ba0efd6bd9793b5cf44d77d322ef3f"
+    },
+    {
+      "path": "src/test/2023-11/FiberRouter_exp.sol",
+      "sha": "2fdee78c9535db7532069b8a6e076af12f920b8d"
+    },
+    {
+      "path": "src/test/2023-11/KR_exp.sol",
+      "sha": "b1178cf53cba1af1abaa561103de730595e33113"
+    },
+    {
+      "path": "src/test/2023-11/KyberSwap/interfaces/IFactory.sol",
+      "sha": "c3e7e8167eb66a9c6e4287f703f39f051bd3c51e"
+    },
+    {
+      "path": "src/test/2023-11/KyberSwap/interfaces/IPool.sol",
+      "sha": "c49d6a675b4129faf9435c1ea7b3c0cdef5d6f41"
+    },
+    {
+      "path": "src/test/2023-11/KyberSwap/interfaces/oracle/IPoolOracle.sol",
+      "sha": "ce1f3899a7ea9f4a1812085aa4f745fc1237359e"
+    },
+    {
+      "path": "src/test/2023-11/KyberSwap/interfaces/periphery/IBasePositionManager.sol",
+      "sha": "82ca106fd1c8008f5fca7245aebdccb7cd9a1722"
+    },
+    {
+      "path": "src/test/2023-11/KyberSwap/interfaces/periphery/IRouterTokenHelper.sol",
+      "sha": "c25681c7f56d4b31d8661f9ad31e22d72c301134"
+    },
+    {
+      "path": "src/test/2023-11/KyberSwap/interfaces/periphery/base_position_manager/IBasePositionManagerEvents.sol",
+      "sha": "fc9e32731d4abd96df121fc4380f7c17b2ec7385"
+    },
+    {
+      "path": "src/test/2023-11/KyberSwap/interfaces/pool/IPoolActions.sol",
+      "sha": "512657cd6ba2f65f53da6b839b7b18b7e0cbb183"
+    },
+    {
+      "path": "src/test/2023-11/KyberSwap/interfaces/pool/IPoolEvents.sol",
+      "sha": "705850b3e4a2c44007c6fc12888cae2566ebb165"
+    },
+    {
+      "path": "src/test/2023-11/KyberSwap/interfaces/pool/IPoolStorage.sol",
+      "sha": "36dfc09b985aa2e14ec93974ab24f52ad9449ad1"
+    },
+    {
+      "path": "src/test/2023-11/KyberSwap/interfaces/token/ERC20/IERC20.sol",
+      "sha": "7c6ec1968699d3fed0da19e2cad190960bee5d71"
+    },
+    {
+      "path": "src/test/2023-11/KyberSwap/interfaces/token/ERC721/IERC721.sol",
+      "sha": "aa8e0bc3beffef3081c08c2642c70fdea1dae8f3"
+    },
+    {
+      "path": "src/test/2023-11/KyberSwap/interfaces/token/ERC721/extensions/IERC721Enumerable.sol",
+      "sha": "ec7978f69e96ecf6222e9d63c6a5be87ef39537e"
+    },
+    {
+      "path": "src/test/2023-11/KyberSwap/interfaces/token/ERC721/extensions/IERC721Metadata.sol",
+      "sha": "9352346ae020af60edd33fba306f0f5dc808b946"
+    },
+    {
+      "path": "src/test/2023-11/KyberSwap/interfaces/token/ERC721/extensions/IERC721Permit.sol",
+      "sha": "c9dfce5d64aa999c88b2628dd0e4172176bca3af"
+    },
+    {
+      "path": "src/test/2023-11/KyberSwap/interfaces/utils/introspection/IERC165.sol",
+      "sha": "9ff83c70e1923b7a7b6822d883d3003d69cca21d"
+    },
+    {
+      "path": "src/test/2023-11/KyberSwap/libraries/FullMath.sol",
+      "sha": "234ecc52b1d98dba1b17480ba10a34eaa0bf6cb1"
+    },
+    {
+      "path": "src/test/2023-11/KyberSwap/libraries/MathConstants.sol",
+      "sha": "d912abb40ef7e4e4669c39324f5bb304c11bbe9e"
+    },
+    {
+      "path": "src/test/2023-11/KyberSwap/libraries/QtyDeltaMath.sol",
+      "sha": "28f7e59f4255fb0c50b5651108b94419bfee4cd0"
+    },
+    {
+      "path": "src/test/2023-11/KyberSwap/libraries/SafeCast.sol",
+      "sha": "eea9519a9e23ccb1b544c05a94d78cbd2892d172"
+    },
+    {
+      "path": "src/test/2023-11/KyberSwap/libraries/TickMath.sol",
+      "sha": "e71a46e33685643e812cf524a16e68731e2eeea7"
+    },
+    {
+      "path": "src/test/2023-11/KyberSwap_exp.eth.1.sol",
+      "sha": "5bb41cd606d5a58e923311924f0a8c327a21fbb3"
+    },
+    {
+      "path": "src/test/2023-11/LinkDao_exp.sol",
+      "sha": "e0f9f3956cd5757e4e66084c24a2acc22b6b562d"
+    },
+    {
+      "path": "src/test/2023-11/MEV_0x8c2d_exp.sol",
+      "sha": "f68c48aaae8ee4736aefcc05696beaa687ed5346"
+    },
+    {
+      "path": "src/test/2023-11/MEV_0xa247_exp.sol",
+      "sha": "a3b714d67c9ac557d38cd7b67368f6aa852e9070"
+    },
+    {
+      "path": "src/test/2023-11/MahaLend_exp.sol",
+      "sha": "f5baf014b68629ce7b345a1e6e33ffea2823fb02"
+    },
+    {
+      "path": "src/test/2023-11/MetaLend_exp.sol",
+      "sha": "b782dc26b0407d7ae69270035c62af0f310cdf6f"
+    },
+    {
+      "path": "src/test/2023-11/OKC_exp.sol",
+      "sha": "d3dcdf48d462011717a46ef74bfc6e1f8bc56797"
+    },
+    {
+      "path": "src/test/2023-11/OnyxProtocol_exp.sol",
+      "sha": "dd23d210fc5a7f5acb1580c4518de9eab35d6046"
+    },
+    {
+      "path": "src/test/2023-11/RBalancer_exp.sol",
+      "sha": "ce1fafda45b1500d0e4101bb21fbe2ab673f8031"
+    },
+    {
+      "path": "src/test/2023-11/Raft_exp.sol",
+      "sha": "ec9594244a09d947132b4e086b630392c802fb33"
+    },
+    {
+      "path": "src/test/2023-11/ShibaToken_exp.sol",
+      "sha": "936277103630fa8a772f6b6d6834814810381dc3"
+    },
+    {
+      "path": "src/test/2023-11/SwampFinance_exp.sol",
+      "sha": "4326cc8068697bd0b907911531382df5a7fdf566"
+    },
+    {
+      "path": "src/test/2023-11/TheNFTV2_exp.sol",
+      "sha": "69180506857add52ff6de46e95bdf54e104168d8"
+    },
+    {
+      "path": "src/test/2023-11/TheStandard_io_exp.sol",
+      "sha": "3cce40ba5e55b665d957b0871ab6d64ffa814ab0"
+    },
+    {
+      "path": "src/test/2023-11/Token8633_9419_exp.sol",
+      "sha": "41e1466f46e8502af7de3b97e8d556d24694e9f4"
+    },
+    {
+      "path": "src/test/2023-11/TrustPad_exp.sol",
+      "sha": "a42fa34f73d1333370250074101f772916baca36"
+    },
+    {
+      "path": "src/test/2023-11/WECO_exp.sol",
+      "sha": "e2dd51224a6ea92b7f00d8b3eaba1352d6e7644f"
+    },
+    {
+      "path": "src/test/2023-11/XAI_exp.sol",
+      "sha": "60113a2e9ed468764cacce2a7b45265dfbe57d31"
+    },
+    {
+      "path": "src/test/2023-11/bot_exp.sol",
+      "sha": "6bc3e377cacb86d59294f3804b21aff61a293024"
+    },
+    {
+      "path": "src/test/2023-11/grok_exp.sol",
+      "sha": "c2bf1edb3a6c1cd447663449c6de08adbab254ba"
+    },
+    {
+      "path": "src/test/2023-12/BCT_exp.sol",
+      "sha": "4c3bcada90d584d64f646ef3fdb3bd36a12239d7"
+    },
+    {
+      "path": "src/test/2023-12/BEARNDAO_exp.sol",
+      "sha": "5f2ad772f3abfe6c88007ab08f3a5d0f25cb02e4"
+    },
+    {
+      "path": "src/test/2023-12/Bob_exp.sol",
+      "sha": "59b3b69d3995b0b04b95b82cde78099d54108385"
+    },
+    {
+      "path": "src/test/2023-12/CCV_exp.sol",
+      "sha": "1564061fca1a1daedc9e47f13fca2959a0607016"
+    },
+    {
+      "path": "src/test/2023-12/ChannelsFinance_exp.sol",
+      "sha": "e90dd82cdc998ab1bd8c32ebdfdc49dd20b724a3"
+    },
+    {
+      "path": "src/test/2023-12/Channels_exp.sol",
+      "sha": "2ce3f89c7adf45a810f33a17d6d3445952550844"
+    },
+    {
+      "path": "src/test/2023-12/DominoTT_exp.sol",
+      "sha": "7a6de7e40df18964ccbfe5f81089a18b0be64a5a"
+    },
+    {
+      "path": "src/test/2023-12/ElephantStatus_exp.sol",
+      "sha": "db1ce15cd29e76edacd458e2eddcf72b08c6a239"
+    },
+    {
+      "path": "src/test/2023-12/FloorProtocol_exp.sol",
+      "sha": "086f363615c61fb6bbc4f1a2165d0f63b90ba8ae"
+    },
+    {
+      "path": "src/test/2023-12/GoodCompound_exp.sol",
+      "sha": "bd3d14bf914193943488fa7868d0e274ffc2d77e"
+    },
+    {
+      "path": "src/test/2023-12/GoodDollar_exp.sol",
+      "sha": "237528aaeaa410e9e3febd6039224f224a7a6dff"
+    },
+    {
+      "path": "src/test/2023-12/HNet_exp.sol",
+      "sha": "7e1b6216223da87cced0844b54b3e68009af90cf"
+    },
+    {
+      "path": "src/test/2023-12/HYPR_exp.sol",
+      "sha": "c135a1c49b0bc6ac9ce202809b2e790c4a87bfb7"
+    },
+    {
+      "path": "src/test/2023-12/KEST_exp.sol",
+      "sha": "8c70a819758a5a064f135d10ba0849c3037adbea"
+    },
+    {
+      "path": "src/test/2023-12/MAMO_exp.sol",
+      "sha": "9fb3a1ccfca965a6d862b35f04343f1a826044d1"
+    },
+    {
+      "path": "src/test/2023-12/NFTTrader_exp.sol",
+      "sha": "2c360bf9ac8fc901a8e21b3ae7a696b63024997c"
+    },
+    {
+      "path": "src/test/2023-12/PHIL_exp.sol",
+      "sha": "4f7f3f5c50598410318f2261ea90847fe76c846b"
+    },
+    {
+      "path": "src/test/2023-12/PineProtocol_exp.sol",
+      "sha": "e2c9b6c0b57677743abee8e7d0cd78efd39dea05"
+    },
+    {
+      "path": "src/test/2023-12/TIME_exp.sol",
+      "sha": "58df80ded8eb0e982b7190962dbeadf37096c2f2"
+    },
+    {
+      "path": "src/test/2023-12/Telcoin_exp.sol",
+      "sha": "3d530266d1aec548c85be685068af4163cd75630"
+    },
+    {
+      "path": "src/test/2023-12/TransitFinance_exp.sol",
+      "sha": "46139668fda2dbaba2424a7f0874103eced95a5d"
+    },
+    {
+      "path": "src/test/2023-12/UnverifiedContr_0x431abb_exp.sol",
+      "sha": "5606201a8478403062f3593881b9686c884e88c8"
+    },
+    {
+      "path": "src/test/2023-12/bZx_exp.sol",
+      "sha": "92c226575257ab0377e5b8b588f38d221cce34ba"
+    },
+    {
+      "path": "src/test/2024-01/BarleyFinance_exp.sol",
+      "sha": "3c60d90fef3747717c9afc7277af7489947476eb"
+    },
+    {
+      "path": "src/test/2024-01/Bmizapper_exp.sol",
+      "sha": "9c17f77741a70a91a078d42550f65f0e4330b964"
+    },
+    {
+      "path": "src/test/2024-01/CitadelFinance_exp.sol",
+      "sha": "1abbc0c0c2d3e45a8510ac5d84ea2e22843e0b21"
+    },
+    {
+      "path": "src/test/2024-01/DAO_SoulMate_exp.sol",
+      "sha": "21a853db375e74350ba0b4a20ab840c4b8bd3bf5"
+    },
+    {
+      "path": "src/test/2024-01/Freedom_exp.sol",
+      "sha": "bf6bb6f8d199ee262f024037270cbb062a75ced0"
+    },
+    {
+      "path": "src/test/2024-01/Gamma_exp.sol",
+      "sha": "40186b0ac3b271b8a529932852140de6cf95cd97"
+    },
+    {
+      "path": "src/test/2024-01/LQDX_alert_exp.sol",
+      "sha": "b9724276b4a2d309754a1211e0dda1e694949abe"
+    },
+    {
+      "path": "src/test/2024-01/MIC_exp.sol",
+      "sha": "e6fed7b9c7e09de613aee54981c29daafac480da"
+    },
+    {
+      "path": "src/test/2024-01/MIMSpell2_exp.sol",
+      "sha": "cd8c1c6863f44bdd7d356470659c77f8d0323e65"
+    },
+    {
+      "path": "src/test/2024-01/NBLGAME_exp.sol",
+      "sha": "f3c29fcb1e39c6031495e8e7aa39e775100437e9"
+    },
+    {
+      "path": "src/test/2024-01/OrbitChain_exp.sol",
+      "sha": "5b498a75e7634a4ee0204e0fcc8163330b9ed2ff"
+    },
+    {
+      "path": "src/test/2024-01/PeapodsFinance_exp.sol",
+      "sha": "81c273417291380b89e03548a321616fdfeaf6a6"
+    },
+    {
+      "path": "src/test/2024-01/RadiantCapital_exp.sol",
+      "sha": "82b558fd2a6e2b375eb27f1f1dec14353865ed26"
+    },
+    {
+      "path": "src/test/2024-01/Shell_MEV_0xa898_exp.sol",
+      "sha": "603aa8112195880b87f61f64f28e638c58dd723b"
+    },
+    {
+      "path": "src/test/2024-01/SocketGateway_exp.sol",
+      "sha": "a9053874f7cbe1ba17bf663ad0297967f6e24549"
+    },
+    {
+      "path": "src/test/2024-01/WiseLending02_exp.sol",
+      "sha": "fb38c2ebb734b357d9d856b433e03353289c5b51"
+    },
+    {
+      "path": "src/test/2024-01/WiseLending03_exp.sol",
+      "sha": "751ecff261348f9bda4a6871534ac2a5accf8117"
+    },
+    {
+      "path": "src/test/2024-01/XSIJ_exp.sol",
+      "sha": "e37f28c442e0fddf85ede319759be68a1b3fa3f3"
+    },
+    {
+      "path": "src/test/2024-02/ADC_exp.sol",
+      "sha": "7a38fb3856ceaa5da2f93817fee69b9a51157e78"
+    },
+    {
+      "path": "src/test/2024-02/AffineDeFi_exp.sol",
+      "sha": "25fdd0af922989ed4dd88befd9303014fea73c43"
+    },
+    {
+      "path": "src/test/2024-02/Babyloogn_exp.sol",
+      "sha": "8b06e048e6bdcd673b5a0b5bf3d203c8f97e4f40"
+    },
+    {
+      "path": "src/test/2024-02/BlueberryProtocol_exp.sol",
+      "sha": "2819ffdb0fc3ba8fe5af95a4409ac0e473d85be7"
+    },
+    {
+      "path": "src/test/2024-02/BurnsDefi_exp.sol",
+      "sha": "5b2b3526ca3fc91be578e19f56801b3c6ab12695"
+    },
+    {
+      "path": "src/test/2024-02/CompoundUni_exp.sol",
+      "sha": "7321e8fb304b26e309732cf963319121a6c07321"
+    },
+    {
+      "path": "src/test/2024-02/DN404_exp.sol",
+      "sha": "c8630fb3d54b00b18dd829757b036b6092f3e863"
+    },
+    {
+      "path": "src/test/2024-02/DeezNutz404_exp.sol",
+      "sha": "6bf8d7df9b4bcadedfb0c33eaea92ab2b1e7143f"
+    },
+    {
+      "path": "src/test/2024-02/DualPools_exp.sol",
+      "sha": "fdefa503fec59fd928891c5d188f3ba3482a8f85"
+    },
+    {
+      "path": "src/test/2024-02/EGGX_exp.sol",
+      "sha": "f0e55c1032b4c98d3a52daf07a5a54b9d9c74030"
+    },
+    {
+      "path": "src/test/2024-02/GAIN_exp.sol",
+      "sha": "bde69a7d54ba167de1cd71977259849b18131efa"
+    },
+    {
+      "path": "src/test/2024-02/Game_exp.sol",
+      "sha": "3267d2b41c9177619f2e67cc2cf970cd13114052"
+    },
+    {
+      "path": "src/test/2024-02/MINER_bsc_exp.sol",
+      "sha": "6be4794992f6facbd24665ca8f3bf79c862476c5"
+    },
+    {
+      "path": "src/test/2024-02/Miner_exp.sol",
+      "sha": "ec220167b3406884ca6fb1b8cf56c9224d68897d"
+    },
+    {
+      "path": "src/test/2024-02/PANDORA_exp.sol",
+      "sha": "d53198796299928d95bb895e7287151eafc2bf15"
+    },
+    {
+      "path": "src/test/2024-02/ParticleTrade_exp.sol",
+      "sha": "42fd78b30494a8be48f10d5e2f66b9f6273f384c"
+    },
+    {
+      "path": "src/test/2024-02/RuggedArt_exp.sol",
+      "sha": "0ca98532907eb17e3f1aa890b63e78feeef50b93"
+    },
+    {
+      "path": "src/test/2024-02/SMOOFSStaking_exp.sol",
+      "sha": "9b368840424314bf0fe7e7e63ff9fd73c392e201"
+    },
+    {
+      "path": "src/test/2024-02/Seneca_exp.sol",
+      "sha": "b64a146aa73c985be121899e6b7a31f798e6609f"
+    },
+    {
+      "path": "src/test/2024-02/SwarmMarkets_exp.sol",
+      "sha": "0dd807a712353ae63e4567dcbdc0ce8881015260"
+    },
+    {
+      "path": "src/test/2024-02/Zoomer_exp.sol",
+      "sha": "b103f59e78d75edf7dda48f3f0198081e6d98b96"
+    },
+    {
+      "path": "src/test/2024-03/ALP_exp.sol",
+      "sha": "a825cefad6c11cc3c977d81a1104a18d99f8c78b"
+    },
+    {
+      "path": "src/test/2024-03/ARK_exp.sol",
+      "sha": "01cf0b4c8ea089ac32351d18b1cbed2360c630b2"
+    },
+    {
+      "path": "src/test/2024-03/BBT_exp.sol",
+      "sha": "1d04c31b6918afa8bff4cc33337c43471ce98a84"
+    },
+    {
+      "path": "src/test/2024-03/Binemon_exp.sol",
+      "sha": "eb36ade419ba31026e9e0cc37792df1ba58dd498"
+    },
+    {
+      "path": "src/test/2024-03/CGT_exp.sol",
+      "sha": "5deb0ef3ba2883cf65fdea82231e58e8cab68ac2"
+    },
+    {
+      "path": "src/test/2024-03/ETHFIN_exp.sol",
+      "sha": "5b63619a9e43874f5a9ed3f1ac63256553f475bd"
+    },
+    {
+      "path": "src/test/2024-03/GHT_exp.sol",
+      "sha": "b3ec2a43eaf98c06d977fcf612193fb0b659900c"
+    },
+    {
+      "path": "src/test/2024-03/IT_exp.sol",
+      "sha": "d60d436d3825d83ec99f762f95d578eebfe4b492"
+    },
+    {
+      "path": "src/test/2024-03/Juice_exp.sol",
+      "sha": "04b10f4b83428755b300248e5f29486b23a80e6d"
+    },
+    {
+      "path": "src/test/2024-03/LavaLending_exp.sol",
+      "sha": "13eac9683e89a9b4394d10de59b70e95d8ca806f"
+    },
+    {
+      "path": "src/test/2024-03/MO_exp.sol",
+      "sha": "b1ebb33e819d9faf86b27fc2f5794e662b2218b8"
+    },
+    {
+      "path": "src/test/2024-03/Paraswap_exp.sol",
+      "sha": "422361d851bd37e8bee6b04d4a29c284320eac04"
+    },
+    {
+      "path": "src/test/2024-03/Prisma_exp.sol",
+      "sha": "32efcad22bd3879b6527a4de8a02de5beed4f479"
+    },
+    {
+      "path": "src/test/2024-03/SSS_exp.sol",
+      "sha": "3bceca9dc04f10b1ad411aeca4749581ccb212f1"
+    },
+    {
+      "path": "src/test/2024-03/TGBS_exp.sol",
+      "sha": "a034bb01521d45779329de9c0d2089556eb3451a"
+    },
+    {
+      "path": "src/test/2024-03/UnizenIO2_exp.sol",
+      "sha": "f7f3042b85ef3ee913cbc12ffd37bac349bebbe5"
+    },
+    {
+      "path": "src/test/2024-03/UnizenIO_exp.sol",
+      "sha": "f617ef20677d7c58296e3c2f9a410c5c7f512108"
+    },
+    {
+      "path": "src/test/2024-03/Woofi_exp.sol",
+      "sha": "72c6df586a766fcf8629049d8d3ad0a43b124a53"
+    },
+    {
+      "path": "src/test/2024-03/ZongZi_exp.sol",
+      "sha": "670f269f958977eb1d454efbf23ebdc58c094e78"
+    },
+    {
+      "path": "src/test/2024-04/ATM_exp.sol",
+      "sha": "2c93b5b8e95dabf8e0d84744edc09f17fae69257"
+    },
+    {
+      "path": "src/test/2024-04/BNBX_exp.sol",
+      "sha": "ba8370eb8102383af703da9de82875fa5dfa8102"
+    },
+    {
+      "path": "src/test/2024-04/BigBangSwap_exp.sol",
+      "sha": "1aeb9c36407764ff00f54e5fc141d4654e523e7a"
+    },
+    {
+      "path": "src/test/2024-04/ChaingeFinance_exp.sol",
+      "sha": "8d7291f90f99d126157ae2732f03f6a613dba593"
+    },
+    {
+      "path": "src/test/2024-04/FIL314_exp.sol",
+      "sha": "02f8fa0ad50c3ee01eef6e99a67c114039fe12e1"
+    },
+    {
+      "path": "src/test/2024-04/GFA_exp.sol",
+      "sha": "04bcbfb3831e178632d7776ef29514726d9a20b3"
+    },
+    {
+      "path": "src/test/2024-04/GROKD_exp.sol",
+      "sha": "823b7b4bc48293ce9a639ffffb112820740cafeb"
+    },
+    {
+      "path": "src/test/2024-04/Hackathon_exp.sol",
+      "sha": "91fe974349ed8d0ff97408df37ccbb86a55d10fe"
+    },
+    {
+      "path": "src/test/2024-04/HedgeyFinance_exp.sol",
+      "sha": "f578a3a18e2429a6ac274e5bf6db173f31114f04"
+    },
+    {
+      "path": "src/test/2024-04/HoppyFrogERC_exp.sol",
+      "sha": "d1d75268f6bc248eeec7e7d7ea4667762a165005"
+    },
+    {
+      "path": "src/test/2024-04/MARS_exp.sol",
+      "sha": "978734a4f8b68bc0068eee9821bf8faf0290d33e"
+    },
+    {
+      "path": "src/test/2024-04/NGFS_exp.sol",
+      "sha": "679dae66dfb3cd41e268796c281adf1ce4f4325b"
+    },
+    {
+      "path": "src/test/2024-04/OpenLeverage2_exp.sol",
+      "sha": "8244f55776376fbdd50513d150f99f4a769fdc2b"
+    },
+    {
+      "path": "src/test/2024-04/PikeFinance_exp.sol",
+      "sha": "fe811fea14a03bfb04e86617dec58459ff2ac670"
+    },
+    {
+      "path": "src/test/2024-04/Rico_exp.sol",
+      "sha": "0c0ef6eeef36c0edad66b450d7bc97e40f1d8e66"
+    },
+    {
+      "path": "src/test/2024-04/SATX_exp.sol",
+      "sha": "49a83865c71c998fa46de9883e0998aaf0b446be"
+    },
+    {
+      "path": "src/test/2024-04/SQUID_exp.sol",
+      "sha": "5c1a4d9c6572a92c128604275a4314e7bd1df206"
+    },
+    {
+      "path": "src/test/2024-04/SumerMoney_exp.sol",
+      "sha": "5575c71f792cfae34d245e4b62fb187fa7c8b94c"
+    },
+    {
+      "path": "src/test/2024-04/UPS_exp.sol",
+      "sha": "26ed4c40e5c11f0915b229a3fbf076d2e82e4b67"
+    },
+    {
+      "path": "src/test/2024-04/UnverifiedContr_0x00C409_exp.sol",
+      "sha": "4c7bd153d59332eff0154d003b0b193dcfd8302f"
+    },
+    {
+      "path": "src/test/2024-04/WSM_exp.sol",
+      "sha": "1d2b471c6004a23a8977b9a752595146d3216670"
+    },
+    {
+      "path": "src/test/2024-04/XBridge_exp.sol",
+      "sha": "dfb3a9c4601b77c765779d9c155b101891ddcb35"
+    },
+    {
+      "path": "src/test/2024-04/YIEDL_exp.sol",
+      "sha": "df8d371e2bfccb23ec693cb898abbbb32e50fb18"
+    },
+    {
+      "path": "src/test/2024-04/Yield_exp.sol",
+      "sha": "7371c7c7ba9a9101d79731371d2673c6381d2caa"
+    },
+    {
+      "path": "src/test/2024-04/Z123_exp.sol",
+      "sha": "f15f638dd132113cd44b0e2e8dec2086128d708d"
+    },
+    {
+      "path": "src/test/2024-05/Burner_exp.sol",
+      "sha": "91c3f3555457a4bf70baeafdf2355a25548e3ed1"
+    },
+    {
+      "path": "src/test/2024-05/EXcommunity_exp.sol",
+      "sha": "0aadfddc0198ecff8a6ea0cf1f11a3b02b79a572"
+    },
+    {
+      "path": "src/test/2024-05/GFOX_exp.sol",
+      "sha": "ec4ba307bbdca3471eec6149bd0cd2e772d30b46"
+    },
+    {
+      "path": "src/test/2024-05/GPU_exp.sol",
+      "sha": "84bd8e28844011e3ac0ce140ea3689257953e9c5"
+    },
+    {
+      "path": "src/test/2024-05/Liquiditytokens_exp.sol",
+      "sha": "1ce451764a8894f2d4597924869ba22f53e382ba"
+    },
+    {
+      "path": "src/test/2024-05/MetaDragon_exp.sol",
+      "sha": "a4975d2f90693d35793185aa5b35ef832ff7fab9"
+    },
+    {
+      "path": "src/test/2024-05/MixedSwapRouter_exp.sol",
+      "sha": "de0cfe6348ce9b64b1a994b2896c77e4935261e9"
+    },
+    {
+      "path": "src/test/2024-05/NORMIE_exp.sol",
+      "sha": "ff11c18478ca47ebbf5ddc8ab44cdd62007c4a69"
+    },
+    {
+      "path": "src/test/2024-05/OSN_exp.sol",
+      "sha": "872101d956b39c56732ad5597635d04386d6fb37"
+    },
+    {
+      "path": "src/test/2024-05/PredyFinance_exp.sol",
+      "sha": "529c7b8968239f7b2f30b5c118a84b3ceb4c5ef3"
+    },
+    {
+      "path": "src/test/2024-05/RedKeysCoin_exp.sol",
+      "sha": "e69c67f42db513922fdf657a62a45d98fd3c36d0"
+    },
+    {
+      "path": "src/test/2024-05/SATURN_exp.sol",
+      "sha": "71beb7c4be5dcf5fbf22f684eeacaf1e419796c4"
+    },
+    {
+      "path": "src/test/2024-05/SCROLL_exp.sol",
+      "sha": "7f8682b9836e25bb1dcc8cef002d1f93517155a6"
+    },
+    {
+      "path": "src/test/2024-05/Sonne_exp.sol",
+      "sha": "9adae39cbbd801a5e44c1f1702122a565fe2e9d4"
+    },
+    {
+      "path": "src/test/2024-05/TCH_exp.sol",
+      "sha": "772cc198de872a5746b9a4a4e32ad7d0cb1988c0"
+    },
+    {
+      "path": "src/test/2024-05/TGC_exp.sol",
+      "sha": "a5cbb24eebf1238399798e8c987a3ea2c637498c"
+    },
+    {
+      "path": "src/test/2024-05/TSURU_exp.sol",
+      "sha": "b646661bedd777925800721238dbcf088d6a83e8"
+    },
+    {
+      "path": "src/test/2024-05/Tradeonorion_exp.sol",
+      "sha": "9d1b38540027a1a050bd47c8fd323c2ec49d3f34"
+    },
+    {
+      "path": "src/test/2024-06/APEMAGA_exp.sol",
+      "sha": "d885a5cdca5901ff14fad82c98a4acf551158887"
+    },
+    {
+      "path": "src/test/2024-06/Bazaar_exp.sol",
+      "sha": "be39caabdaaca136de2fc2a24adfc8297868b9f3"
+    },
+    {
+      "path": "src/test/2024-06/Crb2_exp.sol",
+      "sha": "bb9cc842014a5414d2dfca3332d2cf6acc44a62b"
+    },
+    {
+      "path": "src/test/2024-06/Dyson_money_exp.sol",
+      "sha": "d585450ecd1854741d8658a9df60d22c67ad5316"
+    },
+    {
+      "path": "src/test/2024-06/INcufi_exp.sol",
+      "sha": "1f270b2e559e4e71ea80408513452314f1d47e38"
+    },
+    {
+      "path": "src/test/2024-06/JokInTheBox_exp.sol",
+      "sha": "94c45463f2b20160ff2b5739c5513d1b7c031b63"
+    },
+    {
+      "path": "src/test/2024-06/MineSTM_exp.sol",
+      "sha": "6279671d830792c119637efd063c3646248cec1e"
+    },
+    {
+      "path": "src/test/2024-06/NCD_exp.sol",
+      "sha": "d6b1431d4017ae13673b945cd43b5ea178a6c844"
+    },
+    {
+      "path": "src/test/2024-06/SteamSwap_exp.sol",
+      "sha": "f6551813d47fa8810d5f28e56970ab3b81923331"
+    },
+    {
+      "path": "src/test/2024-06/UwuLend_First_exp.sol",
+      "sha": "3add6ad832a5816c399d8b75dc3f1ad950cccc46"
+    },
+    {
+      "path": "src/test/2024-06/UwuLend_Second_exp.sol",
+      "sha": "1fa82902deb7dc16808d2f1a0ab54fa0e94ce701"
+    },
+    {
+      "path": "src/test/2024-06/Velocore_exp.sol",
+      "sha": "6ef5619df19515edfd86603e0e2a44bae4797bc9"
+    },
+    {
+      "path": "src/test/2024-06/WIFCOIN_ETH_exp.sol",
+      "sha": "82c338ea891380a17ac3bd0e0c7f30b78b4e41b9"
+    },
+    {
+      "path": "src/test/2024-06/Will_exp.sol",
+      "sha": "9ac250e2cff729e9c539c1632d48839d83276d8e"
+    },
+    {
+      "path": "src/test/2024-06/YYS_exp.sol",
+      "sha": "1600327821ea702e1ef6d1fe0e242900f479b3fb"
+    },
+    {
+      "path": "src/test/2024-07/DeFiPlaza_exp.sol",
+      "sha": "8178f1d2ac8cbece81832abacac7f1a5237bacff"
+    },
+    {
+      "path": "src/test/2024-07/DoughFina_exp.sol",
+      "sha": "6f7314dbc9a9143817ff14e4c0b1f88ac36e60d0"
+    },
+    {
+      "path": "src/test/2024-07/GAX_exp.sol",
+      "sha": "aea86a5fb8f70660760962721fb33027418b2568"
+    },
+    {
+      "path": "src/test/2024-07/LW_exp.sol",
+      "sha": "bd101a6f2a7d445888d08360691de73223a71b72"
+    },
+    {
+      "path": "src/test/2024-07/Lifiprotocol_exp.sol",
+      "sha": "fbcd71f397b18e76a1dd2d9afae17cf6b37337f4"
+    },
+    {
+      "path": "src/test/2024-07/MEVbot_0xdd7c_exp.sol",
+      "sha": "a27d3d9b9548b0d1238166a19cc5569ac853aa42"
+    },
+    {
+      "path": "src/test/2024-07/MRP_exp.sol",
+      "sha": "ed62b11f6ee24b75f47241eaa11402c649887160"
+    },
+    {
+      "path": "src/test/2024-07/Minterest_exp.sol",
+      "sha": "09cd2cd47a6942ab277206059a6f6bdfd644f1df"
+    },
+    {
+      "path": "src/test/2024-07/SBT_exp.sol",
+      "sha": "3aaa77054169c778014b5e17f91cd55370459124"
+    },
+    {
+      "path": "src/test/2024-07/Spectra_finance_exp.sol",
+      "sha": "1667896dbf688a8222fe157ef4d9815878b23fef"
+    },
+    {
+      "path": "src/test/2024-07/UnverifiedContr_0x452E25_exp.sol",
+      "sha": "1e85561f0467f670526271d4604e379339a024d9"
+    },
+    {
+      "path": "src/test/2024-08/AAVE_Repay_Adapter.sol",
+      "sha": "f536527b8133ecd7e8c9815f708803809ef6df4d"
+    },
+    {
+      "path": "src/test/2024-08/COCO_exp.sol",
+      "sha": "9b347c2eace55252330bf02a77ffff0cd2e7966e"
+    },
+    {
+      "path": "src/test/2024-08/Convergence_exp.sol",
+      "sha": "4f060904846e1915f36acf750b5f4b3341d78aa9"
+    },
+    {
+      "path": "src/test/2024-08/IvestDao_exp.sol",
+      "sha": "9cb6738d8f2c2bb908c33f59e285090e41a4f0be"
+    },
+    {
+      "path": "src/test/2024-08/NovaXM2E_exp.sol",
+      "sha": "6a5b1124b80d00a4ff930df817042a29a6ded32b"
+    },
+    {
+      "path": "src/test/2024-08/OMPxContract_exp.sol",
+      "sha": "e641c9ace708cbcbdc0d1548d7b6d3cdcdf1f0e4"
+    },
+    {
+      "path": "src/test/2024-08/VOW_exp.sol",
+      "sha": "beb5afc3f0804db5cd4bf8165fa78d28292a9760"
+    },
+    {
+      "path": "src/test/2024-08/YodlRouter_exp.sol",
+      "sha": "24f8f115665246d4ca3f1aff66f412e030fe3768"
+    },
+    {
+      "path": "src/test/2024-08/Zenterest_exp.sol",
+      "sha": "f06393d08fe4088d013dca9d3cd5b4f12d08ce6a"
+    },
+    {
+      "path": "src/test/2024-08/unverified_667d_exp.sol",
+      "sha": "ff0a3660059caf8019c3f111e9b7428978e63907"
+    },
+    {
+      "path": "src/test/2024-09/AIRBTC_exp.sol",
+      "sha": "03949dcb0cd725dc5b8aff41b67ecb7d4a1b8a5c"
+    },
+    {
+      "path": "src/test/2024-09/Bankroll_exp.sol",
+      "sha": "2829d06287bc13ec5d9af0d72f16da8c70bf3cef"
+    },
+    {
+      "path": "src/test/2024-09/Bedrock_DeFi_exp.sol",
+      "sha": "a6625070addac7871678f8cad40c00d3c0eecb22"
+    },
+    {
+      "path": "src/test/2024-09/Caterpillar_Coin_CUT_exp.sol",
+      "sha": "b7b746fb1359fd6b0bf94aae081704517118e364"
+    },
+    {
+      "path": "src/test/2024-09/DOGGO_exp.sol",
+      "sha": "f5b737086a1a404725865390bf132ccc111a0bb4"
+    },
+    {
+      "path": "src/test/2024-09/HANAToken_exp.sol",
+      "sha": "ab38142096ef0b9caa38508fefe9704bf1bdcbbc"
+    },
+    {
+      "path": "src/test/2024-09/INUMI_exp.sol",
+      "sha": "f8281973c042650847fc2a764c0533150f66d430"
+    },
+    {
+      "path": "src/test/2024-09/IUNMI_db27_exp.sol",
+      "sha": "b04fa5a588789593bc1a76d9855d98bf3b656304"
+    },
+    {
+      "path": "src/test/2024-09/MARA_exp.sol",
+      "sha": "bdcd36e56c7f56c368cb55667fddd176aa092242"
+    },
+    {
+      "path": "src/test/2024-09/OTSeaStaking_exp.sol",
+      "sha": "21cff285c5fd9a5dee7b8ec356683a3d04acb060"
+    },
+    {
+      "path": "src/test/2024-09/OnyxDAO_exp.sol",
+      "sha": "5eedbff4d7c202234a4f4eece14a3bff1ddd01f2"
+    },
+    {
+      "path": "src/test/2024-09/PLN_exp.sol",
+      "sha": "cf50cd0e44ada09d6507bcebd8ae6dff3fb6fcf6"
+    },
+    {
+      "path": "src/test/2024-09/Penpiexyzio_exp.sol",
+      "sha": "82434ff0ee2035ce0cee696ffeb1cc5ac0fdfb1a"
+    },
+    {
+      "path": "src/test/2024-09/PestoToken_exp.sol",
+      "sha": "e5019f1bbe2f2ad69e3092b164437f04a1e94ff9"
+    },
+    {
+      "path": "src/test/2024-09/Pythia_exp.sol",
+      "sha": "f4f18ba5634f8c626ae90f26f40ecf775b25cd61"
+    },
+    {
+      "path": "src/test/2024-09/Shezmu_exp.sol",
+      "sha": "07235ec95b8a91e5b5ca58c711a4b6bca04c5156"
+    },
+    {
+      "path": "src/test/2024-09/WXETA_exp.sol",
+      "sha": "ccbd126689038892d22430decf9f9793eec3efe7"
+    },
+    {
+      "path": "src/test/2024-09/unverified_03f9_exp.sol",
+      "sha": "3240a32e296115e309684d8ba18fceabd4e0e4d7"
+    },
+    {
+      "path": "src/test/2024-09/unverified_16d0.sol",
+      "sha": "9b53a75444ad8f1111ddd15a368819567516e0e8"
+    },
+    {
+      "path": "src/test/2024-09/unverified_5697_exp.sol",
+      "sha": "c788fbbb34f68470371e169208281646ecc36895"
+    },
+    {
+      "path": "src/test/2024-09/unverified_766a_exp.sol",
+      "sha": "04186894fcd25fb4cb32ddf5a6a9ea9f66b96905"
+    },
+    {
+      "path": "src/test/2024-09/unverified_a89f_exp.sol",
+      "sha": "64347abb92ba2837eed1c2d716b5ad68f4d4899c"
+    },
+    {
+      "path": "src/test/2024-10/AIZPTToken_exp.sol",
+      "sha": "2c45698813690cebe8417b2d0601f27f7be8fa03"
+    },
+    {
+      "path": "src/test/2024-10/BUBAI_exp.sol",
+      "sha": "822e5e915ab961eb2673101223c5be60e8994d1e"
+    },
+    {
+      "path": "src/test/2024-10/CompoundFork_exploit.sol",
+      "sha": "d17d08e4d326edcd676c706888e647c047648953"
+    },
+    {
+      "path": "src/test/2024-10/Erc20transfer_exp.sol",
+      "sha": "9637702995567c85e153b25f0b7efb09649b2301"
+    },
+    {
+      "path": "src/test/2024-10/FireToken_exp.sol",
+      "sha": "d849435e01e32adffac176acedf87f195c5f5452"
+    },
+    {
+      "path": "src/test/2024-10/HYDT_exp.sol",
+      "sha": "2d3fffb4e9ad458199e35ffe74ca9b1c6016b3f6"
+    },
+    {
+      "path": "src/test/2024-10/LavaLending_exp.sol",
+      "sha": "2b04a96751dd65117b6fcf0090b68845afee4c40"
+    },
+    {
+      "path": "src/test/2024-10/MorphoBlue_exp.sol",
+      "sha": "2ff54e0bdf4bf5890a5cc950fdc0365cc14cd773"
+    },
+    {
+      "path": "src/test/2024-10/P719Token_exp.sol",
+      "sha": "cd84d7e23565bc8c7143b2fac4334721e7c3f5ec"
+    },
+    {
+      "path": "src/test/2024-10/SASHAToken_exp.sol",
+      "sha": "8320d2d072d09b84e79fe4f04f060be7fb207fba"
+    },
+    {
+      "path": "src/test/2024-10/VISTA_exp.sol",
+      "sha": "61d32952e3321afe842275933097408de625cfbd"
+    },
+    {
+      "path": "src/test/2024-11/Ak1111_exp.sol",
+      "sha": "c764f09b25ed34c38ca42af68d826ec7040a2e9c"
+    },
+    {
+      "path": "src/test/2024-11/ChiSale_exp.sol",
+      "sha": "a9942a6731d3747be613a7d0483b2d5f0c238907"
+    },
+    {
+      "path": "src/test/2024-11/CoW_exp.sol",
+      "sha": "4843ce6b1baaf3b150fafa079e667bf3ef9fe5c8"
+    },
+    {
+      "path": "src/test/2024-11/DelatPrimePriceData.txt",
+      "sha": "b100038f8e95711b281b3e2009ced8a8ac894b2a"
+    },
+    {
+      "path": "src/test/2024-11/DeltaPrime_exp.sol",
+      "sha": "8a26e4c273df296098cdfeaaeb262bf766fd8728"
+    },
+    {
+      "path": "src/test/2024-11/MFT_exp.sol",
+      "sha": "986308c7a80518080497df94db09ff23adfadb74"
+    },
+    {
+      "path": "src/test/2024-11/MainnetSettler_exp.sol",
+      "sha": "4dc91aedcfa3a2664a795f050d0686b64368cd20"
+    },
+    {
+      "path": "src/test/2024-11/Matez_exp.sol",
+      "sha": "3f50a36594e688ea469f050607070f0a0dee488f"
+    },
+    {
+      "path": "src/test/2024-11/NFTG_exp.sol",
+      "sha": "466dbe60b386d1158a6e0a61692b54a5021c8190"
+    },
+    {
+      "path": "src/test/2024-11/PolterFinance_exploit.sol",
+      "sha": "08d688afec17604408ab2568d99637c8a2b8c1db"
+    },
+    {
+      "path": "src/test/2024-11/RPP_exp.sol",
+      "sha": "46b75cc71ad7cb4797932c6a9ee754be868daffb"
+    },
+    {
+      "path": "src/test/2024-11/VRug_exp.sol",
+      "sha": "2fe943f77f56fcdb148de2b74516b34791827764"
+    },
+    {
+      "path": "src/test/2024-11/X319_exp.sol",
+      "sha": "4cc528b00364fa0f376d2126d40e4e31bc5e662f"
+    },
+    {
+      "path": "src/test/2024-11/proxy_b7e1_exp.sol",
+      "sha": "4100b90fe3fbed832d004d7b04f91e8a851a7386"
+    },
+    {
+      "path": "src/test/2024-11/vETH_exp.sol",
+      "sha": "4e9f0683088715bdfbf1266ab5d2b04d6e30247e"
+    },
+    {
+      "path": "src/test/2024-12/BTC24H_exp.sol",
+      "sha": "bda0de042a376a24ac83a10c6b0716b22c8bbdbe"
+    },
+    {
+      "path": "src/test/2024-12/Bizness_exp.sol",
+      "sha": "3013d456b7b23d088ad7277a545811314a6cffb9"
+    },
+    {
+      "path": "src/test/2024-12/CloberDEX_exp.sol",
+      "sha": "e55574a6794f09768ca4fdd65a33c7df9356deb7"
+    },
+    {
+      "path": "src/test/2024-12/JHY_exp.sol",
+      "sha": "d7bc06f5f63fd336cc36af3889a220f8164d39ef"
+    },
+    {
+      "path": "src/test/2024-12/LABUBU_exp.sol",
+      "sha": "80db38e598686e02987d368cd393b6d10139355e"
+    },
+    {
+      "path": "src/test/2024-12/Moonhacker_exp.sol",
+      "sha": "562560389bbe3c254d2375fd96317da2725f2f80"
+    },
+    {
+      "path": "src/test/2024-12/Pledge_exp.sol",
+      "sha": "fb3a4dcc54053a8772619d95f2cbf38ce76ca400"
+    },
+    {
+      "path": "src/test/2024-12/SlurpyCoin_exp.sol",
+      "sha": "ea6fc85c49044f0f5add839a365fda1e3486d710"
+    },
+    {
+      "path": "src/test/2025-01/98Token_exp.sol",
+      "sha": "d97c4f0aca8aaaf7228dda35d0f5d71c080562a3"
+    },
+    {
+      "path": "src/test/2025-01/AIXBTForcedSwap_exp.sol",
+      "sha": "91f2115c1585888ec7f43407941a366edd3c6e9e"
+    },
+    {
+      "path": "src/test/2025-01/Ast_exp.sol",
+      "sha": "e079b891febd96cb99d63c2c8f6f80b84fa932bb"
+    },
+    {
+      "path": "src/test/2025-01/HORS_exp.sol",
+      "sha": "fb7184657f9bae1727e99e898ade98a8368954b9"
+    },
+    {
+      "path": "src/test/2025-01/IPC_exp.sol",
+      "sha": "2fea21599f820e9bd10ad57b97737042d9a05b0e"
+    },
+    {
+      "path": "src/test/2025-01/IdolsNFT_exp.sol",
+      "sha": "7273b0652c272199c8c940aa427b389904a599ae"
+    },
+    {
+      "path": "src/test/2025-01/JPulsepot_exp.sol",
+      "sha": "2a6f2da373a2ff550ee453c4fc5183e1c02c54ae"
+    },
+    {
+      "path": "src/test/2025-01/LAURAToken_exp.sol",
+      "sha": "4c609e75817935fd6d4ec37eaca61a3b563500db"
+    },
+    {
+      "path": "src/test/2025-01/LPMine_exp.sol",
+      "sha": "162b0d201373bf2f12bcd266d40b1b557b524ec7"
+    },
+    {
+      "path": "src/test/2025-01/MCAI_exp.sol",
+      "sha": "1853c67f9f7555d8852a07eb22f540914a44e016"
+    },
+    {
+      "path": "src/test/2025-01/Mosca2_exp.sol",
+      "sha": "019b4ca33ff643baebd8760634eeb0d30e7d2e4d"
+    },
+    {
+      "path": "src/test/2025-01/Mosca_exp.sol",
+      "sha": "e9e4429cfefd24d4b0d98c2391e32186b0c40ab3"
+    },
+    {
+      "path": "src/test/2025-01/ODOS_exp.sol",
+      "sha": "ee250bd25a200c72275d39cdeeccaa9ab3069e9d"
+    },
+    {
+      "path": "src/test/2025-01/Paribus_exp.sol",
+      "sha": "6399f92db61cfe31cd9ee2e9ab5934d0c0a34c69"
+    },
+    {
+      "path": "src/test/2025-01/RoulettePotV2_exp.sol",
+      "sha": "fa51f52555bb3183bc7f2b6d609810fb6ebd4f64"
+    },
+    {
+      "path": "src/test/2025-01/Unilend_exp.sol",
+      "sha": "6c7bfcbf49b6870349f1fafffcb3206f0d9b7203"
+    },
+    {
+      "path": "src/test/2025-01/sorraStaking.sol",
+      "sha": "6831749e863c0fbfd24ef018cf37985967e95c90"
+    },
+    {
+      "path": "src/test/2025-02/Bybit_exp.sol",
+      "sha": "03e2d0ffcf344154813d74860276e90ff00758c7"
+    },
+    {
+      "path": "src/test/2025-02/FourMeme_exp.sol",
+      "sha": "d97c52df71ed8ec6b590e0f43295b429b85723db"
+    },
+    {
+      "path": "src/test/2025-02/GMT7_exp.sol",
+      "sha": "3dadd87932ee7b40cbfdd108a05a65ea917da464"
+    },
+    {
+      "path": "src/test/2025-02/GoldReserve_exp.sol",
+      "sha": "978cb27de71e364dcb7ffe1b4752d30c65ea2c53"
+    },
+    {
+      "path": "src/test/2025-02/HegicOptions_exp.sol",
+      "sha": "211669170c73fc08caee5ee241bb6785fc1b5223"
+    },
+    {
+      "path": "src/test/2025-02/HenloKart_exp.sol",
+      "sha": "782514276c022a1d7a2f1a8b4a1abe21b9fb7646"
+    },
+    {
+      "path": "src/test/2025-02/INVISTECH_exp.sol",
+      "sha": "32fdc8d7413a640cad7b448faae2b458156900f8"
+    },
+    {
+      "path": "src/test/2025-02/LimitOrderProtocol_exp.sol",
+      "sha": "c4847b95da66ff21f776aea9317ffb65bd6339a3"
+    },
+    {
+      "path": "src/test/2025-02/PeapodsFinance_exp.sol",
+      "sha": "e53fa6c7c298b9f46926c9bccf42aea42550cec6"
+    },
+    {
+      "path": "src/test/2025-02/Scorch_exp.sol",
+      "sha": "803dae2433d2cf59e0e1dfa4b73b172f18e1aa83"
+    },
+    {
+      "path": "src/test/2025-02/StepHeroNFTs_exp.sol",
+      "sha": "452923a5b9e75eb6a946914c79a29d9a9835081e"
+    },
+    {
+      "path": "src/test/2025-02/Venus_ZKSync_exp.sol",
+      "sha": "b6bef3c6ac8dd3ee73e55c574ba5e127e32def6b"
+    },
+    {
+      "path": "src/test/2025-02/unverified_35bc_exp.sol",
+      "sha": "a0d64d82522717f3b20946bb98c67e9043c0955a"
+    },
+    {
+      "path": "src/test/2025-02/unverified_d4f1_exp.sol",
+      "sha": "4de982095923250576d440b7b2eb4a46794f5d3f"
+    },
+    {
+      "path": "src/test/2025-03/Alkimiya_io_exp.sol",
+      "sha": "25ed5d751b20d7d1c8643d6c18e12f1100217d51"
+    },
+    {
+      "path": "src/test/2025-03/BBXToken_exp.sol",
+      "sha": "998128f07c8e090042a836d2f9b2a5afbe9e7908"
+    },
+    {
+      "path": "src/test/2025-03/DCFToken_exp.sol",
+      "sha": "88af9d10f6698f4a6f8a673933a71976c39dcb1d"
+    },
+    {
+      "path": "src/test/2025-03/DUCKVADER_exp.sol",
+      "sha": "55775c63428ab5aa15facf5341585f900e4303bd"
+    },
+    {
+      "path": "src/test/2025-03/H2O_exp.sol",
+      "sha": "29258e54ecf404dbea682ea1a5907f2ab0874dd5"
+    },
+    {
+      "path": "src/test/2025-03/LeverageSIR_exp.sol",
+      "sha": "ba6463bf1f6278d53842e219bb25fdafb9c8dd00"
+    },
+    {
+      "path": "src/test/2025-03/OneInchFusionV1SettlementHack.sol_exp.sol",
+      "sha": "2176abde27c762643a0e9bb2827c790ca8d6fab5"
+    },
+    {
+      "path": "src/test/2025-03/PTM_exp.sol",
+      "sha": "9edd6303887e19bbf2a304013b3c672f92c2511a"
+    },
+    {
+      "path": "src/test/2025-03/Pump_exp.sol",
+      "sha": "b756be1c95ac57fe9064c8662fbfb26d39a8422e"
+    },
+    {
+      "path": "src/test/2025-03/RnsPay_exp.sol",
+      "sha": "28fdde0652a8c4cb377ee0734775e274ee5dc3e3"
+    },
+    {
+      "path": "src/test/2025-03/SBRToken_exp.sol",
+      "sha": "780e6b47b202b361166a086c56df90e73019d920"
+    },
+    {
+      "path": "src/test/2025-03/StackMarket_exp.sol",
+      "sha": "ca449c9475456669d57c64f80f814cb07add514e"
+    },
+    {
+      "path": "src/test/2025-03/UNI_exp.sol",
+      "sha": "2d9917a8734ea38965ebb3155f64174c1145f0af"
+    },
+    {
+      "path": "src/test/2025-03/YziAIToken_exp.sol",
+      "sha": "b51f021252680ad7ed437f2b096e8db5280819c4"
+    },
+    {
+      "path": "src/test/2025-03/ZeroExSettler_exp.sol",
+      "sha": "cbf73928417220b158f68cfd74502dce3fe1915e"
+    },
+    {
+      "path": "src/test/2025-03/unverified_3f27_exp.sol",
+      "sha": "26df37513422ade33850b02baff1566fb57fb943"
+    },
+    {
+      "path": "src/test/2025-03/unverified_de7c_exp.sol",
+      "sha": "47463c15d73267f25084042aa824bf94bd96bb64"
+    },
+    {
+      "path": "src/test/2025-03/wKeyDAO_exp.sol",
+      "sha": "5290992e99606015e5cdaa91be2ce3ffc861424b"
+    },
+    {
+      "path": "src/test/2025-04/AIRWA_exp.sol",
+      "sha": "525e38f20ad56bca92b84fc0942a0263dc3ea60e"
+    },
+    {
+      "path": "src/test/2025-04/AmpKashi_exp.sol",
+      "sha": "0619431bcafef11d1f3876f07add821c4beff6da"
+    },
+    {
+      "path": "src/test/2025-04/AventaRewardClaim_exp.sol",
+      "sha": "b380ec15727acad5c7ef802ac5f9f76f09385bf5"
+    },
+    {
+      "path": "src/test/2025-04/BTNFT_exp.sol",
+      "sha": "47e80ada4533e18f1e6fc63c5d7b409e36202022"
+    },
+    {
+      "path": "src/test/2025-04/ImpermaxV3_exp.sol",
+      "sha": "6662b72ec92ad2a3d70f44a6111d5ea0c9322e71"
+    },
+    {
+      "path": "src/test/2025-04/Laundromat_exp.sol",
+      "sha": "a165416916847cd4e3eefb239fe0504e7a7f0d66"
+    },
+    {
+      "path": "src/test/2025-04/Lifeprotocol_exp.sol",
+      "sha": "77080e9f3f40e1685a686550dec4f900610645f0"
+    },
+    {
+      "path": "src/test/2025-04/Roar_exp.sol",
+      "sha": "1ac8bbfada37eb295c16368394f1ca00f0a045cd"
+    },
+    {
+      "path": "src/test/2025-04/Unverified_6077_exp.sol",
+      "sha": "0cee831543a96d2b25a2334910bf0c2730438133"
+    },
+    {
+      "path": "src/test/2025-04/YBToken_exp.sol",
+      "sha": "ed78445616fa54d8b7b168bb12f97f82df22c811"
+    },
+    {
+      "path": "src/test/2025-04/bitdog_exp.sol",
+      "sha": "0b04e5519e5d7de61a70374394289b2561238054"
+    },
+    {
+      "path": "src/test/2025-04/flylong_exp.sol",
+      "sha": "b181258aba3240ccd4eade8b7f5c3f4d3bce6afc"
+    },
+    {
+      "path": "src/test/2025-04/multitransferswap_exp.sol",
+      "sha": "d5c85845ee01e595934c3dc5dd8f2dc3ac194e21"
+    },
+    {
+      "path": "src/test/2025-04/tcdp_exp.sol",
+      "sha": "bd98f332265b53bacc950ba725e54b8b3ef11b81"
+    },
+    {
+      "path": "src/test/2025-05/BetaPresale_exp.sol",
+      "sha": "73d4bbb405107a5fb2b64f8f6dc0dc6f629a120b"
+    },
+    {
+      "path": "src/test/2025-05/Corkprotocol_exp.sol",
+      "sha": "496ba1dbce999052a7b4c08104e5af43542c2990"
+    },
+    {
+      "path": "src/test/2025-05/DogeAlliance_exp.sol",
+      "sha": "449dc890255c9ebc83e09f7721b4b4921dc84b67"
+    },
+    {
+      "path": "src/test/2025-05/Dumbo_exp.sol",
+      "sha": "bacbb0d2f32495464c094e9d31d9ca07e334673f"
+    },
+    {
+      "path": "src/test/2025-05/IRYSAI_exp.sol",
+      "sha": "1d9816cadf5d208a8cc5257516a9b5dd366b5a8a"
+    },
+    {
+      "path": "src/test/2025-05/KRCToken_pair_exp.sol",
+      "sha": "e6cb36170a80e2cb0798b363bfce0ec9e38cf01d"
+    },
+    {
+      "path": "src/test/2025-05/MBUToken_exp.sol",
+      "sha": "c5c100dd9db64517a508b2a14227f45d5e33ca0d"
+    },
+    {
+      "path": "src/test/2025-05/Nalakuvara_LotteryTicket50_exp.sol",
+      "sha": "92c8ea11ab57f3df4e943386b6ebeb570710a42f"
+    },
+    {
+      "path": "src/test/2025-05/RICE_exp.sol",
+      "sha": "01829a37e3aee25d82741064018f2841a67a2c20"
+    },
+    {
+      "path": "src/test/2025-05/Unwarp_exp.sol",
+      "sha": "f19aae37f2065583960fa494b1b9127bc083e7d5"
+    },
+    {
+      "path": "src/test/2025-05/UsualMoney_exp.sol",
+      "sha": "ff57f6074a3f22277e3bd6168a23b13270edfa8a"
+    },
+    {
+      "path": "src/test/2025-05/YDTtoken_exp.sol",
+      "sha": "45b1f5d1cb46e1cd89733ed61bfcb9bdc7df334b"
+    },
+    {
+      "path": "src/test/2025-05/bitallx_exp.sol",
+      "sha": "74918948bf47cce16ac8d780cd3161335295a5d1"
+    },
+    {
+      "path": "src/test/2025-05/crosswise_exp.sol",
+      "sha": "512eca103b8e450d9df5ae370a3f2caaa3b8c851"
+    },
+    {
+      "path": "src/test/2025-05/unverified_0000_exp.sol",
+      "sha": "6d7b8add1afb816a2eed03d3f735f1acedd21452"
+    },
+    {
+      "path": "src/test/2025-05/unverified_91a1_exp.sol",
+      "sha": "1e5cd4bb827f991f92ba7adfc9bbc521a4e02488"
+    },
+    {
+      "path": "src/test/2025-06/AAVEBoost_exp.sol",
+      "sha": "f25fcdcef15b341724cb620109e5c54af62f7e8b"
+    },
+    {
+      "path": "src/test/2025-06/BankrollNetwork_exp.sol",
+      "sha": "f7f9df81191ad0233b93ae6d43acbfd5854ad114"
+    },
+    {
+      "path": "src/test/2025-06/BankrollStackPlus_exp.sol",
+      "sha": "b75741360cdb7b4ab3d3c0d987dfb36ecb2aae0f"
+    },
+    {
+      "path": "src/test/2025-06/BankrollStack_exp.sol",
+      "sha": "42f9d3a9e10db1d736e88a06bbd5f59905f32795"
+    },
+    {
+      "path": "src/test/2025-06/BasePricePool_exp.sol",
+      "sha": "8daafd872891aa12f13d35ed910061e77f78f924"
+    },
+    {
+      "path": "src/test/2025-06/BitCrown_exp.sol",
+      "sha": "84e1bd2a1374478192aa68aa6dde844b793a54b6"
+    },
+    {
+      "path": "src/test/2025-06/FixedTokenBSwap_exp.sol",
+      "sha": "209853fde3679f7d78f3acd117f7090edaebfb80"
+    },
+    {
+      "path": "src/test/2025-06/Gangsterfinance_exp.sol",
+      "sha": "037e8568e8751ba40311a6e44e61be8be2935728"
+    },
+    {
+      "path": "src/test/2025-06/GradientMakerPool_exp.sol",
+      "sha": "4c7ae60b37ae05e420cb22db14cd3aa15e3e2168"
+    },
+    {
+      "path": "src/test/2025-06/HoldSafe_exp.sol",
+      "sha": "cfc2e62d0cbe7ed1d2b36216050dfff0fcb8cb32"
+    },
+    {
+      "path": "src/test/2025-06/InitcodeFactoryFees_exp.sol",
+      "sha": "e9e815918242dc1b75c6ac0e5d2fa604946dfc9c"
+    },
+    {
+      "path": "src/test/2025-06/MetaPool_exp.sol",
+      "sha": "6d080372f2cfeb1cfa909fefc777beada41aab81"
+    },
+    {
+      "path": "src/test/2025-06/ParaSwapDAIApproval_exp.sol",
+      "sha": "d8bb0bbf790bab53154baf8bde37fbe3851373ab"
+    },
+    {
+      "path": "src/test/2025-06/PegaBall_exp.sol",
+      "sha": "46acd4d1887e94f5e768d04fa34d0671f70893ae"
+    },
+    {
+      "path": "src/test/2025-06/ResupplyFi_exp.sol",
+      "sha": "7b2b866835fa9e9b0de91601c0b1c166c122f945"
+    },
+    {
+      "path": "src/test/2025-06/SiloFinance_exp.sol",
+      "sha": "55520474d81b8152d1b33b70510a87d9d74bb614"
+    },
+    {
+      "path": "src/test/2025-06/SinstakeZombie_exp.sol",
+      "sha": "defa1d1153f1948f8d2d7fa2d862ce26e59448c6"
+    },
+    {
+      "path": "src/test/2025-06/Stead_exp.sol",
+      "sha": "2f19f4d07ec02b1f29efa0986e38896e181ef51b"
+    },
+    {
+      "path": "src/test/2025-06/TSAggregatorGeneric_exp.sol",
+      "sha": "c31cf838a7d93e626c2710547957c3abb8d54d2c"
+    },
+    {
+      "path": "src/test/2025-06/TokenFactory_exp.sol",
+      "sha": "a9818b5fbcd032382ce104eb8be2240d08deba68"
+    },
+    {
+      "path": "src/test/2025-06/TokenVault_exp.sol",
+      "sha": "803173522bcc931f784d2bac46273b27a99541fe"
+    },
+    {
+      "path": "src/test/2025-06/WaleCoin_exp.sol",
+      "sha": "1518e987e5381a0a4790203073246deae2c9c6c2"
+    },
+    {
+      "path": "src/test/2025-06/unverified_8490_exp.sol",
+      "sha": "07e64650cfff4a920e46c3bdf3a73076fb8a821b"
+    },
+    {
+      "path": "src/test/2025-06/unverified_b5cb_exp.sol",
+      "sha": "a7df9880b38b8e099f14fca2d26a0c25898da3bd"
+    },
+    {
+      "path": "src/test/2025-07/ActivePoolScrvUsdUrgentRedemption_exp.sol",
+      "sha": "b05cace6f8f6fa4fb414c5b74a7dc6630a0a9c5e"
+    },
+    {
+      "path": "src/test/2025-07/ActivePoolUrgentRedemption_exp.sol",
+      "sha": "d05023946bf53c70f3029a24f47b8bcdaf868d31"
+    },
+    {
+      "path": "src/test/2025-07/AnyswapWETHPermit_exp.sol",
+      "sha": "6f5d3e3bd12bc4eff889c65fac6ea67706ca3a4e"
+    },
+    {
+      "path": "src/test/2025-07/AvaxBIFKNPair_exp.sol",
+      "sha": "87854a76b429059db72cda27de55069057d1a112"
+    },
+    {
+      "path": "src/test/2025-07/BoJLeverageMarket_exp.sol",
+      "sha": "698ea3fc644c5f383b9a2db2a0a6e2c8fa266b05"
+    },
+    {
+      "path": "src/test/2025-07/EmptySetReserve_exp.sol",
+      "sha": "3cad0d3b175c315e2fb15bd5754815e08af39b24"
+    },
+    {
+      "path": "src/test/2025-07/FPC_exp.sol",
+      "sha": "4cf0ff3aaa61c6218271d926906f56c7d3987aa9"
+    },
+    {
+      "path": "src/test/2025-07/MulticallWithETH_exp.sol",
+      "sha": "da3e3e0ffaf62cd14cdb16b59de88f5784f3213c"
+    },
+    {
+      "path": "src/test/2025-07/RANTToken_exp.sol",
+      "sha": "7614f41aeb094eacbfaa2960202e223ad4be1e5d"
+    },
+    {
+      "path": "src/test/2025-07/SWAPPStaking_exp.sol",
+      "sha": "290a0a87c336122cefaf6ac731e9a385ae084133"
+    },
+    {
+      "path": "src/test/2025-07/Stepp2p_exp.sol",
+      "sha": "e0e8ee068f5838309ba21c7918de08019e0640d2"
+    },
+    {
+      "path": "src/test/2025-07/StrategyLlamaLendConvex_exp.sol",
+      "sha": "c2b0be454bf0857eee37e0c8738413405ebb0140"
+    },
+    {
+      "path": "src/test/2025-07/SuperRare_exp.sol",
+      "sha": "c43bf837f413a927e6e508b3f3a3c778dceccb6e"
+    },
+    {
+      "path": "src/test/2025-07/UPENGBurnSync_exp.sol",
+      "sha": "a97214ddac1af64b11406edb6b0b8cde11f140fc"
+    },
+    {
+      "path": "src/test/2025-07/Unverified670471_exp.sol",
+      "sha": "6af7dc46fac6381833e34ddc769b4b98a374f995"
+    },
+    {
+      "path": "src/test/2025-07/Unverified6883_exp.sol",
+      "sha": "22b1953bfd4c14c1f2fb6ad25b519baf955c3758"
+    },
+    {
+      "path": "src/test/2025-07/VDS_exp.sol",
+      "sha": "1ba4a824557cc29777cb2f49c545463d08b44eae"
+    },
+    {
+      "path": "src/test/2025-07/WETC_Token_exp.sol",
+      "sha": "41ebc0746fc6506ffc5660b677fd7de21d9638f9"
+    },
+    {
+      "path": "src/test/2025-07/WhereIsMyDragonTreasure_exp.sol",
+      "sha": "71643b9c34a099cb6df2f43d93807bc79814e7fd"
+    },
+    {
+      "path": "src/test/2025-07/gmx_exp.sol",
+      "sha": "891f0b9ed89b79942e12a78ad32da4d345405ad2"
+    },
+    {
+      "path": "src/test/2025-07/unverified_54cd_exp.sol",
+      "sha": "7e62901f6ea07cdd011f40987fc4ac952a7640c5"
+    },
+    {
+      "path": "src/test/2025-07/unverified_8fd3_exp.sol",
+      "sha": "e86a18889570c5432c5b31c1c22c0bec0166cd0b"
+    },
+    {
+      "path": "src/test/2025-08/0x8d2e_exp.sol",
+      "sha": "27cfa7ad2349cefaa83c3ae16bea47fca46f3336"
+    },
+    {
+      "path": "src/test/2025-08/0xf340_exp.sol",
+      "sha": "6382fda766f40e1a9a7cd81be6acf2f502de0d61"
+    },
+    {
+      "path": "src/test/2025-08/ABCCApp_exp.sol",
+      "sha": "5afc08d3fa484bdf62ad1fd850c8bd33a52b81d8"
+    },
+    {
+      "path": "src/test/2025-08/ArbitrumBaseSwapper_exp.sol",
+      "sha": "c0967891b3f4b9246f26cc55c63c7a49ddc1b859"
+    },
+    {
+      "path": "src/test/2025-08/AutoPooledTradingBot_exp.sol",
+      "sha": "dad9e16c905bae9b705d6471e3c8f3ed82c99081"
+    },
+    {
+      "path": "src/test/2025-08/BaseBebopSettlement_exp.sol",
+      "sha": "e508ea767837fd9d2948a57d97fa8b632f6fac70"
+    },
+    {
+      "path": "src/test/2025-08/Bebop_dex_exp.sol",
+      "sha": "e509047a5255ee99eb70fafbbe84e76d1d12ac59"
+    },
+    {
+      "path": "src/test/2025-08/BeefyZapRouter_exp.sol",
+      "sha": "bd08d744e1e466c4b72cb1adc0542581b869934b"
+    },
+    {
+      "path": "src/test/2025-08/BscInitcodeToken_exp.sol",
+      "sha": "e7567545d84aaec6c166aeb6fdf6034782f67aed"
+    },
+    {
+      "path": "src/test/2025-08/EquilibriaEPendle_exp.sol",
+      "sha": "cc02e90ccd290a8d719fa46b12c3060805036ba4"
+    },
+    {
+      "path": "src/test/2025-08/EverValueCoin_exp.sol",
+      "sha": "f76f5dcb3da03e41b80328b2aceb8559198263df"
+    },
+    {
+      "path": "src/test/2025-08/Grizzifi_exp.sol",
+      "sha": "489aa83b5904348e6ae6feb6fb4beef03c3cd7df"
+    },
+    {
+      "path": "src/test/2025-08/Hexotic_exp.sol",
+      "sha": "0e0e5a9112bd5dffe2f626da9cfbb1fd696ef05f"
+    },
+    {
+      "path": "src/test/2025-08/MulticallWithXera_exp.sol",
+      "sha": "ae0f21b47e875f0db855a312172d6126a0da29b3"
+    },
+    {
+      "path": "src/test/2025-08/MyCoinMaster_exp.sol",
+      "sha": "4a71143b268806e8bf7a5a67f7e0830601d71335"
+    },
+    {
+      "path": "src/test/2025-08/PDZ_exp.sol",
+      "sha": "61bf71d0c7f7194854df18e3a2111141686a453b"
+    },
+    {
+      "path": "src/test/2025-08/PendleReflector_exp.sol",
+      "sha": "8563f6c5acaa7a38be49d1f7683a40fc0c6fd909"
+    },
+    {
+      "path": "src/test/2025-08/PresaleV5_exp.sol",
+      "sha": "5bcd937477a9f33968f10b65beeee04f3f6ba8e7"
+    },
+    {
+      "path": "src/test/2025-08/SizeCredit_exp.sol",
+      "sha": "3f9a7591aee2a4c73cb721dbf95fed88ab48cdf0"
+    },
+    {
+      "path": "src/test/2025-08/SizeFlashLoanLooping_exp.sol",
+      "sha": "8a6b9d6150c451ad017cab225483341c808647ec"
+    },
+    {
+      "path": "src/test/2025-08/WXC_Token_exp.sol",
+      "sha": "07abd3ee39179b339fd4baa38ec40c39b9d10c0d"
+    },
+    {
+      "path": "src/test/2025-08/YuliAI_exp.sol",
+      "sha": "60398aca0ff66b00dbf73ed69d839613b19b5a10"
+    },
+    {
+      "path": "src/test/2025-08/coinbase_exp.sol",
+      "sha": "d337f123fb89d38445719822c0a353c753ef435c"
+    },
+    {
+      "path": "src/test/2025-08/d3xai_exp.sol",
+      "sha": "32022d05067026aaaafb4512cd44d357d0a7005f"
+    },
+    {
+      "path": "src/test/2025-08/unverified_6f7a_exp.sol",
+      "sha": "4d6718de706d30b176318647f295078386a2461b"
+    },
+    {
+      "path": "src/test/2025-08/unverified_d132_exp.sol",
+      "sha": "5c990d245d099ebdaa69ca4aae4cf094bf3dcacd"
+    },
+    {
+      "path": "src/test/2025-09/Kame_exp.sol",
+      "sha": "bd2aadf85e06f62429a134c1a5d1b113dde38bf7"
+    },
+    {
+      "path": "src/test/2025-09/NGP_exp.sol",
+      "sha": "ea894f5d97764c6cbddd91fc5fcb9f2f34515e3c"
+    },
+    {
+      "path": "src/test/2025-10/MIMSpell3_exp.sol",
+      "sha": "93d7a671831b1e590db123b240187480c65e6989"
+    },
+    {
+      "path": "src/test/2025-10/SharwaFinance_exp.sol",
+      "sha": "2613911a8e66a0cc5641ce5226e8934730ed5693"
+    },
+    {
+      "path": "src/test/2025-10/TokenHolder_exp.sol",
+      "sha": "99ed5729f826130fed3616da7f5cf9dd8d123a98"
+    },
+    {
+      "path": "src/test/2025-11/BalancerV2_exp.sol",
+      "sha": "5cf89c2c29a929d09f92f99e7491be271332766f"
+    },
+    {
+      "path": "src/test/2025-11/DRLVaultV3_exp.sol",
+      "sha": "7c97d3e253ef9591e0b2f946125b4f72204ed527"
+    },
+    {
+      "path": "src/test/2025-11/Moonwell_exp.sol",
+      "sha": "51e34c0eb9ce2119ae82f61c85f03e0bf0134698"
+    },
+    {
+      "path": "src/test/2025-12/yETH_exp.sol",
+      "sha": "d94a3956afd6477c7ddb40a810d3d2d2e734ca74"
+    },
+    {
+      "path": "src/test/2026-01/MTToken_exp.sol",
+      "sha": "5a29d464dd09083ed9699c8e01d2b8ec9a49ebe7"
+    },
+    {
+      "path": "src/test/2026-01/PRXVT_exp.sol",
+      "sha": "536f262e2fb9b2389f9a9024b7b1989c6a7498f8"
+    },
+    {
+      "path": "src/test/2026-01/SynapLogic_exp.sol",
+      "sha": "ef9ae8fe25d229faa04144edaacfd6b926f261f2"
+    },
+    {
+      "path": "src/test/2026-01/Truebit_exp.sol",
+      "sha": "049eafa5584c7f38a5fe40638d010283dbb714e9"
+    },
+    {
+      "path": "src/test/2026-01/futureswap_exp.sol",
+      "sha": "3a72cbe1e15edb09e3d2d9a347264d7b9fa1eef2"
+    },
+    {
+      "path": "src/test/2026-01/makina_exp.sol",
+      "sha": "88cf1ae44566bb72bf068288333e69dc7384050b"
+    },
+    {
+      "path": "src/test/2026-02/LAXO_Token_exp.sol",
+      "sha": "e151db9cc01a874a3713d3328f1824370e7c58e6"
+    },
+    {
+      "path": "src/test/2026-02/Moonwell_exp.sol",
+      "sha": "035b892188d53620ee04b8e7332b8be185a04fe4"
+    },
+    {
+      "path": "src/test/2026-02/XDKRecycle_exp.sol",
+      "sha": "9e9191f69dcb4c12de392fda683d5287f03f6d53"
+    },
+    {
+      "path": "src/test/2026-03/ATMBlindBox_exp.sol",
+      "sha": "f292bc626764d591de4056644a3741cf4737d326"
+    },
+    {
+      "path": "src/test/2026-03/AlkemiEarn_exp.sol",
+      "sha": "581bfada90f9630d51c5cb83be8e27152e580b52"
+    },
+    {
+      "path": "src/test/2026-03/Curve_LlamaLend_exp.sol",
+      "sha": "b929d3f3d773612a4cc707f522403bc7324a14e5"
+    },
+    {
+      "path": "src/test/2026-03/EST_exp.sol",
+      "sha": "a91a350bd626c88bc20ea47f5d54aaa89ed9f5ee"
+    },
+    {
+      "path": "src/test/2026-03/Revamp_exp.sol",
+      "sha": "8c8e5f8fa8b4d0b3a80dbfff40a448c689583f64"
+    },
+    {
+      "path": "src/test/2026-03/Univ3CollateralToken_exp.sol",
+      "sha": "2df306c7610a8cf8cd1802f2ae43cba7d0ab9c22"
+    },
+    {
+      "path": "src/test/2026-03/VTSwapHook_exp.sol",
+      "sha": "dd7d50235f33c9c5e5ad431779170606a11d6f82"
+    },
+    {
+      "path": "src/test/2026-03/Venus_THE_exp.sol",
+      "sha": "4db1cf19ecbc1794a1e32fdf92f38314789469dc"
+    },
+    {
+      "path": "src/test/2026-03/WhalebitOracleManipulation_exp.sol",
+      "sha": "8c67fc14c36dbb504ce4528beda65e11a94b997c"
+    },
+    {
+      "path": "src/test/2026-03/XocolatlLiquidator_exp.sol",
+      "sha": "64a7797a9ae775c537c0976c9706d77dc4048da3"
+    },
+    {
+      "path": "src/test/2026-03/bce_exp.sol",
+      "sha": "c83c4163e2e51807356ad52fff2b523b491ae4d0"
+    },
+    {
+      "path": "src/test/2026-03/dTRINITYdLEND_exp.sol",
+      "sha": "09cbf57fb65c2d778b271c3c031bcd12f39eb62b"
+    },
+    {
+      "path": "src/test/2026-03/unverified_1304_exp.sol",
+      "sha": "8579ae678038fdba49c8337a84de4eca6e6fc2b9"
+    },
+    {
+      "path": "src/test/2026-03/unverified_237d_exp.sol",
+      "sha": "0884fb16db2c08afdd8e549ab688e6ef37258f2c"
+    },
+    {
+      "path": "src/test/2026-04/AaveRebalancerCreditDelegation_exp.sol",
+      "sha": "63dce5d91dada8a184bb73f896a0a2eac75f0730"
+    },
+    {
+      "path": "src/test/2026-04/JUDAO_exp.sol",
+      "sha": "95bb1cb65ab54913dabc5b42d7fae23be2a3c3ef"
+    },
+    {
+      "path": "src/test/2026-04/JuiceboxREVLoans_exp.sol",
+      "sha": "db361aadeea144cd563f56ba1110e7abee20599d"
+    },
+    {
+      "path": "src/test/2026-04/KipseliPropAMM_exp.sol",
+      "sha": "e073cf440eefabe99658edf6674bf26b696f50b6"
+    },
+    {
+      "path": "src/test/2026-04/MONA_LisaVault_exp.sol",
+      "sha": "2acb8ef130fa7fe351fd53654eff2560cb5df0fb"
+    },
+    {
+      "path": "src/test/2026-04/PerpPair_exp.sol",
+      "sha": "54f95e7d351db324adab2ce9f82b0a23ea73928e"
+    },
+    {
+      "path": "src/test/2026-04/RWAVault_exp.sol",
+      "sha": "e15cc499ab5c7bc7cdcbdb784132f1d5cf8ebe76"
+    },
+    {
+      "path": "src/test/2026-04/SaturnProtocol_exp.sol",
+      "sha": "56ea2467bb8de6c7a4e75c97b04a37bec22be055"
+    },
+    {
+      "path": "src/test/2026-04/SingularityDynaVault_exp.sol",
+      "sha": "63ad57b4c24b888d2d277f2238f58e3298b530d4"
+    },
+    {
+      "path": "src/test/2026-04/SquidMulticallAllowanceDrain_exp.sol",
+      "sha": "83b71e60ce3a3805a70ba699636a103d33f1b74d"
+    },
+    {
+      "path": "src/test/2026-04/SubQuerySettings_exp.sol",
+      "sha": "9eda1565c4167b09e711175bd6cfc878581daa4c"
+    },
+    {
+      "path": "src/test/2026-04/ThetanutsVaultShareRounding_exp.sol",
+      "sha": "026eab2c0434fcc383f70bb796147e13ce94d1aa"
+    },
+    {
+      "path": "src/test/2026-04/XLootStaking_exp.sol",
+      "sha": "7ae2bc8ed933f9204458655ab8f7dc8b74e6fd27"
+    },
+    {
+      "path": "src/test/2026-04/giddyvaultv3_compound_auth_exp.sol",
+      "sha": "75008345fa4c4aa7e738a1621546c5226be16fc5"
+    },
+    {
+      "path": "src/test/2026-04/unverified_a152_exp.sol",
+      "sha": "afb6552eeda7a3befcd6a5f182b5f1dd5cb28d56"
+    },
+    {
+      "path": "src/test/2026-05/AROS_exp.sol",
+      "sha": "5b2d8705dcee75797eae21969225a3dee067ffee"
+    },
+    {
+      "path": "src/test/2026-05/AdsharesBridge_exp.sol",
+      "sha": "4e97076bca6824db7b7195a3e14cac338bcbb9da"
+    },
+    {
+      "path": "src/test/2026-05/DxSale_exp.sol",
+      "sha": "e53419943b004ca0721f09cf29630d6ff016994c"
+    },
+    {
+      "path": "src/test/2026-05/Ekubo_exp.sol",
+      "sha": "e02df2616dfba9e55cda543a42df3471529efc61"
+    },
+    {
+      "path": "src/test/2026-05/ElevateFi_exp.sol",
+      "sha": "577a7233b8da47466f5c4fe752754a4bf104ebb8"
+    },
+    {
+      "path": "src/test/2026-05/FractalProtocol_exp.sol",
+      "sha": "17d716c7f6af7d71808fd2f569edf00f9250310d"
+    },
+    {
+      "path": "src/test/2026-05/HumaCreditApprovalBypass_exp.sol",
+      "sha": "d872f4157772d8c9694cc2c24c4541876fca63bb"
+    },
+    {
+      "path": "src/test/2026-05/INKFinance_exp.sol",
+      "sha": "8eed26f16b73771306403d084cf3844a741a8445"
+    },
+    {
+      "path": "src/test/2026-05/JoeAgent_exp.sol",
+      "sha": "5bb65cb74ac2f9c80c958d1534721b0e96c5230d"
+    },
+    {
+      "path": "src/test/2026-05/LegendaryMoneyMonNft_exp.sol",
+      "sha": "2dc541ca48493f8add67581336934dd709bf5100"
+    },
+    {
+      "path": "src/test/2026-05/MAPProtocol_exp.sol",
+      "sha": "9b5bd617e3316f00de397ada44597b640184b144"
+    },
+    {
+      "path": "src/test/2026-05/MureDistribution_exp.sol",
+      "sha": "3903a0edc2099d40af3a86deaa7fd59ffd50d278"
+    },
+    {
+      "path": "src/test/2026-05/NewMarketTrading_exp.sol",
+      "sha": "265fbddf9bb4a15d829d7fc992bacb35ac14091d"
+    },
+    {
+      "path": "src/test/2026-05/Renegade_exp.sol",
+      "sha": "beed1ea054c2296c2bfd280458a4b496e4f9660d"
+    },
+    {
+      "path": "src/test/2026-05/SEAToken_exp.sol",
+      "sha": "d0e031b6a19ba41930f1903916de21e6a7dd08f3"
+    },
+    {
+      "path": "src/test/2026-05/SKP_exp.sol",
+      "sha": "098825f4a3560e5f2f02fda7fc69146e16c7c6c1"
+    },
+    {
+      "path": "src/test/2026-05/SKP_exp2.sol",
+      "sha": "07ad4e2c9cb294bb7c6d702926179b8e84d0dfe5"
+    },
+    {
+      "path": "src/test/2026-05/SQTokenStaking_exp.sol",
+      "sha": "0b9657a7ab4ab1e22675c16dcaf2af6029ac3aad"
+    },
+    {
+      "path": "src/test/2026-05/SharwaMarginTrading_exp.sol",
+      "sha": "ddfd30b52d6b1c495197e67c214b1d8c20c98097"
+    },
+    {
+      "path": "src/test/2026-05/SquidRouterModule_exp.sol",
+      "sha": "c224f4512a4e931646197f0f8a814aed4d971dd0"
+    },
+    {
+      "path": "src/test/2026-05/TesseraSwap_exp.sol",
+      "sha": "bb11a04c9d7a6ea1c5eb2ae25e8bcb6e4a35976c"
+    },
+    {
+      "path": "src/test/2026-05/TrustedVolumes_exp.sol",
+      "sha": "0d5168824cdcabeb4f72926912eb35f955f8d992"
+    },
+    {
+      "path": "src/test/2026-05/VerusBridge_exp.sol",
+      "sha": "42db2b7419dda0fb695c19696903e232fbf6e194"
+    },
+    {
+      "path": "src/test/2026-05/WUSD_exp.sol",
+      "sha": "7b70aa98aa0c06d979c5dce54dd3bbb0e791501c"
+    },
+    {
+      "path": "src/test/2026-05/YSDAO_exp.sol",
+      "sha": "9994b9b6ac09f348e40633b6d4031ce9763d32de"
+    },
+    {
+      "path": "src/test/2026-06/AIDC_exp.sol",
+      "sha": "44d00c491a15205146c0238f76da8ed5500267ab"
+    },
+    {
+      "path": "src/test/2026-06/AISOTHPresale_exp.sol",
+      "sha": "ccd2fed50d8ba74c96638b5693ea91c00c5dcd6a"
+    },
+    {
+      "path": "src/test/2026-06/ATM_LP_Burn_exp.sol",
+      "sha": "92a65bb80aa846181237a58189aa49bd3d1a8182"
+    },
+    {
+      "path": "src/test/2026-06/ATM_exp.sol",
+      "sha": "4e14b7357ec62e3abc68403aa5156303f8e94aac"
+    },
+    {
+      "path": "src/test/2026-06/AmbientCrocSwapDex_exp.sol",
+      "sha": "c0a1eca6cb27ff2cb3bee905608c3a4ea7ddd34f"
+    },
+    {
+      "path": "src/test/2026-06/AztecConnect_exp.sol",
+      "sha": "3ef8f921090500f8fb7edb7a9caddb2052ef1d6b"
+    },
+    {
+      "path": "src/test/2026-06/AztecEscapeHatch_exp.sol",
+      "sha": "6993e3d5f73f2361b97e51e9c889c30774d23c83"
+    },
+    {
+      "path": "src/test/2026-06/AztecEscapeHatch_exp2.sol",
+      "sha": "75a88044828be64ffb4141391b025deb99111d21"
+    },
+    {
+      "path": "src/test/2026-06/BOSS_exp.sol",
+      "sha": "196feebe3e8f17f3be8b0ba9ae61d981fec17496"
+    },
+    {
+      "path": "src/test/2026-06/BYToken_exp.sol",
+      "sha": "9c8b6da7787b358e531e376cbf2aa35f17dad8d0"
+    },
+    {
+      "path": "src/test/2026-06/CookFinanceIssuance_exp.sol",
+      "sha": "1d5719e96e4278f4528c430582758b7fff308f0b"
+    },
+    {
+      "path": "src/test/2026-06/DIP_exp.sol",
+      "sha": "a56fc721c39858d60027c3b317344b27f5759b66"
+    },
+    {
+      "path": "src/test/2026-06/DLMC_exp.sol",
+      "sha": "813683e683c6693e35f007222b7489d58f00c2aa"
+    },
+    {
+      "path": "src/test/2026-06/DTXT_exp.sol",
+      "sha": "89ab18a7f0931e385cb3cfbc7c65ea2026b0a8ea"
+    },
+    {
+      "path": "src/test/2026-06/JB_exp.sol",
+      "sha": "abdbb92744fb4058a4e565fdcb7ae115fb4c82b2"
+    },
+    {
+      "path": "src/test/2026-06/LBP_exp.sol",
+      "sha": "2887cddd2bff95d64f171bd161a5d7cf91f17bc3"
+    },
+    {
+      "path": "src/test/2026-06/LixirPermitDrain_exp.sol",
+      "sha": "46e17873d87b35fb3531767caf0b0d08f7a4ebdf"
+    },
+    {
+      "path": "src/test/2026-06/NovaBox_exp.sol",
+      "sha": "8d229e22b2bf93fe1529993116fb7df3d59d48b2"
+    },
+    {
+      "path": "src/test/2026-06/OLPC_exp.sol",
+      "sha": "1d70010f404721090a509c2129852760f0d3ecdd"
+    },
+    {
+      "path": "src/test/2026-06/OceanBPoolSideStaking_exp.sol",
+      "sha": "1116365da0be97f741abef51af73375f1c45c01a"
+    },
+    {
+      "path": "src/test/2026-06/RoyalRoyalties_exp.sol",
+      "sha": "124bc2b8e44d969c29a92dfaa6588caac834c5f6"
+    },
+    {
+      "path": "src/test/2026-06/TOPBPool_exp.sol",
+      "sha": "1c562821ca0f1e1adc637085032d909281129621"
+    },
+    {
+      "path": "src/test/2026-06/ThetanutsFi_exp.sol",
+      "sha": "77b0ec4fd4467b5a90cca5dfba0cdbbafb03367b"
+    },
+    {
+      "path": "src/test/2026-06/Thetanuts_exp.sol",
+      "sha": "5bdd1f35b62e827711b5966e6e48fca16e3b6c33"
+    },
+    {
+      "path": "src/test/2026-06/Vault4626_exp.sol",
+      "sha": "fac408b5ac21a4dbca7c1469bd4e552f6147d2d2"
+    },
+    {
+      "path": "src/test/2026-06/WHALE_exp.sol",
+      "sha": "28d0dfd42a31ba302a44ecbc71b5089b0f69be62"
+    },
+    {
+      "path": "src/test/2026-06/aztec_escape_hatch_proofs.txt",
+      "sha": "1ac7a348e0ea3570ac2e914b14e546a3e9243322"
+    },
+    {
+      "path": "src/test/2026-06/aztecconnect_calldata.txt",
+      "sha": "506ff4aaedf5eb2ca043ed10bc72efb4f2a8e2c5"
+    },
+    {
+      "path": "src/test/2026-07/LULA_exp.sol",
+      "sha": "f4d32578406b557666a051011d68d2703f99f0f1"
+    },
+    {
+      "path": "src/test/2026-07/SummerFi_exp.sol",
+      "sha": "ad7bea1aa8a1212fe6c6183d8d110d7af41bc3ef"
+    },
+    {
+      "path": "src/test/2026-07/edel-xstock_exp.sol",
+      "sha": "17f1c1d317ddd64b6c0aebdfc9b35f2274ac909e"
+    },
+    {
+      "path": "src/test/2026-08/AIC_exp.sol",
+      "sha": "dd0307685a3e1a6648276f806e53df96154cf484"
+    },
+    {
+      "path": "src/test/2026-08/AjnaFinance_exp.sol",
+      "sha": "d78692d97b43ef41f685a49631c76646e6a55d9f"
+    },
+    {
+      "path": "src/test/2026-08/AllbridgeCCTP_exp.sol",
+      "sha": "62178cf2c6491598e69c739891bfad2a6ed913cd"
+    },
+    {
+      "path": "src/test/2026-08/ArrakisGUNI_exp.sol",
+      "sha": "75bc67e1ec99ecca98d53665fb2240c53d094aaa"
+    },
+    {
+      "path": "src/test/2026-08/BalancerV1BPool_exp.sol",
+      "sha": "97f1c6661cd9b5c7edd41274643de561239ae7c7"
+    },
+    {
+      "path": "src/test/2026-08/CashCowCoin_exp.sol",
+      "sha": "536d6963af704ad673716eb44e3fd1418f2fafea"
+    },
+    {
+      "path": "src/test/2026-08/EnjinCryptoItems_exp.sol",
+      "sha": "67eb4762543a999c45f18014682136dd234bb964"
+    },
+    {
+      "path": "src/test/2026-08/FHToken_exp.sol",
+      "sha": "c430c6d6d90aaaff51c73e3cccd39287423e5f54"
+    },
+    {
+      "path": "src/test/2026-08/FloatProtocol_exp.sol",
+      "sha": "580cff16ebae459f0f711aae85e4248182b18b58"
+    },
+    {
+      "path": "src/test/2026-08/ReflexerGEB_exp.sol",
+      "sha": "5e77e459cca3f79a4b997601c7e683b5c8b94423"
+    },
+    {
+      "path": "src/test/2026-08/SandboxOFT_exp.sol",
+      "sha": "c5d3df8b3bd250e8041e7b2bb672c97a469eb71f"
+    },
+    {
+      "path": "src/test/2026-08/StrongBlock_exp.sol",
+      "sha": "e867a02eeaa63b5d3ff6d79d7aa93e9bcf1cfbe2"
+    },
+    {
+      "path": "src/test/2026-08/TermFinance_exp.sol",
+      "sha": "f99a841f6f8a7a746eb9e40dda899079cb3eb6d1"
+    },
+    {
+      "path": "src/test/2026-08/USM_exp.sol",
+      "sha": "1651dc3c1d134d994b694d1a518e0f75ea79f057"
+    },
+    {
+      "path": "src/test/2026-08/UnistreetLaunchpad_exp.sol",
+      "sha": "bae56e5a8f48b12b5a3b2dc2db8833d37276d1d2"
+    },
+    {
+      "path": "src/test/2026-09/BeatXswap_exp.sol",
+      "sha": "ce4fb3c4ad4f7450c37c4bb47be1e8489d4f0d02"
+    },
+    {
+      "path": "src/test/2026-09/BonfireSwap_exp.sol",
+      "sha": "6cfd05c12cd880cca4749ab00c14b3996bb001a7"
+    },
+    {
+      "path": "src/test/2026-09/CozyFinance_exp.sol",
+      "sha": "1c369c81d7ddce3ea1312760163a7beadd31a8b9"
+    },
+    {
+      "path": "src/test/2026-09/DAOstack_exp.sol",
+      "sha": "9a086e6016b1a5b8c093c8794259fc20f01410f5"
+    },
+    {
+      "path": "src/test/2026-09/DHC_exp.sol",
+      "sha": "d3f06cd5e6fd1b36d2a54742ccea70b2cee50eb2"
+    },
+    {
+      "path": "src/test/2026-09/DoinGud_exp.sol",
+      "sha": "53f60252f2f4f8d133fa411b8a326b1c5254bb13"
+    },
+    {
+      "path": "src/test/2026-09/EnsoFinance_exp.sol",
+      "sha": "4cf358cd48061249f8a6163b7f71f68b1c51250e"
+    },
+    {
+      "path": "src/test/2026-09/EtherFiAtomicQueue_exp.sol",
+      "sha": "4bdd7dc09912bc7ee256921043f1cc5e723a92e7"
+    },
+    {
+      "path": "src/test/2026-09/Flamincome_exp.sol",
+      "sha": "c1f97b061cb842a4dc7f2146346f035a4965404c"
+    },
+    {
+      "path": "src/test/2026-09/GDC_exp.sol",
+      "sha": "b24a7ffad2934e86cae9ec0b7c77659df27aef20"
+    },
+    {
+      "path": "src/test/2026-09/GaslessReservoirEnabler_exp.sol",
+      "sha": "a130120436d5ce9387dd5bb038b9ed1e3a94db1b"
+    },
+    {
+      "path": "src/test/2026-09/InternetToken_exp.sol",
+      "sha": "a1b940d6ed9e56343c95c03949ae061778ca98c1"
+    },
+    {
+      "path": "src/test/2026-09/LPBonus_exp.sol",
+      "sha": "10d22da0236a063d0db2a0d2093335ab9d384f81"
+    },
+    {
+      "path": "src/test/2026-09/Likwid_exp.sol",
+      "sha": "66bed701c1ab40a9fb97fb76f8b3c5955ed6e600"
+    },
+    {
+      "path": "src/test/2026-09/MUS_exp.sol",
+      "sha": "796f682c98b4461a4187b02475145c5fcdccb468"
+    },
+    {
+      "path": "src/test/2026-09/Nimiq_exp.sol",
+      "sha": "d04af255df8b64203d4317851ca69ecd862f9f60"
+    },
+    {
+      "path": "src/test/2026-09/NotionalFinance_exp.sol",
+      "sha": "4b5b4335f55bafed937ff39888f620a0156fc93e"
+    },
+    {
+      "path": "src/test/2026-09/OMNI404_exp.sol",
+      "sha": "c1e13dc0fa11014d63edd03fb8d10020c4701b1d"
+    },
+    {
+      "path": "src/test/2026-09/ORB_exp.sol",
+      "sha": "b2108aff622a5611182fc716f7cdbcac6eac4d5e"
+    },
+    {
+      "path": "src/test/2026-09/OrderFactory_exp.sol",
+      "sha": "8ee0763a9925bcf6305bc9e4058cd52c980e7f58"
+    },
+    {
+      "path": "src/test/2026-09/PancakeV3SwapHelper_exp.sol",
+      "sha": "8bf927f9713794c2ed85302c8aa79129dd13a7f9"
+    },
+    {
+      "path": "src/test/2026-09/PositionManager_exp.sol",
+      "sha": "cc3a77bfb8d2ee74aab30bf2b4a882992dc4f1cf"
+    },
+    {
+      "path": "src/test/2026-09/PrimeFinance_exp.sol",
+      "sha": "c46f1822ddf69cc2843dccc8f70d56366897b272"
+    },
+    {
+      "path": "src/test/2026-09/Reddio_exp.sol",
+      "sha": "1d95f811ac2da4d8298de0b9f8bf9cb7dfeeb0f1"
+    },
+    {
+      "path": "src/test/2026-09/RouterDrain_exp.sol",
+      "sha": "ced1c9b8cb8e5fa8c4fc875c1cfb8ae5c985d455"
+    },
+    {
+      "path": "src/test/2026-09/RsETHSafeModule_exp.sol",
+      "sha": "18c48c2b3e21a77c91e8688f9c58fd5ff96a15c5"
+    },
+    {
+      "path": "src/test/2026-09/SKYDAO_exp.sol",
+      "sha": "a2fd5705066c5d3bc4d60c8deb492912c1aa4845"
+    },
+    {
+      "path": "src/test/2026-09/SecuredFi_exp.sol",
+      "sha": "f0d08ec05e42db18813726f54c20e1913690bd31"
+    },
+    {
+      "path": "src/test/2026-09/SpiralHookV2_exp.sol",
+      "sha": "f744a1315232674afcba2118870d1a80dcd0e446"
+    },
+    {
+      "path": "src/test/2026-09/Startale_exp.sol",
+      "sha": "ccd54cd4db105cab3fc15f0b279c4ee58e30f07d"
+    },
+    {
+      "path": "src/test/2026-09/TheRedVillage_exp.sol",
+      "sha": "81f24311f54623cb4d0032acbec0ba0cade0ee27"
+    },
+    {
+      "path": "src/test/2026-09/UnifiProtocol_exp.sol",
+      "sha": "206aeb20fc24b54f3b8d1d4af83d26e02b5e1926"
+    },
+    {
+      "path": "src/test/2026-09/YamFinance_exp.sol",
+      "sha": "2390e4f1027de4cdf5530b365b228bab26a333de"
+    },
+    {
+      "path": "src/test/2026-09/ZentraFinance_exp.sol",
+      "sha": "aeb3f58a9746e5c6dd45c6e8c6d0bbb672764baf"
+    },
+    {
+      "path": "src/test/2026-10/AlpsCon_exp.sol",
+      "sha": "fccd83c36a92584cb9951aa4b8915314ec9c015f"
+    },
+    {
+      "path": "src/test/2026-10/Argent_exp.sol",
+      "sha": "9636e1ff601004a4cce0703584484679838b28b6"
+    },
+    {
+      "path": "src/test/2026-10/BiFi_exp.sol",
+      "sha": "da10ca689bbc71ea56f11b1113e88bfe2fda2768"
+    },
+    {
+      "path": "src/test/2026-10/BitBay_exp.sol",
+      "sha": "808932e5aa91e0b0ac68edffc2db88674ce0ce95"
+    },
+    {
+      "path": "src/test/2026-10/CrowdRingCircle_exp.sol",
+      "sha": "20d73b261e5c91a115c9d657bb137cf01f460d20"
+    },
+    {
+      "path": "src/test/2026-10/EtherVista_exp.sol",
+      "sha": "56a532c70b1e7e8a1fad926616d51a3a8b7b8d62"
+    },
+    {
+      "path": "src/test/2026-10/FenceTranchePool_exp.sol",
+      "sha": "2d5f4093c2e30e811dd586a4b950316c6bed3131"
+    },
+    {
+      "path": "src/test/2026-10/FlashLoopAdapter_exp.sol",
+      "sha": "00cb00510c52fb4a1e48361903376ee7bfc27947"
+    },
+    {
+      "path": "src/test/2026-10/GoldPesa_exp.sol",
+      "sha": "94001c122da2827cfbf9268a92a28bf15952a954"
+    },
+    {
+      "path": "src/test/2026-10/KolanHook_exp.sol",
+      "sha": "413e3c6f72e6d81bc97c991048a0fa09d48828f0"
+    },
+    {
+      "path": "src/test/2026-10/MALT_exp.sol",
+      "sha": "7d19768bc2883c2fa7fea07ad8c593927ad3861f"
+    },
+    {
+      "path": "src/test/2026-10/MOKE_exp.sol",
+      "sha": "ea7fb3f7fb512f5d8eeeb669888f64b9a91d4d9d"
+    },
+    {
+      "path": "src/test/2026-10/MakerDAOFlipKeeper_exp.sol",
+      "sha": "5be9555d8ad18f75d2935d6778c63357a196efa7"
+    },
+    {
+      "path": "src/test/2026-10/PerpetualProtocol_exp.sol",
+      "sha": "53c25aa795b2d07f0a1e6d116c5b5b9c45820e04"
+    },
+    {
+      "path": "src/test/2026-10/SafeApprovalSquat_exp.sol",
+      "sha": "740374acb2e425243cf088cfd24a2572ed7e0fa8"
+    },
+    {
+      "path": "src/test/2026-10/SetProtocolETHMACOAPY_exp.sol",
+      "sha": "0192be917f29386e8b0a7d049e85a6cfbe164c0c"
+    },
+    {
+      "path": "src/test/2026-10/SetProtocol_exp.sol",
+      "sha": "895040aa799e2d64f7ade4a9dd14475e7e724aa2"
+    },
+    {
+      "path": "src/test/2026-10/SliceFundsModule_exp.sol",
+      "sha": "fa4d681e105d938ccbaaa2641fc7ae9a7611e263"
+    },
+    {
+      "path": "src/test/2026-10/TIPMine_exp.sol",
+      "sha": "8e88f1d29d420d06accfe07a14a52af020ffda6b"
+    },
+    {
+      "path": "src/test/2026-10/UNCXSmartTokenVesting_exp.sol",
+      "sha": "03d1b16913d89a29585cd8a1842196852c570f17"
+    },
+    {
+      "path": "src/test/2026-10/X100Senate_exp.sol",
+      "sha": "b3a80c79a5b8039d203c2580eacd85ee38072345"
+    },
+    {
+      "path": "src/test/2026-10/X7Finance_exp.sol",
+      "sha": "4a54ec9a35a213880d0acfee4b5176e4029a6667"
+    },
+    {
+      "path": "src/test/2026-10/Yapeswap_exp.sol",
+      "sha": "48423f155898d69e14dd7a4e66e273c0d01f4f8f"
+    },
+    {
+      "path": "src/test/2026-10/ZkLinkNovaBridge_exp.sol",
+      "sha": "bda285331d8b2126f1b488a295622cebfa840b06"
+    },
+    {
+      "path": "src/test/2026-11/Aramid_exp.sol",
+      "sha": "bdec6981383e4212229c8ae59f6701f6e23b80db"
+    },
+    {
+      "path": "src/test/2026-11/BiswapPoolV3_exp.sol",
+      "sha": "ed468767634a045a385e7c3a775afa9470041bad"
+    },
+    {
+      "path": "src/test/2026-11/ChainGames_exp.sol",
+      "sha": "47e9e711fc7e43909b6fb1e2e0ceba925cdc7a8b"
+    },
+    {
+      "path": "src/test/2026-11/EOS_exp.sol",
+      "sha": "516271ccbf2850071e9a6bd5f6f4ba030713f6cf"
+    },
+    {
+      "path": "src/test/2026-11/GDC_exp.sol",
+      "sha": "e2a061d84f58a0bb8c02feb400d05972753c76e7"
+    },
+    {
+      "path": "src/test/2026-11/MOREDeFi_exp.sol",
+      "sha": "e5d46253dc61d3168684ff5d905775587d52bf9d"
+    },
+    {
+      "path": "src/test/2026-11/Premia_exp.sol",
+      "sha": "2fe9928d114f8297f16bcb37bc7cc14c099a1418"
+    },
+    {
+      "path": "src/test/2026-11/SVT_exp.sol",
+      "sha": "096cbc985ce3df98e1228c939e2e185339e79c4e"
+    },
+    {
+      "path": "src/test/2026-11/TENDRIL_exp.sol",
+      "sha": "a10808df5a129238e9754b9f3b37e4bc79b95a1c"
+    },
+    {
+      "path": "src/test/2026-11/Unifund_exp.sol",
+      "sha": "25a02f28178e7ef064525a76446730881ac915d4"
+    },
+    {
+      "path": "src/test/2026-11/sBOLD_exp.sol",
+      "sha": "add5e661219d08668021271dd6afb0aeac1a09f4"
+    },
+    {
+      "path": "src/test/2026-12/PeakDeFi_exp.sol",
+      "sha": "f430221243e6a006a5604011cae48e080aba86b5"
+    },
+    {
+      "path": "src/test/StableMath.sol",
+      "sha": "78b6d9b8d6c4cc097df2a6f4dcddcfa3f6004757"
+    },
+    {
+      "path": "src/test/basetest.sol",
+      "sha": "3e52bd8025cb122dd7e70cbfd7498ad951c77b96"
+    },
+    {
+      "path": "src/test/interface.sol",
+      "sha": "9120f4017fc9a5684f3d864fe0fad2ecf9d87185"
+    },
+    {
+      "path": "src/test/tokenhelper.sol",
+      "sha": "743f98a4697b48d7a09fb3f937f9d512233d6f2d"
+    },
+    {
+      "path": "test.py",
+      "sha": "484456aa16343b25da44a4adfc4260ca40a363b2"
+    }
+  ]
+}

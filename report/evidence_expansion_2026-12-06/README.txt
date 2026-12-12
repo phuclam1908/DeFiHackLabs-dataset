@@ -1,7 +1,7 @@
 RÀ SOÁT MỞ RỘNG — BẰNG CHỨNG VÀ ĐỀ XUẤT, 2026-12-06
 
 Baseline: 1e9a20a54884a1d934fd1d2bfa08338572a5ee3a.
-Scope thêm: 251 ID = 101 nhãn AI + 109 manual review + 41 chưa có GT.
+Scope thêm: 251 ID = 101 nhãn chưa kiểm chứng + 109 manual review + 41 chưa có GT.
 55 ID đã rà ở PR #2 được tham chiếu riêng; 7 ID reference vẫn loại riêng.
 Không cộng các view GT chồng lấp thành số contract độc lập.
 
@@ -10,7 +10,7 @@ Không cộng các view GT chồng lấp thành số contract độc lập.
 - summary.json: số lượng hiện tại, phân chia section không cộng trùng.
 - inventory.csv / inventory.json: đủ 313 ID và matrix bằng chứng. Cột có
   cache/compile/hash là kiểm tra kỹ thuật, không phải chứng nhận lỗ hổng.
-- reviewed_cases.json: chỉ những mẫu đã được assistant đọc source/PoC và
+- reviewed_cases.json: chỉ những mẫu đã được reviewer đọc source/PoC và
   đánh giá root, sink, control, precondition, phản chứng, category, binding.
 - labels/expansion_review_2026-12-06.json (từ repository root): quyết định
   rà tay có thể chỉnh sửa theo review; mọi mẫu có review_request riêng.

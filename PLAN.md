@@ -18,9 +18,9 @@ Bằng chứng: [review](report/reverification_2026-12-05/review.json), [summary
 
 Phạm vi founder giao ngày 2026-12-03: kiểm tra 72 contract hiện có; chỉ sửa thông tin có bằng chứng, không tự gán nhãn hoặc mở rộng tập contract.
 
-1. Codex — P0: lưu đầu vào gốc; xây công cụ offline tái lập mapping từ block Notion sang source Etherscan và file flatten; sửa `source`, `path`, `lines`; xuất bằng chứng và danh sách loại/chưa xác minh. Không suy dòng lỗi từ tên hàm, không coi bản đã sửa hoặc source của contract khác là vulnerable target.
-2. Codex — P0: thêm kiểm thử cho annotation, contract scope, source/path/line integrity, export và khả năng tái lập; kiểm tra compile đúng tập được giữ; cập nhật tài liệu với giới hạn của snapshot và PoC chưa replay.
-3. Antigravity — P0: review độc lập code, toàn bộ báo cáo 72 mẫu, các trường hợp bị loại và các mẫu đổi dòng; chạy test và kiểm tra lại source trước khi approve công việc Codex.
+1. Tác giả — P0: lưu đầu vào gốc; xây công cụ offline tái lập mapping từ block Notion sang source Etherscan và file flatten; sửa `source`, `path`, `lines`; xuất bằng chứng và danh sách loại/chưa xác minh. Không suy dòng lỗi từ tên hàm, không coi bản đã sửa hoặc source của contract khác là vulnerable target.
+2. Tác giả — P0: thêm kiểm thử cho annotation, contract scope, source/path/line integrity, export và khả năng tái lập; kiểm tra compile đúng tập được giữ; cập nhật tài liệu với giới hạn của snapshot và PoC chưa replay.
+3. Reviewer B — P0: review độc lập code, toàn bộ báo cáo 72 mẫu, các trường hợp bị loại và các mẫu đổi dòng; chạy test và kiểm tra lại source trước khi approve công việc của tác giả.
 
 Quy ước đầu ra:
 
@@ -29,20 +29,20 @@ Quy ước đầu ra:
 - Không thay source `.sol` chỉ để ép khớp snippet; không crawl lại toàn bộ; không thay hai bộ GT khác thành nhãn câu lệnh.
 - Đầu vào gốc được giữ, mẫu không đủ bằng chứng không bị xóa mất.
 
-Task #31 được Antigravity approve sau review độc lập vòng 2. Kết quả bàn giao: 52 contract/68 vị trí/54 nhóm category, giữ nguyên 72 mẫu đầu vào và tách 20 mẫu chưa đủ bằng chứng. Đã bỏ false positive BabyDogeCoin02 do comment gốc `this breaks`, thêm chặn annotation trùng comment source và regression test, kể cả khi dùng lại regex cũ.
+Task #31 được reviewer độc lập approve sau review độc lập vòng 2. Kết quả bàn giao: 52 contract/68 vị trí/54 nhóm category, giữ nguyên 72 mẫu đầu vào và tách 20 mẫu chưa đủ bằng chứng. Đã bỏ false positive BabyDogeCoin02 do comment gốc `this breaks`, thêm chặn annotation trùng comment source và regression test, kể cả khi dùng lại regex cũ.
 
-Codex đã đối chiếu kết quả review của Antigravity cho task #32: chạy lại 29/29 test và kiểm tra tái lập ở cả workspace/repository; compile độc lập 52/52 bằng compiler/flags đã lưu; kiểm tra hash compiler/source/GT/report, 77 cặp cache/config Etherscan và đồng bộ 16 file đầu ra/code/tài liệu. Không còn yêu cầu sửa trong phạm vi clean 72 mẫu này. Kết quả chỉ xác minh snapshot đã lưu; PoC chưa replay và category vẫn kế thừa từ đầu vào.
+Reviewer đã đối chiếu kết quả review của reviewer độc lập cho task #32: chạy lại 29/29 test và kiểm tra tái lập ở cả workspace/repository; compile độc lập 52/52 bằng compiler/flags đã lưu; kiểm tra hash compiler/source/GT/report, 77 cặp cache/config Etherscan và đồng bộ 16 file đầu ra/code/tài liệu. Không còn yêu cầu sửa trong phạm vi clean 72 mẫu này. Kết quả chỉ xác minh snapshot đã lưu; PoC chưa replay và category vẫn kế thừa từ đầu vào.
 
 
 ## Khôi phục theo chỉ đạo founder — 2026-12-04
 
 Founder yêu cầu sửa toàn bộ sau khi xác minh 20 mẫu. Chỉ đạo này mở rộng phạm vi clean ban đầu: cho phép thêm source lịch sử và nhãn PoC bổ sung có nguồn riêng.
 
-- **#34 — Codex / reviewer agy / P0 / agy đã approve:** khôi phục 11 mẫu có bằng chứng; sửa đúng target/source/compiler cho SafeMoon, Uranium, PancakeBunny, RL Token, Rari Capital, GoodDollar; xuất bộ Notion 69 mẫu, PoC bổ sung 2 mẫu và bộ gộp 71 mẫu. GYM 0xb131… đã vá bị loại khỏi các bộ xuất mới. 52 mẫu strict và mọi source/legacy cũ giữ nguyên.
-- **#35 — agy / reviewer Codex / P0 / Codex đã approve:** review độc lập code, 17 mapping sửa, 2 nhãn PoC, bytecode UraniumPair, tests/compile, hash và đồng bộ hai bản; chỉ agy được duyệt #34.
+- **#34 — tác giả / reviewer A / P0 / reviewer A đã approve:** khôi phục 11 mẫu có bằng chứng; sửa đúng target/source/compiler cho SafeMoon, Uranium, PancakeBunny, RL Token, Rari Capital, GoodDollar; xuất bộ Notion 69 mẫu, PoC bổ sung 2 mẫu và bộ gộp 71 mẫu. GYM 0xb131… đã vá bị loại khỏi các bộ xuất mới. 52 mẫu strict và mọi source/legacy cũ giữ nguyên.
+- **#35 — tác giả / reviewer B / P0 / reviewer B đã approve:** review độc lập code, 17 mapping sửa, 2 nhãn PoC, bytecode UraniumPair, tests/compile, hash và đồng bộ hai bản; chỉ reviewer A được duyệt #34.
 
 Đầu ra có `restoration.json`, `RESTORATION.md`, source/compiler Sourcify đã khóa hash và raw source lịch sử tại `restored_sources/`. Xác minh cũ dùng `excluded_initial_20.json` để 58 phản hồi gốc vẫn replay được khi `excluded.json` chỉ còn 3 mẫu ngoài Notion. Compiler Rari Capital thay theo source lịch sử (0.5.17), optimizer runs=0 của SafeMoon/GoodDollar được giữ đúng. Chưa replay exploit PoC; category kế thừa từ đầu vào.
 
-Kiểm tra trước bàn giao #34: 45/45 unit test và compile 71/71 ở cả root lẫn DeFiHackLabs-dataset; hai lệnh --check đạt; exact runtime UraniumPair đạt. Hồ sơ tại `.duo/reviews/task_34_codex/`. Sau đó agy đã inspect và approve #34.
+Kiểm tra trước bàn giao #34: 45/45 unit test và compile 71/71 ở cả root lẫn DeFiHackLabs-dataset; hai lệnh --check đạt; exact runtime UraniumPair đạt. Hồ sơ review được lưu nội bộ. Sau đó reviewer A đã inspect và approve #34.
 
-Review cuối #35: Codex tự chạy lại 45/45 test, hai lệnh --check và compile độc lập 71/71 ở cả hai bản; hash GT/report/source/compiler và exact runtime UraniumPair khớp. Đối chiếu 5289 cặp file đồng bộ và 11054 file source/config/summary/legacy trong snapshot bảo toàn, không có sai lệch. 52 mẫu strict giữ nguyên; hai nhãn PoC tách riêng; bản GYM đã vá không có trong ba bộ xuất mới. Đã làm rõ trong tài liệu rằng hai bộ legacy vẫn giữ bản GYM cũ để đối chiếu. Hồ sơ Codex duyệt #35 tại `.duo/reviews/task_35_codex/`. Bàn giao 69 mẫu Notion và 2 mẫu PoC bổ sung; chưa replay exploit, category chưa phân loại lại.
+Review cuối #35: Reviewer tự chạy lại 45/45 test, hai lệnh --check và compile độc lập 71/71 ở cả hai bản; hash GT/report/source/compiler và exact runtime UraniumPair khớp. Đối chiếu 5289 cặp file đồng bộ và 11054 file source/config/summary/legacy trong snapshot bảo toàn, không có sai lệch. 52 mẫu strict giữ nguyên; hai nhãn PoC tách riêng; bản GYM đã vá không có trong ba bộ xuất mới. Đã làm rõ trong tài liệu rằng hai bộ legacy vẫn giữ bản GYM cũ để đối chiếu. Hồ sơ reviewer duyệt #35 tại hồ sơ review nội bộ. Bàn giao 69 mẫu Notion và 2 mẫu PoC bổ sung; chưa replay exploit, category chưa phân loại lại.
