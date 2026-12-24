@@ -1,0 +1,3388 @@
+{
+  "schema_version": "expansion-audit-v1",
+  "generated_at_utc": "2026-12-05T21:20:00Z",
+  "bundle": "03_missing_evidence_manual_review",
+  "policy": "static-proposal-v1 (body-only 1-based executable lines; human_approved=false; separate from 01_verified/final.json)",
+  "total_contracts": 109,
+  "verdict_counts": {
+    "hold_taxonomy": 24,
+    "duplicate_incident": 6,
+    "supported_reclassified": 13,
+    "reject_wrong_target": 8,
+    "reject_proxy_stub": 2,
+    "supported": 44,
+    "reject_patched_source": 3,
+    "reject_offchain_key_compromise": 2,
+    "hold_binding": 1,
+    "supported_duplicate_source": 2,
+    "hold_scope": 4
+  },
+  "unique_supported_total": 57,
+  "unique_supported_prior_compile_passed": 41,
+  "unique_supported_missing_compiler": 16,
+  "supported_by_category_all": {
+    "access_control": 34,
+    "reentrancy": 14,
+    "bad_randomness": 4,
+    "arithmetic": 5
+  },
+  "supported_by_category_compile_passed": {
+    "access_control": 24,
+    "reentrancy": 11,
+    "bad_randomness": 3,
+    "arithmetic": 3
+  },
+  "line_validation_errors": 0,
+  "records": [
+    {
+      "index": 1,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "CITRedeem.sol",
+      "path": "contracts/reentrancy/arb/0x34b666992fcce34669940ab6b017fe11e5750799/CITRedeem.sol",
+      "chain": "arb",
+      "address": "0x34b666992fcce34669940ab6b017fe11e5750799",
+      "source_sha256": "d82b89099d0e10c3f1171f6e2d76376334f925461c39f7359087c347dc7e260b",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.20",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            715
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "verdict": "hold_taxonomy",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "CITRedeem has nonReentrant; exploit is Camelot spot-price manipulation (L737), not reentrancy.",
+      "audit_status": "hold_taxonomy",
+      "contract_name": "CITRedeem.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 2,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "Vault.sol",
+      "path": "contracts/arithmetic/arb/0x489ee077994b6658eafa855c308275ead8097c4a/Vault.sol",
+      "chain": "arb",
+      "address": "0x489ee077994b6658eafa855c308275ead8097c4a",
+      "source_sha256": "ade526e1e37bfa852858f30be6acc0bf6dfca78433b50347cf26f190eae52fdc",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.6.12",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1281
+          ],
+          "category": "arithmetic"
+        },
+        {
+          "lines": [
+            1281
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "verdict": "duplicate_incident",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "GMX Vault.sol secondary contract of cross-contract GMX incident (already audited via Bundle 02 #1 OrderBook).",
+      "audit_status": "duplicate_incident",
+      "contract_name": "Vault.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 3,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "MixedSwapRouter.sol",
+      "path": "contracts/unchecked_low_level_calls/arb/0x58637aaac44e2a2f190d9e1976e236d86d691542/MixedSwapRouter.sol",
+      "chain": "arb",
+      "address": "0x58637aaac44e2a2f190d9e1976e236d86d691542",
+      "source_sha256": "d7696ac3ef161962b8677cb9862b2af238cb0817629e3d67c276afa7f32f09a0",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.12",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            2474,
+            2620
+          ],
+          "category": "unchecked_low_level_calls"
+        }
+      ],
+      "verdict": "supported_reclassified",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        2487,
+        2500
+      ],
+      "reason": "MixedSwapRouter swap callback trusts caller-supplied data.pool (L2487) and pulls arbitrary data.payer allowance via pay() (L2500); not unchecked_low_level_calls. Verified direct contract (14939B) on Arb @216881054.",
+      "audit_status": "supported_reclassified",
+      "contract_name": "MixedSwapRouter.sol",
+      "proposed_line_snippets": {
+        "2487": "require(msg.sender == data.pool, \"Invalid caller\");",
+        "2500": "pay(tokenIn, data.payer, msg.sender, amountToPay);"
+      }
+    },
+    {
+      "index": 4,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "vat.sol",
+      "path": "contracts/unchecked_low_level_calls/arb/0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b/vat.sol",
+      "chain": "arb",
+      "address": "0x598c6c1cd9459f882530fc9d7da438cb74c6cb3b",
+      "source_sha256": "a24384ea6d136a02419ea859be40072987f0ca21e986821743704cb7a6909cdc",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.19",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1038
+          ],
+          "category": "unchecked_low_level_calls"
+        }
+      ],
+      "verdict": "supported_reclassified",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        1038
+      ],
+      "reason": "Rico vat.sol flash() executes arbitrary code.call(data) (L1038) and bubbles revert on failure (L1039); not unchecked_low_level_calls. Verified direct contract (10111B) on Arb @202973712.",
+      "audit_status": "supported_reclassified",
+      "contract_name": "vat.sol",
+      "proposed_line_snippets": {
+        "1038": "(ok, result) = code.call(data);"
+      }
+    },
+    {
+      "index": 5,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "SmartLoanDiamondBeacon.sol",
+      "path": "contracts/reentrancy/arb/0x62cf82fb0484af382714cd09296260edc1dc0c6c/SmartLoanDiamondBeacon.sol",
+      "chain": "arb",
+      "address": "0x62cf82fb0484af382714cd09296260edc1dc0c6c",
+      "source_sha256": "acf51eee24aeb6ac2610225cdf63fb2fb2e8942e7531c649ebe9614f62909a3b",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.17",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            657
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "verdict": "reject_wrong_target",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "Delta Prime SmartLoanDiamondBeacon.sol is proxy/beacon utility (Bytes32ToAddressMap.set), not the vulnerable facet.",
+      "audit_status": "reject_wrong_target",
+      "contract_name": "SmartLoanDiamondBeacon.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 6,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "PositionManager.sol",
+      "path": "contracts/arithmetic/arb/0x75e42e6f01baf1d6022bea862a28774a9f8a4a0c/PositionManager.sol",
+      "chain": "arb",
+      "address": "0x75e42e6f01baf1d6022bea862a28774a9f8a4a0c",
+      "source_sha256": "10c404bfa53a89aaf628c035acb885bd0e030b49b8802a1800e125f78a36e77e",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.6.12",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1309
+          ],
+          "category": "arithmetic"
+        },
+        {
+          "lines": [
+            1309
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "verdict": "duplicate_incident",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "GMX PositionManager.sol secondary contract of cross-contract GMX incident (see Bundle 02 #1 OrderBook).",
+      "audit_status": "duplicate_incident",
+      "contract_name": "PositionManager.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 7,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "TransparentUpgradeableProxy.sol",
+      "path": "contracts/arithmetic/arb/0xd74f5255d557944cf7dd0e45ff521520002d5748/TransparentUpgradeableProxy.sol",
+      "chain": "arb",
+      "address": "0xd74f5255d557944cf7dd0e45ff521520002d5748",
+      "source_sha256": "5b3b17ca2322d2485b4ad86b500a2cfc8bb43fec6934b5001cac0ed3a4049268",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.6.12",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            440
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "verdict": "reject_proxy_stub",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "Sperax USDs TransparentUpgradeableProxy.sol is only the OZ proxy stub, not the vulnerable USDs implementation.",
+      "audit_status": "reject_proxy_stub",
+      "contract_name": "TransparentUpgradeableProxy.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 8,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "MasterPlatypusV4.sol",
+      "path": "contracts/arithmetic/avax/0xc007f27b757a782c833c568f5851ae1dfe0e6ec7/MasterPlatypusV4.sol",
+      "chain": "avax",
+      "address": "0xc007f27b757a782c833c568f5851ae1dfe0e6ec7",
+      "source_sha256": "02f3e98a2610b4ee7cbc6572fa9a37cbc6e7718c2a4845b7f0acc37c02333131",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.15",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            2097
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "verdict": "hold_taxonomy",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "MasterPlatypusV4 emergencyWithdraw checks isSolvent (L2097) before zeroing user.amount (L2113); state-update-order/solvency logic flaw, not DASP-3 arithmetic.",
+      "audit_status": "hold_taxonomy",
+      "contract_name": "MasterPlatypusV4.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 9,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "CEther.sol",
+      "path": "contracts/reentrancy/base/0x23811c17bac40500decd5fb92d4feb972ae1e607/CEther.sol",
+      "chain": "base",
+      "address": "0x23811c17bac40500decd5fb92d4feb972ae1e607",
+      "source_sha256": "962f33a48aca1d3b8f10f094e9a1d48679bd1468bfc07f0ff5a1b3fdc8dd75d1",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.19",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            3413,
+            3450
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "reentrancy",
+      "proposed_lines": [
+        3455,
+        3458
+      ],
+      "reason": "SumerMoney CEther repayBorrowBehalf refunds excess ETH via msg.sender.call (L3455) before repayBorrowBehalfInternal (L3458), allowing reentrancy at inflated exchangeRate. Verified direct contract (23319B) on Base @13076768.",
+      "audit_status": "supported",
+      "contract_name": "CEther.sol",
+      "proposed_line_snippets": {
+        "3455": "(bool success, ) = msg.sender.call{value: received - borrows}('');",
+        "3458": "(uint256 err, ) = repayBorrowBehalfInternal(borrower, borrows);"
+      }
+    },
+    {
+      "index": 10,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "Staking.sol",
+      "path": "contracts/access_control/base/0x7a68b10eb116a8b71a9b6f77b32b47eb591b6ded/Staking.sol",
+      "chain": "base",
+      "address": "0x7a68b10eb116a8b71a9b6f77b32b47eb591b6ded",
+      "source_sha256": "257124c0c66d9d538b9fef14a5f903234d5a5755bd8e6522654e13a559956364",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.15",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1834,
+            1893
+          ],
+          "category": "access_control"
+        }
+      ],
+      "verdict": "reject_wrong_target",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "SubQuery Staking.sol has proper onlyStakingManager/RewardsDistributor guards; actual bug is in Settings.sol (#13) setBatchAddress.",
+      "audit_status": "reject_wrong_target",
+      "contract_name": "Staking.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 11,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "LeetSwapV2Pair.sol",
+      "path": "contracts/access_control/base/0x94dac4a3ce998143aa119c05460731da80ad90cf/LeetSwapV2Pair.sol",
+      "chain": "base",
+      "address": "0x94dac4a3ce998143aa119c05460731da80ad90cf",
+      "source_sha256": "55f8aec199244087c5b2bc6964a64f73a384ee9759b55b2df989ac8e799f61b3",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.17",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            547,
+            605
+          ],
+          "category": "access_control"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        614
+      ],
+      "reason": "LeetSwapV2Pair _transferFeesSupportingTaxTokens is public instead of internal, allowing anyone to drain pair tokens to fees (L614) and sync. Drop bogus AI line 547 (view tokens()).",
+      "audit_status": "supported",
+      "contract_name": "LeetSwapV2Pair.sol",
+      "proposed_line_snippets": {
+        "614": "_safeTransfer(token, fees, amount);"
+      }
+    },
+    {
+      "index": 12,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "LimitOrderProtocol.sol",
+      "path": "contracts/access_control/base/0xce8d7cd4ddb3fd50baae0cc59dbfd786a7f0e44e/LimitOrderProtocol.sol",
+      "chain": "base",
+      "address": "0xce8d7cd4ddb3fd50baae0cc59dbfd786a7f0e44e",
+      "source_sha256": "3d15cd60c26b74a69fbdf340e949ed99fbc1f23977e242137e812c1f69f73bbe",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.10",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            3666
+          ],
+          "category": "access_control"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        3667
+      ],
+      "reason": "LimitOrderProtocol transferTokens() is external with no access control, allowing anyone to invoke safeTransferFrom (L3667) on victims' allowances. Verified Base EIP-1967 proxy 0xb548.. -> 0xce8d.. @26231299.",
+      "audit_status": "supported",
+      "contract_name": "LimitOrderProtocol.sol",
+      "proposed_line_snippets": {
+        "3667": "IERC20Upgradeable(token).safeTransferFrom(from, to, amount);"
+      }
+    },
+    {
+      "index": 13,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "Settings.sol",
+      "path": "contracts/access_control/base/0xf282737992da4217bf5f8b6ae621181e84d7d3b9/Settings.sol",
+      "chain": "base",
+      "address": "0xf282737992da4217bf5f8b6ae621181e84d7d3b9",
+      "source_sha256": "81bc0efd9f27f0a6ae3f1b256c5ac2bbb1992859327fcb7e0f7048231e2dd3dc",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.15",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            614
+          ],
+          "category": "access_control"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        617
+      ],
+      "reason": "SubQuery Settings.sol setBatchAddress() lacks onlyOwner, letting attacker overwrite StakingManager and RewardsDistributor (L617). Verified Base EIP-1967 proxy 0x1d1e.. -> 0xf282.. @44590468.",
+      "audit_status": "supported",
+      "contract_name": "Settings.sol",
+      "proposed_line_snippets": {
+        "617": "contractAddresses[_sq[i]] = _address[i];"
+      }
+    },
+    {
+      "index": 14,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "CErc20PluginRewardsDelegate.sol",
+      "path": "contracts/reentrancy/bsc/0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7/CErc20PluginRewardsDelegate.sol",
+      "chain": "bsc",
+      "address": "0x13a2eb858aa1ace895a2a89ac6afd48bd6b1f8d7",
+      "source_sha256": "38d5498ce8c795f2f962face41c5835dd10a0eb48dd8b6c6bd8a8158fa5467c0",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.10",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            2551
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "verdict": "reject_patched_source",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "MidasCapital CErc20PluginRewardsDelegate (0x13a2eb85) is a post-hack patched implementation containing the < 1000 dust check (L2564) and mislabeled reentrancy (same patched impl as Bundle 02 #44).",
+      "audit_status": "reject_patched_source",
+      "contract_name": "CErc20PluginRewardsDelegate.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 15,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "BonfireSwap.sol",
+      "path": "contracts/access_control/bsc/0x17e801e17cefc6334059189c178d4783830e03d3/BonfireSwap.sol",
+      "chain": "bsc",
+      "address": "0x17e801e17cefc6334059189c178d4783830e03d3",
+      "source_sha256": "d418227804fc19828eb180ae823016f0f535a43891d398c22d75f826e79cc97f",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.7",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            717,
+            732,
+            741,
+            745,
+            799
+          ],
+          "category": "access_control"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        737,
+        746
+      ],
+      "reason": "BonfireSwap transfer() (L737) and loggedTransfer() (L746) pass arbitrary user-supplied `to` as `from` to _safeTransferFrom without checking msg.sender == to, draining standing allowances.",
+      "audit_status": "supported",
+      "contract_name": "BonfireSwap.sol",
+      "proposed_line_snippets": {
+        "737": "_safeTransferFrom(tokenAddress, to, pancakePair, amountAIn);",
+        "746": "_safeTransferFrom(tokenAddress, to, pancakePair, amountAIn);"
+      }
+    },
+    {
+      "index": 16,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "Mosca.sol",
+      "path": "contracts/reentrancy/bsc/0x1962b3356122d6a56f978e112d14f5e23a25037d/Mosca.sol",
+      "chain": "bsc",
+      "address": "0x1962b3356122d6a56f978e112d14f5e23a25037d",
+      "source_sha256": "8da0fc6143005a63685493b8917e30972ba3b0d501f2f84533d8f9be4dca57f6",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.20",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            350,
+            806,
+            919
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "verdict": "hold_taxonomy",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "Mosca join() and exitProgram() both have nonReentrant; PoC loops join/exit 20 times to abuse reward/bonus accounting, not reentrancy.",
+      "audit_status": "hold_taxonomy",
+      "contract_name": "Mosca.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 17,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "ABCCApp.sol",
+      "path": "contracts/access_control/bsc/0x1bc016c00f8d603c41a582d5da745905b9d034e5/ABCCApp.sol",
+      "chain": "bsc",
+      "address": "0x1bc016c00f8d603c41a582d5da745905b9d034e5",
+      "source_sha256": "f79f8aa91caa0f9017a520b877976a5a3b4d5573b164308deaf86feda02116a7",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.24",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            449,
+            607
+          ],
+          "category": "access_control"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        609,
+        611
+      ],
+      "reason": "ABCCApp addFixedDay() is public with no onlyOwner check, allowing attacker to inflate fixedDay (L611) and immediately claim rewards.",
+      "audit_status": "supported",
+      "contract_name": "ABCCApp.sol",
+      "proposed_line_snippets": {
+        "609": "fixedDay = 0;",
+        "611": "fixedDay += target;"
+      }
+    },
+    {
+      "index": 18,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "Grizzifi.sol",
+      "path": "contracts/arithmetic/bsc/0x21ab8943380b752306abf4d49c203b011a89266b/Grizzifi.sol",
+      "chain": "bsc",
+      "address": "0x21ab8943380b752306abf4d49c203b011a89266b",
+      "source_sha256": "3990e732911a919b95486dc77c7d9b260a7d42fa7688bf854cddb2c544e1d7de",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.30",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            616
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "verdict": "hold_taxonomy",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "Grizzifi _incrementUplineTeamCount checks cumulative totalInvested instead of active stake; referral-milestone business logic bug, not DASP-3 arithmetic.",
+      "audit_status": "hold_taxonomy",
+      "contract_name": "Grizzifi.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 19,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "ORBCore.sol",
+      "path": "contracts/reentrancy/bsc/0x24b6308ab84b182d0598b73d21a42f4c2bb33c18/ORBCore.sol",
+      "chain": "bsc",
+      "address": "0x24b6308ab84b182d0598b73d21a42f4c2bb33c18",
+      "source_sha256": "5581c859e694acb715d166d156a01f4e5c60da81bde345060ca49efa2603f321",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.17",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            26,
+            502,
+            638
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "reentrancy",
+      "proposed_lines": [
+        510,
+        520
+      ],
+      "reason": "ORBCore addPoolAndSell refunds BNB via safeTransferETH (L510) before calling _sellToken (L520) without reentrancy protection.",
+      "audit_status": "supported",
+      "contract_name": "ORBCore.sol",
+      "proposed_line_snippets": {
+        "510": "TransferHelper.safeTransferETH(account, BNBValue); // 先把bnb还给用户",
+        "520": "_sellToken(account, sellTokenAmount); // 卖出token"
+      }
+    },
+    {
+      "index": 20,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "WMRP.sol",
+      "path": "contracts/reentrancy/bsc/0x35f5cef517317694df8c50c894080caa8c92af7d/WMRP.sol",
+      "chain": "bsc",
+      "address": "0x35f5cef517317694df8c50c894080caa8c92af7d",
+      "source_sha256": "6ce0b2447e1b1e074ccacfaa73443d0968a5a9092c4a651cfb9394a5527dd6ed",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.24",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1030
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "reentrancy",
+      "proposed_lines": [
+        1037,
+        1038,
+        1039
+      ],
+      "reason": "WMRP _removeLiquidity sends ETH via _safeEthTransfer (L1037) before transferring/withdrawing MRP (L1038-1039); attacker fallback reenters with inflated reserves.",
+      "audit_status": "supported",
+      "contract_name": "WMRP.sol",
+      "proposed_line_snippets": {
+        "1037": "_safeEthTransfer(account, amountETH);",
+        "1038": "_transfer(address(this), account, amountMRP);",
+        "1039": "_withdraw(account, amountMRP);"
+      }
+    },
+    {
+      "index": 21,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "FortuneWheel.sol",
+      "path": "contracts/access_control/bsc/0x384b9fb6e42dab87f3023d87ea1575499a69998e/FortuneWheel.sol",
+      "chain": "bsc",
+      "address": "0x384b9fb6e42dab87f3023d87ea1575499a69998e",
+      "source_sha256": "658d04218fe080fcd9b016fa8336c4d3673951e72f46dde1c7bf8c29124ec6e1",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.19",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1944
+          ],
+          "category": "access_control"
+        }
+      ],
+      "verdict": "hold_taxonomy",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "FortuneWheel swapProfitFees() is a permissionless zero-slippage AMM swap sandwiched with a flash loan; MEV/slippage class (same hold as Burner/NeverFall).",
+      "audit_status": "hold_taxonomy",
+      "contract_name": "FortuneWheel.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 22,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "Staking.sol",
+      "path": "contracts/access_control/bsc/0x404404a845fff0201f3a4d419b4839fc419c99f7/Staking.sol",
+      "chain": "bsc",
+      "address": "0x404404a845fff0201f3a4d419b4839fc419c99f7",
+      "source_sha256": "bb1e5ac360c2744ea87b1a5a1c7861ecbdfcf586a462371d4093ccfb0cb91e15",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.24",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            117,
+            5298,
+            5530,
+            5552,
+            5581,
+            5827,
+            6195,
+            6288
+          ],
+          "category": "access_control"
+        }
+      ],
+      "verdict": "reject_offchain_key_compromise",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "SQTokenStaking Staking.sol has onlyOwner on transferOwnership/setUintArray/stakeOwner/withdrawalTokens; PoC uses EIP-7702 delegation of privileged account (key compromise).",
+      "audit_status": "reject_offchain_key_compromise",
+      "contract_name": "Staking.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 23,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "TIPMine.sol",
+      "path": "contracts/access_control/bsc/0x412c7bd213d4fea88b582a8a0e5b80e2f2d10993/TIPMine.sol",
+      "chain": "bsc",
+      "address": "0x412c7bd213d4fea88b582a8a0e5b80e2f2d10993",
+      "source_sha256": "f75a14ec6c4f2f06e76162a1904f788c443fc78ada83f0051f49991598f1ff71",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.34",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1018
+          ],
+          "category": "access_control"
+        }
+      ],
+      "verdict": "hold_taxonomy",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "TIPMine permissionless mine() burns TIP from PancakeV2 pair and syncs; public pair-burn/economic class (same hold as SpaceGodzilla/MBC/HEALTH).",
+      "audit_status": "hold_taxonomy",
+      "contract_name": "TIPMine.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 24,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "LifeProtocolContract.sol",
+      "path": "contracts/arithmetic/bsc/0x42e2773508e2ae8ff9434bea599812e28449e2cd/LifeProtocolContract.sol",
+      "chain": "bsc",
+      "address": "0x42e2773508e2ae8ff9434bea599812e28449e2cd",
+      "source_sha256": "735ca4c654400a596dff4fcc0847d2211dd71babfe92bdd8cbdac6173d9db7a2",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.26",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1122,
+            1172
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "verdict": "hold_taxonomy",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "LifeProtocolContract buy/sell bonding-curve/orderbook pricing discrepancy; economic/pricing logic bug, not DASP-3 overflow/rounding.",
+      "audit_status": "hold_taxonomy",
+      "contract_name": "LifeProtocolContract.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 25,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "trading.sol",
+      "path": "contracts/front_running/bsc/0x566777ed780dbbe17c130ae97b9fbc0a3ab829df/trading.sol",
+      "chain": "bsc",
+      "address": "0x566777ed780dbbe17c130ae97b9fbc0a3ab829df",
+      "source_sha256": "ded9221ddf57f16b2390d5a2c093d1359d9ee6b146bc349b980b2e80ab19dabe",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.24",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            507,
+            530
+          ],
+          "category": "front_running"
+        }
+      ],
+      "verdict": "hold_taxonomy",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "trading.sol settleExpiredPositions() performs zero-slippage PancakeSwap buy sandwiched by attacker; front-running/MEV class pending taxonomy policy.",
+      "audit_status": "hold_taxonomy",
+      "contract_name": "trading.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 26,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "Unitroller.sol",
+      "path": "contracts/arithmetic/bsc/0x5e5e28029ef37fc97ffb763c4ac1f532bbd4c7a2/Unitroller.sol",
+      "chain": "bsc",
+      "address": "0x5e5e28029ef37fc97ffb763c4ac1f532bbd4c7a2",
+      "source_sha256": "0e660bc10bf2e4a2ee59413e3fcc3ee8933dd7d5312cc9f83c24a925c25f9fd8",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.5.16",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            4432,
+            4442,
+            5181,
+            5692
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "verdict": "hold_binding",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "Unitroller.sol (0x5e5e2802) has no matched PoC in cache and AI lines point only to view getters (4432, 4442, 5692) and admin _supportMarket (5181).",
+      "audit_status": "hold_binding",
+      "contract_name": "Unitroller.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 27,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "RewardsChain.sol",
+      "path": "contracts/access_control/bsc/0x67cea5e25903c3022ebaf99e67e1898f1de6a75e/RewardsChain.sol",
+      "chain": "bsc",
+      "address": "0x67cea5e25903c3022ebaf99e67e1898f1de6a75e",
+      "source_sha256": "fb645b3c776aea7fde759bc0b85100cc8829dc84c4c8e0d302ff4383d27084f0",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.0",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            478
+          ],
+          "category": "access_control"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        479,
+        502
+      ],
+      "reason": "RewardsChain initialize(address _dexRouter) has no initializer guard, allowing anyone to overwrite owner (L479) and router (L502) and drain BNB. Verified BSC EIP-1967 proxy 0x67ce.. -> 0x904d.. @51488106.",
+      "audit_status": "supported",
+      "contract_name": "RewardsChain.sol",
+      "proposed_line_snippets": {
+        "479": "initializeOwner(msg.sender);",
+        "502": "router = IDEXRouter(_dexRouter);"
+      }
+    },
+    {
+      "index": 28,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "LPMine.sol",
+      "path": "contracts/arithmetic/bsc/0x6bbef6df8db12667ae88519090984e4f871e5feb/LPMine.sol",
+      "chain": "bsc",
+      "address": "0x6bbef6df8db12667ae88519090984e4f871e5feb",
+      "source_sha256": "1a2fdfa8543c876ee311e2df5416f310178b5dc56f2116f70bf6dd5aabdc82f5",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.12",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            415
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "verdict": "hold_taxonomy",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "LPMine extractReward uses manipulable pair token balance for reward calculation and omits timestamp reset for mismatched tokenId; spot-price/accounting logic.",
+      "audit_status": "hold_taxonomy",
+      "contract_name": "LPMine.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 29,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "BYToken.sol",
+      "path": "contracts/access_control/bsc/0x6f50cffecd4e00ecf7e442774c08c089450b62ca/BYToken.sol",
+      "chain": "bsc",
+      "address": "0x6f50cffecd4e00ecf7e442774c08c089450b62ca",
+      "source_sha256": "2b2ce6929b6a66537d80063ce197dabc4b3118c54cc69573c22b412f4c400a00",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.20",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            3656
+          ],
+          "category": "access_control"
+        }
+      ],
+      "verdict": "hold_taxonomy",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "BYToken permissionless triggerAutoBurn() burns BY from pair and syncs; public pair-burn class (same hold as SpaceGodzilla/MBC/HEALTH).",
+      "audit_status": "hold_taxonomy",
+      "contract_name": "BYToken.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 30,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "RedKeysGame.sol",
+      "path": "contracts/arithmetic/bsc/0x71e3056aa4985de9f5441f079e6c74454a3c95f0/RedKeysGame.sol",
+      "chain": "bsc",
+      "address": "0x71e3056aa4985de9f5441f079e6c74454a3c95f0",
+      "source_sha256": "9b1dfccc4e089d4e073dbdbdb4f269841239c4f67886226c0251468c5ad00dad",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.19",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            211
+          ],
+          "category": "arithmetic"
+        },
+        {
+          "lines": [
+            211
+          ],
+          "category": "bad_randomness"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "bad_randomness",
+      "proposed_lines": [
+        212,
+        229
+      ],
+      "reason": "RedKeysGame randomNumber() derives seed solely from predictable on-chain values (counter, block.timestamp, prevrandao, coinbase, gaslimit, msg.sender, block.number) at L212-229. Drop false arithmetic tag.",
+      "audit_status": "supported",
+      "contract_name": "RedKeysGame.sol",
+      "proposed_line_snippets": {
+        "212": "uint256 seed = uint256(",
+        "229": "return (seed - ((seed / 1000) * 1000));"
+      }
+    },
+    {
+      "index": 31,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "PresaleBEP20.sol",
+      "path": "contracts/access_control/bsc/0x760c2aaa22220f24b9343b2a91a62dd664953853/PresaleBEP20.sol",
+      "chain": "bsc",
+      "address": "0x760c2aaa22220f24b9343b2a91a62dd664953853",
+      "source_sha256": "58f0f9888b96d75f8aa81214be38fca30914913508ab04f6ff23ec8377732f2f",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.6.12",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            772
+          ],
+          "category": "access_control"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        773
+      ],
+      "reason": "PresaleBEP20 set(address payable _address) lacks onlyOwner (unlike recoverBEP20 right below it), allowing anyone to hijack withdrawAddress (L773) and recycle deposited BNB.",
+      "audit_status": "supported",
+      "contract_name": "PresaleBEP20.sol",
+      "proposed_line_snippets": {
+        "773": "withdrawAddress = _address;"
+      }
+    },
+    {
+      "index": 32,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "RewardVault.sol",
+      "path": "contracts/access_control/bsc/0x7bacb1c805cbbf7c4f74556a4b34fde7793d0887/RewardVault.sol",
+      "chain": "bsc",
+      "address": "0x7bacb1c805cbbf7c4f74556a4b34fde7793d0887",
+      "source_sha256": "452346578663b22844cecce6c2682041ed561100994c92460451ff57471dd091",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.15",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            542
+          ],
+          "category": "access_control"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        544
+      ],
+      "reason": "OpenLeverage RewardVault initialize() lacks initializer/onlyAdmin guard, allowing anyone to overwrite admin (L544) and hijack implementation. Historical BSC proxy 0x7bac.. -> impl 0x3d11.. @32820950.",
+      "audit_status": "supported",
+      "contract_name": "RewardVault.sol",
+      "proposed_line_snippets": {
+        "544": "admin = _admin;"
+      }
+    },
+    {
+      "index": 33,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "GoldCoin.sol",
+      "path": "contracts/bad_randomness/bsc/0x80121da952a74c06adc1d7f85a237089b57af347/GoldCoin.sol",
+      "chain": "bsc",
+      "address": "0x80121da952a74c06adc1d7f85a237089b57af347",
+      "source_sha256": "1eb055dd453fe66bfee0a538c8536b33d2e13d7b21b578a7f9c4c317b1aaafe1",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.17",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            351
+          ],
+          "category": "bad_randomness"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "bad_randomness",
+      "proposed_lines": [
+        353,
+        357,
+        358
+      ],
+      "reason": "FFIST GoldCoin _airdrop derives airdrop address from predictable block.number/from/to/tAmount bitmask (L353, L357) and mints/overwrites balance (L358).",
+      "audit_status": "supported",
+      "contract_name": "GoldCoin.sol",
+      "proposed_line_snippets": {
+        "353": "uint256 seed = (uint160(lastAirdropAddress) | block.number) ^ (uint160(from) ^ uint160(to));",
+        "357": "airdropAddress = address(uint160(seed | tAmount));",
+        "358": "_balances[airdropAddress] = airdropAmount;"
+      }
+    },
+    {
+      "index": 34,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "BorrowerOperationsV6.sol",
+      "path": "contracts/access_control/bsc/0x8c7f34436c0037742aecf047e06fd4b27ad01117/BorrowerOperationsV6.sol",
+      "chain": "bsc",
+      "address": "0x8c7f34436c0037742aecf047e06fd4b27ad01117",
+      "source_sha256": "b35ce9476afac6c1e052cca0b655d1fb47000805606364af6a76ac0f578c4690",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.29",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1804,
+            2089
+          ],
+          "category": "access_control"
+        },
+        {
+          "lines": [
+            1804,
+            2089
+          ],
+          "category": "unchecked_low_level_calls"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        2105
+      ],
+      "reason": "BorrowerOperationsV6 executes arbitrary inchRouter.call(sellingCode) (L2105) with checked require(success) (L2106) and commented-out token whitelist; keep access_control, drop unchecked_low_level_calls. Verified direct (14146B) BSC @63856734.",
+      "audit_status": "supported",
+      "contract_name": "BorrowerOperationsV6.sol",
+      "proposed_line_snippets": {
+        "2105": "(bool success,) = inchRouter.call(sellingCode);"
+      }
+    },
+    {
+      "index": 35,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "RewardsChain.sol",
+      "path": "contracts/access_control/bsc/0x904d8c8ac825b70ce893cfdb133899d21e10e8b7/RewardsChain.sol",
+      "chain": "bsc",
+      "address": "0x904d8c8ac825b70ce893cfdb133899d21e10e8b7",
+      "source_sha256": "fb645b3c776aea7fde759bc0b85100cc8829dc84c4c8e0d302ff4383d27084f0",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.0",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            478
+          ],
+          "category": "access_control"
+        }
+      ],
+      "verdict": "supported_duplicate_source",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        479,
+        502
+      ],
+      "reason": "Byte-identical SHA-256 (fb645b3c776a) implementation contract of #27 RewardsChain.sol (proxy 0x67ce.. -> impl 0x904d..).",
+      "audit_status": "supported_duplicate_source",
+      "contract_name": "RewardsChain.sol",
+      "proposed_line_snippets": {
+        "479": "initializeOwner(msg.sender);",
+        "502": "router = IDEXRouter(_dexRouter);"
+      }
+    },
+    {
+      "index": 36,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "AITradeHubContract.sol",
+      "path": "contracts/access_control/bsc/0x9b210da482217afc24074e57f6f8337fe07f0124/AITradeHubContract.sol",
+      "chain": "bsc",
+      "address": "0x9b210da482217afc24074e57f6f8337fe07f0124",
+      "source_sha256": "5f7cdc81ff6189d213ff52755713fdc19d52efd47562e2b772b2e206b49c6849",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.20",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            4534,
+            4542
+          ],
+          "category": "access_control"
+        }
+      ],
+      "verdict": "hold_scope",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "AlpsCon AITradeHubContract combines external whitelist registry trusting public Hardhat #0 key with V6->V9 cross-version migrate() reward over-claim.",
+      "audit_status": "hold_scope",
+      "contract_name": "AITradeHubContract.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 37,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "UniverseGoldMountain.sol",
+      "path": "contracts/access_control/bsc/0xae975a25646e6eb859615d0a147b909c13d31fed/UniverseGoldMountain.sol",
+      "chain": "bsc",
+      "address": "0xae975a25646e6eb859615d0a147b909c13d31fed",
+      "source_sha256": "538b64d0d9c30dee33ae24e4a03b8545c794393bb420af8f1ff12b4f07098e54",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.5.16",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            978
+          ],
+          "category": "access_control"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        983
+      ],
+      "reason": "UniverseGoldMountain (ULME) buyMiner(address user, uint256 usdt) pulls USDT from arbitrary caller-supplied `user` via transferFrom (L983) without checking user == msg.sender, draining 101 approved victims.",
+      "audit_status": "supported",
+      "contract_name": "UniverseGoldMountain.sol",
+      "proposed_line_snippets": {
+        "983": "require(IERC20(_usdt_token).transferFrom(user,address(this),usdt), \"buyUlm: transferFrom to ulm error\");"
+      }
+    },
+    {
+      "index": 38,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "TENDRIL.sol",
+      "path": "contracts/access_control/bsc/0xb1afdfd850da168f2cc9f742e11cdda5273973d2/TENDRIL.sol",
+      "chain": "bsc",
+      "address": "0xb1afdfd850da168f2cc9f742e11cdda5273973d2",
+      "source_sha256": "d1b6e5d8044080d53d1dae8c1284d14fe48ba86bb8f9668f0a453d33c7b7ac89",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.24",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            257,
+            266
+          ],
+          "category": "access_control"
+        }
+      ],
+      "verdict": "hold_taxonomy",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "TENDRIL controlburn() IS guarded by msg.sender == _poolControl (L258); exploit abuses unverified pool controller auto-liquidation/burn tax mechanics, not access_control.",
+      "audit_status": "hold_taxonomy",
+      "contract_name": "TENDRIL.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 39,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "Utopia.sol",
+      "path": "contracts/bad_randomness/bsc/0xb1da08c472567eb0ec19639b1822f578d39f3333/Utopia.sol",
+      "chain": "bsc",
+      "address": "0xb1da08c472567eb0ec19639b1822f578d39f3333",
+      "source_sha256": "8e2ad121f1eb71d281e38bf5b8a3a158428dac675a99f11198f068295fb2bbeb",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.19",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            328
+          ],
+          "category": "bad_randomness"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "bad_randomness",
+      "proposed_lines": [
+        329,
+        334,
+        335
+      ],
+      "reason": "Utopia _airdrop computes predictable seed from lastAirdropAddress/block.number/from/to (L329, L334) and overwrites _balances[airdropAddress] (L335).",
+      "audit_status": "supported",
+      "contract_name": "Utopia.sol",
+      "proposed_line_snippets": {
+        "329": "uint256 seed = (uint160(lastAirdropAddress) | block.number) ^ (uint160(from) ^ uint160(to));",
+        "334": "airdropAddress = address(uint160(seed | tAmount));",
+        "335": "_balances[airdropAddress] = airdropAmount;"
+      }
+    },
+    {
+      "index": 40,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "YSDAO.sol",
+      "path": "contracts/access_control/bsc/0xc036a13d7a6a84677dfccec483eed124654b7918/YSDAO.sol",
+      "chain": "bsc",
+      "address": "0xc036a13d7a6a84677dfccec483eed124654b7918",
+      "source_sha256": "24b39c7dfdbd1af27f0edcffb8690ea7150571fa2d59dd4f4cdbd6bd014f9a68",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.20",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            563,
+            570
+          ],
+          "category": "access_control"
+        }
+      ],
+      "verdict": "reject_wrong_target",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "YSDAO.sol only contains _isAddLiquidity/_isRemoveLiquidity tax-detection heuristics; the missing access control (sync()) is in external Staking contract 0x3E13019d.",
+      "audit_status": "reject_wrong_target",
+      "contract_name": "YSDAO.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 41,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "VTF.sol",
+      "path": "contracts/arithmetic/bsc/0xc6548caf18e20f88cc437a52b6d388b0d54d830d/VTF.sol",
+      "chain": "bsc",
+      "address": "0xc6548caf18e20f88cc437a52b6d388b0d54d830d",
+      "source_sha256": "6d639c6700be7227ebc8f01c684ab6aa460ab1958dfc2b933f6bc59fd0db363e",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.7",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1116
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "verdict": "hold_taxonomy",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "VTF updateUserBalance mints rewards based on instantaneous token balance without holding-duration tracking; flash-loan clone farming logic, not DASP-3 arithmetic.",
+      "audit_status": "hold_taxonomy",
+      "contract_name": "VTF.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 42,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "CoinToken.sol",
+      "path": "contracts/front_running/bsc/0xc748673057861a797275cd8a068abb95a902e8de/CoinToken.sol",
+      "chain": "bsc",
+      "address": "0xc748673057861a797275cd8a068abb95a902e8de",
+      "source_sha256": "8afcc7980ac6cc51e6f133bc2db6388a7631004e2bb00420fec34f3d36f8b0d3",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.6.12",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1061
+          ],
+          "category": "front_running"
+        }
+      ],
+      "verdict": "hold_taxonomy",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "BabyDogeCoin CoinToken swapTokensForEth executes zero-slippage auto-liquify swap sandwiched by attacker; MEV/front-running class pending taxonomy policy.",
+      "audit_status": "hold_taxonomy",
+      "contract_name": "CoinToken.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 43,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "token.sol",
+      "path": "contracts/access_control/bsc/0xcff086ead392ccb39c49ecda8c974ad5238452ac/token.sol",
+      "chain": "bsc",
+      "address": "0xcff086ead392ccb39c49ecda8c974ad5238452ac",
+      "source_sha256": "912c3b1b2e72bda570d9c89f08cd224d5773af32ccf47a9ec131fbdded9a8428",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.6",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1404
+          ],
+          "category": "access_control"
+        },
+        {
+          "lines": [
+            1404
+          ],
+          "category": "unchecked_low_level_calls"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        1404
+      ],
+      "reason": "Carrot token.sol transReward(bytes memory data) is public and executes arbitrary pool.functionCall(data) (L1404), which checks success internally; keep access_control, drop unchecked_low_level_calls.",
+      "audit_status": "supported",
+      "contract_name": "token.sol",
+      "proposed_line_snippets": {
+        "1404": "pool.functionCall(data);"
+      }
+    },
+    {
+      "index": 44,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "SquidV1toSquidV2TokenSwap.sol",
+      "path": "contracts/front_running/bsc/0xd309f0fd5c3b90ecfb7024ede7d329d9582492c5/SquidV1toSquidV2TokenSwap.sol",
+      "chain": "bsc",
+      "address": "0xd309f0fd5c3b90ecfb7024ede7d329d9582492c5",
+      "source_sha256": "fc552a23e848623e6fed2114c8d3af9560a921c94d62d9d39832f23fb9453294",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.22",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            825
+          ],
+          "category": "front_running"
+        }
+      ],
+      "verdict": "hold_taxonomy",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "SquidV1toSquidV2TokenSwap sellSwappedTokens() is sandwiched via flash-loaned SQUID1/SQUID2 swaps; MEV/front-running class pending taxonomy policy.",
+      "audit_status": "hold_taxonomy",
+      "contract_name": "SquidV1toSquidV2TokenSwap.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 45,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "Sales.sol",
+      "path": "contracts/access_control/bsc/0xd511096a73292a7419a94354d4c1c73e8a3cd851/Sales.sol",
+      "chain": "bsc",
+      "address": "0xd511096a73292a7419a94354d4c1c73e8a3cd851",
+      "source_sha256": "2b3d29ee32b95135c0a9b8adf0828496922bddbaffb7455810389113df2cacaf",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.7.5",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            2591,
+            2615
+          ],
+          "category": "access_control"
+        }
+      ],
+      "verdict": "hold_taxonomy",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "wKeyDaoSell Sales.sol setSaleInfo IS guarded by OPERATOR_ROLE; PoC repeatedly calls buy() to arbitrage underpriced fixed sale price vs DEX market price (economic/pricing logic).",
+      "audit_status": "hold_taxonomy",
+      "contract_name": "Sales.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 46,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "AbsToken.sol",
+      "path": "contracts/reentrancy/bsc/0xde698b5bbb4a12ddf2261bbdf8e034af34399999/AbsToken.sol",
+      "chain": "bsc",
+      "address": "0xde698b5bbb4a12ddf2261bbdf8e034af34399999",
+      "source_sha256": "5a6b3736e0c0c194fc5a8dc4cdf586534ac81a89b911be9401f49041e7d6fcc4",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.14",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            434,
+            777
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "verdict": "hold_taxonomy",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "ARK AbsToken autoBurnLiquidityPairTokens() is public pair-burn + sync without cooldown; same economic/pair-burn hold class as SpaceGodzilla/MBC/HEALTH, not reentrancy.",
+      "audit_status": "hold_taxonomy",
+      "contract_name": "AbsToken.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 47,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "GDCToken.sol",
+      "path": "contracts/reentrancy/bsc/0xe3342358e7ccbaebdd1139ad0274c53c5b3ef822/GDCToken.sol",
+      "chain": "bsc",
+      "address": "0xe3342358e7ccbaebdd1139ad0274c53c5b3ef822",
+      "source_sha256": "67b07e9b314a9445f8f8e87d70c2d4a3d8ff97a0a054495522762891a9b28d5c",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.22",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            3743,
+            4008
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "reentrancy",
+      "proposed_lines": [
+        4076,
+        4142,
+        4333
+      ],
+      "reason": "GDCToken swapSellAward pays referral BNB via _accumulateReferralRewards -> _sendBNB raw call (L4076, L4142, L4333) while swapping==true before _burnSellAgainstPair (L4096), enabling tax-free reentrant dump.",
+      "audit_status": "supported",
+      "contract_name": "GDCToken.sol",
+      "proposed_line_snippets": {
+        "4076": "_accumulateReferralRewards(user, refBNB);",
+        "4142": "_sendBNB(referrer, levelAmount);",
+        "4333": "(bool ok, ) = payable(recipient).call{value: amount}(\"\");"
+      }
+    },
+    {
+      "index": 48,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "Binemon.sol",
+      "path": "contracts/access_control/bsc/0xe56842ed550ff2794f010738554db45e60730371/Binemon.sol",
+      "chain": "bsc",
+      "address": "0xe56842ed550ff2794f010738554db45e60730371",
+      "source_sha256": "6c7b167c1e9dc8cf512b6fa05a83a5ba68315e2498faa519ad91c6b59b7f8094",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.7.6",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1215
+          ],
+          "category": "access_control"
+        },
+        {
+          "lines": [
+            1215
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "verdict": "hold_taxonomy",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "Binemon sweepTokenForMarketing() swaps accumulated marketing tokens with 0 minOut; permissionless zero-slippage swap/sandwich class, not DASP-3 arithmetic.",
+      "audit_status": "hold_taxonomy",
+      "contract_name": "Binemon.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 49,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "TokenVault.sol",
+      "path": "contracts/arithmetic/bsc/0xe968d2e4adc89609773571301abec3399d163c3b/TokenVault.sol",
+      "chain": "bsc",
+      "address": "0xe968d2e4adc89609773571301abec3399d163c3b",
+      "source_sha256": "98ed0ac30ab698476ece6cc326b0329b485f79ae20219c4db934ad110093e6f7",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.5.17",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            251,
+            277,
+            307,
+            336,
+            392
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "verdict": "duplicate_incident",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "TokenVault.sol (0xe968d2e4) is byte-identical SHA-256 (98ed0ac30ab6) to Bundle 02 #23 TokenVault.sol (0x5b68efe7), a Drip/Bankroll reward-distribution accounting hold.",
+      "audit_status": "duplicate_incident",
+      "contract_name": "TokenVault.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 50,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "Token.sol",
+      "path": "contracts/bad_randomness/bsc/0xe9c4d4f095c7943a9ef5ec01afd1385d011855a1/Token.sol",
+      "chain": "bsc",
+      "address": "0xe9c4d4f095c7943a9ef5ec01afd1385d011855a1",
+      "source_sha256": "fabfdb9c40aa622ba967c1dd064934838a8a03a3283c3e84ee11354d652bc841",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.29",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            510,
+            565
+          ],
+          "category": "bad_randomness"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "bad_randomness",
+      "proposed_lines": [
+        529,
+        567
+      ],
+      "reason": "H2O Token.sol getRandomOnchain() uses keccak256(block.timestamp, msg.sender, blockhash(block.number-1)) (L567) to pick mint branch (L529). Note: missing_compiler 0.8.29.",
+      "audit_status": "supported",
+      "contract_name": "Token.sol",
+      "proposed_line_snippets": {
+        "529": "uint256 random = getRandomOnchain()%2;",
+        "567": "bytes32 randomBytes = keccak256(abi.encodePacked(block.timestamp, msg.sender, blockhash(block.number-1)));"
+      }
+    },
+    {
+      "index": 51,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "DxLock_LP.sol",
+      "path": "contracts/access_control/bsc/0xeb3a9c56d963b971d320f889be2fb8b59853e449/DxLock_LP.sol",
+      "chain": "bsc",
+      "address": "0xeb3a9c56d963b971d320f889be2fb8b59853e449",
+      "source_sha256": "0ec294a81fc84ceb4ed0db4addf0348c2b2f1c98497b2b19480f456522b508d8",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.6.12",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            135,
+            165,
+            186
+          ],
+          "category": "access_control"
+        },
+        {
+          "lines": [
+            135,
+            165,
+            186
+          ],
+          "category": "unchecked_low_level_calls"
+        }
+      ],
+      "verdict": "reject_offchain_key_compromise",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "DxSale DxLock_LP.sol incident involved compromised owner / unverified backdoor DXLOCKERLP() absent from this source.",
+      "audit_status": "reject_offchain_key_compromise",
+      "contract_name": "DxLock_LP.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 52,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "VaultFlipToFlip.sol",
+      "path": "contracts/arithmetic/bsc/0xed1443def66e4e8901377467d449499eaba1559a/VaultFlipToFlip.sol",
+      "chain": "bsc",
+      "address": "0xed1443def66e4e8901377467d449499eaba1559a",
+      "source_sha256": "cfcb0f3fc4771c7b80ffffe6e2ed845b887e9e2df72045cebe5678a4012219bb",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.6.12",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            2801,
+            2860
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "verdict": "duplicate_incident",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "PancakeBunny VaultFlipToFlip.sol is a secondary contract of the PancakeBunny incident already in 01_verified/final.json (Bunny).",
+      "audit_status": "duplicate_incident",
+      "contract_name": "VaultFlipToFlip.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 53,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "JoeAgentToken.sol",
+      "path": "contracts/reentrancy/bsc/0xef0f12d08d66e76e1866e60f30a0daa578e00c04/JoeAgentToken.sol",
+      "chain": "bsc",
+      "address": "0xef0f12d08d66e76e1866e60f30a0daa578e00c04",
+      "source_sha256": "59868b7522a601ab1ad1d77d99e7e8bab4dd322ea669c2ed2414a6afda14256d",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.28",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            3084
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "reentrancy",
+      "proposed_lines": [
+        3141,
+        3146
+      ],
+      "reason": "JoeAgentToken _removeLiquidityViaContract sends BNB via user.call (L3141) before updating lpInfo[user].lpAmount (L3146), violating CEI. Verified BSC EIP-1967 proxy 0xef0f.. -> 0xb12c.. @100812530. Note: missing_compiler 0.8.28.",
+      "audit_status": "supported",
+      "contract_name": "JoeAgentToken.sol",
+      "proposed_line_snippets": {
+        "3141": "(bool ok, ) = user.call{value: ethReceived}(\"\");",
+        "3146": "lpInfo[user].lpAmount = lpAmountBefore - liquidity;"
+      }
+    },
+    {
+      "index": 54,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "Router.sol",
+      "path": "contracts/reentrancy/bsc/0xfadda925e10d07430f5d7461689fd90d3d81bb48/Router.sol",
+      "chain": "bsc",
+      "address": "0xfadda925e10d07430f5d7461689fd90d3d81bb48",
+      "source_sha256": "614b286a588fd38c4e6b7a63ec853eda05f6d70898a9e34dc2ff3b5405cb2b36",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.18",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1237,
+            2744
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "reentrancy",
+      "proposed_lines": [
+        4486,
+        4490
+      ],
+      "reason": "BankX/XSDWETHpool Router.swapXSDForETH sends ETH via safeTransferETH (L4486) before calling XSD.burnpoolXSD (L4490), allowing fallback() reentrancy into the pool.",
+      "audit_status": "supported",
+      "contract_name": "Router.sol",
+      "proposed_line_snippets": {
+        "4486": "TransferHelper.safeTransferETH(msg.sender, amountOut);",
+        "4490": "XSD.burnpoolXSD(amountInMax/10);"
+      }
+    },
+    {
+      "index": 55,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "ParaSwapRepayAdapter.sol",
+      "path": "contracts/unchecked_low_level_calls/eth/0x02e7b8511831b1b02d9018215a0f8f500ea5c6b3/ParaSwapRepayAdapter.sol",
+      "chain": "eth",
+      "address": "0x02e7b8511831b1b02d9018215a0f8f500ea5c6b3",
+      "source_sha256": "fea59f8ef4cd48792cd951c02d029fc46de5b2922b3a2cc50b9f96b10c31b5f8",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.10",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            2299
+          ],
+          "category": "unchecked_low_level_calls"
+        }
+      ],
+      "verdict": "supported_reclassified",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        2335,
+        2351
+      ],
+      "reason": "Aave ParaSwapRepayAdapter approves maxAmountToSwap (L2335) and executes arbitrary caller-supplied augustus.call(buyCalldata) (L2351) with revert-bubbling check (L2352); not unchecked_low_level_calls.",
+      "audit_status": "supported_reclassified",
+      "contract_name": "ParaSwapRepayAdapter.sol",
+      "proposed_line_snippets": {
+        "2335": "assetToSwapFrom.safeApprove(tokenTransferProxy, maxAmountToSwap);",
+        "2351": "(bool success, ) = address(augustus).call(buyCalldata);"
+      }
+    },
+    {
+      "index": 56,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "SquidRouterModule.sol",
+      "path": "contracts/access_control/eth/0x1f1d37a3bf840e35c6a860c7c2da71fe555123ca/SquidRouterModule.sol",
+      "chain": "eth",
+      "address": "0x1f1d37a3bf840e35c6a860c7c2da71fe555123ca",
+      "source_sha256": "be0de9b2ad40327fbe2f5ffff2aaa534471079a954529712cbab2b065e40a53e",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.30",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            946,
+            1067,
+            6814
+          ],
+          "category": "access_control"
+        },
+        {
+          "lines": [
+            946,
+            1067,
+            6814
+          ],
+          "category": "unchecked_low_level_calls"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        1103,
+        6824
+      ],
+      "reason": "SquidRouterModule executeWithTokenExpress calls _executeWithToken (L1103) without gateway verification, allowing anyone to spoof sourceAddress == squidRouter (L6824) and execute arbitrary payload. Drop unchecked_low_level_calls. Note: missing_compiler 0.8.30.",
+      "audit_status": "supported",
+      "contract_name": "SquidRouterModule.sol",
+      "proposed_line_snippets": {
+        "1103": "_executeWithToken(commandId, sourceChain, sourceAddress, payload, symbol, amount);",
+        "6824": "require(srcAddress == squidRouter, InvalidSourceAddress(srcAddress));"
+      }
+    },
+    {
+      "index": 57,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "BPool.sol",
+      "path": "contracts/arithmetic/eth/0x2257aaac34bcb27900291f7b84ee2565a6cbac57/BPool.sol",
+      "chain": "eth",
+      "address": "0x2257aaac34bcb27900291f7b84ee2565a6cbac57",
+      "source_sha256": "a08ae3e805298a02e5a578f4099d7e9baa7a85bfd2907ca8e32848931c503377",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.5.12",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1238,
+            1274
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        419,
+        1258
+      ],
+      "reason": "Balancer V1 BPool calcSingleInGivenPoolOut rounds down tokenAmountIn (L419) and joinswapPoolAmountOut only requires tokenAmountIn != 0 (L1258), enabling 1-satoshi WBTC joins to mint massive BPT. Note: missing_compiler 0.5.12.",
+      "audit_status": "supported",
+      "contract_name": "BPool.sol",
+      "proposed_line_snippets": {
+        "419": "tokenAmountIn = bdiv(tokenAmountInAfterFee, bsub(BONE, zar));",
+        "1258": "require(tokenAmountIn != 0, \"ERR_MATH_APPROX\");"
+      }
+    },
+    {
+      "index": 58,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "USM.sol",
+      "path": "contracts/arithmetic/eth/0x2a7fff44c19f39468064ab5e5c304de01d591675/USM.sol",
+      "chain": "eth",
+      "address": "0x2a7fff44c19f39468064ab5e5c304de01d591675",
+      "source_sha256": "7902d4a3ba6f51bdf09593ac660cc0386b7f06b293abaaf0ea7d590b6129c90f",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.9",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1296,
+            1309,
+            1509
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "verdict": "hold_taxonomy",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "USM _defundFum split-invariance pricing-curve flaw (averaging start/end price + per-call adjShrinkFactor contraction makes split redemptions pay more); AMM curve design bug rather than classic overflow/rounding.",
+      "audit_status": "hold_taxonomy",
+      "contract_name": "USM.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 59,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "Dexible.sol",
+      "path": "contracts/unchecked_low_level_calls/eth/0x33e690aea97e4ef25f0d140f1bf044d663091daf/Dexible.sol",
+      "chain": "eth",
+      "address": "0x33e690aea97e4ef25f0d140f1bf044d663091daf",
+      "source_sha256": "dd3bffb14471a1b7db596354fdbe3acec8eb4267dac8a9f5df1f4b35e464772c",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.17",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            3806
+          ],
+          "category": "unchecked_low_level_calls"
+        }
+      ],
+      "verdict": "supported_reclassified",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        3806
+      ],
+      "reason": "Dexible executes arbitrary unvalidated rr.router.call(rr.routerData) (L3806) with checked if(!s) revert (L3808); not unchecked_low_level_calls. Verified ETH custom proxy slot 0x21b0.. on 0xDE62.. -> 0x33e6.. @16646022.",
+      "audit_status": "supported_reclassified",
+      "contract_name": "Dexible.sol",
+      "proposed_line_snippets": {
+        "3806": "(bool s, ) = rr.router.call(rr.routerData);"
+      }
+    },
+    {
+      "index": 60,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "BBTOKENv2.sol",
+      "path": "contracts/access_control/eth/0x3541499cda8ca51b24724bb8e7ce569727406e04/BBTOKENv2.sol",
+      "chain": "eth",
+      "address": "0x3541499cda8ca51b24724bb8e7ce569727406e04",
+      "source_sha256": "bcd7e269e53fa31cacd6e9324aebda60e0dd789ea522a2f7fd126910bbeca888",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.20",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1123,
+            1139
+          ],
+          "category": "access_control"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        1140
+      ],
+      "reason": "BBTOKENv2 setRegistry(address _registry) is external with zero auth check (L1140), allowing attacker to point registry to a fake contract and pass _isAuthorizedAddress to mint unlimited tokens.",
+      "audit_status": "supported",
+      "contract_name": "BBTOKENv2.sol",
+      "proposed_line_snippets": {
+        "1140": "registry = Registry(_registry);"
+      }
+    },
+    {
+      "index": 61,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "UpSwing.sol",
+      "path": "contracts/front_running/eth/0x35a254223960c18b69c0526c46b013d022e93902/UpSwing.sol",
+      "chain": "eth",
+      "address": "0x35a254223960c18b69c0526c46b013d022e93902",
+      "source_sha256": "93c12f4b1f2914cd17ec212f73dea0a83ff631c33fa201062089e935a47f32fe",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.6.0",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            597
+          ],
+          "category": "front_running"
+        }
+      ],
+      "verdict": "hold_taxonomy",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "UpSwing burns tokens from UNIv2 pair (L597) and syncs (L611) after fake transfer/skim pressure; pair-burn/economic class, not front_running.",
+      "audit_status": "hold_taxonomy",
+      "contract_name": "UpSwing.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 62,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "ConicPoolV2.sol",
+      "path": "contracts/reentrancy/eth/0x369cbc5c6f139b1132d3b91b87241b37fc5b971f/ConicPoolV2.sol",
+      "chain": "eth",
+      "address": "0x369cbc5c6f139b1132d3b91b87241b37fc5b971f",
+      "source_sha256": "f3e5616ea96a0d4e0c148d6bbb8dc7d463446de04b956635fe28b508dc511869",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.17",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1352,
+            1453,
+            1545,
+            1637,
+            1729
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "verdict": "hold_scope",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "ConicPoolV2 (Conic02) AI lines hit OZ EnumerableMap.contains; incident is Curve V2 pool manipulation/sandwich via external oracle, not self-contained single-contract reentrancy.",
+      "audit_status": "hold_scope",
+      "contract_name": "ConicPoolV2.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 63,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "BMIZapper.sol",
+      "path": "contracts/unchecked_low_level_calls/eth/0x4622aff8e521a444c9301da0efd05f6b482221b8/BMIZapper.sol",
+      "chain": "eth",
+      "address": "0x4622aff8e521a444c9301da0efd05f6b482221b8",
+      "source_sha256": "e04e3b1d57baac51886e81ae483cd191e383b7a64f6a7906c45627971cf409b8",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.7.3",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            4357
+          ],
+          "category": "unchecked_low_level_calls"
+        }
+      ],
+      "verdict": "supported_reclassified",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        4533
+      ],
+      "reason": "BMIZapper executes arbitrary unvalidated _aggregator.call(_aggregatorData) (L4533) with checked require(success) (L4534); not unchecked_low_level_calls. Note: missing_compiler 0.7.3.",
+      "audit_status": "supported_reclassified",
+      "contract_name": "BMIZapper.sol",
+      "proposed_line_snippets": {
+        "4533": "(bool success, ) = _aggregator.call(_aggregatorData);"
+      }
+    },
+    {
+      "index": 64,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "LendingPool.sol",
+      "path": "contracts/reentrancy/eth/0x46bea99d977f269399fb3a4637077bb35f075516/LendingPool.sol",
+      "chain": "eth",
+      "address": "0x46bea99d977f269399fb3a4637077bb35f075516",
+      "source_sha256": "435bfcd9efc6bae04fb566eaeaed0c5532b1ed8a98d61becfa95ad469c6f01d2",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.10",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            4221
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "verdict": "hold_scope",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "Sturdy Finance LendingPool (0x46be..) Curve read-only reentrancy originates in external Curve LP PriceOracle, not inside LendingPool.sol; also duplicate of #78.",
+      "audit_status": "hold_scope",
+      "contract_name": "LendingPool.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 65,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "TokenERC20.sol",
+      "path": "contracts/unchecked_low_level_calls/eth/0x4b0e9a7da8bab813efae92a6651019b8bd6c0a29/TokenERC20.sol",
+      "chain": "eth",
+      "address": "0x4b0e9a7da8bab813efae92a6651019b8bd6c0a29",
+      "source_sha256": "5b4a5e5c8f56a91bdfff3185f3759a73a2f67e0958342e3141bb7e77cfe50d6a",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.12",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            3766
+          ],
+          "category": "unchecked_low_level_calls"
+        }
+      ],
+      "verdict": "supported_reclassified",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        1081,
+        3769
+      ],
+      "reason": "TIME TokenERC20 combines Thirdweb ERC2771Context _msgSender() (L1081) with Multicall delegatecall (L3769), letting attackers append arbitrary victim address to calldata and spoof _msgSender(); not unchecked_low_level_calls.",
+      "audit_status": "supported_reclassified",
+      "contract_name": "TokenERC20.sol",
+      "proposed_line_snippets": {
+        "1081": "sender := shr(96, calldataload(sub(calldatasize(), 20)))",
+        "3769": "results[i] = _functionDelegateCall(address(this), data[i]);"
+      }
+    },
+    {
+      "index": 66,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "FlashLoanLoopingV1_7.sol",
+      "path": "contracts/unchecked_low_level_calls/eth/0x4b356dc596dd508836bd9e8fe5acad81f8cf9019/FlashLoanLoopingV1_7.sol",
+      "chain": "eth",
+      "address": "0x4b356dc596dd508836bd9e8fe5acad81f8cf9019",
+      "source_sha256": "4adf8c5b8d7c3c8062f33d97774bf41a8fd94938e5b275a2e19cedefbfda329c",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.23",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            18034
+          ],
+          "category": "unchecked_low_level_calls"
+        }
+      ],
+      "verdict": "supported_reclassified",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        18041
+      ],
+      "reason": "Size FlashLoanLoopingV1_7 _swapGenericRoute executes arbitrary caller-controlled params.router.call(params.data) (L18041) with checked if(!success) revert (L18042); not unchecked_low_level_calls. Note: missing_compiler 0.8.23.",
+      "audit_status": "supported_reclassified",
+      "contract_name": "FlashLoanLoopingV1_7.sol",
+      "proposed_line_snippets": {
+        "18041": "(bool success,) = params.router.call(params.data);"
+      }
+    },
+    {
+      "index": 67,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "Governance.sol",
+      "path": "contracts/access_control/eth/0x4deca517d6817b6510798b7328f2314d3003abac/Governance.sol",
+      "chain": "eth",
+      "address": "0x4deca517d6817b6510798b7328f2314d3003abac",
+      "source_sha256": "fed9f0388ad69f619e055b0318e94cd98a3a41aca28afa1c5576087ef9aa9608",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.5.17",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            486,
+            1071,
+            1651,
+            1946,
+            1996,
+            2121,
+            2709,
+            3861,
+            5032,
+            5129,
+            5440,
+            5495
+          ],
+          "category": "access_control"
+        }
+      ],
+      "verdict": "reject_patched_source",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "Audius Governance.sol is a post-hack patched implementation containing require(msg.sender == proxyAdmin) at L431; archive RPC ETH @15201793 proves proxy 0x4dec.. pointed to 0x35dd16df.. (0x1c91.. had 0B code).",
+      "audit_status": "reject_patched_source",
+      "contract_name": "Governance.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 68,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "Pool.sol",
+      "path": "contracts/reentrancy/eth/0x50c7a557d408a5f5a7fdbe1091831728ae7eba45/Pool.sol",
+      "chain": "eth",
+      "address": "0x50c7a557d408a5f5a7fdbe1091831728ae7eba45",
+      "source_sha256": "fae36a7eba1ba46751559b1a8d6750dddb735245007696dc22eca7ffa91008a8",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.10",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            120
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "verdict": "duplicate_incident",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "Omni NFT Pool.sol (0x50c7..) is a secondary contract of the Omni NFT incident already in 01_verified/final.json.",
+      "audit_status": "duplicate_incident",
+      "contract_name": "Pool.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 69,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "Game.sol",
+      "path": "contracts/reentrancy/eth/0x52d69c67536f55efefe02941868e5e762538dbd6/Game.sol",
+      "chain": "eth",
+      "address": "0x52d69c67536f55efefe02941868e5e762538dbd6",
+      "source_sha256": "618529f3098c51948809e0565084dc527ae9ca7700cc72bd8022b8e74f556b77",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.23",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            419,
+            435
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "reentrancy",
+      "proposed_lines": [
+        426,
+        428,
+        429
+      ],
+      "reason": "Game.sol makeBid() sends ETH refund to previous bidder via _sendEther (L426 -> L436) before updating bidAddress and bidEther (L428-429), enabling 109x reentrancy drain. Note: missing_compiler 0.8.23.",
+      "audit_status": "supported",
+      "contract_name": "Game.sol",
+      "proposed_line_snippets": {
+        "426": "_sendEther(bidAddress, bidEther);",
+        "428": "bidAddress = msg.sender;",
+        "429": "bidEther = msg.value;"
+      }
+    },
+    {
+      "index": 70,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "OErc20Delegator.sol",
+      "path": "contracts/arithmetic/eth/0x5fdbcd61bc9bd4b6d3fd1f49a5d253165ea11750/OErc20Delegator.sol",
+      "chain": "eth",
+      "address": "0x5fdbcd61bc9bd4b6d3fd1f49a5d253165ea11750",
+      "source_sha256": "1c00e34f1df807832306f3992657cf5037f90be925051bc858c6807c4fa0fabb",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.5.16",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            617,
+            628
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "verdict": "reject_proxy_stub",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "Onyx Protocol OErc20Delegator.sol is only the Compound delegator proxy stub (delegateToImplementation), not the vulnerable implementation.",
+      "audit_status": "reject_proxy_stub",
+      "contract_name": "OErc20Delegator.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 71,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "Chamber2.sol",
+      "path": "contracts/unchecked_low_level_calls/eth/0x65c210c59b43eb68112b7a4f75c8393c36491f06/Chamber2.sol",
+      "chain": "eth",
+      "address": "0x65c210c59b43eb68112b7a4f75c8393c36491f06",
+      "source_sha256": "af885383cfd02af41649d1eccb3195f999ef29ea088080bcf5bfeb7bfc700bd2",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.19",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            2974,
+            3012
+          ],
+          "category": "unchecked_low_level_calls"
+        }
+      ],
+      "verdict": "supported_reclassified",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        2993
+      ],
+      "reason": "Seneca Chamber2 performOperations allows arbitrary callee.call{value: value}(callData) (L2993) with checked require(success) (L2994) and only a blacklist; not unchecked_low_level_calls.",
+      "audit_status": "supported_reclassified",
+      "contract_name": "Chamber2.sol",
+      "proposed_line_snippets": {
+        "2993": "(bool success, bytes memory returnData) = callee.call{value: value}(callData);"
+      }
+    },
+    {
+      "index": 72,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "RollupProcessor.sol",
+      "path": "contracts/access_control/eth/0x737901bea3eeb88459df9ef1be8ff3ae1b42a2ba/RollupProcessor.sol",
+      "chain": "eth",
+      "address": "0x737901bea3eeb88459df9ef1be8ff3ae1b42a2ba",
+      "source_sha256": "e0c46907f0a0c807e4192d6fcbf9184be86d9e6e48b68ecf6c5f9c4ac3633c97",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.6.10",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1498
+          ],
+          "category": "access_control"
+        }
+      ],
+      "verdict": "reject_wrong_target",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "Aztec V1 RollupProcessor.sol escapeHatch delegates proof verification to external TurboVerifier (0x48cb..), where the ZK soundness flaw resided.",
+      "audit_status": "reject_wrong_target",
+      "contract_name": "RollupProcessor.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 73,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "Freezer.sol",
+      "path": "contracts/access_control/eth/0x79f35a33fe2813414851c4ae8daeacd14d822a46/Freezer.sol",
+      "chain": "eth",
+      "address": "0x79f35a33fe2813414851c4ae8daeacd14d822a46",
+      "source_sha256": "eaaf0cb677ced823375eceacfb916eb69df83e40290cf85867802a26fdf636f6",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.28",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            2757,
+            2767,
+            2794,
+            2820,
+            2966
+          ],
+          "category": "access_control"
+        }
+      ],
+      "verdict": "hold_taxonomy",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "X100 Senate Freezer.sol allows same-block flash-loan governance capture (no stake snapshot or voting timelock); governance-design/flash-loan class.",
+      "audit_status": "hold_taxonomy",
+      "contract_name": "Freezer.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 74,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "Bean.sol",
+      "path": "contracts/access_control/eth/0x8189afbe7b0e81dae735ef027cd31371b3974feb/Bean.sol",
+      "chain": "eth",
+      "address": "0x8189afbe7b0e81dae735ef027cd31371b3974feb",
+      "source_sha256": "d581b6729426833c042f50ce75eef59d61a5070f4955fb04a24ff519db9315fe",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.6",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1939
+          ],
+          "category": "access_control"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        1963,
+        1981
+      ],
+      "reason": "AzukiDAO Bean.sol claim() verifies signature (L1963) and sets signatureClaimed[_signature] = true (L1981), but never checks !signatureClaimed[_signature], enabling 200x signature replay.",
+      "audit_status": "supported",
+      "contract_name": "Bean.sol",
+      "proposed_line_snippets": {
+        "1963": "require(signatureManager == message.toEthSignedMessageHash().recover(_signature), \"invalid signature\");",
+        "1981": "signatureClaimed[_signature] = true;"
+      }
+    },
+    {
+      "index": 75,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "GROK.sol",
+      "path": "contracts/front_running/eth/0x8390a1da07e376ef7add4be859ba74fb83aa02d5/GROK.sol",
+      "chain": "eth",
+      "address": "0x8390a1da07e376ef7add4be859ba74fb83aa02d5",
+      "source_sha256": "31862521b76d3ac79e05843b9ae381d490e5abb743d81e76189db4cbec4456f6",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.20",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            214,
+            273
+          ],
+          "category": "front_running"
+        }
+      ],
+      "verdict": "hold_taxonomy",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "GROK _transfer triggers zero-slippage swapTokensForEth sandwiched by attacker across UniV2/V3; MEV/front-running class pending taxonomy policy.",
+      "audit_status": "hold_taxonomy",
+      "contract_name": "GROK.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 76,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "GPv2Settlement.sol",
+      "path": "contracts/unchecked_low_level_calls/eth/0x9008d19f58aabd9ed0d60971565aa8510560ab41/GPv2Settlement.sol",
+      "chain": "eth",
+      "address": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+      "source_sha256": "cf86975eb8dd2d42e6b148974ad2ffc7366f5c9d7db3a86216b3cd9ed69eea34",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.7.6",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            2119
+          ],
+          "category": "unchecked_low_level_calls"
+        }
+      ],
+      "verdict": "reject_wrong_target",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "CowSwap GPv2Settlement.sol is the victim settlement contract; the actual vulnerable contract that exposed arbitrary calls was SwapGuard.",
+      "audit_status": "reject_wrong_target",
+      "contract_name": "GPv2Settlement.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 77,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "ConnectorDeleverageParaswap.sol",
+      "path": "contracts/unchecked_low_level_calls/eth/0x9f54e8eaa9658316bb8006e03fff1cb191aafbe6/ConnectorDeleverageParaswap.sol",
+      "chain": "eth",
+      "address": "0x9f54e8eaa9658316bb8006e03fff1cb191aafbe6",
+      "source_sha256": "a59b256ed2583594b43c82eb02540ea39ab02e744d4b1dcf06c3075aa0e2466d",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.24",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            2830
+          ],
+          "category": "unchecked_low_level_calls"
+        }
+      ],
+      "verdict": "supported_reclassified",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        2830
+      ],
+      "reason": "Dough Finance ConnectorDeleverageParaswap executes arbitrary unvalidated paraSwapContract.call(paraswapCallData) (L2830) with checked if(!sent) revert (L2831); not unchecked_low_level_calls.",
+      "audit_status": "supported_reclassified",
+      "contract_name": "ConnectorDeleverageParaswap.sol",
+      "proposed_line_snippets": {
+        "2830": "(flashloanVars.sent, ) = flashloanVars.paraSwapContract.call(flashloanVars.paraswapCallData);"
+      }
+    },
+    {
+      "index": 78,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "LendingPool.sol",
+      "path": "contracts/reentrancy/eth/0x9f72dc67cec672bb99e3d02cbea0a21536a2b657/LendingPool.sol",
+      "chain": "eth",
+      "address": "0x9f72dc67cec672bb99e3d02cbea0a21536a2b657",
+      "source_sha256": "75ed71b653a615766004f7bb4508bd864ab6566c50c6856cab68e38359a3bdcb",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.10",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            3872
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "verdict": "duplicate_incident",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "Sturdy Finance LendingPool (0x9f72..) duplicate of #64; Curve read-only reentrancy resides in external PriceOracle.",
+      "audit_status": "duplicate_incident",
+      "contract_name": "LendingPool.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 79,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "RebalancingSetTokenV3.sol",
+      "path": "contracts/access_control/eth/0xb647a1d7633c6c4d434e22ee9756b36f2b219525/RebalancingSetTokenV3.sol",
+      "chain": "eth",
+      "address": "0xb647a1d7633c6c4d434e22ee9756b36f2b219525",
+      "source_sha256": "0676e67a27fe986ae7c55783eaa7aba731724d59d4fbe1050b80bf7020bb0632",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.5.7",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            2498,
+            4333
+          ],
+          "category": "access_control"
+        },
+        {
+          "lines": [
+            2498,
+            4333
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        2504,
+        4342,
+        4347
+      ],
+      "reason": "Set Protocol RebalancingSetTokenV3 calculateNewUnitShares() uses divCeil (L2504) during zero-fee actualizeFee() (L4342, L4347), rounding unitShares upward to drain vault. Keep arithmetic, drop access_control. Note: missing_compiler 0.5.7.",
+      "audit_status": "supported",
+      "contract_name": "RebalancingSetTokenV3.sol",
+      "proposed_line_snippets": {
+        "2504": "return currentSetAmount.mul(naturalUnit).divCeil(totalSupply());",
+        "4342": "uint256 newUnitShares = IncentiveFee.calculateNewUnitShares();",
+        "4347": "unitShares = newUnitShares;"
+      }
+    },
+    {
+      "index": 80,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "Pool13.sol",
+      "path": "contracts/reentrancy/eth/0xb827b209b388856f23845a56d8b34cf26fda171f/Pool13.sol",
+      "chain": "eth",
+      "address": "0xb827b209b388856f23845a56d8b34cf26fda171f",
+      "source_sha256": "93c0fef1709e7f36a36ed6493766bf7dbf9d32f38b578a6753ff62fb8fc58691",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.9",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            9028
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "verdict": "reject_patched_source",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "Bacon Protocol Pool13.sol (0xb827b209) is a post-hack patched implementation with nonReentrant on lend() (L9030); archive RPC ETH @14326931 proves proxy 0xb891.. pointed to 0x781ad73f.. while 0xb827.. had 0B code.",
+      "audit_status": "reject_patched_source",
+      "contract_name": "Pool13.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 81,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "Vault.sol",
+      "path": "contracts/unchecked_low_level_calls/eth/0xb91ae2c8365fd45030aba84a4666c4db074e53e7/Vault.sol",
+      "chain": "eth",
+      "address": "0xb91ae2c8365fd45030aba84a4666c4db074e53e7",
+      "source_sha256": "4d01a2b13baa7c5f4fd5d5f7a96b30c7fdf55ac6bc8723809a1ee1a3eab505b6",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.28",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            5237,
+            6502
+          ],
+          "category": "unchecked_low_level_calls"
+        }
+      ],
+      "verdict": "supported_reclassified",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        6506,
+        6508,
+        6546
+      ],
+      "reason": "LeverageSIR Vault.sol uniswapV3SwapCallback authenticates caller via tload(1) (L6506, L6508) but overwrites transient slot 1 with minted `amount` via tstore(1, amount) (L6546), allowing attacker to spoof uniswapPool; not unchecked_low_level_calls. Note: missing_compiler 0.8.28.",
+      "audit_status": "supported_reclassified",
+      "contract_name": "Vault.sol",
+      "proposed_line_snippets": {
+        "6506": "uniswapPool := tload(1)",
+        "6508": "require(msg.sender == uniswapPool);",
+        "6546": "tstore(1, amount)"
+      }
+    },
+    {
+      "index": 82,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "ConicEthPool.sol",
+      "path": "contracts/reentrancy/eth/0xbb787d6243a8d450659e09ea6fd82f1c859691e9/ConicEthPool.sol",
+      "chain": "eth",
+      "address": "0xbb787d6243a8d450659e09ea6fd82f1c859691e9",
+      "source_sha256": "80af6e817c6a91ca81db2c315dbd174584837607ae1e03806f30e865ed59057d",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.17",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1352,
+            1453,
+            1545,
+            1637,
+            1729
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "verdict": "hold_scope",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "ConicEthPool Curve read-only reentrancy depends on external Curve pool ETH callback + external GenericOracleV2 virtual_price; AI lines erroneously pointed to OZ EnumerableMap.contains.",
+      "audit_status": "hold_scope",
+      "contract_name": "ConicEthPool.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 83,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "Morpho.sol",
+      "path": "contracts/access_control/eth/0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb/Morpho.sol",
+      "chain": "eth",
+      "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+      "source_sha256": "80f9723ce089a688177678b1e24ca0c96b2e1a4b283223cf5a43dcf9e490f16f",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.19",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1145,
+            1347
+          ],
+          "category": "access_control"
+        }
+      ],
+      "verdict": "reject_wrong_target",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "Morpho.sol (0xbbbb..) was only the flash-loan provider in the K3 Capital sBOLD (0x50Bd66..) exploit, not a vulnerable contract.",
+      "audit_status": "reject_wrong_target",
+      "contract_name": "Morpho.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 84,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "BatchSwap.sol",
+      "path": "contracts/reentrancy/eth/0xc310e760778ecbca4c65b6c559874757a4c4ece0/BatchSwap.sol",
+      "chain": "eth",
+      "address": "0xc310e760778ecbca4c65b6c559874757a4c4ece0",
+      "source_sha256": "24572c53b8f9817e0edad9304576898812974120cbcf80b9772942f20e0ff153",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.7.6",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            752,
+            901
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "reentrancy",
+      "proposed_lines": [
+        807,
+        903
+      ],
+      "reason": "NFTTrader BatchSwap closeSwapIntent executes ERC721 safeTransferFrom (L807) inside loop without reentrancy guard; onERC721Received reenters editCounterPart() (L903) to swap addressTwo to victim mid-loop.",
+      "audit_status": "supported",
+      "contract_name": "BatchSwap.sol",
+      "proposed_line_snippets": {
+        "807": "ERC721Interface(nftsTwo[_swapId][i].dapp).safeTransferFrom(swapList[_swapCreator][swapMatch[_swapId]].addressTwo, swapList[_swapCreator][swapMatch[_swapId]].addressOne, nftsTwo[_swapId][i].tokenId[0], nftsTwo[_swapId][i].data);",
+        "903": "swapList[msg.sender][swapMatch[_swapId]].addressTwo = _counterPart;"
+      }
+    },
+    {
+      "index": 85,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "RewardsHypervisor.sol",
+      "path": "contracts/reentrancy/eth/0xc9f27a50f82571c1c8423a42970613b8dbda14ef/RewardsHypervisor.sol",
+      "chain": "eth",
+      "address": "0xc9f27a50f82571c1c8423a42970613b8dbda14ef",
+      "source_sha256": "97da852350084046bfe78d9858dd929045f7118d5b90d6261f16051490f599d3",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.7.6",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1720
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "verdict": "supported_reclassified",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        1720,
+        1721
+      ],
+      "reason": "Visor Finance RewardsHypervisor deposit() trusts any caller-supplied contract `from` whose owner()==msg.sender (L1720) and executes no-op delegatedTransferERC20 (L1721) before minting vVISR; zero reentrancy occurs.",
+      "audit_status": "supported_reclassified",
+      "contract_name": "RewardsHypervisor.sol",
+      "proposed_line_snippets": {
+        "1720": "require(IVisor(from).owner() == msg.sender);",
+        "1721": "IVisor(from).delegatedTransferERC20(address(visr), address(this), visrDeposit);"
+      }
+    },
+    {
+      "index": 86,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "AtomicQueue.sol",
+      "path": "contracts/access_control/eth/0xd45884b592e316eb816199615a95c182f75dea07/AtomicQueue.sol",
+      "chain": "eth",
+      "address": "0xd45884b592e316eb816199615a95c182f75dea07",
+      "source_sha256": "bd01dce40664b4ff37791888d28f41217d7634dfc49cfef1b32ca200fb7e55b7",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.21",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            261,
+            617,
+            650
+          ],
+          "category": "access_control"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        679,
+        690
+      ],
+      "reason": "ether.fi AtomicQueue solve() accepts arbitrary unvalidated `solver` (L679) and pulls want tokens from `solver` via want.safeTransferFrom(solver, users[i], assetsToUser) (L690), draining 9 victims' standing allowances. Note: missing_compiler 0.8.21.",
+      "audit_status": "supported",
+      "contract_name": "AtomicQueue.sol",
+      "proposed_line_snippets": {
+        "679": "IAtomicSolver(solver).finishSolve(runData, msg.sender, offer, want, assetsToOffer, assetsForWant);",
+        "690": "want.safeTransferFrom(solver, users[i], assetsToUser);"
+      }
+    },
+    {
+      "index": 87,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "WeightedIndex.sol",
+      "path": "contracts/reentrancy/eth/0xdbb20a979a92cccce15229e41c9b082d5b5d7e31/WeightedIndex.sol",
+      "chain": "eth",
+      "address": "0xdbb20a979a92cccce15229e41c9b082d5b5d7e31",
+      "source_sha256": "0d0b69ee43bbae628db04129ac7d631342c6cfed035d312c7da719d7608dd014",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.7.6",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            2048,
+            2225,
+            2252
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "reentrancy",
+      "proposed_lines": [
+        2062,
+        2063,
+        2231
+      ],
+      "reason": "PeapodsFinance WeightedIndex flash() invokes external callback (L2062) without reentrancy lock; callback reenters bond() (L2231) to transfer loaned tokens back as a deposit, minting shares while satisfying flash balance check (L2063).",
+      "audit_status": "supported",
+      "contract_name": "WeightedIndex.sol",
+      "proposed_line_snippets": {
+        "2062": "IFlashLoanRecipient(_recipient).callback(_data);",
+        "2063": "require(IERC20(_token).balanceOf(address(this)) >= _balance, 'FLASHAFTER');",
+        "2231": "_mint(_msgSender(), _tokensMinted - _feeTokens);"
+      }
+    },
+    {
+      "index": 88,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "EthereumYodlRouter.sol",
+      "path": "contracts/access_control/eth/0xe3a0bc3483ae5a04db7ef2954315133a6f7d228e/EthereumYodlRouter.sol",
+      "chain": "eth",
+      "address": "0xe3a0bc3483ae5a04db7ef2954315133a6f7d228e",
+      "source_sha256": "d7d1d62aa7af123192f08da33207e161bf88d2ff20f65eaf3acc981bd0052352",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.26",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            677
+          ],
+          "category": "access_control"
+        },
+        {
+          "lines": [
+            677
+          ],
+          "category": "unchecked_low_level_calls"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        689
+      ],
+      "reason": "EthereumYodlRouter transferFee calls TransferHelper.safeTransferFrom(token, from, to, fee) (L689) with unvalidated caller-supplied `from`, draining approved victims; keep access_control, drop unchecked_low_level_calls. Note: missing_compiler 0.8.26.",
+      "audit_status": "supported",
+      "contract_name": "EthereumYodlRouter.sol",
+      "proposed_line_snippets": {
+        "689": "TransferHelper.safeTransferFrom(token, from, to, fee);"
+      }
+    },
+    {
+      "index": 89,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "DeFiPlaza.sol",
+      "path": "contracts/arithmetic/eth/0xe68c1d72340aeefe5be76eda63ae2f4bc7514110/DeFiPlaza.sol",
+      "chain": "eth",
+      "address": "0xe68c1d72340aeefe5be76eda63ae2f4bc7514110",
+      "source_sha256": "1e84cb8c7f4ea0b9ddc22a520f268d813da1866d014b73dca554679120dfcd7e",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.6",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1282
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        1298,
+        1300,
+        1302,
+        1303
+      ],
+      "reason": "DeFiPlaza removeLiquidity fixed-point (1-R)^16 calculation shifts right by 192 bits (L1298, L1300, L1302), truncating F_ to 0 for large LP withdrawals so actualOutput (L1303) drains 100% of ETH.",
+      "audit_status": "supported",
+      "contract_name": "DeFiPlaza.sol",
+      "proposed_line_snippets": {
+        "1298": "F_ = (1 << 64) - (LPamount << 64) / totalSupply();   // (1-R)      (0.64 bits)",
+        "1300": "F_ = F_ * F_ >> 192;                                // (1-R)^4    (0.64 bits)",
+        "1302": "F_ = F_ * F_ >> 192;                                // (1-R)^16   (0.64 bits)",
+        "1303": "actualOutput = initialBalance * ((1 << 64) - F_) >> 64;"
+      }
+    },
+    {
+      "index": 90,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "ACOWriter.sol",
+      "path": "contracts/unchecked_low_level_calls/eth/0xe7597f774fd0a15a617894dc39d45a28b97afa4f/ACOWriter.sol",
+      "chain": "eth",
+      "address": "0xe7597f774fd0a15a617894dc39d45a28b97afa4f",
+      "source_sha256": "a319820e9d31fe429d1bf2858ed5359360a9ecb327bd091e72c9f460ba7fa90e",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.6.6",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            270
+          ],
+          "category": "unchecked_low_level_calls"
+        }
+      ],
+      "verdict": "supported_reclassified",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        270
+      ],
+      "reason": "Auctus ACOWriter _sellACOTokens executes arbitrary caller-supplied _exchange.call(exchangeData) (L270) with checked require(success) (L271); not unchecked_low_level_calls.",
+      "audit_status": "supported_reclassified",
+      "contract_name": "ACOWriter.sol",
+      "proposed_line_snippets": {
+        "270": "(bool success,) = _exchange.call{value: address(this).balance}(exchangeData);"
+      }
+    },
+    {
+      "index": 91,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "FlippazOne.sol",
+      "path": "contracts/access_control/eth/0xe85a08cf316f695ebe7c13736c8cc38a7cc3e944/FlippazOne.sol",
+      "chain": "eth",
+      "address": "0xe85a08cf316f695ebe7c13736c8cc38a7cc3e944",
+      "source_sha256": "c1f110b480ad7cb7ad9c71e135577cf3f6ee9e53b5c2d74cbdc411827f358522",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.15",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1360
+          ],
+          "category": "access_control"
+        },
+        {
+          "lines": [
+            1360
+          ],
+          "category": "time_manipulation"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        1361
+      ],
+      "reason": "FlippazOne ownerWithdrawAllTo(address toAddress) is public with missing onlyOwner, letting anyone drain contract ETH (L1361). Zero timestamp logic exists; drop false time_manipulation tag.",
+      "audit_status": "supported",
+      "contract_name": "FlippazOne.sol",
+      "proposed_line_snippets": {
+        "1361": "(bool success, ) = toAddress.call{value: address(this).balance}(\"\");"
+      }
+    },
+    {
+      "index": 92,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "JAY.sol",
+      "path": "contracts/reentrancy/eth/0xf2919d1d80aff2940274014bef534f7791906ff2/JAY.sol",
+      "chain": "eth",
+      "address": "0xf2919d1d80aff2940274014bef534f7791906ff2",
+      "source_sha256": "fab083bee749803918c59b720adff1602342bab6999f63245329a4575dd288bb",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.7",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1112,
+            1186
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "reentrancy",
+      "proposed_lines": [
+        1121,
+        1143,
+        1158
+      ],
+      "reason": "JAY buyJay calls buyJayWithERC721 (L1121 -> untrusted transferFrom at L1158) after receiving msg.value ETH and before _mint (L1143); callback reenters sell() at inflated ETH/supply ratio.",
+      "audit_status": "supported",
+      "contract_name": "JAY.sol",
+      "proposed_line_snippets": {
+        "1121": "if (total != 0) buyJayWithERC721(erc721TokenAddress, erc721Ids);",
+        "1143": "_mint(msg.sender, ETHtoJAY(msg.value).mul(97).div(100));",
+        "1158": "IERC721(_tokenAddress[id]).transferFrom("
+      }
+    },
+    {
+      "index": 93,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "SilicaPools.sol",
+      "path": "contracts/arithmetic/eth/0xf3f84ce038442ae4c4dcb6a8ca8bacd7f28c9bde/SilicaPools.sol",
+      "chain": "eth",
+      "address": "0xf3f84ce038442ae4c4dcb6a8ca8bacd7f28c9bde",
+      "source_sha256": "f6f1e0e5e20572e0a5020ae77851d5f014561c0c12c039881797344d2b1947fd",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.20",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            6526,
+            6585,
+            7050
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        7201
+      ],
+      "reason": "Alkimiya SilicaPools _collateralizedMint silently truncates uint256 `shares` via unsafe downcast uint128(shares) (L7201) while minting full uint256 ERC1155 shares (L7204-7205).",
+      "audit_status": "supported",
+      "contract_name": "SilicaPools.sol",
+      "proposed_line_snippets": {
+        "7201": "sState.sharesMinted += uint128(shares);"
+      }
+    },
+    {
+      "index": 94,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "LeverageUp.sol",
+      "path": "contracts/access_control/eth/0xf4a21ac7e51d17a0e1c8b59f7a98bb7a97806f14/LeverageUp.sol",
+      "chain": "eth",
+      "address": "0xf4a21ac7e51d17a0e1c8b59f7a98bb7a97806f14",
+      "source_sha256": "d24bbb7258fa64762f4cca7ef1368578750c965341b4604a104fbfa67db4afae",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.23",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            17046
+          ],
+          "category": "access_control"
+        },
+        {
+          "lines": [
+            17046
+          ],
+          "category": "unchecked_low_level_calls"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        16977
+      ],
+      "reason": "SizeCredit LeverageUp _swapGenericRoute executes arbitrary caller-controlled params.router.call(params.data) (L16977) with checked if(!success) revert (L16978); keep access_control, drop unchecked_low_level_calls. Note: missing_compiler 0.8.23.",
+      "audit_status": "supported",
+      "contract_name": "LeverageUp.sol",
+      "proposed_line_snippets": {
+        "16977": "(bool success,) = params.router.call(params.data);"
+      }
+    },
+    {
+      "index": 95,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "LaunchpadFactoryAuto.sol",
+      "path": "contracts/unchecked_low_level_calls/eth/0xfb60cd0b36ad4bd839b91767a6ad9055ab6ad825/LaunchpadFactoryAuto.sol",
+      "chain": "eth",
+      "address": "0xfb60cd0b36ad4bd839b91767a6ad9055ab6ad825",
+      "source_sha256": "cde0cca36d3e6f4a52ceb1ae8f9741ebcd4529bcad88423e9d27645fcdae875b",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.24",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            823
+          ],
+          "category": "unchecked_low_level_calls"
+        }
+      ],
+      "verdict": "supported_reclassified",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        841
+      ],
+      "reason": "Unistreet LaunchpadFactoryAuto passes caller-supplied initCalldata/modifyCalldata directly into POSITION_MANAGER.multicall(calls) (L841), letting attacker abuse factory permissions/tokens; not unchecked_low_level_calls.",
+      "audit_status": "supported_reclassified",
+      "contract_name": "LaunchpadFactoryAuto.sol",
+      "proposed_line_snippets": {
+        "841": "IPositionManager(POSITION_MANAGER).multicall(calls);"
+      }
+    },
+    {
+      "index": 96,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "Pool.sol",
+      "path": "contracts/arithmetic/eth/0xfd7b111aa83b9b6f547e617c7601efd997f64703/Pool.sol",
+      "chain": "eth",
+      "address": "0xfd7b111aa83b9b6f547e617c7601efd997f64703",
+      "source_sha256": "6b86303a07dbc02eaaae22ebc84631ab5c557a7693abe959c1a8b4a4d3915c95",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.9",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            2893
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        1715
+      ],
+      "reason": "KyberSwap Elastic Pool.sol SwapMath.estimateIncrementalLiquidity calls FullMath.mulDivFloor instead of mulDivCeiling (L1715, contradicting its own comment 'round up deltaL'), causing nextSqrtP overshoot and double tick-crossing liquidity inflation.",
+      "audit_status": "supported",
+      "contract_name": "Pool.sol",
+      "proposed_line_snippets": {
+        "1715": "deltaL = FullMath.mulDivFloor("
+      }
+    },
+    {
+      "index": 97,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "Market.sol",
+      "path": "contracts/reentrancy/eth/0xfe380fe1db07e531e3519b9ae3ea9f7888ce20c6/Market.sol",
+      "chain": "eth",
+      "address": "0xfe380fe1db07e531e3519b9ae3ea9f7888ce20c6",
+      "source_sha256": "77194393504752dfc4358f68e955b1cf5b8ee58692de8c18a1ac0fac5f2d298e",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.20",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            2095,
+            2128
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "reentrancy",
+      "proposed_lines": [
+        2118,
+        2133,
+        2135
+      ],
+      "reason": "RuggedArt Market.sol targetedPurchase lacks nonReentrant; _executeSwap -> UNIVERSAL_ROUTER.execute (L2133 -> L2118) triggers attacker fallback which reenters stake(), inflating afterSwapBalance - beforeSwapBalance (L2135) to steal 20 NFTs.",
+      "audit_status": "supported",
+      "contract_name": "Market.sol",
+      "proposed_line_snippets": {
+        "2118": "UNIVERSAL_ROUTER.execute{value: msg.value}(",
+        "2133": "_executeSwap(swapParam);",
+        "2135": "uint256 totalAmount = afterSwapBalance - beforeSwapBalance;"
+      }
+    },
+    {
+      "index": 98,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "RollupProcessorV3.sol",
+      "path": "contracts/access_control/eth/0xff1f2b4adb9df6fc8eafecdcbf96a2b351680455/RollupProcessorV3.sol",
+      "chain": "eth",
+      "address": "0xff1f2b4adb9df6fc8eafecdcbf96a2b351680455",
+      "source_sha256": "dbbaf9a019a374537239ae6f5b48abd9ae37e53846f10a187407d81f1cc81dd0",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.10",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            2086,
+            3370,
+            3668,
+            3879
+          ],
+          "category": "access_control"
+        }
+      ],
+      "verdict": "hold_taxonomy",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "Aztec Connect RollupProcessorV3 numRealTxs mismatch between chunked proof hashing and settlement loop (Decoder.sol); ZK circuit/decoding logic bug, not access_control.",
+      "audit_status": "hold_taxonomy",
+      "contract_name": "RollupProcessorV3.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 99,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "Amp.sol",
+      "path": "contracts/reentrancy/eth/0xff20817765cb7f73d4bde2e66e067e58d11095c2/Amp.sol",
+      "chain": "eth",
+      "address": "0xff20817765cb7f73d4bde2e66e067e58d11095c2",
+      "source_sha256": "2bce26dd5d967a62421ce365bc8142b5a81b5f3fca822ea9c9a3aa219b8af806",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.6.10",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1668
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "verdict": "reject_wrong_target",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "Cream Finance Amp.sol is the standard ERC1820/ERC777 token contract; the vulnerability was in Cream's crAMP lending pool (see Bundle 02 #74 patched impl).",
+      "audit_status": "reject_wrong_target",
+      "contract_name": "Amp.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 100,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "RareStakingV1.sol",
+      "path": "contracts/access_control/eth/0xffb512b9176d527c5d32189c3e310ed4ab2bb9ec/RareStakingV1.sol",
+      "chain": "eth",
+      "address": "0xffb512b9176d527c5d32189c3e310ed4ab2bb9ec",
+      "source_sha256": "7445ca22c430abbe1bdb95d1ee1da165bc731d8d009a25a0a50a749f7c746b2f",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.28",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            2407,
+            2443
+          ],
+          "category": "access_control"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        2444
+      ],
+      "reason": "SuperRare RareStakingV1 updateMerkleRoot uses inverted tautology require(msg.sender != owner() || msg.sender != 0xc2F3...) (L2444), allowing anyone to overwrite currentClaimRoot and drain all RARE. Verified ETH EIP-1967 proxy 0x3f4D.. -> 0xffb5.. @23016422. Note: missing_compiler 0.8.28.",
+      "audit_status": "supported",
+      "contract_name": "RareStakingV1.sol",
+      "proposed_line_snippets": {
+        "2444": "require((msg.sender != owner() || msg.sender != address(0xc2F394a45e994bc81EfF678bDE9172e10f7c8ddc)), \"Not authorized to update merkle root\");"
+      }
+    },
+    {
+      "index": 101,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "PermittableToken.sol",
+      "path": "contracts/reentrancy/gnosis/0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9/PermittableToken.sol",
+      "chain": "gnosis",
+      "address": "0xf8d1677c8a0c961938bf2f9adc3f3cfda759a9d9",
+      "source_sha256": "15dcdba8455660f9d5dd4cb2dcc4a23f9acfd4769fa22f4cdf066f36ee3222b7",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.4.24",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            724,
+            730
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "verdict": "reject_wrong_target",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "Hundred Finance PermittableToken.sol is the Gnosis bridged ERC677 token contract; the vulnerability was in Hundred Finance's Compound fork cToken markets (hUSD/hxDAI).",
+      "audit_status": "reject_wrong_target",
+      "contract_name": "PermittableToken.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 102,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "Vault.sol",
+      "path": "contracts/reentrancy/opt/0x13c0ef5f1996b4f119e9d6c32f5e23e8dc313109/Vault.sol",
+      "chain": "opt",
+      "address": "0x13c0ef5f1996b4f119e9d6c32f5e23e8dc313109",
+      "source_sha256": "78d0c6edf4b229d933af94b845853f0655686370cc0e7ac35188c27a96d3644e",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.17",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1110,
+            1178
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "reentrancy",
+      "proposed_lines": [
+        1121,
+        1191,
+        1200
+      ],
+      "reason": "ArcadiaFi Vault.sol vaultManagementAction invokes IActionBase.executeAction (L1191) without reentrancy lock; callback reenters liquidateVault (clearing trustedCreditor at L1121), bypassing post-action health check (L1200). Verified Opt EIP-1967 vault 0x13c0.. -> 0x3ae3.. @106676495.",
+      "audit_status": "supported",
+      "contract_name": "Vault.sol",
+      "proposed_line_snippets": {
+        "1121": "trustedCreditor = address(0);",
+        "1191": "ActionData memory incoming = IActionBase(actionHandler).executeAction(actionData);",
+        "1200": "require(getCollateralValue() >= usedMargin, \"V_VMA: Vault Unhealthy\");"
+      }
+    },
+    {
+      "index": 103,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "Vault.sol",
+      "path": "contracts/reentrancy/opt/0x3ae354d7e49039ccd582f1f3c9e65034ffd17bad/Vault.sol",
+      "chain": "opt",
+      "address": "0x3ae354d7e49039ccd582f1f3c9e65034ffd17bad",
+      "source_sha256": "78d0c6edf4b229d933af94b845853f0655686370cc0e7ac35188c27a96d3644e",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.17",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1110,
+            1178
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "verdict": "supported_duplicate_source",
+      "proposed_category": "reentrancy",
+      "proposed_lines": [
+        1121,
+        1191,
+        1200
+      ],
+      "reason": "Byte-identical SHA-256 (78d0c6edf4b2) implementation contract of #102 ArcadiaFi Vault.sol (0x13c0.. -> 0x3ae3..).",
+      "audit_status": "supported_duplicate_source",
+      "contract_name": "Vault.sol",
+      "proposed_line_snippets": {
+        "1121": "trustedCreditor = address(0);",
+        "1191": "ActionData memory incoming = IActionBase(actionHandler).executeAction(actionData);",
+        "1200": "require(getCollateralValue() >= usedMargin, \"V_VMA: Vault Unhealthy\");"
+      }
+    },
+    {
+      "index": 104,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "NblNftStake.sol",
+      "path": "contracts/reentrancy/opt/0x5499178919c79086fd580d6c5f332a4253244d91/NblNftStake.sol",
+      "chain": "opt",
+      "address": "0x5499178919c79086fd580d6c5f332a4253244d91",
+      "source_sha256": "7d766b7c2f89f733e24ae06bc78437c172692d5a17d8a0750a7721ea52a08678",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.18",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1904
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "reentrancy",
+      "proposed_lines": [
+        1914,
+        1921,
+        1927,
+        1929
+      ],
+      "reason": "NBLGAME NblNftStake withdrawNft executes ERC721 safeTransferFrom (L1914) and NBL payout (L1921) before zeroing stakes[_index] (L1927-1929), enabling onERC721Received reentrancy drain.",
+      "audit_status": "supported",
+      "contract_name": "NblNftStake.sol",
+      "proposed_line_snippets": {
+        "1914": "nft.safeTransferFrom(address(this), msg.sender, tokenid);",
+        "1921": "nbl.safeTransfer(msg.sender, SafeMath.sub(amount, discount));",
+        "1927": "stakes[_index].nftTokenId = 0;",
+        "1929": "stakes[_index].nblStakeAmount = 0;"
+      }
+    },
+    {
+      "index": 105,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "MoonHacker.sol",
+      "path": "contracts/access_control/opt/0xd9b45e2c389b6ad55dd3631abc1de6f2d2229847/MoonHacker.sol",
+      "chain": "opt",
+      "address": "0xd9b45e2c389b6ad55dd3631abc1de6f2d2229847",
+      "source_sha256": "64e7ed6c9d217baa318b3b6f07a0efd0d4f42a33753801efb59bc0617bdae1bc",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.27",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1420
+          ],
+          "category": "access_control"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        1437,
+        1451
+      ],
+      "reason": "MoonHacker executeOperation lacks msg.sender == POOL and initiator checks, allowing attacker to call directly with fake mToken to approve USDC to self (L1437) and redeem collateral (L1451). Note: missing_compiler 0.8.27.",
+      "audit_status": "supported",
+      "contract_name": "MoonHacker.sol",
+      "proposed_line_snippets": {
+        "1437": "IERC20(token).approve(mToken, totalSupplyAmount);",
+        "1451": "IERC20(token).approve(mToken, amountBorrowed);"
+      }
+    },
+    {
+      "index": 106,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "StableVault.sol",
+      "path": "contracts/access_control/poly/0x048e88311ca84876aea086125825492e2af2e5a0/StableVault.sol",
+      "chain": "poly",
+      "address": "0x048e88311ca84876aea086125825492e2af2e5a0",
+      "source_sha256": "30355fbefd2fd964ea3b2e0dbcf37563b615be0e8097a198c974df0abccbf4f9",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.30",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1263,
+            1377
+          ],
+          "category": "access_control"
+        }
+      ],
+      "verdict": "hold_taxonomy",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "BitBay StableVault _withdraw liquidity==0 branch pays entire vault DAI/USDC balance regardless of shareAmount (L1381-1382); share-accounting logic flaw, not access_control.",
+      "audit_status": "hold_taxonomy",
+      "contract_name": "StableVault.sol",
+      "proposed_line_snippets": {}
+    },
+    {
+      "index": 107,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "CheckoutPool.sol",
+      "path": "contracts/access_control/poly/0x13046f513802de93f3fc48f0cdb2cb7df22ec01a/CheckoutPool.sol",
+      "chain": "poly",
+      "address": "0x13046f513802de93f3fc48f0cdb2cb7df22ec01a",
+      "source_sha256": "414051dedaf9287c7887ecab9a516fccd41242066831567f436e5da61ecf1221",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.20",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            25355,
+            25452
+          ],
+          "category": "access_control"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        25384,
+        25403
+      ],
+      "reason": "CheckoutPool (OLD_BOC 0x1304..) bridge() lacks operator access control (even noted in TODO at L25354), letting unprivileged callers approve heldAsset (L25384) and route arbitrary _bridgeToRecipient calls (L25403) into CheckoutPaymaster.",
+      "audit_status": "supported",
+      "contract_name": "CheckoutPool.sol",
+      "proposed_line_snippets": {
+        "25384": "heldAsset.approve(bridgeParams.spender, heldAmount);",
+        "25403": "_bridgeToRecipient("
+      }
+    },
+    {
+      "index": 108,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "MOOVEStaking.sol",
+      "path": "contracts/reentrancy/poly/0x9d6cb01fb91f8c6616e822cf90a4b3d8eb0569c6/MOOVEStaking.sol",
+      "chain": "poly",
+      "address": "0x9d6cb01fb91f8c6616e822cf90a4b3d8eb0569c6",
+      "source_sha256": "03389b1559e7480cdcfc57be32576464fa083be119665338124ddb200f24d26d",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.20",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            2269
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "verdict": "supported",
+      "proposed_category": "reentrancy",
+      "proposed_lines": [
+        2149,
+        2151,
+        2152
+      ],
+      "reason": "SMOOFSStaking MOOVEStaking Withdraw() executes ERC721 safeTransferFrom (L2149) and rewardToken.transfer (L2151) before _removeStake (L2152), enabling onERC721Received reentrancy drain.",
+      "audit_status": "supported",
+      "contract_name": "MOOVEStaking.sol",
+      "proposed_line_snippets": {
+        "2149": "nftCollection.safeTransferFrom(address(this), msg.sender, _tokenId);",
+        "2151": "rewardToken.transfer(msg.sender, nftStakeCarryAmount);",
+        "2152": "_removeStake(_tokenId);"
+      }
+    },
+    {
+      "index": 109,
+      "bundle": "03_missing_evidence_manual_review",
+      "name": "MTokenERC777.sol",
+      "path": "contracts/arithmetic/poly/0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95/MTokenERC777.sol",
+      "chain": "poly",
+      "address": "0xd4a7d5ca5232976ebf9c28b7231bfdbf4c4eee95",
+      "source_sha256": "a626853733d964f9322024052c4cdab36284de71b7d75e913c54787ab90b75c9",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.6.12",
+      "original_vulnerabilities": [
+        {
+          "lines": [
+            1958
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "verdict": "hold_taxonomy",
+      "proposed_category": null,
+      "proposed_lines": [],
+      "reason": "SafeDollar MTokenERC777 deflationary burn-on-transfer token (L1958) abused via external vault/MasterChef reward accounting; no PoC in cache, not DASP-3 overflow/rounding.",
+      "audit_status": "hold_taxonomy",
+      "contract_name": "MTokenERC777.sol",
+      "proposed_line_snippets": {}
+    }
+  ],
+  "human_approved": false
+}

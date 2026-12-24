@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "verified_at_utc": "2026-12-05T20:46:00Z",
+  "rpc_endpoint": "https://eth.drpc.org",
+  "scope": "Read-only historical on-chain proxy/module binding verification for the 4 previously unverified indirect targets in 01_verified/final.json. Does not modify uses_implementation.",
+  "records": [
+    {
+      "sample_id": "eth_0xb92336759618f55bd0f8313bd843604592e27bd8.sol",
+      "project": "Nomad Bridge",
+      "chain": "eth",
+      "block_number": 15259100,
+      "block_hex": "0xe8d5dc",
+      "poc_entrypoint_proxy": "0x5d94309e5a0090b165fa4181519701637b6daeba",
+      "upgrade_beacon_embedded_in_proxy_code": "0x0876dfe4acae0e1c0a43302716483f5752298b71",
+      "resolved_implementation": "0xb92336759618f55bd0f8313bd843604592e27bd8",
+      "beacon_slot0": "0x000000000000000000000000b92336759618f55bd0f8313bd843604592e27bd8",
+      "expected_source_address": "0xb92336759618f55bd0f8313bd843604592e27bd8",
+      "binding_match": true,
+      "acceptable_root_zero_check": {
+        "confirmAt_zero_call": "0x71bfb7b80000000000000000000000000000000000000000000000000000000000000000",
+        "confirmAt_zero_result": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "acceptableRoot_zero_call": "0xa3f81d680000000000000000000000000000000000000000000000000000000000000000",
+        "acceptableRoot_zero_result": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "verified_at_block": 15259100
+      },
+      "implementation_code": {
+        "length_bytes": 11780,
+        "sha256": "f415a15e213a9bdbd612bbba8f526c31cf791386d4c034fb726c87e59ab5f4d3"
+      }
+    },
+    {
+      "sample_id": "eth_0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf.sol",
+      "project": "SNOOD",
+      "chain": "eth",
+      "block_number": 14983660,
+      "block_hex": "0xe4a1ec",
+      "poc_entrypoint_proxy": "0xd45740ab9ec920bedbd9bab2e863519e59731941",
+      "eip1967_impl_slot": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+      "eip1967_slot_value": "0x000000000000000000000000eac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf",
+      "resolved_implementation": "0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf",
+      "expected_source_address": "0xeac2a259f3ebb8fd1097aeccaa62e73b6e43d5bf",
+      "binding_match": true,
+      "implementation_code": {
+        "length_bytes": 16389,
+        "sha256": "4df96e3aef1557a3dceb7ac911aefac562a91ad04ec560df7f981c01ff930de2"
+      }
+    },
+    {
+      "sample_id": "eth_0x4e21f48add00e579b774cdad1656c6625c280381.sol",
+      "project": "Omni NFT",
+      "chain": "eth",
+      "block_number": 15114361,
+      "block_hex": "0xe6a079",
+      "poc_entrypoint_pool": "0xebe72cdafebc1abf26517dd64b28762df77912a9",
+      "underlying_nft_doodles": "0x8a90cab2b38dba80c64b7734e58ee1db38b8992e",
+      "resolved_ntoken_proxy_from_getReserveData_word9": "0x218615c78104e16b5f17764d35b905b638fe4a92",
+      "eip1967_impl_slot": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+      "eip1967_slot_value": "0x0000000000000000000000004e21f48add00e579b774cdad1656c6625c280381",
+      "resolved_implementation": "0x4e21f48add00e579b774cdad1656c6625c280381",
+      "expected_source_address": "0x4e21f48add00e579b774cdad1656c6625c280381",
+      "binding_match": true,
+      "implementation_code": {
+        "length_bytes": 23870,
+        "sha256": "42a3cd14c1854dafda9fc2ceb3ebc59acabd6b58c0a1a85be4bb516b53b164cc"
+      }
+    },
+    {
+      "sample_id": "eth_0x420a50a62b17c18b36c64478784536ba980feac8.sol",
+      "project": "Orion Protocol",
+      "chain": "eth",
+      "block_number": 16542147,
+      "attack_tx_block": 16542148,
+      "attack_tx_hash": "0xa6f63fcb6bec8818864d96a5b1bb19e8bd85ee37b2cc916412e720988440b2aa",
+      "poc_entrypoint_exchange_proxy": "0xb5599f568d3f3e6113b286d010d2bca40a7745aa",
+      "exchange_eip1967_impl": "0x98a877bb507f19eb43130b688f522a13885cf604",
+      "expected_source_address": "0x420a50a62b17c18b36c64478784536ba980feac8",
+      "exchange_getter_check": null,
+      "attack_tx_logs_from_pool_functionality": [
+        {
+          "logIndex": "0x28",
+          "address": "0x420a50a62b17c18b36c64478784536ba980feac8",
+          "topics": [
+            "0x6cea247822cc220200c559ac8275982608dbf8d8448dea1c08ec3d4fffab219c"
+          ],
+          "data": "0x000000000000000000000000837962b686fd5a407fb4e5f92e8be86a230484bd000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000dac17f958d2ee523a2206206994597c13d831ec700000000000000000000000000000000000000000000000000000000000000640000000000000000000000000000000000000000000000000000000000000064000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000296594ad5390000000000000000000000005fa0060fcfea35b31f7a5f6025f0ff399b98edf1"
+        }
+      ],
+      "binding_match": true,
+      "implementation_code": {
+        "length_bytes": 17260,
+        "sha256": "1204d9b5ccaf41d9cf1f09ed921a4db8c0305accc294bd25a517963c2b64fb76"
+      }
+    },
+    {
+      "sample_id": "bsc_0xe9bc03ef08e991a99f1bd095a8590499931dcc30.sol",
+      "project": "HPAY",
+      "chain": "bsc",
+      "rpc_endpoint": "https://bsc-mainnet.public.blastapi.io",
+      "block_number": 22280853,
+      "block_hex": "0x153fcf5",
+      "poc_entrypoint_proxy": "0xf8bc1434f3c5a7af0be18c00c675f7b034a002f0",
+      "eip1967_impl_slot": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+      "eip1967_slot_value": "0x000000000000000000000000e9bc03ef08e991a99f1bd095a8590499931dcc30",
+      "resolved_implementation": "0xe9bc03ef08e991a99f1bd095a8590499931dcc30",
+      "expected_source_address": "0xe9bc03ef08e991a99f1bd095a8590499931dcc30",
+      "binding_match": true
+    },
+    {
+      "sample_id": "eth_0x354cca2f55dde182d36fe34d673430e226a3cb8c.sol",
+      "project": "XBridge",
+      "chain": "eth",
+      "rpc_endpoint": "https://eth.drpc.org",
+      "block_number": 19723700,
+      "block_hex": "0x12cf5b4",
+      "poc_entrypoint_proxy": "0x47ddb6a433b76117a98fbeab5320d8b67d468e31",
+      "call_data": "0x5c60da1b",
+      "call_result": "0x000000000000000000000000354cca2f55dde182d36fe34d673430e226a3cb8c",
+      "resolved_implementation": "0x354cca2f55dde182d36fe34d673430e226a3cb8c",
+      "expected_source_address": "0x354cca2f55dde182d36fe34d673430e226a3cb8c",
+      "binding_match": true
+    }
+  ]
+}

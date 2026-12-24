@@ -1,0 +1,2944 @@
+{
+  "schema_version": 1,
+  "bundle": "02_ai_labels_need_verification",
+  "audited_at_utc": "2026-12-05T21:03:00Z",
+  "policy_profile": "static-proposal-v1",
+  "human_approved": false,
+  "summary": {
+    "total": 101,
+    "statuses": {
+      "duplicate_incident": 10,
+      "hold_binding": 2,
+      "hold_compile_failed": 1,
+      "hold_scope": 7,
+      "hold_taxonomy": 21,
+      "reject_patched_source": 2,
+      "reject_wrong_category": 3,
+      "supported": 36,
+      "supported_duplicate_source": 2,
+      "supported_reclassified": 17
+    },
+    "unique_supported_total": 53,
+    "unique_supported_by_category": {
+      "access_control": 31,
+      "arithmetic": 11,
+      "bad_randomness": 1,
+      "reentrancy": 10
+    },
+    "supported_same_category": 36,
+    "supported_reclassified": 17,
+    "supported_duplicate_source": 2
+  },
+  "records": [
+    {
+      "bundle_idx": 1,
+      "sample_id": "arb_0x09f77e8a13de9a35a7231028187e9fd5db8a2acb.sol",
+      "project": "GMX",
+      "chain": "arb",
+      "address": "0x09f77e8a13de9a35a7231028187e9fd5db8a2acb",
+      "contract_name": "OrderBook.sol",
+      "path": "contracts/reentrancy/arb/0x09f77e8a13de9a35a7231028187e9fd5db8a2acb/OrderBook.sol",
+      "source_sha256": "797b09f11a3df346c9df8f4a376cd220eef621a9328fd856581a39fc3f27b679",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.6.12",
+      "original_ai_categories": [
+        "reentrancy"
+      ],
+      "original_ai_lines": [
+        1601
+      ],
+      "audit_status": "hold_scope",
+      "proposed_category": "reentrancy",
+      "proposed_lines": [
+        1629
+      ],
+      "proposed_line_snippets": {
+        "1629": "_transferOutETH(amountOut, payable(order.account));"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2025-07/gmx_exp.sol",
+      "notes": "Cross-contract reentrancy: OrderBook._transferOutETH (1629) triggers fallback callback, which reenters external Vault.increasePosition using manipulated globalShortAveragePrice."
+    },
+    {
+      "bundle_idx": 2,
+      "sample_id": "arb_0x45df5ea836a15b561937ae8373ab9ee984aea531.sol",
+      "project": "Premia",
+      "chain": "arb",
+      "address": "0x45df5ea836a15b561937ae8373ab9ee984aea531",
+      "contract_name": "UnderwriterVault.sol",
+      "path": "contracts/access_control/arb/0x45df5ea836a15b561937ae8373ab9ee984aea531/UnderwriterVault.sol",
+      "source_sha256": "3871b5be4718b1ba2feb39b19859a5349921065ffa13374bfa68fda78df09868",
+      "prior_compile_result": "failed",
+      "compiler_version": "0.8.19",
+      "original_ai_categories": [
+        "access_control"
+      ],
+      "original_ai_lines": [
+        11612
+      ],
+      "audit_status": "hold_compile_failed",
+      "proposed_category": "access_control",
+      "proposed_lines": [],
+      "proposed_line_snippets": {},
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-11/Premia_exp.sol",
+      "notes": "Premia Pool.sol failed prior solc compilation; also forced-underwrite business logic needs compiler fix before export."
+    },
+    {
+      "bundle_idx": 3,
+      "sample_id": "arb_0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6.sol",
+      "project": "Bebop",
+      "chain": "arb",
+      "address": "0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6",
+      "contract_name": "JamSettlement.sol",
+      "path": "contracts/access_control/arb/0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6/JamSettlement.sol",
+      "source_sha256": "0d79fcf4ef51bee884fa952f1104bdd5196eae4f74c5c639516e8f8f29c5590c",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.27",
+      "original_ai_categories": [
+        "access_control",
+        "unchecked_low_level_calls"
+      ],
+      "original_ai_lines": [
+        1822
+      ],
+      "audit_status": "supported_reclassified",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        1841
+      ],
+      "proposed_line_snippets": {
+        "1841": "require(JamInteraction.runInteractions(interactions, balanceManager), InteractionsFailed());"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2025-08/Bebop_dex_exp.sol",
+      "notes": "Bebop (Arbitrum) JamSettlement.settle runs caller-supplied interactions (1841) with require(success) -> drop false unchecked_low_level_calls tag, keep pure access_control (arbitrary external call draining approvals)."
+    },
+    {
+      "bundle_idx": 4,
+      "sample_id": "arb_0xf49f7bb6f4f50d272a0914a671895c4384696e5a.sol",
+      "project": "BeefyZapRouter",
+      "chain": "arb",
+      "address": "0xf49f7bb6f4f50d272a0914a671895c4384696e5a",
+      "contract_name": "BeefyZapRouter.sol",
+      "path": "contracts/unchecked_low_level_calls/arb/0xf49f7bb6f4f50d272a0914a671895c4384696e5a/BeefyZapRouter.sol",
+      "source_sha256": "5358aabb94f62824afc6b2b597367fe6574d5f2e3d5a42f72e6a8c9401819315",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.19",
+      "original_ai_categories": [
+        "unchecked_low_level_calls"
+      ],
+      "original_ai_lines": [
+        1717,
+        1734
+      ],
+      "audit_status": "supported_reclassified",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        1814
+      ],
+      "proposed_line_snippets": {
+        "1814": "(bool success, bytes memory result) = stepTarget.call{value: value}(callData);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2025-08/BeefyZapRouter_exp.sol",
+      "notes": "RECLASSIFIED unchecked_low_level_calls -> access_control: BeefyZapRouter._executeSteps calls arbitrary stepTarget.call(callData) (1814) WITH success check at 1815 (_propagateError)."
+    },
+    {
+      "bundle_idx": 5,
+      "sample_id": "base_0x6a0b87d6b74f7d5c92722f6a11714dbeda9f3895.sol",
+      "project": "CloberDEX",
+      "chain": "base",
+      "address": "0x6a0b87d6b74f7d5c92722f6a11714dbeda9f3895",
+      "contract_name": "Rebalancer.sol",
+      "path": "contracts/reentrancy/base/0x6a0b87d6b74f7d5c92722f6a11714dbeda9f3895/Rebalancer.sol",
+      "source_sha256": "86ef50b88132e5b3f5230a708b2da74ab156d0721d42c69b9746d701022fcad9",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.25",
+      "original_ai_categories": [
+        "reentrancy"
+      ],
+      "original_ai_lines": [
+        3942
+      ],
+      "audit_status": "supported",
+      "proposed_category": "reentrancy",
+      "proposed_lines": [
+        4019,
+        4024,
+        4025
+      ],
+      "proposed_line_snippets": {
+        "4019": "pool.strategy.burnHook(msg.sender, key, burnAmount, supply);",
+        "4024": "pool.reserveA = _settleCurrency(bookKeyA.quote, reserveA) - withdrawalA;",
+        "4025": "pool.reserveB = _settleCurrency(bookKeyA.base, reserveB) - withdrawalB;"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-12/CloberDEX_exp.sol",
+      "notes": "CloberDEX Rebalancer._burn invokes pool.strategy.burnHook (4019) before updating pool.reserveA/B (4024-4025)."
+    },
+    {
+      "bundle_idx": 6,
+      "sample_id": "base_0xb6333e994fd02a9255e794c177efbdeb1fe779c7.sol",
+      "project": "ODOS",
+      "chain": "base",
+      "address": "0xb6333e994fd02a9255e794c177efbdeb1fe779c7",
+      "contract_name": "OdosLimitOrderRouter.sol",
+      "path": "contracts/unchecked_low_level_calls/base/0xb6333e994fd02a9255e794c177efbdeb1fe779c7/OdosLimitOrderRouter.sol",
+      "source_sha256": "833fbfc14690ce6effaea87a90e2d10e986b48e69f22bcb22936ae7b54ee9e31",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.19",
+      "original_ai_categories": [
+        "unchecked_low_level_calls"
+      ],
+      "original_ai_lines": [
+        2025
+      ],
+      "audit_status": "supported_reclassified",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        2046
+      ],
+      "proposed_line_snippets": {
+        "2046": "(bool success, bytes memory err) = create2Factory.call(factoryCalldata);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2025-01/ODOS_exp.sol",
+      "notes": "RECLASSIFIED unchecked_low_level_calls -> access_control: OdosLimitOrderRouter ERC-6492 isValidSigImpl calls caller-controlled create2Factory.call(factoryCalldata) (2046) WITH success check at 2047."
+    },
+    {
+      "bundle_idx": 7,
+      "sample_id": "base_0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6.sol",
+      "project": "BaseBebopSettlement",
+      "chain": "base",
+      "address": "0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6",
+      "contract_name": "JamSettlement.sol",
+      "path": "contracts/unchecked_low_level_calls/base/0xbeb0b0623f66be8ce162ebdfa2ec543a522f4ea6/JamSettlement.sol",
+      "source_sha256": "0d79fcf4ef51bee884fa952f1104bdd5196eae4f74c5c639516e8f8f29c5590c",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.27",
+      "original_ai_categories": [
+        "unchecked_low_level_calls"
+      ],
+      "original_ai_lines": [
+        1822
+      ],
+      "audit_status": "supported_duplicate_source",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        1841
+      ],
+      "proposed_line_snippets": {
+        "1841": "require(JamInteraction.runInteractions(interactions, balanceManager), InteractionsFailed());"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2025-08/BaseBebopSettlement_exp.sol",
+      "notes": "RECLASSIFIED unchecked_low_level_calls -> access_control: BaseBebopSettlement (Base) has byte-identical source_sha256 to #3 Bebop (Arbitrum); L1841 checks require(success)."
+    },
+    {
+      "bundle_idx": 8,
+      "sample_id": "base_0xd6a7cfa86a41b8f40b8dfeb987582a479eb10693.sol",
+      "project": "Bizness",
+      "chain": "base",
+      "address": "0xd6a7cfa86a41b8f40b8dfeb987582a479eb10693",
+      "contract_name": "Locker.sol",
+      "path": "contracts/reentrancy/base/0xd6a7cfa86a41b8f40b8dfeb987582a479eb10693/Locker.sol",
+      "source_sha256": "3d0dee99b4a0a7dce9f222a0fd1184c7cc8b4e22ebe7ee622357013b183c2a91",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.26",
+      "original_ai_categories": [
+        "reentrancy"
+      ],
+      "original_ai_lines": [
+        2094
+      ],
+      "audit_status": "supported",
+      "proposed_category": "reentrancy",
+      "proposed_lines": [
+        2103,
+        2104
+      ],
+      "proposed_line_snippets": {
+        "2103": "_feeHandler(_whitelist);",
+        "2104": "_lock.amount -= _newAmount;"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-12/Bizness_exp.sol",
+      "notes": "Bizness Locker.splitLock refunds fee via _feeHandler (2103) before subtracting _lock.amount (2104); Base proxy 0x80b9... -> 0xd6a7... verified at blk 24282213."
+    },
+    {
+      "bundle_idx": 9,
+      "sample_id": "base_0xeab948ec7ce3f403b63787ba3884aaf43d07ca9c.sol",
+      "project": "XocolatlLiquidator",
+      "chain": "base",
+      "address": "0xeab948ec7ce3f403b63787ba3884aaf43d07ca9c",
+      "contract_name": "AccountLiquidator.sol",
+      "path": "contracts/access_control/base/0xeab948ec7ce3f403b63787ba3884aaf43d07ca9c/AccountLiquidator.sol",
+      "source_sha256": "97dea44a54985b1a3bc2f4129a13fec280176359bbea07540486a8b6da9bab90",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.17",
+      "original_ai_categories": [
+        "access_control"
+      ],
+      "original_ai_lines": [
+        1530
+      ],
+      "audit_status": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        1532,
+        1545
+      ],
+      "proposed_line_snippets": {
+        "1532": "IHouseOfReserve hOfReserve = IHouseOfReserve(houseOfReserve);",
+        "1545": "uint256 healthRatio = houseOfCoin.computeUserHealthRatio(userToLiquidate, houseOfReserve);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-03/XocolatlLiquidator_exp.sol",
+      "notes": "Xocolatl AccountLiquidator.liquidateUser trusts arbitrary caller-supplied houseOfReserve (1532, 1545); Base proxy 0x4b75... -> 0xeab9... verified at blk 43801482."
+    },
+    {
+      "bundle_idx": 10,
+      "sample_id": "bsc_0x0025b42bfc22cbba6c02d23d4ec2abfcf6e014d4.sol",
+      "project": "Sheep Token",
+      "chain": "bsc",
+      "address": "0x0025b42bfc22cbba6c02d23d4ec2abfcf6e014d4",
+      "contract_name": "CoinToken.sol",
+      "path": "contracts/arithmetic/bsc/0x0025b42bfc22cbba6c02d23d4ec2abfcf6e014d4/CoinToken.sol",
+      "source_sha256": "b69a050eb653c4700405d5db1415b865b547aa99d595d16bb7f4d54a041510fb",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.2",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        629,
+        643
+      ],
+      "audit_status": "hold_taxonomy",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        645,
+        646
+      ],
+      "proposed_line_snippets": {
+        "645": "_rOwned[_who] = _rOwned[_who].sub(_value);",
+        "646": "_tTotal = _tTotal.sub(_value);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-02/Sheep_exp.sol",
+      "notes": "Sheep Token reflection _burn subtracts nominal _value from _rOwned and _tTotal without _rTotal (645-646) — held under reflection accounting policy."
+    },
+    {
+      "bundle_idx": 11,
+      "sample_id": "bsc_0x061944c0f3c2d7dabafb50813efb05c4e0c952e1.sol",
+      "project": "Pledge",
+      "chain": "bsc",
+      "address": "0x061944c0f3c2d7dabafb50813efb05c4e0c952e1",
+      "contract_name": "Pledge.sol",
+      "path": "contracts/access_control/bsc/0x061944c0f3c2d7dabafb50813efb05c4e0c952e1/Pledge.sol",
+      "source_sha256": "acf4ec14a5dfaaf4f3b3cb08516c7b6b1f9bc87eecd4da1353422a2d9d99ddd6",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.26",
+      "original_ai_categories": [
+        "access_control"
+      ],
+      "original_ai_lines": [
+        1511
+      ],
+      "audit_status": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        1516
+      ],
+      "proposed_line_snippets": {
+        "1516": "_swapRouter.swapExactTokensForTokensSupportingFeeOnTransferTokens("
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-12/Pledge_exp.sol",
+      "notes": "Pledge swapTokenU is public without access control and swaps contract tokens (1516)."
+    },
+    {
+      "bundle_idx": 12,
+      "sample_id": "bsc_0x0dabdc92af35615443412a336344c591faed3f90.sol",
+      "project": "DominoTT",
+      "chain": "bsc",
+      "address": "0x0dabdc92af35615443412a336344c591faed3f90",
+      "contract_name": "TokenERC20.sol",
+      "path": "contracts/arithmetic/bsc/0x0dabdc92af35615443412a336344c591faed3f90/TokenERC20.sol",
+      "source_sha256": "5a794718a7cd794be812c431c36c98f535960572072f023e06153af082ac4bb3",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.12",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        1155,
+        4962
+      ],
+      "audit_status": "supported_reclassified",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        1159,
+        4965
+      ],
+      "proposed_line_snippets": {
+        "1159": "sender := shr(96, calldataload(sub(calldatasize(), 20)))",
+        "4965": "results[i] = _functionDelegateCall(address(this), data[i]);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-12/DominoTT_exp.sol",
+      "notes": "RECLASSIFIED arithmetic -> access_control: DominoTT classic Thirdweb ERC2771 + Multicall address spoofing (_msgSender reads last 20 bytes at 1159 via multicall delegatecall at 4965)."
+    },
+    {
+      "bundle_idx": 13,
+      "sample_id": "bsc_0x0fc91b6fea2e7a827a8c99c91101ed36c638521b.sol",
+      "project": "BTNFT",
+      "chain": "bsc",
+      "address": "0x0fc91b6fea2e7a827a8c99c91101ed36c638521b",
+      "contract_name": "BTNFT.sol",
+      "path": "contracts/access_control/bsc/0x0fc91b6fea2e7a827a8c99c91101ed36c638521b/BTNFT.sol",
+      "source_sha256": "3992ebe8d9120a57c20d3ac2e75449ed22c9a02edce774b60a72b16039039469",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.20",
+      "original_ai_categories": [
+        "access_control"
+      ],
+      "original_ai_lines": [
+        3916
+      ],
+      "audit_status": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        3918,
+        3919
+      ],
+      "proposed_line_snippets": {
+        "3918": "if (to == address(this)) {",
+        "3919": "claimReward(tokenId);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2025-04/BTNFT_exp.sol",
+      "notes": "BTNFT._update bypasses super._update ownership/approval check when to == address(this) (3918) and claims rewards (3919)."
+    },
+    {
+      "bundle_idx": 14,
+      "sample_id": "bsc_0x0fdfcfc398ccc90124a0a41d920d6e2d0bd8ccf5.sol",
+      "project": "HCT",
+      "chain": "bsc",
+      "address": "0x0fdfcfc398ccc90124a0a41d920d6e2d0bd8ccf5",
+      "contract_name": "CoinToken.sol",
+      "path": "contracts/access_control/bsc/0x0fdfcfc398ccc90124a0a41d920d6e2d0bd8ccf5/CoinToken.sol",
+      "source_sha256": "b8ac49eae9989cac79cd4c5bbee4a2cf7773c80fb0b2b1daf85b5c802ff24f2a",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.3",
+      "original_ai_categories": [
+        "access_control"
+      ],
+      "original_ai_lines": [
+        670,
+        684
+      ],
+      "audit_status": "hold_taxonomy",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        685,
+        686,
+        687
+      ],
+      "proposed_line_snippets": {
+        "685": "require(_value <= _rOwned[_who]);",
+        "686": "_rOwned[_who] = _rOwned[_who].sub(_value);",
+        "687": "_tTotal = _tTotal.sub(_value);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-09/HCT_exp.sol",
+      "notes": "REJECTED as access_control: HCT is a BIGFI reflection-_burn clone (subtracts nominal amount from _rOwned and _tTotal at 685-687 without updating _rTotal); held under reflection/accounting taxonomy."
+    },
+    {
+      "bundle_idx": 15,
+      "sample_id": "bsc_0x16d0a151297a0393915239373897bcc955882110.sol",
+      "project": "BankrollStack",
+      "chain": "bsc",
+      "address": "0x16d0a151297a0393915239373897bcc955882110",
+      "contract_name": "BankrollNetworkStack.sol",
+      "path": "contracts/arithmetic/bsc/0x16d0a151297a0393915239373897bcc955882110/BankrollNetworkStack.sol",
+      "source_sha256": "400ee9035d4127c49c0cb07ab92d854b21ae32218ffec7ad07fa695400a0a572",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.6.8",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        876
+      ],
+      "audit_status": "hold_taxonomy",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        889,
+        894
+      ],
+      "proposed_line_snippets": {
+        "889": "uint256 profit = share * now.safeSub(lastPayout);",
+        "894": "profitPerShare_ = SafeMath.add(profitPerShare_, (profit * magnitude) / tokenSupply_);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2025-06/BankrollStack_exp.sol",
+      "notes": "BankrollStack distribute() pays idle dividend period into current profitPerShare_ (889, 894) — dividend accounting business logic."
+    },
+    {
+      "bundle_idx": 16,
+      "sample_id": "bsc_0x17bd2e09fa4585c15749f40bb32a6e3db58522ba.sol",
+      "project": "ETHFIN",
+      "chain": "bsc",
+      "address": "0x17bd2e09fa4585c15749f40bb32a6e3db58522ba",
+      "contract_name": "EthernalFinanceII.sol",
+      "path": "contracts/access_control/bsc/0x17bd2e09fa4585c15749f40bb32a6e3db58522ba/EthernalFinanceII.sol",
+      "source_sha256": "daa21fc8fe645ce0b61f85505fb52040f71d9b6e14c27dcb7f1cecffaeb0914f",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.6",
+      "original_ai_categories": [
+        "access_control"
+      ],
+      "original_ai_lines": [
+        1941
+      ],
+      "audit_status": "hold_taxonomy",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        1952
+      ],
+      "proposed_line_snippets": {
+        "1952": "if(_swapBNBforChosenTokenandPayout(amountBNB,address(this),MainWallet)==false) //transaction did not revert"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-03/ETHFIN_exp.sol",
+      "notes": "ETHFIN public doBuyback (1941) — same public buyback/economic-logic hold class as SpaceGodzilla/MBC/Burner."
+    },
+    {
+      "bundle_idx": 17,
+      "sample_id": "bsc_0x1954b6bd198c29c3ecf2d6f6bc70a4d41ea1cc07.sol",
+      "project": "FDP Token",
+      "chain": "bsc",
+      "address": "0x1954b6bd198c29c3ecf2d6f6bc70a4d41ea1cc07",
+      "contract_name": "FIREDRAKE.sol",
+      "path": "contracts/arithmetic/bsc/0x1954b6bd198c29c3ecf2d6f6bc70a4d41ea1cc07/FIREDRAKE.sol",
+      "source_sha256": "55ef3bc16494a565de37d5f17ee8aa558b99527a5bab82dc9077728ccb2776be",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.6.12",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        572
+      ],
+      "audit_status": "hold_taxonomy",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        576,
+        577
+      ],
+      "proposed_line_snippets": {
+        "576": "_rOwned[sender] = _rOwned[sender].sub(rAmount);",
+        "577": "_rTotal = _rTotal.sub(rAmount);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-02/FDP_exp.sol",
+      "notes": "FDP Token deliver() subtracts _rTotal (576-577), inflating pair reflection balance — reflection accounting."
+    },
+    {
+      "bundle_idx": 18,
+      "sample_id": "bsc_0x1f8336aef584795e282fece8de356babd7734c59.sol",
+      "project": "ATMBlindBox",
+      "chain": "bsc",
+      "address": "0x1f8336aef584795e282fece8de356babd7734c59",
+      "contract_name": "BlindBoxV2.sol",
+      "path": "contracts/bad_randomness/bsc/0x1f8336aef584795e282fece8de356babd7734c59/BlindBoxV2.sol",
+      "source_sha256": "4f317badb17e2e20f6f7fdbb0a4977507d8ba7ddef0ae85d0fbb5bd3b7aa1e74",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.19",
+      "original_ai_categories": [
+        "bad_randomness"
+      ],
+      "original_ai_lines": [
+        131
+      ],
+      "audit_status": "supported",
+      "proposed_category": "bad_randomness",
+      "proposed_lines": [
+        157
+      ],
+      "proposed_line_snippets": {
+        "157": "hash = keccak256(abi.encodePacked(block.prevrandao, betId, block.timestamp));"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-03/ATMBlindBox_exp.sol",
+      "notes": "ATMBlindBox BlindBoxV2 fallback randomness uses keccak256(block.prevrandao, betId, block.timestamp) at L157."
+    },
+    {
+      "bundle_idx": 19,
+      "sample_id": "bsc_0x326fb70ef9e70f8f4c38cfbfaf39f960a5c252fa.sol",
+      "project": "Matez",
+      "chain": "bsc",
+      "address": "0x326fb70ef9e70f8f4c38cfbfaf39f960a5c252fa",
+      "contract_name": "MatezStakingProgram.sol",
+      "path": "contracts/arithmetic/bsc/0x326fb70ef9e70f8f4c38cfbfaf39f960a5c252fa/MatezStakingProgram.sol",
+      "source_sha256": "39839676a148d0f58eb83d39cd0350570f9d07d506d3068397e1dfdffdee3f69",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.7.6",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        1296
+      ],
+      "audit_status": "supported",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        1305,
+        1307,
+        1314
+      ],
+      "proposed_line_snippets": {
+        "1305": "uint256 amntin = estimateAmountOut(address(token1),uint128(amnt),1);",
+        "1307": "users[msg.sender].selfInvest += amnt;",
+        "1314": "orders[msg.sender][o_id].amount = amnt;"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-11/Matez_exp.sol",
+      "notes": "Matez MatezStakingProgram.stake silently truncates uint256 amnt (2^128) to uint128(amnt)=0 (1305) while crediting full amnt to selfInvest/orders (1307, 1314)."
+    },
+    {
+      "bundle_idx": 20,
+      "sample_id": "bsc_0x3612e4cb34617bcac849add27366d8d85c102efd.sol",
+      "project": "YDT",
+      "chain": "bsc",
+      "address": "0x3612e4cb34617bcac849add27366d8d85c102efd",
+      "contract_name": "YDTMainContract.sol",
+      "path": "contracts/access_control/bsc/0x3612e4cb34617bcac849add27366d8d85c102efd/YDTMainContract.sol",
+      "source_sha256": "1b8fd63649621ae4712bbfb3920f220ee7dbfccbddc48ad37bf5ff92808973ff",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.28",
+      "original_ai_categories": [
+        "access_control"
+      ],
+      "original_ai_lines": [
+        4381
+      ],
+      "audit_status": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        4388,
+        4398
+      ],
+      "proposed_line_snippets": {
+        "4388": "require(",
+        "4398": "super._transfer(sender, recipient, amount);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2025-05/YDTtoken_exp.sol",
+      "notes": "YDTMainContract checks caller-supplied parameter callerModule instead of msg.sender (4388) before super._transfer (4398)."
+    },
+    {
+      "bundle_idx": 21,
+      "sample_id": "bsc_0x3da0f00d5c4e544924bc7282e18497c4a4c92046.sol",
+      "project": "MulticallWithETH",
+      "chain": "bsc",
+      "address": "0x3da0f00d5c4e544924bc7282e18497c4a4c92046",
+      "contract_name": "MulticallWithETH.sol",
+      "path": "contracts/access_control/bsc/0x3da0f00d5c4e544924bc7282e18497c4a4c92046/MulticallWithETH.sol",
+      "source_sha256": "93673a04d7df0a4a3624402f1e929c337edc24d5ab4b27e6c4981e69b2bd4af5",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.20",
+      "original_ai_categories": [
+        "access_control",
+        "unchecked_low_level_calls"
+      ],
+      "original_ai_lines": [
+        18
+      ],
+      "audit_status": "supported_reclassified",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        26
+      ],
+      "proposed_line_snippets": {
+        "26": "(bool success, bytes memory ret) = calls[i].target.call{value: calls[i].value}(calls[i].callData);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2025-07/MulticallWithETH_exp.sol",
+      "notes": "MulticallWithETH.aggregate3Value executes arbitrary target.call (26) and checks !success at L28 -> drop false unchecked_low_level_calls tag, keep access_control (confused deputy / arbitrary call; note user approval caveat)."
+    },
+    {
+      "bundle_idx": 22,
+      "sample_id": "bsc_0x4bbb53252b0cee84e6824e85989ea2eddeec25f1.sol",
+      "project": "bitdog",
+      "chain": "bsc",
+      "address": "0x4bbb53252b0cee84e6824e85989ea2eddeec25f1",
+      "contract_name": "BITDOG.sol",
+      "path": "contracts/access_control/bsc/0x4bbb53252b0cee84e6824e85989ea2eddeec25f1/BITDOG.sol",
+      "source_sha256": "972a216935c723de45a8d5591e5c98977cfc357fba1bd44bff08d364850d0543",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.7",
+      "original_ai_categories": [
+        "access_control"
+      ],
+      "original_ai_lines": [
+        582
+      ],
+      "audit_status": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        596,
+        597
+      ],
+      "proposed_line_snippets": {
+        "596": "uniswapPair = newPairAddress;",
+        "597": "uniswapV2Router = _uniswapV2Router;"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2025-04/bitdog_exp.sol",
+      "notes": "BITDOG setPair commented out /* onlyOwner */, allowing anyone to overwrite uniswapPair/uniswapV2Router (596-597)."
+    },
+    {
+      "bundle_idx": 23,
+      "sample_id": "bsc_0x5b68efe78d9951a8c347a5dc807998c40934cd14.sol",
+      "project": "TokenVault",
+      "chain": "bsc",
+      "address": "0x5b68efe78d9951a8c347a5dc807998c40934cd14",
+      "contract_name": "TokenVault.sol",
+      "path": "contracts/arithmetic/bsc/0x5b68efe78d9951a8c347a5dc807998c40934cd14/TokenVault.sol",
+      "source_sha256": "98ed0ac30ab698476ece6cc326b0329b485f79ae20219c4db934ad110093e6f7",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.5.17",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        513
+      ],
+      "audit_status": "hold_taxonomy",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        539
+      ],
+      "proposed_line_snippets": {
+        "539": "currentTotalStaked += _tokens;"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2025-06/TokenVault_exp.sol",
+      "notes": "TokenVault _depositTokens adds fresh shares before fee/drip allocation (539) — dividend accounting business logic."
+    },
+    {
+      "bundle_idx": 24,
+      "sample_id": "bsc_0x5c9f1a9ced41ccc5dcecda5afc317b72f1e49636.sol",
+      "project": "BabySwap",
+      "chain": "bsc",
+      "address": "0x5c9f1a9ced41ccc5dcecda5afc317b72f1e49636",
+      "contract_name": "SwapMining.sol",
+      "path": "contracts/access_control/bsc/0x5c9f1a9ced41ccc5dcecda5afc317b72f1e49636/SwapMining.sol",
+      "source_sha256": "bea44e431bfb6b654577386efd680ff9a60d40af41d75ba7369a28f25b96e450",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.7.4",
+      "original_ai_categories": [
+        "access_control"
+      ],
+      "original_ai_lines": [
+        3379
+      ],
+      "audit_status": "hold_scope",
+      "proposed_category": "access_control",
+      "proposed_lines": [],
+      "proposed_line_snippets": {},
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-10/BabySwap_exp.sol",
+      "notes": "Wrong target contract: BabySwap SwapMining.swap has onlyRouter; root missing-factory validation is in external BabySwapRouter."
+    },
+    {
+      "bundle_idx": 25,
+      "sample_id": "bsc_0x65f11b2de17c4af7a8f70858d6ccb63aac215697.sol",
+      "project": "Qixi",
+      "chain": "bsc",
+      "address": "0x65f11b2de17c4af7a8f70858d6ccb63aac215697",
+      "contract_name": "Token.sol",
+      "path": "contracts/arithmetic/bsc/0x65f11b2de17c4af7a8f70858d6ccb63aac215697/Token.sol",
+      "source_sha256": "97ddc31ce657a7782fe4452f10a3b619ebf3c3a2926a1eccd685826171bfcac5",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.4.25",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        146
+      ],
+      "audit_status": "supported",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        147
+      ],
+      "proposed_line_snippets": {
+        "147": "balanceOf[sender] -= value;"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-08/Qixi_exp.sol",
+      "notes": "Qixi Token._basicTransfer (Solidity 0.4.25) executes unchecked balanceOf[sender] -= value (147), causing integer underflow."
+    },
+    {
+      "bundle_idx": 26,
+      "sample_id": "bsc_0x72e901f1bb2bfa2339326dfb90c5cec911e2ba3c.sol",
+      "project": "Thunder Brawl",
+      "chain": "bsc",
+      "address": "0x72e901f1bb2bfa2339326dfb90c5cec911e2ba3c",
+      "contract_name": "THB_Roulette.sol",
+      "path": "contracts/reentrancy/bsc/0x72e901f1bb2bfa2339326dfb90c5cec911e2ba3c/THB_Roulette.sol",
+      "source_sha256": "35d5aaf1f65f461fa2dccfab856d03bb4db30a97ac3146cbe79c86b8aecce747",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.7",
+      "original_ai_categories": [
+        "reentrancy"
+      ],
+      "original_ai_lines": [
+        1533
+      ],
+      "audit_status": "duplicate_incident",
+      "proposed_category": "reentrancy",
+      "proposed_lines": [
+        1538,
+        1539
+      ],
+      "proposed_line_snippets": {
+        "1538": "_safeMint(to, supply + i);",
+        "1539": "rewardTotal++;"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-09/THB_exp.sol",
+      "notes": "Secondary contract of Thunder Brawl incident (House_Wallet already in 01_verified/final.json); THB_Roulette.reward() has both missing access control and _safeMint (1538) before rewardTotal++ (1539)."
+    },
+    {
+      "bundle_idx": 27,
+      "sample_id": "bsc_0x7314729d691fd074dbba03ca3c6ef3be61b31d34.sol",
+      "project": "SinstakeZombie",
+      "chain": "bsc",
+      "address": "0x7314729d691fd074dbba03ca3c6ef3be61b31d34",
+      "contract_name": "SinstakeNetworkZombie.sol",
+      "path": "contracts/arithmetic/bsc/0x7314729d691fd074dbba03ca3c6ef3be61b31d34/SinstakeNetworkZombie.sol",
+      "source_sha256": "00b5e372471c8a4287d2d1d7daf69a11158e5bef27cf23ffc65587bfa803b9b3",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.6.12",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        327,
+        642
+      ],
+      "audit_status": "hold_taxonomy",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        330
+      ],
+      "proposed_line_snippets": {
+        "330": "dividendBalance_ += amount;"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2025-06/SinstakeZombie_exp.sol",
+      "notes": "SinstakeZombie donatePool + distribute allows same-tx flash buyer to claim donated dividends — dividend accounting business logic."
+    },
+    {
+      "bundle_idx": 28,
+      "sample_id": "bsc_0x7ac55ac530f2c29659573bde0700c6758d69e677.sol",
+      "project": "BurgerSwap",
+      "chain": "bsc",
+      "address": "0x7ac55ac530f2c29659573bde0700c6758d69e677",
+      "contract_name": "DemaxPair.sol",
+      "path": "contracts/arithmetic/bsc/0x7ac55ac530f2c29659573bde0700c6758d69e677/DemaxPair.sol",
+      "source_sha256": "9fe614289e07a949cb53b6eaff057c563c1f6ca0ec08051a43ac2765cb392600",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.6.6",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        753
+      ],
+      "audit_status": "duplicate_incident",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        778
+      ],
+      "proposed_line_snippets": {
+        "778": "require(amount0In > 0 || amount1In > 0, 'DEMAX PAIR : INSUFFICIENT_INPUT_AMOUNT');"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-05/BurgerSwap_exp.sol",
+      "notes": "Secondary contract of BurgerSwap (#38 DemaxPlatform is primary reentrancy contract); DemaxPair.swap omits K invariant check."
+    },
+    {
+      "bundle_idx": 29,
+      "sample_id": "bsc_0x80a0d7a6fd2a22982ce282933b384568e5c852bf.sol",
+      "project": "Chainge",
+      "chain": "bsc",
+      "address": "0x80a0d7a6fd2a22982ce282933b384568e5c852bf",
+      "contract_name": "MinterProxyV2.sol",
+      "path": "contracts/unchecked_low_level_calls/bsc/0x80a0d7a6fd2a22982ce282933b384568e5c852bf/MinterProxyV2.sol",
+      "source_sha256": "6927a3cf3557c29b930b7bec161b067dc04accc48ad3401ab77aa6a8dea42965",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.17",
+      "original_ai_categories": [
+        "unchecked_low_level_calls"
+      ],
+      "original_ai_lines": [
+        684
+      ],
+      "audit_status": "supported_reclassified",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        721
+      ],
+      "proposed_line_snippets": {
+        "721": "target.functionCall(callData, \"MP: FunctionCall failed\");"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-04/ChaingeFinance_exp.sol",
+      "notes": "RECLASSIFIED unchecked_low_level_calls -> access_control: Chainge MinterProxyV2.swap calls arbitrary target.functionCall(callData) (721; Address.functionCall checks success)."
+    },
+    {
+      "bundle_idx": 30,
+      "sample_id": "bsc_0xa386f30853a7eb7e6a25ec8389337a5c6973421d.sol",
+      "project": "Paraluni",
+      "chain": "bsc",
+      "address": "0xa386f30853a7eb7e6a25ec8389337a5c6973421d",
+      "contract_name": "MasterChef.sol",
+      "path": "contracts/reentrancy/bsc/0xa386f30853a7eb7e6a25ec8389337a5c6973421d/MasterChef.sol",
+      "source_sha256": "26e1e818361682b4b8d8ca8965c8bf59ca112642637a278b01de4bcca460387e",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.6.12",
+      "original_ai_categories": [
+        "reentrancy"
+      ],
+      "original_ai_lines": [
+        2498,
+        2519
+      ],
+      "audit_status": "supported",
+      "proposed_category": "reentrancy",
+      "proposed_lines": [
+        2502,
+        2503,
+        2532
+      ],
+      "proposed_line_snippets": {
+        "2502": "(tokens[0], amounts[0]) = _doTransferIn(msg.sender, _tokens[0], _amounts[0]);",
+        "2503": "(tokens[1], amounts[1]) = _doTransferIn(msg.sender, _tokens[1], _amounts[1]);",
+        "2532": "(vars.amountA, vars.amountB, vars.liquidity) = paraRouter.addLiquidity(_tokens[0], _tokens[1], _amounts[0], _amounts[1], 1, 1, address(this), block.timestamp + 600);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-03/Paraluni_exp.sol",
+      "notes": "Paraluni MasterChef depositByAddLiquidity transfers untrusted tokens (2502-2503) & calls addLiquidity (2532) before updating user LP accounting; BSC proxy 0x633f... -> 0xa386... verified at blk 16008280."
+    },
+    {
+      "bundle_idx": 31,
+      "sample_id": "bsc_0xa5957e0e2565dc93880da7be32abcbdf55788888.sol",
+      "project": "ATM",
+      "chain": "bsc",
+      "address": "0xa5957e0e2565dc93880da7be32abcbdf55788888",
+      "contract_name": "Token.sol",
+      "path": "contracts/front_running/bsc/0xa5957e0e2565dc93880da7be32abcbdf55788888/Token.sol",
+      "source_sha256": "d6d3f41539830795c349861791dedcbed76063d977273526efa774fed880651a",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.17",
+      "original_ai_categories": [
+        "front_running"
+      ],
+      "original_ai_lines": [
+        1189
+      ],
+      "audit_status": "hold_taxonomy",
+      "proposed_category": "front_running",
+      "proposed_lines": [
+        1198,
+        1200
+      ],
+      "proposed_line_snippets": {
+        "1198": "_swapRouter.swapExactTokensForTokensSupportingFeeOnTransferTokens(",
+        "1200": "0,"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-04/ATM_exp.sol",
+      "notes": "ATM Token.swapTokensForCurrency swaps with amountOutMin=0 (1198, 1200) — atomic flash-loan sandwich (held pending front_running/zero-slippage policy)."
+    },
+    {
+      "bundle_idx": 32,
+      "sample_id": "bsc_0xa7e92345ddf541aa5cf60fee2a0e721c50ca1adb.sol",
+      "project": "DCFToken",
+      "chain": "bsc",
+      "address": "0xa7e92345ddf541aa5cf60fee2a0e721c50ca1adb",
+      "contract_name": "DCF.sol",
+      "path": "contracts/access_control/bsc/0xa7e92345ddf541aa5cf60fee2a0e721c50ca1adb/DCF.sol",
+      "source_sha256": "3fddb327160145c5bb4c7503020d0fb875287e698ffc74905da6b12f9ba115f5",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.27",
+      "original_ai_categories": [
+        "access_control",
+        "front_running"
+      ],
+      "original_ai_lines": [
+        1274,
+        1317
+      ],
+      "audit_status": "hold_taxonomy",
+      "proposed_category": "front_running",
+      "proposed_lines": [],
+      "proposed_line_snippets": {},
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2025-03/DCFToken_exp.sol",
+      "notes": "REJECTED as access_control: DCFToken _transfer swaps fee with amountOutMin=0 -> zero-slippage sandwich class (hold_taxonomy)."
+    },
+    {
+      "bundle_idx": 33,
+      "sample_id": "bsc_0xabc6e5a63689b8542dbdc4b4f39a7e00d4ac30c8.sol",
+      "project": "LW",
+      "chain": "bsc",
+      "address": "0xabc6e5a63689b8542dbdc4b4f39a7e00d4ac30c8",
+      "contract_name": "LW.sol",
+      "path": "contracts/arithmetic/bsc/0xabc6e5a63689b8542dbdc4b4f39a7e00d4ac30c8/LW.sol",
+      "source_sha256": "a63e0e4b982e5ab3064218dc7d94d21eb7b1fef05697edd35a8e88908cb9c2b9",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.7.6",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        631
+      ],
+      "audit_status": "supported",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        638
+      ],
+      "proposed_line_snippets": {
+        "638": "_allowances[sender][msg.sender] ="
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-07/LW_exp.sol",
+      "notes": "LW.transferFrom (Solidity 0.7.6) executes unchecked _allowances[sender][msg.sender] - amount (638-640), causing integer underflow."
+    },
+    {
+      "bundle_idx": 34,
+      "sample_id": "bsc_0xad6cea45f98444a922a2b4fe96b8c90f0862d2f4.sol",
+      "project": "SquidMulticallAllowanceDrain",
+      "chain": "bsc",
+      "address": "0xad6cea45f98444a922a2b4fe96b8c90f0862d2f4",
+      "contract_name": "SquidMulticall.sol",
+      "path": "contracts/unchecked_low_level_calls/bsc/0xad6cea45f98444a922a2b4fe96b8c90f0862d2f4/SquidMulticall.sol",
+      "source_sha256": "42c7814fa084d52fa53a0dc44d369c5896c0f48f1dcab48fd6f1f2eecb4daea9",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.23",
+      "original_ai_categories": [
+        "unchecked_low_level_calls"
+      ],
+      "original_ai_lines": [
+        723
+      ],
+      "audit_status": "supported_reclassified",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        750
+      ],
+      "proposed_line_snippets": {
+        "750": "(bool success, bytes memory data) = call.target.call{value: call.value}(call.callData);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-04/SquidMulticallAllowanceDrain_exp.sol",
+      "notes": "RECLASSIFIED unchecked_low_level_calls -> access_control: SquidMulticall.run executes arbitrary call.target.call(call.callData) (750) WITH success check at 751 (user-approval caveat noted)."
+    },
+    {
+      "bundle_idx": 35,
+      "sample_id": "bsc_0xadefb902cab716b8043c5231ae9a50b8b4ee7c4e.sol",
+      "project": "BankrollNetwork",
+      "chain": "bsc",
+      "address": "0xadefb902cab716b8043c5231ae9a50b8b4ee7c4e",
+      "contract_name": "BankrollNetworkStack.sol",
+      "path": "contracts/arithmetic/bsc/0xadefb902cab716b8043c5231ae9a50b8b4ee7c4e/BankrollNetworkStack.sol",
+      "source_sha256": "400ee9035d4127c49c0cb07ab92d854b21ae32218ffec7ad07fa695400a0a572",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.6.8",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        876
+      ],
+      "audit_status": "hold_taxonomy",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        889,
+        894
+      ],
+      "proposed_line_snippets": {
+        "889": "uint256 profit = share * now.safeSub(lastPayout);",
+        "894": "profitPerShare_ = SafeMath.add(profitPerShare_, (profit * magnitude) / tokenSupply_);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2025-06/BankrollNetwork_exp.sol",
+      "notes": "BankrollNetwork clone of #15 BankrollStack — idle dividend accounting business logic."
+    },
+    {
+      "bundle_idx": 36,
+      "sample_id": "bsc_0xb3a636ac4c271e6cd962cad98eae9cf71f5a49c8.sol",
+      "project": "DDCoin",
+      "chain": "bsc",
+      "address": "0xb3a636ac4c271e6cd962cad98eae9cf71f5a49c8",
+      "contract_name": "Marketplace.sol",
+      "path": "contracts/access_control/bsc/0xb3a636ac4c271e6cd962cad98eae9cf71f5a49c8/Marketplace.sol",
+      "source_sha256": "5cc9bf7f70cfb236da67ffd06b44e5209a240480992455e4bff9a79a71398439",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.19",
+      "original_ai_categories": [
+        "access_control"
+      ],
+      "original_ai_lines": [
+        246
+      ],
+      "audit_status": "reject_wrong_category",
+      "proposed_category": "access_control",
+      "proposed_lines": [],
+      "proposed_line_snippets": {},
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-06/DDCoin_exp.sol",
+      "notes": "REJECTED as access_control: DDCoin per-address rate limit bypassed via fresh helper contracts (business logic / sybil bypass, not authorization bypass)."
+    },
+    {
+      "bundle_idx": 37,
+      "sample_id": "bsc_0xb8dc09eec82cab2e86c7edc8dd5882dd92d22411.sol",
+      "project": "NewFi",
+      "chain": "bsc",
+      "address": "0xb8dc09eec82cab2e86c7edc8dd5882dd92d22411",
+      "contract_name": "StakedV3.sol",
+      "path": "contracts/front_running/bsc/0xb8dc09eec82cab2e86c7edc8dd5882dd92d22411/StakedV3.sol",
+      "source_sha256": "53d74af1734b20a5ef9f43a5501af4f11f4ae4a335a4115b0febe9d8000e1017",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.10",
+      "original_ai_categories": [
+        "front_running"
+      ],
+      "original_ai_lines": [
+        2734
+      ],
+      "audit_status": "hold_taxonomy",
+      "proposed_category": "front_running",
+      "proposed_lines": [
+        2745
+      ],
+      "proposed_line_snippets": {
+        "2745": "(outAmount,,,) = IQuoterV2(quotev2).quoteExactInput(path,amountIn);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-07/NewFi_exp.sol",
+      "notes": "NewFi StakedV3._amountOut computes minOut from spot QuoterV2.quoteExactInput (2745) — atomic flash-loan sandwich (held pending front_running/slippage policy)."
+    },
+    {
+      "bundle_idx": 38,
+      "sample_id": "bsc_0xbf6527834dbb89cdc97a79fcd62e6c08b19f8ec0.sol",
+      "project": "BurgerSwap",
+      "chain": "bsc",
+      "address": "0xbf6527834dbb89cdc97a79fcd62e6c08b19f8ec0",
+      "contract_name": "DemaxPlatform.sol",
+      "path": "contracts/reentrancy/bsc/0xbf6527834dbb89cdc97a79fcd62e6c08b19f8ec0/DemaxPlatform.sol",
+      "source_sha256": "affed22c9248a0e30988725ac3757736ca0991eeab4094bf61d14bfd016ef493",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.6.6",
+      "original_ai_categories": [
+        "reentrancy"
+      ],
+      "original_ai_lines": [
+        745,
+        803
+      ],
+      "audit_status": "supported",
+      "proposed_category": "reentrancy",
+      "proposed_lines": [
+        812,
+        821,
+        832
+      ],
+      "proposed_line_snippets": {
+        "812": "amounts = _getAmountsOut(amountIn, path, percent);",
+        "821": "_swap(amounts, path, to);",
+        "832": "TransferHelper.safeTransferFrom(token, from, to, amount);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-05/BurgerSwap_exp.sol",
+      "notes": "BurgerSwap DemaxPlatform precomputes amounts (812) before _innerTransferFrom (832) callback reenters swap prior to _swap (821)."
+    },
+    {
+      "bundle_idx": 39,
+      "sample_id": "bsc_0xc3b1b45e5784a8efececfc0be2e28247d3f49963.sol",
+      "project": "Ak1111",
+      "chain": "bsc",
+      "address": "0xc3b1b45e5784a8efececfc0be2e28247d3f49963",
+      "contract_name": "AkashaOFT.sol",
+      "path": "contracts/access_control/bsc/0xc3b1b45e5784a8efececfc0be2e28247d3f49963/AkashaOFT.sol",
+      "source_sha256": "06ea94166f7579b2cc53ad60feb4388201de499e6f11fb0bf053c01a92772a4f",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.12",
+      "original_ai_categories": [
+        "access_control"
+      ],
+      "original_ai_lines": [
+        2787
+      ],
+      "audit_status": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        2793
+      ],
+      "proposed_line_snippets": {
+        "2793": "_creditTo(_srcChainId, _srcAddress, _nonce);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-11/Ak1111_exp.sol",
+      "notes": "Ak1111 AkashaOFT.nonblockingLzReceive1 is public without endpoint/owner guard, minting tokens via _creditTo (2793)."
+    },
+    {
+      "bundle_idx": 40,
+      "sample_id": "bsc_0xd4524be41cd452576ab9ff7b68a0b89af8498a91.sol",
+      "project": "EST Token",
+      "chain": "bsc",
+      "address": "0xd4524be41cd452576ab9ff7b68a0b89af8498a91",
+      "contract_name": "ESTToken.sol",
+      "path": "contracts/arithmetic/bsc/0xd4524be41cd452576ab9ff7b68a0b89af8498a91/ESTToken.sol",
+      "source_sha256": "ad64ef48ba99363988eefe651f2f180bc5a1c9035a777e154517d53989d5969b",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.31",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        413
+      ],
+      "audit_status": "hold_taxonomy",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        433,
+        436
+      ],
+      "proposed_line_snippets": {
+        "433": "_tOwned[uniswapV2Pair] = _tOwned[uniswapV2Pair].sub(burnAmount);",
+        "436": "IUniswapV2Pair(uniswapV2Pair).sync();"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-03/EST_exp.sol",
+      "notes": "EST Token delayed sell-burn deducts from pair (433) and calls sync (436) interacting with external BNBDeposit — accounting/cross-contract logic."
+    },
+    {
+      "bundle_idx": 41,
+      "sample_id": "bsc_0xe1747a23c44f445062078e3c528c9f4c28c50a51.sol",
+      "project": "EHX",
+      "chain": "bsc",
+      "address": "0xe1747a23c44f445062078e3c528c9f4c28c50a51",
+      "contract_name": "Token.sol",
+      "path": "contracts/front_running/bsc/0xe1747a23c44f445062078e3c528c9f4c28c50a51/Token.sol",
+      "source_sha256": "9d15c9219fdcbaaeb7999ea05f3ebc93a418aabf102f30d7cc6cd5435eff64c6",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.7",
+      "original_ai_categories": [
+        "front_running"
+      ],
+      "original_ai_lines": [
+        1189
+      ],
+      "audit_status": "hold_taxonomy",
+      "proposed_category": "front_running",
+      "proposed_lines": [
+        1196,
+        1197
+      ],
+      "proposed_line_snippets": {
+        "1196": "uniswapV2Router.swapExactETHForTokensSupportingFeeOnTransferTokens{value: amount}(",
+        "1197": "0, // accept any amount of Tokens"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-11/EHX_exp.sol",
+      "notes": "EHX Token.swapETHForTokens swaps with amountOutMin=0 (1196-1197) — atomic flash-loan sandwich (held pending front_running/zero-slippage policy)."
+    },
+    {
+      "bundle_idx": 42,
+      "sample_id": "bsc_0xe48b75dc1b131fd3a8364b0580f76efd04cf6e9c.sol",
+      "project": "Ragnarok Online Invasion",
+      "chain": "bsc",
+      "address": "0xe48b75dc1b131fd3a8364b0580f76efd04cf6e9c",
+      "contract_name": "ROIToken.sol",
+      "path": "contracts/access_control/bsc/0xe48b75dc1b131fd3a8364b0580f76efd04cf6e9c/ROIToken.sol",
+      "source_sha256": "314a7956b7b530ee2a57ef4a7b3fff847667d749adfb3a6dc832b8742dea300a",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.4",
+      "original_ai_categories": [
+        "access_control"
+      ],
+      "original_ai_lines": [
+        182
+      ],
+      "audit_status": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        185
+      ],
+      "proposed_line_snippets": {
+        "185": "_owner = newOwner;"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-09/ROI_exp.sol",
+      "notes": "Ragnarok ROIToken.transferOwnership lacks onlyOwner modifier, overwriting _owner = newOwner (185)."
+    },
+    {
+      "bundle_idx": 43,
+      "sample_id": "bsc_0xe8a290c6fc6fa6c0b79c9cfae1878d195aeb59af.sol",
+      "project": "FIL314",
+      "chain": "bsc",
+      "address": "0xe8a290c6fc6fa6c0b79c9cfae1878d195aeb59af",
+      "contract_name": "ERC314.sol",
+      "path": "contracts/unchecked_low_level_calls/bsc/0xe8a290c6fc6fa6c0b79c9cfae1878d195aeb59af/ERC314.sol",
+      "source_sha256": "71268e57915679af7da56204ab375062291ffa84e65293350196060a35fd2eb3",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.19",
+      "original_ai_categories": [
+        "unchecked_low_level_calls"
+      ],
+      "original_ai_lines": [
+        359
+      ],
+      "audit_status": "reject_wrong_category",
+      "proposed_category": "unchecked_low_level_calls",
+      "proposed_lines": [
+        360
+      ],
+      "proposed_line_snippets": {
+        "360": "if (hourBurnTime + 3600 < block.timestamp) {"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-04/FIL314_exp.sol",
+      "notes": "REJECTED as unchecked_low_level_calls: FIL314 ERC314.hourBurn has no low-level call; bug is inverted timestamp check (hourBurnTime + 3600 < block.timestamp at L360) allowing repeated burns."
+    },
+    {
+      "bundle_idx": 44,
+      "sample_id": "bsc_0xf8527dc5611b589cbb365acacaac0d1dc70b25cb.sol",
+      "project": "MidasCapitalXYZ",
+      "chain": "bsc",
+      "address": "0xf8527dc5611b589cbb365acacaac0d1dc70b25cb",
+      "contract_name": "CErc20PluginRewardsDelegate.sol",
+      "path": "contracts/arithmetic/bsc/0xf8527dc5611b589cbb365acacaac0d1dc70b25cb/CErc20PluginRewardsDelegate.sol",
+      "source_sha256": "bda23e538a34ab844e5d508754c1588b7173afb95648d7dd8ecdcd767ca70d10",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.10",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        2462
+      ],
+      "audit_status": "reject_patched_source",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [],
+      "proposed_line_snippets": {},
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-06/MidasCapitalXYZ_exp.sol",
+      "notes": "PROVEN PATCHED POST-HACK IMPL: Bundle 02 has 0x13a2eb85 (24189B, adds '< 1000' dust guard at L2480/2519). BSC archive RPC @ blk 29185768 proves proxy 0xf852... pointed to 0xf3c870b7 (23133B)."
+    },
+    {
+      "bundle_idx": 45,
+      "sample_id": "eth_0x00000000fdac7708d0d360bddc1bc7d097f47439.sol",
+      "project": "Paraswap",
+      "chain": "eth",
+      "address": "0x00000000fdac7708d0d360bddc1bc7d097f47439",
+      "contract_name": "AugustusV6.sol",
+      "path": "contracts/access_control/eth/0x00000000fdac7708d0d360bddc1bc7d097f47439/AugustusV6.sol",
+      "source_sha256": "ad603dbbc6ec7cfc8b087d719e1d0d98d37c547cfda7d133c73f9ef3c2f4b596",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.22",
+      "original_ai_categories": [
+        "access_control"
+      ],
+      "original_ai_lines": [
+        4096
+      ],
+      "audit_status": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        4103,
+        4109,
+        4113
+      ],
+      "proposed_line_snippets": {
+        "4103": "if (data.length > 160 && !isPermit2) {",
+        "4109": "payer := calldataload(164)",
+        "4113": "_callUniswapV3PoolsSwapExactAmountOut(amount0Delta > 0 ? -amount0Delta : -amount1Delta, data, payer);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-03/Paraswap_exp.sol",
+      "notes": "Paraswap AugustusV6.uniswapV3SwapCallback multi-hop branch (4103) skips canonical pool verification, reads payer from calldata (4109), and drains approved tokens (4113)."
+    },
+    {
+      "bundle_idx": 46,
+      "sample_id": "eth_0x04c80bb477890f3021f03b068238836ee20aa0b8.sol",
+      "project": "Barley Finance",
+      "chain": "eth",
+      "address": "0x04c80bb477890f3021f03b068238836ee20aa0b8",
+      "contract_name": "WeightedIndex.sol",
+      "path": "contracts/reentrancy/eth/0x04c80bb477890f3021f03b068238836ee20aa0b8/WeightedIndex.sol",
+      "source_sha256": "0a99a43e9c12d443dd08261cec9cf75838988c78247a4b1b8b557436f1d6e12c",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.7.6",
+      "original_ai_categories": [
+        "reentrancy"
+      ],
+      "original_ai_lines": [
+        2160
+      ],
+      "audit_status": "supported",
+      "proposed_category": "reentrancy",
+      "proposed_lines": [
+        2174,
+        2175
+      ],
+      "proposed_line_snippets": {
+        "2174": "IFlashLoanRecipient(_recipient).callback(_data);",
+        "2175": "require(IERC20(_token).balanceOf(address(this)) >= _balance, 'FLASHAFTER');"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-01/BarleyFinance_exp.sol",
+      "notes": "Barley Finance WeightedIndex.flash invokes callback (2174) before balance check (2175), allowing reentrant bond() to satisfy flash repayment."
+    },
+    {
+      "bundle_idx": 47,
+      "sample_id": "eth_0x0d0e364aa7852291883c162b22d6d81f6355428f.sol",
+      "project": "ZeroExSettler",
+      "chain": "eth",
+      "address": "0x0d0e364aa7852291883c162b22d6d81f6355428f",
+      "contract_name": "MainnetTakerSubmittedFlat.sol",
+      "path": "contracts/unchecked_low_level_calls/eth/0x0d0e364aa7852291883c162b22d6d81f6355428f/MainnetTakerSubmittedFlat.sol",
+      "source_sha256": "95321a55945f3f3de2242a0f464736836b31236287630a54f0dd3a0c8a6be7a5",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.25",
+      "original_ai_categories": [
+        "unchecked_low_level_calls"
+      ],
+      "original_ai_lines": [
+        5853
+      ],
+      "audit_status": "supported_reclassified",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        5891
+      ],
+      "proposed_line_snippets": {
+        "5891": "(success, returnData) = payable(pool).call{value: value}(data);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2025-03/ZeroExSettler_exp.sol",
+      "notes": "RECLASSIFIED unchecked_low_level_calls -> access_control: ZeroExSettler basicSellToPool calls arbitrary pool.call(data) (5891) WITH success.maybeRevert at 5892 (same class as #63 MainnetSettler)."
+    },
+    {
+      "bundle_idx": 48,
+      "sample_id": "eth_0x1ee09a2caa0813a5183f90f5a6d0e4871f4c6002.sol",
+      "project": "ZkLinkNova",
+      "chain": "eth",
+      "address": "0x1ee09a2caa0813a5183f90f5a6d0e4871f4c6002",
+      "contract_name": "Arbitrator.sol",
+      "path": "contracts/access_control/eth/0x1ee09a2caa0813a5183f90f5a6d0e4871f4c6002/Arbitrator.sol",
+      "source_sha256": "8c1cbc95db4f22a754fc6f3ee85e0758e4b09d603ba259ecc92f40d78108fc55",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.25",
+      "original_ai_categories": [
+        "access_control"
+      ],
+      "original_ai_lines": [
+        3114
+      ],
+      "audit_status": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        3130,
+        3135,
+        3137
+      ],
+      "proposed_line_snippets": {
+        "3130": "Address.functionCall(_sourceChainCanonicalMessageService, _sourceChainClaimCallData);",
+        "3135": "_finalizeMessageHash := tload(finalizeMessageHash.slot)",
+        "3137": "require("
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-10/ZkLinkNovaBridge_exp.sol",
+      "notes": "ZkLinkNova Arbitrator.claimMessage calls unvalidated _sourceChainCanonicalMessageService (3130) and never clears transient finalizeMessageHash (3135, 3137), enabling auth bypass; ETH proxy 0x1ee0... -> 0x7a0b... verified at blk 26294187."
+    },
+    {
+      "bundle_idx": 49,
+      "sample_id": "eth_0x2320a28f52334d62622cc2eafa15de55f9987ed9.sol",
+      "project": "Revest Finance",
+      "chain": "eth",
+      "address": "0x2320a28f52334d62622cc2eafa15de55f9987ed9",
+      "contract_name": "Revest.sol",
+      "path": "contracts/reentrancy/eth/0x2320a28f52334d62622cc2eafa15de55f9987ed9/Revest.sol",
+      "source_sha256": "39d64b562e6777ce7fc4c27cca318394b43fa5cabdffe8be57cef7ee12db569d",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.4",
+      "original_ai_categories": [
+        "reentrancy"
+      ],
+      "original_ai_lines": [
+        3215,
+        3335
+      ],
+      "audit_status": "hold_scope",
+      "proposed_category": "reentrancy",
+      "proposed_lines": [
+        3237
+      ],
+      "proposed_line_snippets": {
+        "3237": "doMint(recipients, quantities, fnftId, fnftConfig, msg.value);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-03/Revest_exp.sol",
+      "notes": "Cross-contract reentrancy: Revest.sol calls external FNFTHandler (3237) where fnftId is incremented after ERC1155 callback."
+    },
+    {
+      "bundle_idx": 50,
+      "sample_id": "eth_0x245a551ee0f55005e510b239c917fa34b41b3461.sol",
+      "project": "SWAPPStaking",
+      "chain": "eth",
+      "address": "0x245a551ee0f55005e510b239c917fa34b41b3461",
+      "contract_name": "Staking.sol",
+      "path": "contracts/arithmetic/eth/0x245a551ee0f55005e510b239c917fa34b41b3461/Staking.sol",
+      "source_sha256": "032fe6f237743007d7f86107760a4c60af0d8ec4f46b4819c4580ea1c95157ca",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.7.6",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        1251
+      ],
+      "audit_status": "hold_taxonomy",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        1259
+      ],
+      "proposed_line_snippets": {
+        "1259": "balances[msg.sender][tokenAddress] = 0;"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2025-07/SWAPPStaking_exp.sol",
+      "notes": "SWAPPStaking emergencyWithdraw zeros balances (1259) without updating balanceCheckpoints/poolSize — reward accounting bug."
+    },
+    {
+      "bundle_idx": 51,
+      "sample_id": "eth_0x2a2b195558cf89aa617979ce28880bbf7e17bc45.sol",
+      "project": "DEPUSDT_LEVUSDC",
+      "chain": "eth",
+      "address": "0x2a2b195558cf89aa617979ce28880bbf7e17bc45",
+      "contract_name": "LevErc20.sol",
+      "path": "contracts/access_control/eth/0x2a2b195558cf89aa617979ce28880bbf7e17bc45/LevErc20.sol",
+      "source_sha256": "72da5505ffd5496d9bb7373e43ba7b1c6f181ee687e298fd863b3d151218ea59",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.15",
+      "original_ai_categories": [
+        "access_control"
+      ],
+      "original_ai_lines": [
+        2087
+      ],
+      "audit_status": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        2088
+      ],
+      "proposed_line_snippets": {
+        "2088": "IERC20(token).safeApprove(spender, _amount);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-06/DEPUSDT_LEVUSDC_exp.sol",
+      "notes": "DEPUSDT_LEVUSDC (LEVUSDC) approveToken is public without guard, calling safeApprove(spender, _amount) (2088); ETH proxy 0x2a2b... -> 0x27c5... verified at blk 17484166."
+    },
+    {
+      "bundle_idx": 52,
+      "sample_id": "eth_0x2c7112245fc4af701ebf90399264a7e89205dad4.sol",
+      "project": "FILX DN404",
+      "chain": "eth",
+      "address": "0x2c7112245fc4af701ebf90399264a7e89205dad4",
+      "contract_name": "LinearVesting.sol",
+      "path": "contracts/access_control/eth/0x2c7112245fc4af701ebf90399264a7e89205dad4/LinearVesting.sol",
+      "source_sha256": "4b9a2a208ef00fad6630b433a7fc6e9337364a6147c3ca9eea203685faeab4e2",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.19",
+      "original_ai_categories": [
+        "access_control"
+      ],
+      "original_ai_lines": [
+        891
+      ],
+      "audit_status": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        899
+      ],
+      "proposed_line_snippets": {
+        "899": "owner = _msgSender();"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-02/DN404_exp.sol",
+      "notes": "FILX DN404 LinearVesting.init lacks initializer/onlyOwner guard, overwriting owner = _msgSender() (899)."
+    },
+    {
+      "bundle_idx": 53,
+      "sample_id": "eth_0x3335a88bb18fd3b6824b59af62b50ce494143333.sol",
+      "project": "Rubic",
+      "chain": "eth",
+      "address": "0x3335a88bb18fd3b6824b59af62b50ce494143333",
+      "contract_name": "RubicProxy.sol",
+      "path": "contracts/unchecked_low_level_calls/eth/0x3335a88bb18fd3b6824b59af62b50ce494143333/RubicProxy.sol",
+      "source_sha256": "f7ee8851901529cc9b802473b10bc5e94a4b232c5971d113107eb3d5301e7299",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.16",
+      "original_ai_categories": [
+        "unchecked_low_level_calls"
+      ],
+      "original_ai_lines": [
+        2445
+      ],
+      "audit_status": "supported_reclassified",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        2466
+      ],
+      "proposed_line_snippets": {
+        "2466": "AddressUpgradeable.functionCallWithValue(_params.router, _data, _amountIn);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-12/Rubic_exp.sol",
+      "notes": "RECLASSIFIED unchecked_low_level_calls -> access_control: RubicProxy (0x3335) routerCallNative calls functionCallWithValue(_params.router, _data) (2466; checks success); USDC was whitelisted by admin."
+    },
+    {
+      "bundle_idx": 54,
+      "sample_id": "eth_0x33388cf69e032c6f60a420b37e44b1f5443d3333.sol",
+      "project": "Rubic",
+      "chain": "eth",
+      "address": "0x33388cf69e032c6f60a420b37e44b1f5443d3333",
+      "contract_name": "RubicProxy.sol",
+      "path": "contracts/unchecked_low_level_calls/eth/0x33388cf69e032c6f60a420b37e44b1f5443d3333/RubicProxy.sol",
+      "source_sha256": "d37b0d83d578bca452834883e1273ca726e07f700bbc2332a2453eb6f2c9ff07",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.16",
+      "original_ai_categories": [
+        "unchecked_low_level_calls"
+      ],
+      "original_ai_lines": [
+        2427
+      ],
+      "audit_status": "supported_reclassified",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        2446
+      ],
+      "proposed_line_snippets": {
+        "2446": "AddressUpgradeable.functionCallWithValue(_params.router, _data, _amountIn);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-12/Rubic_exp.sol",
+      "notes": "RECLASSIFIED unchecked_low_level_calls -> access_control: RubicProxy v2 (0x3338, distinct source SHA256 from #53) routerCallNative calls functionCallWithValue (2446; checks success)."
+    },
+    {
+      "bundle_idx": 55,
+      "sample_id": "eth_0x3561081260186e69369e6c32f280836554292e08.sol",
+      "project": "N00d Token",
+      "chain": "eth",
+      "address": "0x3561081260186e69369e6c32f280836554292e08",
+      "contract_name": "SushiBar.sol",
+      "path": "contracts/reentrancy/eth/0x3561081260186e69369e6c32f280836554292e08/SushiBar.sol",
+      "source_sha256": "c9834e5966f148b2455c188e0a53f63be31edab429b019f988905ed428a27910",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.6.12",
+      "original_ai_categories": [
+        "reentrancy"
+      ],
+      "original_ai_lines": [
+        747
+      ],
+      "audit_status": "supported",
+      "proposed_category": "reentrancy",
+      "proposed_lines": [
+        754,
+        756
+      ],
+      "proposed_line_snippets": {
+        "754": "_mint(msg.sender, what);",
+        "756": "sushi.transferFrom(msg.sender, address(this), _amount);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2022-10/N00d_exp.sol",
+      "notes": "N00d Token SushiBar.enter mints shares (754) before ERC777 sushi.transferFrom (756) callback."
+    },
+    {
+      "bundle_idx": 56,
+      "sample_id": "eth_0x364f17a23ae4350319b7491224d10df5796190bc.sol",
+      "project": "LQDX",
+      "chain": "eth",
+      "address": "0x364f17a23ae4350319b7491224d10df5796190bc",
+      "contract_name": "LiquidXv2Zap.sol",
+      "path": "contracts/access_control/eth/0x364f17a23ae4350319b7491224d10df5796190bc/LiquidXv2Zap.sol",
+      "source_sha256": "6d2b243d3806991b95d720743ba58eaad0a1be1814c7f7fde055849f2f4935d8",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.19",
+      "original_ai_categories": [
+        "access_control"
+      ],
+      "original_ai_lines": [
+        398
+      ],
+      "audit_status": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        410
+      ],
+      "proposed_line_snippets": {
+        "410": "IERC20(token).safeTransferFrom(account, address(this), amount[0]);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-01/LQDX_alert_exp.sol",
+      "notes": "LQDX LiquidXv2Zap.deposit does not verify account == msg.sender before safeTransferFrom(account, ...) (410)."
+    },
+    {
+      "bundle_idx": 57,
+      "sample_id": "eth_0x4c7f92d77b331ea74092e2e347c9fd026faa1c3f.sol",
+      "project": "RnsPay",
+      "chain": "eth",
+      "address": "0x4c7f92d77b331ea74092e2e347c9fd026faa1c3f",
+      "contract_name": "Rnspay.sol",
+      "path": "contracts/unchecked_low_level_calls/eth/0x4c7f92d77b331ea74092e2e347c9fd026faa1c3f/Rnspay.sol",
+      "source_sha256": "a6c7b8d6570c628744dadaef0ee60d19196b5f913029417d43a6d053e33b00ca",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.18",
+      "original_ai_categories": [
+        "unchecked_low_level_calls"
+      ],
+      "original_ai_lines": [
+        825
+      ],
+      "audit_status": "supported_reclassified",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        925
+      ],
+      "proposed_line_snippets": {
+        "925": "(success,) = payment.dexRouterContractAddress.call(payment.dexRouterFeedData);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2025-03/RnsPay_exp.sol",
+      "notes": "RECLASSIFIED unchecked_low_level_calls -> access_control: RnsPay._convert calls arbitrary payment.dexRouterContractAddress.call(feedData) (925) WITH success check at 930-933."
+    },
+    {
+      "bundle_idx": 58,
+      "sample_id": "eth_0x50bd66d59911f5e086ec87ae43c811e0d059dd11.sol",
+      "project": "sBOLD",
+      "chain": "eth",
+      "address": "0x50bd66d59911f5e086ec87ae43c811e0d059dd11",
+      "contract_name": "sBold.sol",
+      "path": "contracts/access_control/eth/0x50bd66d59911f5e086ec87ae43c811e0d059dd11/sBold.sol",
+      "source_sha256": "3156c011b520571b80abf6cbfd8a7e6c3bb6df523e6492f83bd3d5ee85205147",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.24",
+      "original_ai_categories": [
+        "access_control"
+      ],
+      "original_ai_lines": [
+        5093,
+        5267
+      ],
+      "audit_status": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        5105,
+        5107
+      ],
+      "proposed_line_snippets": {
+        "5105": "IERC20(_src).approve(_adapter, _inAmount);",
+        "5107": "(bool success, bytes memory data) = _adapter.call(_swapData);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-11/sBOLD_exp.sol",
+      "notes": "sBOLD permissionless swap approves collateral to 1inch router (5105) and executes unvalidated caller-supplied _swapData (5107) without checking collateral spent or revoking approval."
+    },
+    {
+      "bundle_idx": 59,
+      "sample_id": "eth_0x531110418d8591c92e9cbbfc722db8ffb604fafd.sol",
+      "project": "RevertFinance",
+      "chain": "eth",
+      "address": "0x531110418d8591c92e9cbbfc722db8ffb604fafd",
+      "contract_name": "V3Utils.sol",
+      "path": "contracts/unchecked_low_level_calls/eth/0x531110418d8591c92e9cbbfc722db8ffb604fafd/V3Utils.sol",
+      "source_sha256": "a00379ec4a9e0627654f9655a1b0230628c7e07022b46b2e7b920b2058efd93f",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.15",
+      "original_ai_categories": [
+        "unchecked_low_level_calls"
+      ],
+      "original_ai_lines": [
+        1364,
+        1656
+      ],
+      "audit_status": "supported_reclassified",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        1668
+      ],
+      "proposed_line_snippets": {
+        "1668": "(bool success,) = swapRouter.call(data);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-02/RevertFinance_exp.sol",
+      "notes": "RECLASSIFIED unchecked_low_level_calls -> access_control: RevertFinance V3Utils._swap calls arbitrary swapRouter.call(data) (1668) WITH success check at 1669-1671."
+    },
+    {
+      "bundle_idx": 60,
+      "sample_id": "eth_0x53fbcada1201a465740f2d64ecdf6fac425f9030.sol",
+      "project": "Hopelend",
+      "chain": "eth",
+      "address": "0x53fbcada1201a465740f2d64ecdf6fac425f9030",
+      "contract_name": "Pool.sol",
+      "path": "contracts/arithmetic/eth/0x53fbcada1201a465740f2d64ecdf6fac425f9030/Pool.sol",
+      "source_sha256": "3904686e2df562800a1e060ac42ce1378855b44edd6b3c1facca6d0979f0eb97",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.17",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        84
+      ],
+      "audit_status": "hold_scope",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        91
+      ],
+      "proposed_line_snippets": {
+        "91": "c := div(add(mul(a, RAY), div(b, 2)), b)"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-10/Hopelend_exp.sol",
+      "notes": "Hopelend Pool.sol defines WadRayMath.rayDiv (91), while the exploited burn rounding executes in external HToken contract; ETH proxy 0x53fb... -> 0x3a6d... verified at blk 18377040."
+    },
+    {
+      "bundle_idx": 61,
+      "sample_id": "eth_0x55f93985431fc9304077687a35a1ba103dc1e081.sol",
+      "project": "SmartMesh",
+      "chain": "eth",
+      "address": "0x55f93985431fc9304077687a35a1ba103dc1e081",
+      "contract_name": "SMT.sol",
+      "path": "contracts/arithmetic/eth/0x55f93985431fc9304077687a35a1ba103dc1e081/SMT.sol",
+      "source_sha256": "b7e5e722d49c2da6258fffb1f06b78b2864d8cf29d3244dca1ceaa96eb360a27",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.4.18",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        204
+      ],
+      "audit_status": "supported",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        207,
+        221
+      ],
+      "proposed_line_snippets": {
+        "207": "if(balances[_from] < _feeSmt + _value) revert();",
+        "221": "balances[_from] -= _value + _feeSmt;"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2018-04/SmartMesh_exp.sol",
+      "notes": "SmartMesh SMT.transferProxy (Solidity 0.4.18, CVE-2018-10376) unchecked _feeSmt + _value overflows to 0 at L207 (and L221)."
+    },
+    {
+      "bundle_idx": 62,
+      "sample_id": "eth_0x5d16b8ba2a9a4eca6126635a6ffbf05b52727d50.sol",
+      "project": "SorStaking",
+      "chain": "eth",
+      "address": "0x5d16b8ba2a9a4eca6126635a6ffbf05b52727d50",
+      "contract_name": "sorraStaking.sol",
+      "path": "contracts/arithmetic/eth/0x5d16b8ba2a9a4eca6126635a6ffbf05b52727d50/sorraStaking.sol",
+      "source_sha256": "f1197bd427deadbb6eeb8b38bc28f66de30e7274aebaa0dfbc83bf3486e05cb3",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.20",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        939
+      ],
+      "audit_status": "hold_taxonomy",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        953,
+        960
+      ],
+      "proposed_line_snippets": {
+        "953": "uint256 rewardAmount = getPendingRewards(_msgSender());",
+        "960": "IERC20(rewardToken).safeTransfer(_msgSender(), _amount + rewardAmount);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2025-01/sorraStaking.sol",
+      "notes": "SorStaking withdraw pays full getPendingRewards (953, 960) on every 1-wei partial withdrawal — reward accounting logic."
+    },
+    {
+      "bundle_idx": 63,
+      "sample_id": "eth_0x70bf6634ee8cb27d04478f184b9b8bb13e5f4710.sol",
+      "project": "MainnetSettler",
+      "chain": "eth",
+      "address": "0x70bf6634ee8cb27d04478f184b9b8bb13e5f4710",
+      "contract_name": "MainnetFlat.sol",
+      "path": "contracts/access_control/eth/0x70bf6634ee8cb27d04478f184b9b8bb13e5f4710/MainnetFlat.sol",
+      "source_sha256": "e545d1cc2ef02bf4b312bbc4dd77a3ae1b7eb48b5ec9a61be14f317a3cb4c81d",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.25",
+      "original_ai_categories": [
+        "access_control"
+      ],
+      "original_ai_lines": [
+        2782
+      ],
+      "audit_status": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        2820
+      ],
+      "proposed_line_snippets": {
+        "2820": "(success, returnData) = payable(pool).call{value: value}(data);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-11/MainnetSettler_exp.sol",
+      "notes": "MainnetSettler.basicSellToPool executes arbitrary pool.call(data) (2820), draining victims who directly approved Settler (same confused-deputy class as SushiSwap in 01_verified; user-approval caveat noted)."
+    },
+    {
+      "bundle_idx": 64,
+      "sample_id": "eth_0x7259e152103756e1616a77ae982353c3751a6a90.sol",
+      "project": "MIM_Spell",
+      "chain": "eth",
+      "address": "0x7259e152103756e1616a77ae982353c3751a6a90",
+      "contract_name": "CauldronV4.sol",
+      "path": "contracts/arithmetic/eth/0x7259e152103756e1616a77ae982353c3751a6a90/CauldronV4.sol",
+      "source_sha256": "eb66be5ce5af3a416cbcacf86d4f7f49c90372dfa5e2675a4a52c5edfcfe4206",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.16",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        1186,
+        1548
+      ],
+      "audit_status": "supported",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        1191,
+        1563
+      ],
+      "proposed_line_snippets": {
+        "1191": "(totalBorrow, amount) = totalBorrow.sub(part, true);",
+        "1563": "totalBorrow.elastic = previousElastic - amount;"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-01/MIMSpell2_exp.sol",
+      "notes": "MIM_Spell CauldronV4 repayForAll reduces elastic without base (1563), then _repay rounds up via totalBorrow.sub(part, true) (1191) until elastic=0 while base>0 (security-relevant rounding under static-proposal-v1)."
+    },
+    {
+      "bundle_idx": 65,
+      "sample_id": "eth_0x7b190a928aa76eece5cb3e0f6b3bdb24fcdd9b4f.sol",
+      "project": "DEPUSDT_LEVUSDC",
+      "chain": "eth",
+      "address": "0x7b190a928aa76eece5cb3e0f6b3bdb24fcdd9b4f",
+      "contract_name": "DepErc20.sol",
+      "path": "contracts/access_control/eth/0x7b190a928aa76eece5cb3e0f6b3bdb24fcdd9b4f/DepErc20.sol",
+      "source_sha256": "72da5505ffd5496d9bb7373e43ba7b1c6f181ee687e298fd863b3d151218ea59",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.15",
+      "original_ai_categories": [
+        "access_control"
+      ],
+      "original_ai_lines": [
+        2087
+      ],
+      "audit_status": "supported_duplicate_source",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        2088
+      ],
+      "proposed_line_snippets": {
+        "2088": "IERC20(token).safeApprove(spender, _amount);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-06/DEPUSDT_LEVUSDC_exp.sol",
+      "notes": "DEPUSDT_LEVUSDC (DEPUSDT) separate proxy 0x7b19... -> 0x9429... verified at blk 17484166, byte-identical source_sha256 to #51 LEVUSDC."
+    },
+    {
+      "bundle_idx": 66,
+      "sample_id": "eth_0x7b3611b0affc27d212a68293831d3b55354b802f.sol",
+      "project": "BankrollStackPlus",
+      "chain": "eth",
+      "address": "0x7b3611b0affc27d212a68293831d3b55354b802f",
+      "contract_name": "BankrollNetworkStackPlus.sol",
+      "path": "contracts/arithmetic/eth/0x7b3611b0affc27d212a68293831d3b55354b802f/BankrollNetworkStackPlus.sol",
+      "source_sha256": "034908463c23c43c884a71c0bd2b8b4731e780cf0dc681511634097025eb0698",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.4.26",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        296
+      ],
+      "audit_status": "supported_reclassified",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        297
+      ],
+      "proposed_line_snippets": {
+        "297": "require(cToken.transferFrom(_customerAddress, address(this), _buy_amount), \"Transferred failed\");"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2025-06/BankrollStackPlus_exp.sol",
+      "notes": "RECLASSIFIED arithmetic -> access_control: BankrollStackPlus.buyFor(_customerAddress, amount) lacks caller check before cToken.transferFrom(_customerAddress, ...) (297), spending victims' LINK allowances."
+    },
+    {
+      "bundle_idx": 67,
+      "sample_id": "eth_0x7f3fe9d492a9a60aebb06d82cba23c6f32cad10b.sol",
+      "project": "bZxProtocol",
+      "chain": "eth",
+      "address": "0x7f3fe9d492a9a60aebb06d82cba23c6f32cad10b",
+      "contract_name": "LoanTokenLogicStandard.sol",
+      "path": "contracts/arithmetic/eth/0x7f3fe9d492a9a60aebb06d82cba23c6f32cad10b/LoanTokenLogicStandard.sol",
+      "source_sha256": "fc6e93af1a67cc33899755f2e8e8f74201154030dda75e6bef8f16e046272ab0",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.5.17",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        1514,
+        1938
+      ],
+      "audit_status": "hold_binding",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        1524,
+        1526,
+        1947,
+        1949
+      ],
+      "proposed_line_snippets": {
+        "1524": "mintAmount = depositAmount",
+        "1526": ".div(currentPrice);",
+        "1947": "assetSupply",
+        "1949": ".div(totalTokenSupply) : initialPrice;"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-12/bZx_exp.sol",
+      "notes": "bZxProtocol LoanTokenLogicStandard empty-pool share inflation/rounding (1524-1526, 1947-1949); custom target_ storage slot binding on proxy 0x7f3f... -> 0xfb77... @ 18695728 still needs slot proof."
+    },
+    {
+      "bundle_idx": 68,
+      "sample_id": "eth_0x808c3ba97268dbf9695b1ec10729e09c7e67a9e3.sol",
+      "project": "BiFi",
+      "chain": "eth",
+      "address": "0x808c3ba97268dbf9695b1ec10729e09c7e67a9e3",
+      "contract_name": "TokenHandler.sol",
+      "path": "contracts/access_control/eth/0x808c3ba97268dbf9695b1ec10729e09c7e67a9e3/TokenHandler.sol",
+      "source_sha256": "21ee95a1175875caec61985838616d4573603be82814f9630951f5d22bbf6774",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.6.12",
+      "original_ai_categories": [
+        "access_control"
+      ],
+      "original_ai_lines": [
+        1181
+      ],
+      "audit_status": "reject_wrong_category",
+      "proposed_category": "access_control",
+      "proposed_lines": [],
+      "proposed_line_snippets": {},
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-10/BiFi_exp.sol",
+      "notes": "REJECTED as access_control: BiFi TokenHandler._checkFirstAction freezes 264k idle blocks into same-block interest accrual (interest-rate business logic, not access control)."
+    },
+    {
+      "bundle_idx": 69,
+      "sample_id": "eth_0x80cb73074a6965f60df59bf8fa3ce398ffa2702c.sol",
+      "project": "EFVault",
+      "chain": "eth",
+      "address": "0x80cb73074a6965f60df59bf8fa3ce398ffa2702c",
+      "contract_name": "Vault.sol",
+      "path": "contracts/arithmetic/eth/0x80cb73074a6965f60df59bf8fa3ce398ffa2702c/Vault.sol",
+      "source_sha256": "417d3806c108fc1290ecd4f6de7ba614892d97a2b746af365db69f91f2e01996",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.3",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        3231,
+        3265
+      ],
+      "audit_status": "hold_taxonomy",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        3242,
+        3266
+      ],
+      "proposed_line_snippets": {
+        "3242": "assets = (shares * assetsPerShare()) / 1e24;",
+        "3266": "return (IController(controller).totalAssets(false) * assetDecimal * 1e18) / totalSupply();"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-02/EFVault_exp.sol",
+      "notes": "EFVault assetsPerShare/redeem miscalculation caused by upgrade storage-slot collision on assetDecimal (not integer overflow/rounding; also needs proxy binding)."
+    },
+    {
+      "bundle_idx": 70,
+      "sample_id": "eth_0x84524baa1951247b3a2617a843e6ece915bb9674.sol",
+      "project": "WiseLending",
+      "chain": "eth",
+      "address": "0x84524baa1951247b3a2617a843e6ece915bb9674",
+      "contract_name": "WiseLending.sol",
+      "path": "contracts/arithmetic/eth/0x84524baa1951247b3a2617a843e6ece915bb9674/WiseLending.sol",
+      "source_sha256": "508a2369d5fce63001695bfc8ea0010d528f0cdffd80de71b43ec45119a82e39",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.21",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        1532
+      ],
+      "audit_status": "supported",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        1556,
+        1558
+      ],
+      "proposed_line_snippets": {
+        "1556": "return _amount",
+        "1558": "/ pseudo;"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-10/WiseLending_exp.sol",
+      "notes": "WiseLending calculateLendingShares rounds down (_amount * shares / pseudo at 1556-1558) after pool share inflation; direct non-proxy contract verified on-chain (24178B)."
+    },
+    {
+      "bundle_idx": 71,
+      "sample_id": "eth_0x863e572b215fd67c855d973f870266cf827aea5e.sol",
+      "project": "EarningFram",
+      "chain": "eth",
+      "address": "0x863e572b215fd67c855d973f870266cf827aea5e",
+      "contract_name": "Vault.sol",
+      "path": "contracts/reentrancy/eth/0x863e572b215fd67c855d973f870266cf827aea5e/Vault.sol",
+      "source_sha256": "10b196c142291a0ce0369b6e300b041afb5f19fa4b75551cb06a99bc6af7f819",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.3",
+      "original_ai_categories": [
+        "reentrancy"
+      ],
+      "original_ai_lines": [
+        3210
+      ],
+      "audit_status": "supported",
+      "proposed_category": "reentrancy",
+      "proposed_lines": [
+        3223,
+        3228,
+        3230
+      ],
+      "proposed_line_snippets": {
+        "3223": "(uint256 withdrawn, uint256 fee) = IController(controller).withdraw(assets, receiver);",
+        "3228": "if (balanceOf(msg.sender) < shares) shares = balanceOf(msg.sender);",
+        "3230": "_burn(msg.sender, shares);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-08/EarningFram_exp.sol",
+      "notes": "EarningFram Vault._withdraw invokes IController.withdraw (3223) before _burn (3230), allowing share transfer in receive() so L3228 clamps burn; ETH proxy 0x5655... -> 0x863e... verified at blk 17875885."
+    },
+    {
+      "bundle_idx": 72,
+      "sample_id": "eth_0x9210f1204b5a24742eba12f710636d76240df3d0.sol",
+      "project": "Balancer",
+      "chain": "eth",
+      "address": "0x9210f1204b5a24742eba12f710636d76240df3d0",
+      "contract_name": "AaveLinearPool.sol",
+      "path": "contracts/arithmetic/eth/0x9210f1204b5a24742eba12f710636d76240df3d0/AaveLinearPool.sol",
+      "source_sha256": "db317ce028f94fa0a428800c133961a260348069785cc4857bf206fc6799fac3",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.7.1",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        5302
+      ],
+      "audit_status": "supported",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        4802,
+        4880
+      ],
+      "proposed_line_snippets": {
+        "4802": "return Math.divDown(Math.mul(bptSupply, deltaNominalMain), invariant);",
+        "4880": "uint256 deltaNominalMain = Math.divDown(Math.mul(invariant, bptIn), bptSupply);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-08/Balancer_exp.sol",
+      "notes": "Balancer AaveLinearPool LinearMath rounding down via Math.divDown (4802, 4880) when BPT supply approaches zero."
+    },
+    {
+      "bundle_idx": 73,
+      "sample_id": "eth_0x930f9fa91e1e46d8e44abc3517e2965c6f9c4763.sol",
+      "project": "InitcodeFactoryFees",
+      "chain": "eth",
+      "address": "0x930f9fa91e1e46d8e44abc3517e2965c6f9c4763",
+      "contract_name": "factory.sol",
+      "path": "contracts/access_control/eth/0x930f9fa91e1e46d8e44abc3517e2965c6f9c4763/factory.sol",
+      "source_sha256": "7e37754347ad6c7b6a8b30aaacdf93203618661bf38dc598292b7b934777ba4e",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.24",
+      "original_ai_categories": [
+        "access_control"
+      ],
+      "original_ai_lines": [
+        996
+      ],
+      "audit_status": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        1014,
+        1015,
+        1039,
+        1042
+      ],
+      "proposed_line_snippets": {
+        "1014": "address creator = IToken(token0).creator();",
+        "1015": "require(msg.sender == creator || msg.sender == platformController, \"Not authorized\");",
+        "1039": "IWETH(token1).withdraw(half);",
+        "1042": "(bool success, ) = payable(creator).call{value: half}(\"\");"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2025-06/InitcodeFactoryFees_exp.sol",
+      "notes": "InitcodeFactoryFees.collectFees authenticates caller via untrusted token0.creator() (1014-1015) and assumes token1 is WETH (1039), sending Factory's ETH to attacker (1042)."
+    },
+    {
+      "bundle_idx": 74,
+      "sample_id": "eth_0x96cc0f947b6c8f4675159ea03144f8c17d5a2fc8.sol",
+      "project": "Cream Finance",
+      "chain": "eth",
+      "address": "0x96cc0f947b6c8f4675159ea03144f8c17d5a2fc8",
+      "contract_name": "CCollateralCapErc20CheckRepayDelegate.sol",
+      "path": "contracts/reentrancy/eth/0x96cc0f947b6c8f4675159ea03144f8c17d5a2fc8/CCollateralCapErc20CheckRepayDelegate.sol",
+      "source_sha256": "375252b3fce66b2082fe1302ec42665fbd3088ea5d972d8a3401bfc9ec0da035",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.5.17",
+      "original_ai_categories": [
+        "reentrancy"
+      ],
+      "original_ai_lines": [
+        4330
+      ],
+      "audit_status": "reject_patched_source",
+      "proposed_category": "reentrancy",
+      "proposed_lines": [],
+      "proposed_line_snippets": {},
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-08/Cream_exp.sol",
+      "notes": "PROVEN PATCHED POST-HACK IMPL: Bundle 02 has 0x96cc0f94 (CEI patched: updates storage before doTransferOut at 3491-3493). ETH archive RPC @ blk 13125070 proves crAMP proxy 0x2db6... pointed to 0x3c710b98."
+    },
+    {
+      "bundle_idx": 75,
+      "sample_id": "eth_0x9ab6b21cdf116f611110b048987e58894786c244.sol",
+      "project": "Raft_fi",
+      "chain": "eth",
+      "address": "0x9ab6b21cdf116f611110b048987e58894786c244",
+      "contract_name": "InterestRatePositionManager.f.sol",
+      "path": "contracts/arithmetic/eth/0x9ab6b21cdf116f611110b048987e58894786c244/InterestRatePositionManager.f.sol",
+      "source_sha256": "a4fab0794f82f1dd2b14802d26e8186337b907b4b059d2230147be7c4f4e589e",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.19",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        2474
+      ],
+      "audit_status": "hold_scope",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        2475
+      ],
+      "proposed_line_snippets": {
+        "2475": "_mint(to, amount.divUp(storedIndex));"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-11/Raft_exp.sol",
+      "notes": "Raft_fi: flattened InterestRatePositionManager.f.sol includes ERC20Indexable.mint (2475 divUp rounding), but on-chain ERC20Indexable rcbETH-c is deployed at 0xD0Db... rather than PRM 0x9ab6..."
+    },
+    {
+      "bundle_idx": 76,
+      "sample_id": "eth_0xa5564a2d1190a141cac438c9fde686ac48a18a79.sol",
+      "project": "MIMSpell",
+      "chain": "eth",
+      "address": "0xa5564a2d1190a141cac438c9fde686ac48a18a79",
+      "contract_name": "ZeroXStargateLPSwapper.sol",
+      "path": "contracts/access_control/eth/0xa5564a2d1190a141cac438c9fde686ac48a18a79/ZeroXStargateLPSwapper.sol",
+      "source_sha256": "a617037eb39e195f3fe965a97498bb123a04d48f36a2163fb57addc06cbd3201",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.16",
+      "original_ai_categories": [
+        "access_control",
+        "unchecked_low_level_calls"
+      ],
+      "original_ai_lines": [
+        728
+      ],
+      "audit_status": "supported_reclassified",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        746
+      ],
+      "proposed_line_snippets": {
+        "746": "(bool success, ) = zeroXExchangeProxy.call(swapData);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-06/MIMSpell_exp.sol",
+      "notes": "MIMSpell ZeroXStargateLPSwapper.swap is public and runs zeroXExchangeProxy.call(swapData) (746) WITH success check at 747-749 -> drop false unchecked_low_level_calls tag, keep pure access_control."
+    },
+    {
+      "bundle_idx": 77,
+      "sample_id": "eth_0xa88800cd213da5ae406ce248380802bd53b47647.sol",
+      "project": "1inch Fusion V1",
+      "chain": "eth",
+      "address": "0xa88800cd213da5ae406ce248380802bd53b47647",
+      "contract_name": "Settlement.sol",
+      "path": "contracts/unchecked_low_level_calls/eth/0xa88800cd213da5ae406ce248380802bd53b47647/Settlement.sol",
+      "source_sha256": "be4a3b9bde9a7e00c71368e983ee5e6dad9d134604584d8daa4cccd1cb868215",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.17",
+      "original_ai_categories": [
+        "unchecked_low_level_calls"
+      ],
+      "original_ai_lines": [
+        1650
+      ],
+      "audit_status": "supported_reclassified",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        1684,
+        1688
+      ],
+      "proposed_line_snippets": {
+        "1684": "mstore(add(add(ptr, interactionLengthOffset), 4), add(interactionLength, suffixLength))",
+        "1688": "let offset := add(add(ptr, interactionOffset), interactionLength)"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2025-03/OneInchFusionV1SettlementHack.sol_exp.sol",
+      "notes": "RECLASSIFIED unchecked_low_level_calls -> arithmetic: 1inch Fusion V1 Settlement._settleOrder Yul add(interactionLength, suffixLength) wraps uint256 (1684, 1688), corrupting calldata; call at 1700 checks iszero."
+    },
+    {
+      "bundle_idx": 78,
+      "sample_id": "eth_0xacd43e627e64355f1861cec6d3a6688b31a6f952.sol",
+      "project": "Yearn YDai",
+      "chain": "eth",
+      "address": "0xacd43e627e64355f1861cec6d3a6688b31a6f952",
+      "contract_name": "yVault.sol",
+      "path": "contracts/front_running/eth/0xacd43e627e64355f1861cec6d3a6688b31a6f952/yVault.sol",
+      "source_sha256": "8535e50bbe6540609e409ed926cc141ca89c0990aaf095c7210a7ff43e44bf56",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.5.17",
+      "original_ai_categories": [
+        "front_running"
+      ],
+      "original_ai_lines": [
+        317
+      ],
+      "audit_status": "hold_scope",
+      "proposed_category": "front_running",
+      "proposed_lines": [],
+      "proposed_line_snippets": {},
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-02/Yearn_ydai_exp.sol",
+      "notes": "Yearn YDai yVault.earn delegates to external StrategyDAICurve where missing Curve slippage protection resides."
+    },
+    {
+      "bundle_idx": 79,
+      "sample_id": "eth_0xb0f8fe96b4880adbdede0ddf446bd1e7ef122c4e.sol",
+      "project": "BaoCommunity",
+      "chain": "eth",
+      "address": "0xb0f8fe96b4880adbdede0ddf446bd1e7ef122c4e",
+      "contract_name": "CErc20Delegator.sol",
+      "path": "contracts/arithmetic/eth/0xb0f8fe96b4880adbdede0ddf446bd1e7ef122c4e/CErc20Delegator.sol",
+      "source_sha256": "b0a2a5f8a77a2a472f123cd7f89a241287a70e36b5190b23e43d497d3691ec39",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.5.16",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        1998
+      ],
+      "audit_status": "hold_binding",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        2029
+      ],
+      "proposed_line_snippets": {
+        "2029": "(vars.mathErr, vars.redeemTokens) = divScalarByExpTruncate(redeemAmountIn, Exp({mantissa: vars.exchangeRateMantissa}));"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-07/Bao_exp.sol",
+      "notes": "BaoCommunity CErc20Delegator.sol contains redeemFresh divScalarByExpTruncate (2029), but archive RPC @ 17621600 shows proxy 0xb0f8... delegates to 0xdb3401be... (needs impl bytecode/source match check)."
+    },
+    {
+      "bundle_idx": 80,
+      "sample_id": "eth_0xbec591de75b8699a3ba52f073428822d0bfc0d7e.sol",
+      "project": "Parity Multisig",
+      "chain": "eth",
+      "address": "0xbec591de75b8699a3ba52f073428822d0bfc0d7e",
+      "contract_name": "Wallet.sol",
+      "path": "contracts/access_control/eth/0xbec591de75b8699a3ba52f073428822d0bfc0d7e/Wallet.sol",
+      "source_sha256": "b10406f852a4fcf751bbfb41e1e3c2ef658f36cc5e3e230009bb0b442314f5e7",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.4.9",
+      "original_ai_categories": [
+        "access_control"
+      ],
+      "original_ai_lines": [
+        217
+      ],
+      "audit_status": "supported",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        219,
+        430
+      ],
+      "proposed_line_snippets": {
+        "219": "initMultiowned(_owners, _required);",
+        "430": "_walletLibrary.delegatecall(msg.data);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2017-07/Parity_first_hack_exp.sol",
+      "notes": "Parity Multisig (1st hack, distinct from 2nd hack 0x863d in 01_verified): Wallet fallback delegates msg.data to _walletLibrary (430), exposing unguarded initWallet -> initMultiowned (219)."
+    },
+    {
+      "bundle_idx": 81,
+      "sample_id": "eth_0xcbee4617abf667830fe3ee7dc8d6f46380829df9.sol",
+      "project": "SiloFinance",
+      "chain": "eth",
+      "address": "0xcbee4617abf667830fe3ee7dc8d6f46380829df9",
+      "contract_name": "LeverageUsingSiloFlashloanWithGeneralSwap.sol",
+      "path": "contracts/unchecked_low_level_calls/eth/0xcbee4617abf667830fe3ee7dc8d6f46380829df9/LeverageUsingSiloFlashloanWithGeneralSwap.sol",
+      "source_sha256": "60b3c9a8260c5ebd50a205e03f69e080b1e8e17ae30d0b1da9092a879264b053",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.8.28",
+      "original_ai_categories": [
+        "unchecked_low_level_calls"
+      ],
+      "original_ai_lines": [
+        4857,
+        5097
+      ],
+      "audit_status": "supported_reclassified",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        4868,
+        5111
+      ],
+      "proposed_line_snippets": {
+        "4868": "require(_txFlashloanTarget == msg.sender, InvalidFlashloanLender());",
+        "5111": "(bool success, bytes memory data) = swapArgs.exchangeProxy.call(swapArgs.swapCallData);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2025-06/SiloFinance_exp.sol",
+      "notes": "RECLASSIFIED unchecked_low_level_calls -> access_control: SiloFinance LeverageUsingSiloFlashloanWithGeneralSwap trusts user-chosen flashloan target (4868) and calls arbitrary exchangeProxy.call(swapCallData) (5111) WITH success check at 5112."
+    },
+    {
+      "bundle_idx": 82,
+      "sample_id": "eth_0xd3c41c85be295607e8ea5c58487ec5894300ee67.sol",
+      "project": "uniclyNFT",
+      "chain": "eth",
+      "address": "0xd3c41c85be295607e8ea5c58487ec5894300ee67",
+      "contract_name": "PointFarm.sol",
+      "path": "contracts/reentrancy/eth/0xd3c41c85be295607e8ea5c58487ec5894300ee67/PointFarm.sol",
+      "source_sha256": "01086660c2631acb6fa4f02d690876a6983a14914291e831ce8b5016a0438acb",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.6.12",
+      "original_ai_categories": [
+        "reentrancy"
+      ],
+      "original_ai_lines": [
+        1577
+      ],
+      "audit_status": "supported",
+      "proposed_category": "reentrancy",
+      "proposed_lines": [
+        1585,
+        1592
+      ],
+      "proposed_line_snippets": {
+        "1585": "_mint(msg.sender, _pid, pending, data);",
+        "1592": "user.rewardDebt = user.amount.mul(pool.accPointsPerShare).div(1e18);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-09/uniclyNFT_exp.sol",
+      "notes": "uniclyNFT PointFarm._mint (1585) triggers ERC1155 callback before updating user.rewardDebt (1592)."
+    },
+    {
+      "bundle_idx": 83,
+      "sample_id": "eth_0xddadf1bf44363d07e750c20219c2347ed7d826b9.sol",
+      "project": "Pandora",
+      "chain": "eth",
+      "address": "0xddadf1bf44363d07e750c20219c2347ed7d826b9",
+      "contract_name": "pandorasblock404.sol",
+      "path": "contracts/arithmetic/eth/0xddadf1bf44363d07e750c20219c2347ed7d826b9/pandorasblock404.sol",
+      "source_sha256": "f3a27d50cd35223f9fc114937a0cafb05482051dbc8892c690feb1a812a6c1d9",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.7.6",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        368
+      ],
+      "audit_status": "supported",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        291
+      ],
+      "proposed_line_snippets": {
+        "291": "allowance[from][msg.sender] = allowed - amountOrId;"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-02/PANDORA_exp.sol",
+      "notes": "Pandora ERC404 (Solidity 0.7.6) CRITICAL LINE FIX: AI label had _transfer L368, but PoC exploits unchecked allowance underflow 'allowance[from][msg.sender] = allowed - amountOrId' in transferFrom at L291!"
+    },
+    {
+      "bundle_idx": 84,
+      "sample_id": "eth_0xe0c218e1633a5c76d57ff4f11149f07bfff16aea.sol",
+      "project": "PLN",
+      "chain": "eth",
+      "address": "0xe0c218e1633a5c76d57ff4f11149f07bfff16aea",
+      "contract_name": "PLNTOKEN.sol",
+      "path": "contracts/access_control/eth/0xe0c218e1633a5c76d57ff4f11149f07bfff16aea/PLNTOKEN.sol",
+      "source_sha256": "8492eadece5afb390365644676d1c05ea0da3139abf7bdf31cdab0d7ca10c7ef",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.19",
+      "original_ai_categories": [
+        "access_control"
+      ],
+      "original_ai_lines": [
+        547,
+        679
+      ],
+      "audit_status": "hold_taxonomy",
+      "proposed_category": "access_control",
+      "proposed_lines": [
+        716,
+        555,
+        560
+      ],
+      "proposed_line_snippets": {
+        "716": "if (recipient == address(0xdead)) liqBurnAt();",
+        "555": "_basicTransfer(uniswapV2Pair, deadAddress, amountToBurn);",
+        "560": "pair.sync();"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2024-09/PLN_exp.sol",
+      "notes": "PLN _transfer triggers liqBurnAt() on recipient == 0xdead (716), burning pair tokens (555) and calling sync (560) via 0-amount transferFrom — same class as HEALTH in 01_verified (hold_taxonomy)."
+    },
+    {
+      "bundle_idx": 85,
+      "sample_id": "eth_0xe11fc0b43ab98eb91e9836129d1ee7c3bc95df50.sol",
+      "project": "Sushi Badger Digg",
+      "chain": "eth",
+      "address": "0xe11fc0b43ab98eb91e9836129d1ee7c3bc95df50",
+      "contract_name": "SushiMaker.sol",
+      "path": "contracts/front_running/eth/0xe11fc0b43ab98eb91e9836129d1ee7c3bc95df50/SushiMaker.sol",
+      "source_sha256": "c5301402fd457898516c489d21f9e3ca3e57f1e1251087561b51acf7fc28abd0",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.6.12",
+      "original_ai_categories": [
+        "front_running"
+      ],
+      "original_ai_lines": [
+        320
+      ],
+      "audit_status": "hold_taxonomy",
+      "proposed_category": "front_running",
+      "proposed_lines": [
+        418,
+        423
+      ],
+      "proposed_line_snippets": {
+        "418": "pair.swap(0, amountOut, to, new bytes(0));",
+        "423": "pair.swap(amountOut, 0, to, new bytes(0));"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-01/Sushi_Badger_Digg_exp.sol",
+      "notes": "SushiMaker._swap swaps via UniswapV2Pair without slippage protection (418, 423; literal '// TODO: Add maximum slippage?' comment) — held pending front_running/slippage policy."
+    },
+    {
+      "bundle_idx": 86,
+      "sample_id": "eth_0xf5140fc35c6f94d02d7466f793feb0216082d7e5.sol",
+      "project": "kTAF",
+      "chain": "eth",
+      "address": "0xf5140fc35c6f94d02d7466f793feb0216082d7e5",
+      "contract_name": "CErc20Immutable.sol",
+      "path": "contracts/arithmetic/eth/0xf5140fc35c6f94d02d7466f793feb0216082d7e5/CErc20Immutable.sol",
+      "source_sha256": "1dc387e284767576571bf08b7b511954dea4269908ce174d7c51dc2a49e5e5de",
+      "prior_compile_result": "missing_compiler",
+      "compiler_version": "0.5.12",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        1697
+      ],
+      "audit_status": "supported",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        1728
+      ],
+      "proposed_line_snippets": {
+        "1728": "(vars.mathErr, vars.redeemTokens) = divScalarByExpTruncate(redeemAmountIn, Exp({mantissa: vars.exchangeRateMantissa}));"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-10/kTAF_exp.sol",
+      "notes": "kTAF CErc20Immutable (non-proxy) empty-market Compound v2 redeemFresh truncation divScalarByExpTruncate at L1728 (directly called via ExploitHelper redeemUnderlying)."
+    },
+    {
+      "bundle_idx": 87,
+      "sample_id": "eth_0xf91546835f756da0c10cfa0cda95b15577b84aa7.sol",
+      "project": "SpankChain",
+      "chain": "eth",
+      "address": "0xf91546835f756da0c10cfa0cda95b15577b84aa7",
+      "contract_name": "LedgerChannel.sol",
+      "path": "contracts/reentrancy/eth/0xf91546835f756da0c10cfa0cda95b15577b84aa7/LedgerChannel.sol",
+      "source_sha256": "a4c4bd3ce549bc1dfec7a448f3e9c226f11bfd2bec445725e46696ae7cb86194",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.4.24",
+      "original_ai_categories": [
+        "reentrancy"
+      ],
+      "original_ai_lines": [
+        413
+      ],
+      "audit_status": "supported",
+      "proposed_category": "reentrancy",
+      "proposed_lines": [
+        421,
+        427
+      ],
+      "proposed_line_snippets": {
+        "421": "require(Channels[_lcID].token.transfer(Channels[_lcID].partyAddresses[0], Channels[_lcID].erc20Balances[0]),\"CreateChannel: token transfer failure\");",
+        "427": "delete Channels[_lcID];"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2018-10/SpankChain_exp.sol",
+      "notes": "SpankChain LedgerChannel.LCOpenTimeout transfers ERC20 (421) before delete Channels[_lcID] (427)."
+    },
+    {
+      "bundle_idx": 88,
+      "sample_id": "eth_0xfd11aba71c06061f446ade4eec057179f19c23c4.sol",
+      "project": "MahaLend",
+      "chain": "eth",
+      "address": "0xfd11aba71c06061f446ade4eec057179f19c23c4",
+      "contract_name": "Pool.sol",
+      "path": "contracts/arithmetic/eth/0xfd11aba71c06061f446ade4eec057179f19c23c4/Pool.sol",
+      "source_sha256": "17e330c907d9d9fc50e457d050d4e5e07233c7280e255e7fb2ee26134ec411bb",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.10",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        4112
+      ],
+      "audit_status": "hold_scope",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        4119,
+        4443
+      ],
+      "proposed_line_snippets": {
+        "4119": "c := div(add(mul(a, RAY), div(b, 2)), b)",
+        "4443": "uint256 result = (amount.wadToRay().rayDiv(totalLiquidity.wadToRay()) + WadRayMath.RAY).rayMul("
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-11/MahaLend_exp.sol",
+      "notes": "MahaLend Pool.sol defines rayDiv (4119) and cumulateToLiquidityIndex (4443), while burn rounding executes in external AToken; ETH proxy 0x76f0... -> 0xfd11... verified at blk 18546700."
+    },
+    {
+      "bundle_idx": 89,
+      "sample_id": "eth_0xfdd05552f1377aa488afed744c8024358af02041.sol",
+      "project": "EtherVista",
+      "chain": "eth",
+      "address": "0xfdd05552f1377aa488afed744c8024358af02041",
+      "contract_name": "EtherVistaPair.sol",
+      "path": "contracts/access_control/eth/0xfdd05552f1377aa488afed744c8024358af02041/EtherVistaPair.sol",
+      "source_sha256": "17d501ae59520058c104b0ada388bcedb15e04b35f488f83e76794c85cc283f6",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.5.16",
+      "original_ai_categories": [
+        "access_control"
+      ],
+      "original_ai_lines": [
+        612
+      ],
+      "audit_status": "supported_reclassified",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        634
+      ],
+      "proposed_line_snippets": {
+        "634": "require(balance0 * balance1 >= reserve0 * reserve1, \"K\");"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-10/EtherVista_exp.sol",
+      "notes": "RECLASSIFIED access_control -> arithmetic: EtherVistaPair.swap (Solidity 0.5.16) computes reserve0 * reserve1 in uint112 at L634 (silent overflow mod 2^112); note PoC uses privileged routerSetter prank to install router."
+    },
+    {
+      "bundle_idx": 90,
+      "sample_id": "poly_0x17684f4d5385fac79e75ceafc93f22d90066ed5c.sol",
+      "project": "SafeDollar",
+      "chain": "poly",
+      "address": "0x17684f4d5385fac79e75ceafc93f22d90066ed5c",
+      "contract_name": "SdoRewardPool.sol",
+      "path": "contracts/arithmetic/poly/0x17684f4d5385fac79e75ceafc93f22d90066ed5c/SdoRewardPool.sol",
+      "source_sha256": "d0423e96fae8a3f539d99b966ff69a1383e6e924e31cf3f4f5080e2abcd4f41f",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.6.12",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        727
+      ],
+      "audit_status": "hold_taxonomy",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        732,
+        744
+      ],
+      "proposed_line_snippets": {
+        "732": "uint256 lpSupply = pool.lpToken.balanceOf(address(this));",
+        "744": "pool.accSdoPerShare = pool.accSdoPerShare.add(_sdoReward.mul(1e18).div(lpSupply));"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2021-06/SafeDollar_exp.sol",
+      "notes": "SafeDollar SdoRewardPool.updatePool uses live balanceOf (732) with deflationary PLX to inflate accSdoPerShare (744) — reward accounting / deflationary token logic."
+    },
+    {
+      "bundle_idx": 91,
+      "sample_id": "poly_0x193f1ce9108644cd4d09c769d8dcd100f2b901d6.sol",
+      "project": "OceanBPoolSideStaking",
+      "chain": "poly",
+      "address": "0x193f1ce9108644cd4d09c769d8dcd100f2b901d6",
+      "contract_name": "BPool.sol",
+      "path": "contracts/arithmetic/poly/0x193f1ce9108644cd4d09c769d8dcd100f2b901d6/BPool.sol",
+      "source_sha256": "a4990407dd75e65d073eaf8c50ceed23693a4101ecbf2de63bbabc570bc0e051",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.12",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        2198,
+        2266
+      ],
+      "audit_status": "duplicate_incident",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [],
+      "proposed_line_snippets": {},
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-06/OceanBPoolSideStaking_exp.sol",
+      "notes": "Byte-identical duplicate #1 of OceanBPoolSideStaking BPool.sol (SHA256 a4990407dd75); cross-contract join/exit + SideStaking gulp asymmetry."
+    },
+    {
+      "bundle_idx": 92,
+      "sample_id": "poly_0x1f5927cb77ea8449f0281ed14847a70d7a4f7053.sol",
+      "project": "OceanBPoolSideStaking",
+      "chain": "poly",
+      "address": "0x1f5927cb77ea8449f0281ed14847a70d7a4f7053",
+      "contract_name": "BPool.sol",
+      "path": "contracts/arithmetic/poly/0x1f5927cb77ea8449f0281ed14847a70d7a4f7053/BPool.sol",
+      "source_sha256": "a4990407dd75e65d073eaf8c50ceed23693a4101ecbf2de63bbabc570bc0e051",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.12",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        2198,
+        2266
+      ],
+      "audit_status": "duplicate_incident",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [],
+      "proposed_line_snippets": {},
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-06/OceanBPoolSideStaking_exp.sol",
+      "notes": "Byte-identical duplicate #2 of OceanBPoolSideStaking BPool.sol (SHA256 a4990407dd75)."
+    },
+    {
+      "bundle_idx": 93,
+      "sample_id": "poly_0x25faf893edcef3b1c94029f01a088448669fcb9a.sol",
+      "project": "OceanBPoolSideStaking",
+      "chain": "poly",
+      "address": "0x25faf893edcef3b1c94029f01a088448669fcb9a",
+      "contract_name": "BPool.sol",
+      "path": "contracts/arithmetic/poly/0x25faf893edcef3b1c94029f01a088448669fcb9a/BPool.sol",
+      "source_sha256": "a4990407dd75e65d073eaf8c50ceed23693a4101ecbf2de63bbabc570bc0e051",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.12",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        2198,
+        2266
+      ],
+      "audit_status": "duplicate_incident",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [],
+      "proposed_line_snippets": {},
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-06/OceanBPoolSideStaking_exp.sol",
+      "notes": "Byte-identical duplicate #3 of OceanBPoolSideStaking BPool.sol (SHA256 a4990407dd75)."
+    },
+    {
+      "bundle_idx": 94,
+      "sample_id": "poly_0x2dd64ba8d9b9b1bb402aa70214e1fb1d7af314a1.sol",
+      "project": "OceanBPoolSideStaking",
+      "chain": "poly",
+      "address": "0x2dd64ba8d9b9b1bb402aa70214e1fb1d7af314a1",
+      "contract_name": "BPool.sol",
+      "path": "contracts/arithmetic/poly/0x2dd64ba8d9b9b1bb402aa70214e1fb1d7af314a1/BPool.sol",
+      "source_sha256": "a4990407dd75e65d073eaf8c50ceed23693a4101ecbf2de63bbabc570bc0e051",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.12",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        2198,
+        2266
+      ],
+      "audit_status": "duplicate_incident",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [],
+      "proposed_line_snippets": {},
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-06/OceanBPoolSideStaking_exp.sol",
+      "notes": "Byte-identical duplicate #4 of OceanBPoolSideStaking BPool.sol (SHA256 a4990407dd75)."
+    },
+    {
+      "bundle_idx": 95,
+      "sample_id": "poly_0x569c692125cf32baf19e4ce713f9cf43e4c18c2c.sol",
+      "project": "OceanBPoolSideStaking",
+      "chain": "poly",
+      "address": "0x569c692125cf32baf19e4ce713f9cf43e4c18c2c",
+      "contract_name": "BPool.sol",
+      "path": "contracts/arithmetic/poly/0x569c692125cf32baf19e4ce713f9cf43e4c18c2c/BPool.sol",
+      "source_sha256": "a4990407dd75e65d073eaf8c50ceed23693a4101ecbf2de63bbabc570bc0e051",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.12",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        2198,
+        2266
+      ],
+      "audit_status": "duplicate_incident",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [],
+      "proposed_line_snippets": {},
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-06/OceanBPoolSideStaking_exp.sol",
+      "notes": "Byte-identical duplicate #5 of OceanBPoolSideStaking BPool.sol (SHA256 a4990407dd75)."
+    },
+    {
+      "bundle_idx": 96,
+      "sample_id": "poly_0x56a5cf2fb3f5b12e6c4bc4c0f100800d3735e522.sol",
+      "project": "OceanBPoolSideStaking",
+      "chain": "poly",
+      "address": "0x56a5cf2fb3f5b12e6c4bc4c0f100800d3735e522",
+      "contract_name": "BPool.sol",
+      "path": "contracts/arithmetic/poly/0x56a5cf2fb3f5b12e6c4bc4c0f100800d3735e522/BPool.sol",
+      "source_sha256": "a4990407dd75e65d073eaf8c50ceed23693a4101ecbf2de63bbabc570bc0e051",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.12",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        2198,
+        2266
+      ],
+      "audit_status": "duplicate_incident",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [],
+      "proposed_line_snippets": {},
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-06/OceanBPoolSideStaking_exp.sol",
+      "notes": "Byte-identical duplicate #6 of OceanBPoolSideStaking BPool.sol (SHA256 a4990407dd75)."
+    },
+    {
+      "bundle_idx": 97,
+      "sample_id": "poly_0x5d53c9f5017198333c625840306d7544516618e4.sol",
+      "project": "FireBirdPair",
+      "chain": "poly",
+      "address": "0x5d53c9f5017198333c625840306d7544516618e4",
+      "contract_name": "FirebirdReserveFund.sol",
+      "path": "contracts/front_running/poly/0x5d53c9f5017198333c625840306d7544516618e4/FirebirdReserveFund.sol",
+      "source_sha256": "21aea4aec7e57fe68ccc04c51989f18b176d65d5ebdbab9c354aea493b51501e",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.6.12",
+      "original_ai_categories": [
+        "front_running"
+      ],
+      "original_ai_lines": [
+        2058,
+        2236
+      ],
+      "audit_status": "hold_taxonomy",
+      "proposed_category": "front_running",
+      "proposed_lines": [
+        2247
+      ],
+      "proposed_line_snippets": {
+        "2247": "uint256[] memory amountReceiveds = firebirdRouter.swapExactTokensForTokens(_inputToken, _outputToken, _amount, 1, firebirdPaths[_inputToken][_outputToken], address(this), now.add(60));"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-09/FireBirdPair_exp.sol",
+      "notes": "FirebirdReserveFund._firebirdSwapToken swaps with hardcoded minOut=1 (2247) — atomic flash-loan sandwich (held pending front_running/slippage policy)."
+    },
+    {
+      "bundle_idx": 98,
+      "sample_id": "poly_0x95f57249e6dd394318025068a8bfc841ac6ec0dd.sol",
+      "project": "OceanBPoolSideStaking",
+      "chain": "poly",
+      "address": "0x95f57249e6dd394318025068a8bfc841ac6ec0dd",
+      "contract_name": "BPool.sol",
+      "path": "contracts/arithmetic/poly/0x95f57249e6dd394318025068a8bfc841ac6ec0dd/BPool.sol",
+      "source_sha256": "a4990407dd75e65d073eaf8c50ceed23693a4101ecbf2de63bbabc570bc0e051",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.12",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        2198,
+        2266
+      ],
+      "audit_status": "duplicate_incident",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [],
+      "proposed_line_snippets": {},
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-06/OceanBPoolSideStaking_exp.sol",
+      "notes": "Byte-identical duplicate #7 of OceanBPoolSideStaking BPool.sol (SHA256 a4990407dd75)."
+    },
+    {
+      "bundle_idx": 99,
+      "sample_id": "poly_0x9c80a455ecaca7025a45f5fa3b85fd6a462a447b.sol",
+      "project": "Libertify",
+      "chain": "poly",
+      "address": "0x9c80a455ecaca7025a45f5fa3b85fd6a462a447b",
+      "contract_name": "LibertiVault.sol",
+      "path": "contracts/reentrancy/poly/0x9c80a455ecaca7025a45f5fa3b85fd6a462a447b/LibertiVault.sol",
+      "source_sha256": "c3e37de3a02f776968af3a53e8c2418eba806fe6dbe558c7b3e9e9cd3edc6c92",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.17",
+      "original_ai_categories": [
+        "reentrancy"
+      ],
+      "original_ai_lines": [
+        3035
+      ],
+      "audit_status": "supported",
+      "proposed_category": "reentrancy",
+      "proposed_lines": [
+        3040,
+        3270,
+        3299
+      ],
+      "proposed_line_snippets": {
+        "3040": "uint256 nav = getNavInNumeraire(MathUpgradeable.Rounding.Up);",
+        "3270": "returnAmount = userSwap(",
+        "3299": "_mint(receiver, shares - feeAmount);"
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2023-07/Libertify_exp.sol",
+      "notes": "Libertify LibertiVault caches nav (3040), calls arbitrary userSwap callback (3270), then mints shares (3299) using stale nav."
+    },
+    {
+      "bundle_idx": 100,
+      "sample_id": "poly_0xbb3051df2d3e408dae6e6daa2296bc6215f0dcfd.sol",
+      "project": "OceanBPoolSideStaking",
+      "chain": "poly",
+      "address": "0xbb3051df2d3e408dae6e6daa2296bc6215f0dcfd",
+      "contract_name": "BPool.sol",
+      "path": "contracts/arithmetic/poly/0xbb3051df2d3e408dae6e6daa2296bc6215f0dcfd/BPool.sol",
+      "source_sha256": "a4990407dd75e65d073eaf8c50ceed23693a4101ecbf2de63bbabc570bc0e051",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.12",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        2198,
+        2266
+      ],
+      "audit_status": "hold_taxonomy",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [
+        2212,
+        2276
+      ],
+      "proposed_line_snippets": {
+        "2212": "poolAmountOut = calcPoolOutGivenSingleIn(",
+        "2276": "tokenAmountOut = calcSingleOutGivenPoolIn("
+      },
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-06/OceanBPoolSideStaking_exp.sol",
+      "notes": "Primary representative of OceanBPoolSideStaking (0xbb3051df..., 8 clones deduplicated): asymmetric single-sided join/exit math + external SideStaking auto-staking + gulp."
+    },
+    {
+      "bundle_idx": 101,
+      "sample_id": "poly_0xe7832a036da14dc3bbcec5f73a8193221e9f0da5.sol",
+      "project": "OceanBPoolSideStaking",
+      "chain": "poly",
+      "address": "0xe7832a036da14dc3bbcec5f73a8193221e9f0da5",
+      "contract_name": "BPool.sol",
+      "path": "contracts/arithmetic/poly/0xe7832a036da14dc3bbcec5f73a8193221e9f0da5/BPool.sol",
+      "source_sha256": "a4990407dd75e65d073eaf8c50ceed23693a4101ecbf2de63bbabc570bc0e051",
+      "prior_compile_result": "passed",
+      "compiler_version": "0.8.12",
+      "original_ai_categories": [
+        "arithmetic"
+      ],
+      "original_ai_lines": [
+        2198,
+        2266
+      ],
+      "audit_status": "duplicate_incident",
+      "proposed_category": "arithmetic",
+      "proposed_lines": [],
+      "proposed_line_snippets": {},
+      "poc_url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2026-06/OceanBPoolSideStaking_exp.sol",
+      "notes": "Byte-identical duplicate #8 of OceanBPoolSideStaking BPool.sol (SHA256 a4990407dd75)."
+    }
+  ]
+}
