@@ -8,7 +8,8 @@ Số vụ thực tế cần được đối chiếu thêm. **Chưa có nhãn nà
 
 Đọc [Dataset Card](DATASET_CARD.md), [hướng dẫn trích dẫn](CITATION.md)
 và [lịch sử phiên bản](CHANGELOG.md). [Hướng dẫn đóng gói](tools/README.md)
-mô tả cách dựng ZIP thống kê trên máy. Repo đầy đủ vẫn là bản nội bộ.
+mô tả cách dựng ZIP thống kê trên máy. Repo đầy đủ đang công khai ở dạng nháp,
+chưa phải bản phát hành chính thức.
 
 Xem [so sánh với bản đầu](STANDARDIZATION.md) và [độ phủ 265 ID](metadata/coverage.csv).
 
@@ -147,3 +148,13 @@ Khi so sánh thử nghiệm, ghi rõ phiên bản, danh sách ID, cách xử lý
 - Chưa replay exploit nào.
 - 20 vụ multi-contract đều **thiếu component**: contract liên quan chưa có source
   (ghi trong `case.json` → `missing_components`).
+- Hồ sơ rà vòng một ghi reviewer là Codex. Vòng hai do cùng reviewer thực hiện,
+  nên chưa có người duyệt độc lập.
+
+## License
+
+Code tự viết dùng MIT. Nhãn, metadata và tài liệu tự tạo dùng CC BY 4.0.
+Source contract, PoC và nội dung Notion giữ điều khoản của chủ sở hữu gốc,
+dự án không cấp phép lại. Quyền phân phối từng file source vẫn chờ duyệt.
+Xem [LICENSE](../LICENSE), [nội dung bên thứ ba](../THIRD_PARTY_NOTICES.md)
+và [kiểm kê từng file](metadata/license_inventory.csv).

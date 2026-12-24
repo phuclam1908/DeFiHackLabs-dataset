@@ -1,0 +1,29 @@
+LICENSING OF THIS REPOSITORY
+
+Copyright (c) 2026 Nguyễn Lê Phúc Lâm, for the original contributions only.
+
+This repository mixes original work with third-party material. No single
+license covers all of it.
+
+1. Original code: MIT License (LICENSES/MIT.txt)
+   Python scripts, tests, JSON schemas and CI configuration written for this
+   project, including crawl.py, _tools/, tests/, and the scripts, tools, tests
+   and schemas under defi-vuln-dataset/.
+
+2. Original data and documentation: Creative Commons Attribution 4.0
+   International (LICENSES/CC-BY-4.0.txt)
+   Vulnerability labels, line annotations, categories, review records,
+   metadata, dataset splits, statistics and documentation, to the extent they
+   were created for this project.
+
+3. Third-party material: NOT licensed by this repository
+   Smart contract source code, whether in .sol files or embedded in other
+   files, compiler metadata, proof-of-concept code, and quoted or cached
+   content from Notion and other sources remain under the terms of their
+   respective owners. Sections 1 and 2 do not apply to this material, even
+   when it sits inside a file or directory they mention.
+   See THIRD_PARTY_NOTICES.md.
+
+Some contract sources declare restrictive terms, declare "UNLICENSED", or
+declare no license. Their presence here grants no right to use, modify or
+redistribute them. Check the terms of each file before reusing it.
