@@ -153,7 +153,7 @@ Khi so sánh thử nghiệm, ghi rõ phiên bản, danh sách ID, cách xử lý
 
 ## License
 
-Code tự viết dùng MIT. Nhãn, metadata và tài liệu tự tạo dùng CC BY 4.0.
+Code, nhãn, metadata và tài liệu tự tạo dùng MIT.
 Source contract, PoC và nội dung Notion giữ điều khoản của chủ sở hữu gốc,
 dự án không cấp phép lại. Quyền phân phối từng file source vẫn chờ duyệt.
 Xem [LICENSE](../LICENSE), [nội dung bên thứ ba](../THIRD_PARTY_NOTICES.md)

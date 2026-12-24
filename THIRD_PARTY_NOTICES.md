@@ -1,6 +1,6 @@
 # Nội dung của bên thứ ba
 
-Repo này không cấp quyền đối với các nội dung dưới đây. Phạm vi license của phần tự làm nằm trong [LICENSE](LICENSE).
+[MIT License](LICENSE) của repo chỉ áp dụng cho phần tự làm, không áp dụng cho các nội dung dưới đây.
 
 ## Mã nguồn smart contract
 
@@ -23,7 +23,7 @@ Các khai báo gặp nhiều gồm MIT, GPL, LGPL, AGPL, BUSL-1.1, BSD-3-Clause 
 
 ## DeFiHackLabs
 
-Danh sách sự cố, liên kết và mã PoC lưu trong hồ sơ bằng chứng lấy từ [SunWeb3Sec/DeFiHackLabs](https://github.com/SunWeb3Sec/DeFiHackLabs), phát hành theo [Apache License 2.0](LICENSES/Apache-2.0.txt). Thông tin về phiên bản và hash của PoC được ghi trong từng hồ sơ.
+Danh sách sự cố, liên kết và mã PoC lưu trong hồ sơ bằng chứng lấy từ [SunWeb3Sec/DeFiHackLabs](https://github.com/SunWeb3Sec/DeFiHackLabs), phát hành theo [Apache License 2.0](https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/LICENSE). Thông tin về phiên bản và hash của PoC được ghi trong từng hồ sơ.
 
 ## Notion
 

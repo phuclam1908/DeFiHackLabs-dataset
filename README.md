@@ -88,10 +88,6 @@ Xem thêm [báo cáo rà soát](defi-vuln-dataset/RELEASE_REVIEW.md), [cách tr�
 
 ## License
 
-| Phần | License |
-|---|---|
-| Code tự viết | [MIT](LICENSES/MIT.txt) |
-| Nhãn, metadata và tài liệu tự tạo | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
-| Source contract, PoC, nội dung Notion | **Theo chủ sở hữu gốc**, repo này không cấp phép lại |
+Code, nhãn, metadata và tài liệu tự tạo dùng [MIT License](LICENSE).
 
-Một số contract ghi `UNLICENSED` hoặc không khai báo license. Hãy kiểm tra từng file trước khi dùng lại. Chi tiết ở [LICENSE](LICENSE) và [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Source contract, PoC và nội dung Notion thuộc chủ sở hữu gốc và giữ điều khoản riêng, không thuộc phạm vi MIT của repo này. Một số contract ghi `UNLICENSED` hoặc không khai báo license, nên hãy kiểm tra từng file trước khi dùng lại. Xem [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
