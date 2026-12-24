@@ -1,4 +1,101 @@
-# RESUME — rà soát và đề xuất dataset, cập nhật 2026-12-10
+# RESUME — rà soát và đề xuất dataset, cập nhật 2026-12-11
+
+## Trạng thái 2026-12-11 — merge main, sửa builder, compile lại
+
+### Git
+
+`main` đã fast-forward từ `464affe` lên **`615adae`**, gộp toàn bộ PR #2–#5 (20 commit, 1.392 file, +1.352.524 dòng). PR #4 và #5 nay hiện là đã merge. **Cả hai chưa từng được review** — merge theo quyết định của chủ repo, không phải vì đã qua kiểm.
+
+Nhánh `review/incident-dataset-v2-2026-12-09` và `main` cùng trỏ `615adae`; local và remote đã trùng SHA.
+
+### Sửa 3 builder bị vỡ tính tái lập
+
+Lượt dọn câu chữ tài liệu trước đó (`e34dec9`) đã sửa 10 file `.json` là **output của builder** mà không sinh lại chúng. Hệ quả: `build_semantic_proposal`, `build_expansion_review` và `build_manual_gt_review` đều fail `--check` tại `HEAD`.
+
+| Builder | Cách xử lý |
+|---|---|
+| `build_semantic_proposal` | sinh lại output (không bị khóa) |
+| `build_expansion_review` | sinh lại output (không bị khóa) |
+| `build_manual_gt_review` | **hoàn nguyên câu chữ trong script** — output `report/manual_gt_2026-12-09/review.json` bị khóa hash, sinh lại sẽ vỡ vòng hai |
+
+Commit `615adae`. Sau khi sửa: **10/10 builder `--check` PASS**.
+
+Lưu ý cho phiên sau: báo cáo "4/4 builder PASS" ở mục 2026-12-10 là **không đủ** — chỉ 4 trong 10 builder có `--check` được test. Luôn test cả 10.
+
+### Compile lại toàn bộ: 264/265
+
+Trước đây dataset chỉ có receipt kế thừa (222 đạt, 43 mẫu không thử được vì thiếu compiler). Nay đã compile thật từng mẫu bằng đúng setting đã ghi:
+
+```
+pass                                    264 / 265
+thiếu compiler                            0   (trước: 43)
+dùng --via-ir                            19 mẫu
+proxy: lấy setting của implementation     29 mẫu
+đổi phiên bản theo pragma                 1 mẫu (ghi rõ trong report)
+```
+
+Đối chiếu receipt kế thừa: **0 mẫu thụt lùi, 42 mẫu từ fail sang pass.**
+
+Ba setting receipt cũ áp sai:
+
+1. **`viaIR`** — Etherscan lưu cờ này trong settings standard-JSON *lồng trong* `SourceCode`, không phải field cấp trên. 19 mẫu bị compile thiếu `--via-ir` nên chết ở "stack too deep".
+2. **Proxy** — với proxy, file đã flatten là *implementation*, nên setting của implementation mới là setting đúng, không phải của stub. Ảnh hưởng 29 mẫu. Ca điển hình: ZkLinkNova — proxy ghi `paris`, nhưng code implementation dùng `tload` nên cần `cancun`.
+3. **Pragma xung đột** — nơi phiên bản đã ghi không thoả pragma của chính file, hạ xuống phiên bản thoả và ghi `version_overridden` để sai lệch vẫn thấy được. Một mẫu: Spherax USDs (ghi 0.8.19, dùng 0.7.6).
+
+Đã cài đủ **53 phiên bản solc** dataset cần, gồm sửa thư mục `solc-0.4.18` rỗng do tải lỗi trước đó. Compiler của 6 mẫu không có `config.json` gốc được lấy từ `dataset_bundles_2026-12-05/01_verified/prior_compile_report.csv`, có ghi `settings_source`.
+
+**Premia vẫn là mẫu duy nhất không compile được:** overload hàm tự do của PRB-Math trở nên nhập nhằng sau khi flatten. Receipt kế thừa cũng ghi fail. Không xử lý vòng tránh.
+
+### Bộ dữ liệu đã sắp xếp lại — repo riêng
+
+Bộ dùng/phát hành đã tách khỏi repo này, sang `defi-vuln-dataset/` (cùng thư mục cha), commit `dcd9354`, **chưa có remote**. Repo này **không thay đổi cấu trúc**: 8 thư mục loại ở root và `dataset_bundles_2026-12-05/` giữ nguyên vì builder kiểm hash chúng.
+
+```
+single_contract/<loại>/<YYYY-MM-DD>/{labeled/,source/,compiler.json,meta.json}
+multi_contract/<loại>/<YYYY-MM-DD>/{target/<address>/,related/README.md,case.json}
+labels/  6 file theo mức xác minh    csv/  9 file    scripts/  27 script    tools/  compile_check.py
+```
+
+239 single-contract, 26 multi-contract (20 vụ), nhãn 265/265 khớp SHA-256.
+
+### Phân tích single vs multi contract
+
+Hai thước đo độc lập **khớp nhau chính xác**: `logic_scope_retained = multi_contract_logic` (26) ↔ `case.scope = multi_contract_candidate` (26).
+
+**Toàn bộ 114 mẫu ready đều là single-contract.** Nên chấm công cụ chỉ đọc một file là công bằng — không mẫu nào bị trừ điểm oan vì nguyên nhân nằm ở contract khác. 26 mẫu multi-contract là tập mở rộng tự nhiên cho bài toán suy luận liên contract, hiện còn thiếu đóng gói component.
+
+`reentrancy` là loại duy nhất có tỷ lệ multi-contract đáng kể (8/24 = 33%) — hợp với bản chất của nó. 17/26 mẫu multi-contract chưa được gán loại.
+
+### Chưa làm
+
+- Chưa replay exploit nào; chưa chạy lại Slither; chưa gọi RPC/explorer mới.
+- **`formal_confirmed` vẫn 0.** Nút thắt là điều kiện `reviewer != independent_reviewer`, cưỡng chế bằng code ở `_tools/build_dataset_v2.py` dòng 262-276. Cần một **reviewer thứ hai** ký receipt vào `dataset_v2/review_decisions.json`, cộng bước 1–3 (review ranh giới case, ghi preconditions, đóng gói component).
+- Hai quyết định vẫn chờ chủ repo: **chốt taxonomy** (giữ DASP hay nhận profile 18 loại) và **chọn bộ GT chính thức** (33 / 28 / 110 / 114).
+
+### Nguồn gốc nhãn — số liệu để trả lời "nhãn lấy từ đâu"
+
+Chuỗi dựng nhãn: trang Notion (root cause + đoạn code) → địa chỉ contract (header PoC / link Notion)
+→ source đã verify từ Etherscan (có SHA-256) → reviewer đọc source chốt vị trí → nhãn.
+PoC dùng để đối chiếu, **không** dùng lấy số dòng (hàm PoC gọi thường là hàm cửa vào, không phải điểm lỗi).
+
+Trên bộ 110 mẫu dùng để chấm:
+
+| Chỉ số | Giá trị | Ý nghĩa |
+|---|---:|---|
+| Notion chỉ vị trí ở cấp **function** | **73** | vị trí cấp câu lệnh là **suy luận của reviewer**, không do nguồn nói |
+| Notion chỉ rõ cấp statement | 34 (+3 cả hai) | |
+| `all_explicit_annotations_mapped` | 55 | map được từ chú thích tường minh |
+| `function_mapping_in_target_or_base` | 54 | phải tự map từ tên hàm |
+| `source_claim_status` | **`supported_conditional` 110/110** | lỗi đứng vững *có điều kiện*, chưa xác minh runtime |
+| `binding_scope = direct_static_literal` | **92** | khớp địa chỉ theo chuỗi ký tự, không đối chiếu được block lịch sử |
+| binding archive mạnh hơn | 18 | |
+
+Bốn lý do nhãn vẫn là "đề xuất", không phải vì nhãn đoán bừa: (1) 73/110 vị trí câu lệnh do reviewer
+suy ra; (2) điều kiện tiền đề chưa xác minh runtime; (3) liên kết lịch sử yếu ở 92 mẫu;
+(4) chỉ một reviewer rà hai lượt — `reviewer != independent_reviewer` bị cưỡng chế bằng code.
+
+Phần đã kiểm bằng máy thì đạt hết: 265/265 source hash, 265/265 PoC blob, 110/110 compile,
+328/328 vị trí là dòng code thật, 224/224 dòng bằng chứng nằm trong span hàm.
 
 ## Rà soát độc lập PR #4 và PR #5 — 2026-12-10
 
